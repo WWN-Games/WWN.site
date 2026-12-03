@@ -45,6 +45,22 @@ describe("stat bars", () => {
     expect(shieldBigger.shield?.max).toBe(1200);
   });
 
+  it("делит максимум регена и регена щита по большему значению", () => {
+    const regenBigger = computeStatScale([
+      source({ selfRegen: 5, shieldRegen: 1 }),
+      source({ selfRegen: 3, shieldRegen: 2 }),
+    ]);
+    expect(regenBigger.selfRegen?.max).toBe(5);
+    expect(regenBigger.shieldRegen?.max).toBe(5);
+
+    const shieldRegenBigger = computeStatScale([
+      source({ selfRegen: 1, shieldRegen: 4 }),
+      source({ selfRegen: 2, shieldRegen: 6 }),
+    ]);
+    expect(shieldRegenBigger.selfRegen?.max).toBe(6);
+    expect(shieldRegenBigger.shieldRegen?.max).toBe(6);
+  });
+
   it("оставляет DPS и броню видимыми даже при нулях", () => {
     const scale = computeStatScale([source()]);
     expect(scale.armor).toEqual({ max: 0, median: 0 });

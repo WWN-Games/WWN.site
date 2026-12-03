@@ -1584,7 +1584,7 @@ body.has-compare-tray .database-page {
 .detail-hero {
   position: relative;
   display: grid;
-  grid-template-columns: 176px minmax(0, 1fr) auto;
+  grid-template-columns: 176px minmax(0, 1fr) 200px;
   align-items: center;
   gap: var(--grid-gap);
   padding: 24px 28px;
@@ -1648,22 +1648,26 @@ body.has-compare-tray .database-page {
   line-height: 1.55;
 }
 .detail-hero__tools {
-  display: grid;
-  justify-items: end;
-  align-content: space-between;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
   align-self: stretch;
-  gap: 12px;
 }
 .detail-hero__mini {
-  align-self: end;
-  width: 88px;
-  height: 88px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 112px;
+  height: 112px;
   padding: 4px;
   object-fit: contain;
+  image-rendering: pixelated;
   border: 1px solid color-mix(in srgb, var(--faction-color, var(--cyan)) 30%, var(--line));
-  border-radius: 16px;
+  border-radius: 18px;
   background: color-mix(in srgb, var(--faction-color, var(--cyan)) 8%, rgba(6, 12, 22, 0.72));
   filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+  transform: translate(-50%, -50%);
 }
 .detail-dialog__close {
   align-self: start;
@@ -1927,7 +1931,7 @@ body.has-compare-tray .database-page {
 }
 @media (max-width: 900px) {
   .detail-hero {
-    grid-template-columns: 136px minmax(0, 1fr) auto;
+    grid-template-columns: 136px minmax(0, 1fr) 176px;
     gap: 16px;
     padding: 20px;
   }
@@ -1938,9 +1942,9 @@ body.has-compare-tray .database-page {
     border-radius: var(--radius-4);
   }
   .detail-hero__mini {
-    width: 72px;
-    height: 72px;
-    border-radius: 14px;
+    width: 88px;
+    height: 88px;
+    border-radius: 15px;
   }
   .detail-dialog__body {
     padding: 18px;
@@ -1977,7 +1981,7 @@ body.has-compare-tray .database-page {
     max-height: 100dvh;
   }
   .detail-hero {
-    grid-template-columns: 100px minmax(0, 1fr) auto;
+    grid-template-columns: 100px minmax(0, 1fr) 80px;
     gap: 12px;
     padding: 14px;
   }
@@ -1987,9 +1991,9 @@ body.has-compare-tray .database-page {
     font-size: 26px;
   }
   .detail-hero__mini {
-    width: 52px;
-    height: 52px;
-    border-radius: 10px;
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
   }
   .detail-hero__body h2 {
     font-size: 23px;
@@ -2158,7 +2162,7 @@ body.has-compare-tray .database-page {
     linear-gradient(180deg, rgba(12, 26, 46, 0.995), rgba(4, 9, 17, 0.998));
 }
 .compare-cardhead {
-  min-width: 270px;
+  min-width: 300px;
   padding: 14px 34px 14px 14px;
   border-top-width: 4px;
   border-radius: var(--radius-3);
@@ -2198,20 +2202,19 @@ body.has-compare-tray .database-page {
   padding: 5px;
   filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.35));
 }
-.compare-cardhead__meta {
-  padding-bottom: 38px;
-}
 .compare-cardhead__mini {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
   z-index: 1;
-  width: 44px;
-  height: 44px;
+  flex: none;
+  align-self: center;
+  width: 64px;
+  height: 64px;
+  margin-right: 6px;
+  margin-left: auto;
   padding: 3px;
   object-fit: contain;
+  image-rendering: pixelated;
   border: 1px solid color-mix(in srgb, var(--faction-color, var(--cyan)) 28%, transparent);
-  border-radius: 10px;
+  border-radius: 12px;
   background: color-mix(in srgb, var(--faction-color, var(--cyan)) 10%, rgba(6, 12, 22, 0.74));
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.4));
 }
@@ -2266,7 +2269,7 @@ body.has-compare-tray .database-page {
 }
 @media (max-width: 720px) {
   .compare-cardhead {
-    min-width: 230px;
+    min-width: 260px;
     padding: 10px 30px 10px 10px;
   }
   .compare-cardhead__img {
@@ -2274,15 +2277,11 @@ body.has-compare-tray .database-page {
     height: 84px;
     border-radius: var(--radius-3);
   }
-  .compare-cardhead__meta {
-    padding-bottom: 32px;
-  }
   .compare-cardhead__mini {
-    right: 8px;
-    bottom: 8px;
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
+    width: 48px;
+    height: 48px;
+    margin-right: 2px;
+    border-radius: 10px;
   }
   .compare-cardhead__name {
     max-width: 160px;

@@ -145,7 +145,7 @@ function medianOf(values: readonly number[]): number {
 
 /**
  * Линейная шкала по текущей выборке: максимум каждого стата становится 100%.
- * HP и щит делят один максимум — больший из двух, чтобы полосы были сравнимы.
+ * HP и щит, а также реген и реген щита делят максимум внутри своей пары.
  * Нулевые значения не участвуют в расчёте шкалы и медианы.
  */
 export function computeStatScale(items: readonly StatValueSource[]): StatScale {
@@ -168,6 +168,10 @@ export function computeStatScale(items: readonly StatValueSource[]): StatScale {
   const hpShieldMax = Math.max(scale.hp?.max ?? 0, scale.shield?.max ?? 0);
   if (scale.hp) scale.hp.max = hpShieldMax;
   if (scale.shield) scale.shield.max = hpShieldMax;
+
+  const regenMax = Math.max(scale.selfRegen?.max ?? 0, scale.shieldRegen?.max ?? 0);
+  if (scale.selfRegen) scale.selfRegen.max = regenMax;
+  if (scale.shieldRegen) scale.shieldRegen.max = regenMax;
 
   return scale;
 }
