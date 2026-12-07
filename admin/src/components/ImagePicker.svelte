@@ -18,6 +18,8 @@
   let input = $state<HTMLInputElement | null>(null);
   let uploading = $state(false);
   let failed = $state(false);
+  let dragging = $state(false);
+  let dragDepth = 0;
 
   const url = $derived.by(() => {
     if (path === "") return "";
@@ -84,11 +86,51 @@
       if (input) input.value = "";
     }
   }
+
+  function hasFiles(event: DragEvent): boolean {
+    return Array.from(event.dataTransfer?.types ?? []).includes("Files");
+  }
+
+  function onDragEnter(event: DragEvent): void {
+    if (!hasFiles(event)) return;
+    event.preventDefault();
+    dragDepth += 1;
+    dragging = true;
+  }
+
+  function onDragOver(event: DragEvent): void {
+    if (!hasFiles(event)) return;
+    event.preventDefault();
+    if (event.dataTransfer) event.dataTransfer.dropEffect = "copy";
+  }
+
+  function onDragLeave(event: DragEvent): void {
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (dragDepth === 0) dragging = false;
+  }
+
+  function onDrop(event: DragEvent): void {
+    event.preventDefault();
+    dragDepth = 0;
+    dragging = false;
+    if (uploading) return;
+    const file = event.dataTransfer?.files?.[0];
+    if (file) void upload(file);
+  }
 </script>
 
-<div class="image-picker">
+<!-- biome-ignore lint/a11y/useSemanticElements: fieldset ломает grid-разметку и вложенные кнопки -->
+<div
+  class="image-picker"
+  role="group"
+  aria-label={`Загрузка изображения: ${label}`}
+  ondragenter={onDragEnter}
+  ondragover={onDragOver}
+  ondragleave={onDragLeave}
+  ondrop={onDrop}
+>
   <span class="field__label">{label}</span>
-  <div class="image-picker__preview">
+  <div class="image-picker__preview" class:image-picker__preview--drag={dragging}>
     {#if url && !failed}
       <img src={url} alt="" onerror={() => (failed = true)} />
     {:else}
@@ -100,6 +142,12 @@
             : kind === "mini"
               ? "Мини-иконка не добавлена"
               : "Нет изображения"}
+      </div>
+    {/if}
+    {#if dragging}
+      <div class="image-picker__drop">
+        <Icon name="image" size={18} />
+        <span>Отпустите файл, чтобы загрузить</span>
       </div>
     {/if}
   </div>
@@ -119,6 +167,7 @@
       </button>
     {/if}
   </div>
+  <div class="image-picker__hint">Файл можно перетащить в область предпросмотра.</div>
   <div class="image-picker__path">
     {#if path === ""}
       Без изображения

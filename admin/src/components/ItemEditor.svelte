@@ -217,9 +217,12 @@
 
   async function remove(): Promise<void> {
     if (!originalId) return;
+    const isTagDeletion = name === "tags";
     const ok = await askConfirm({
       title: `Удалить ${info.singular}?`,
-      message: `Запись «${originalId}» будет удалена. Это действие нельзя отменить без Git.`,
+      message: isTagDeletion
+        ? `Тег «${originalId}» будет удалён и убран из всех карточек. Это действие нельзя отменить без Git.`
+        : `Запись «${originalId}» будет удалена. Это действие нельзя отменить без Git.`,
       confirmLabel: "Удалить",
       danger: true,
     });
@@ -227,7 +230,7 @@
     try {
       await api.delete(`/api/collections/${name}/${encodeURIComponent(originalId)}`);
       dirtyStore.value = false;
-      toast("Запись удалена");
+      toast(isTagDeletion ? "Тег удалён и убран из всех карточек" : "Запись удалена");
       refresh();
       navigate(`/collections/${name}`);
     } catch (cause) {

@@ -696,6 +696,65 @@ async function moveCardImage(oldId: string, newId: string, item: Card): Promise<
   }
 }
 
+/** Убирает тег из карточки: из обычных тегов, тегов оружия, лечения и трюма. */
+export function stripTagFromCard(card: Card, tagId: string): Card | null {
+  let changed = false;
+  const withoutTag = (ids: string[]): string[] => {
+    if (!ids.includes(tagId)) return ids;
+    changed = true;
+    return ids.filter((id) => id !== tagId);
+  };
+
+  const tags = withoutTag(card.tags);
+  const weapons = card.weapons?.map((weapon) => {
+    const weaponTags = withoutTag(weapon.tags);
+    return weaponTags === weapon.tags ? weapon : { ...weapon, tags: weaponTags };
+  });
+  let builder = card.builder;
+  if (builder) {
+    const healTags = withoutTag(builder.healTags);
+    if (healTags !== builder.healTags) builder = { ...builder, healTags };
+  }
+  const transports = card.transports?.map((transport) => {
+    const cargoTags = withoutTag(transport.cargoTags);
+    return cargoTags === transport.cargoTags ? transport : { ...transport, cargoTags };
+  });
+
+  if (!changed) return null;
+  return {
+    ...card,
+    tags,
+    ...(weapons ? { weapons } : {}),
+    ...(builder ? { builder } : {}),
+    ...(transports ? { transports } : {}),
+  };
+}
+
+/** Удаляет тег из всех карточек и сохраняет файлы с минимальным diff. */
+async function stripTagFromCards(tagId: string): Promise<number> {
+  let updated = 0;
+  for (const name of ["units", "buildings", "misc"] as const) {
+    const file = collectionPath(name);
+    const raw = await readText(file);
+    const cards = await readItems<Card>(name);
+    let nextRaw = raw;
+    let touched = false;
+    for (const card of cards) {
+      const next = stripTagFromCard(card, tagId);
+      if (!next) continue;
+      nextRaw = updateJsonItem(
+        nextRaw,
+        name,
+        next as unknown as { id: string; [key: string]: unknown },
+      );
+      touched = true;
+      updated += 1;
+    }
+    if (touched) await atomicWrite(file, nextRaw);
+  }
+  return updated;
+}
+
 async function checkCardReferences(id: string, kind: "faction" | "tag"): Promise<string[]> {
   const cards = [
     ...(await readItems<Card>("units")),
@@ -887,10 +946,8 @@ export async function deleteCollectionItem(
     }
   }
   if (name === "tags") {
-    const refs = await checkCardReferences(id, "tag");
-    if (refs.length > 0) {
-      throw new HttpError(409, `Тег используется карточками: ${refs.slice(0, 5).join(", ")}`);
-    }
+    // Тег удаляется вместе со ссылками на него во всех карточках.
+    await stripTagFromCards(id);
   }
   if (name === "units") {
     const refs = await checkUnitReferences(id);

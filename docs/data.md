@@ -167,7 +167,7 @@
 
 ## Теги: tags.json
 
-Поля: `id`, `name` `{ ru, en }`, `group` — `tier` | `class` | `movement` | `mod` | `weapon` | `sector`. Сначала добавьте запись сюда, потом впишите `id` в `tags` карточки или оружия. Незарегистрированный тег покажется как есть, но `pnpm validate` на нём упадёт.
+Поля: `id`, `name` `{ ru, en }`, `group` — `tier` | `class` | `movement` | `mod` | `weapon` | `sector`. Сначала добавьте запись сюда, потом впишите `id` в `tags` карточки или оружия. Незарегистрированный тег покажется как есть, но `pnpm validate` на нём упадёт. При удалении тега в админке он автоматически убирается из `tags`, `weapons[].tags`, `builder.healTags` и `transports[].cargoTags` всех карточек.
 
 ## Разделы вики: sections.json
 

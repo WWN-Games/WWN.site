@@ -144,16 +144,19 @@
   }
 
   async function remove(item: CollectionItem): Promise<void> {
+    const isTagDeletion = name === "tags";
     const ok = await askConfirm({
       title: `Удалить ${info.singular}?`,
-      message: `Запись «${labelOf(item)}» будет удалена из ${name}.json.`,
+      message: isTagDeletion
+        ? `Тег «${labelOf(item)}» будет удалён и убран из всех карточек. Это действие нельзя отменить без Git.`
+        : `Запись «${labelOf(item)}» будет удалена из ${name}.json.`,
       confirmLabel: "Удалить",
       danger: true,
     });
     if (!ok) return;
     try {
       await api.delete(`/api/collections/${name}/${encodeURIComponent(item.id)}`);
-      toast(`Запись «${item.id}» удалена`);
+      toast(isTagDeletion ? `Тег «${item.id}» удалён и убран из всех карточек` : `Запись «${item.id}» удалена`);
       await load();
       refresh();
     } catch (cause) {
