@@ -7,7 +7,7 @@
     "cost, energy, hp, shield, armor, dps, speed, range, buildTime, turnSpeed — числа;",
     "energy обязательна (0, если энергии нет); полная стоимость = cost + energy / 4.",
     "tags — id обычных тегов из data/tags.json (tier | class | movement | mod).",
-    "weapons — массив орудий: name, count, projectileCount, projectileDelay, damage, fireDelay, armourIgnoreAmount, mainDps, tags (группы weapon и sector), spread, splashRadius, stunDuration.",
+    "weapons — массив орудий: name, count, projectileCount, projectileDelay, damage, fireDelay, armourIgnoreAmount, mainDps, tags (группы weapon и sector), spread, splashRadius, stunDuration, turret, projectile, maxRange (последние три — только для админки и обновления из мода).",
     "DPS = count * projectileCount * damage / fireDelay. Без оружия DPS = 0. mainDps: true — орудие входит в основной ДПС; если ни одно не отмечено, основной = полный.",
     "builder — { buildRange, repairSpeed, buildSpeed, healTags }; factories — список заводов; transports — список отделений.",
     "shield, armor, selfRegen, shieldRegen, speed, turnSpeed, range можно не писать, если значение 0; допустимы дробные значения.",

@@ -8,7 +8,13 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-import { type BuildContext, buildCard, type CardBuildResult, type CardPatch } from "./extract.ts";
+import {
+  type BuildContext,
+  buildCard,
+  type CardBuildResult,
+  type CardPatch,
+  type WeaponData,
+} from "./extract.ts";
 import { buildMaps, writeMaps } from "./maps.ts";
 import {
   discoverCards,
@@ -35,6 +41,7 @@ interface Card extends Json {
   hp: number;
   buildTime: number;
   image?: string;
+  weapons?: Array<{ turret?: string; projectile?: string; maxRange?: boolean }>;
 }
 
 function keyOf(value: string): string {
@@ -240,6 +247,20 @@ const usedSources = new Set<string>();
 const updates: Array<{ tab: "units" | "buildings"; id: string; card: Card; source: string }> = [];
 const unresolved: string[] = [];
 
+function preserveWeaponMeta(existing: Card["weapons"], next: WeaponData[]): WeaponData[] {
+  if (!existing?.length) return next;
+  return next.map((weapon, index) => {
+    const current = existing[index];
+    if (!current) return weapon;
+    return {
+      ...weapon,
+      ...(current.turret ? { turret: current.turret } : {}),
+      ...(current.projectile ? { projectile: current.projectile } : {}),
+      ...(current.maxRange ? { maxRange: true } : {}),
+    };
+  });
+}
+
 function mergeExisting(existing: Card, patch: CardPatch): Card {
   const merged: Json = { ...existing };
   merged.tags = patch.tags ?? existing.tags;
@@ -256,7 +277,9 @@ function mergeExisting(existing: Card, patch: CardPatch): Card {
   if (patch.buildTime !== undefined && (patch.buildTime > 0 || existing.buildTime === 0)) {
     merged.buildTime = patch.buildTime;
   }
-  if (patch.weapons && patch.weapons.length > 0) merged.weapons = patch.weapons;
+  if (patch.weapons && patch.weapons.length > 0) {
+    merged.weapons = preserveWeaponMeta(existing.weapons, patch.weapons);
+  }
   for (const key of [
     "missileDefense",
     "torpedoDefense",
@@ -333,7 +356,7 @@ for (const existing of existingCards) {
   const result = buildCard(
     source,
     ctx,
-    { id: existing.id, tags: existing.tags },
+    { id: existing.id, tags: existing.tags, weapons: existing.weapons },
     defaultClassFor(source),
   );
   if (result.unresolved.length > 0)

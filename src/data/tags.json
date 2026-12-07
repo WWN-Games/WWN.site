@@ -592,6 +592,14 @@
       "group": "weapon"
     },
     {
+      "id": "anti-ground",
+      "name": {
+        "ru": "По земле",
+        "en": "Anti-ground"
+      },
+      "group": "weapon"
+    },
+    {
       "id": "splash",
       "name": {
         "ru": "Сплеш",

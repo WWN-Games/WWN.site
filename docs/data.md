@@ -121,12 +121,17 @@
 | `fireDelay` | да | Задержка между выстрелами в секундах, больше нуля |
 | `armourIgnoreAmount` | нет | Бронебойность снаряда |
 | `mainDps` | нет | `true` — орудие входит в основной ДПС карточки; по умолчанию `false` |
+| `turret` | нет | Только админка: имя секции `[Turret_x]` в файле юнита |
+| `projectile` | нет | Только админка: имя секции `[projectile_x]` в файле юнита |
+| `maxRange` | нет | Только админка: `true` — при обновлении параметров дальность карточки берётся из `limitingRange` этого орудия, а если он не указан — из `maxAttackRange` |
 | `tags` | нет | Теги из групп `weapon` и `sector` |
 | `spread` | нет | Разброс; показывается при теге `splash` |
 | `splashRadius` | нет | Радиус сплеша; показывается при теге `splash` |
 | `stunDuration` | нет | Длительность стана в секундах; показывается при теге `stun` |
 
-Теги оружия: `close`, `long`, `anti-air`, `anti-orbital`, `anti-sub`, `splash`, `stun`, `laser`, `plasma`, `blaster`, `rocket`, `space-only`, `surface-only`. Секторы: `front`, `left`, `right`, `rear`.
+Теги оружия: `close`, `long`, `anti-air`, `anti-ground`, `anti-orbital`, `anti-sub`, `splash`, `stun`, `laser`, `plasma`, `blaster`, `rocket`, `space-only`, `surface-only`. Секторы: `front`, `left`, `right`, `rear`.
+
+Поля `turret`, `projectile` и `maxRange` нужны только для обновления данных из исходников мода и не выводятся на сайте. Если галочка «Максимальный радиус» стоит у нескольких орудий, берётся наибольшая дальность.
 
 ### Строитель, заводы и транспорт
 

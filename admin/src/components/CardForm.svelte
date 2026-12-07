@@ -308,6 +308,30 @@
         </button>
       </div>
       <LocalizedInput label="Название орудия" value={weapon.name} placeholder="Например: Главный калибр" />
+      <div class="form-grid form-grid--two">
+        <div class="field">
+          <label for={`weapon-${index}-turret`}>[Turret_x]</label>
+          <input
+            id={`weapon-${index}-turret`}
+            value={weapon.turret ?? ""}
+            spellcheck="false"
+            placeholder="Turret_1"
+            oninput={(event) => updateWeapon(index, { turret: event.currentTarget.value || undefined })}
+          />
+          <span class="field__hint">Имя секции орудия в файле юнита.</span>
+        </div>
+        <div class="field">
+          <label for={`weapon-${index}-projectile`}>[projectile_x]</label>
+          <input
+            id={`weapon-${index}-projectile`}
+            value={weapon.projectile ?? ""}
+            spellcheck="false"
+            placeholder="projectile_1"
+            oninput={(event) => updateWeapon(index, { projectile: event.currentTarget.value || undefined })}
+          />
+          <span class="field__hint">Имя секции снаряда в файле юнита.</span>
+        </div>
+      </div>
       <label class="tag-option" style="padding: 6px 0">
         <input
           type="checkbox"
@@ -315,6 +339,17 @@
           onchange={(event) => updateWeapon(index, { mainDps: event.currentTarget.checked })}
         />
         <span>Основной ДПС — учитывается в основном ДПС карточки</span>
+      </label>
+      <label class="tag-option" style="padding: 6px 0">
+        <input
+          type="checkbox"
+          checked={weapon.maxRange ?? false}
+          onchange={(event) => updateWeapon(index, { maxRange: event.currentTarget.checked || undefined })}
+        />
+        <span>
+          Максимальный радиус — при обновлении параметров брать дальность из limitingRange этой
+          пушки или maxAttackRange, если limitingRange не указан
+        </span>
       </label>
       <div class="form-grid form-grid--four">
         <div class="field">

@@ -4,7 +4,7 @@
     "id — строковый идентификатор (картинка: public/img/database/<id>.avif);",
     "name, desc — { ru, en }; faction — id из factions.json;",
     "cost, energy, hp, buildTime обязательны; остальные статы — по необходимости;",
-    "weapons — массив орудий: name, count, projectileCount, projectileDelay, damage, fireDelay, armourIgnoreAmount, tags, spread, splashRadius, stunDuration;",
+    "weapons — массив орудий: name, count, projectileCount, projectileDelay, damage, fireDelay, armourIgnoreAmount, tags, spread, splashRadius, stunDuration, turret, projectile, maxRange (последние три — только для админки и обновления из мода);",
     "DPS = count * projectileCount * damage / fireDelay.",
     "Необязательные поля карточки: role, strongVs, weakVs, draft, new, newUntil, способности."
   ],

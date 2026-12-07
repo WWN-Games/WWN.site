@@ -56,6 +56,12 @@ const weaponSchema = z.object({
   fireDelay: z.number().positive(),
   /** Основное орудие: его ДПС идёт в основной ДПС карточки. */
   mainDps: z.boolean().default(false),
+  /** Секция [Turret_x] в файле юнита; редактируется только в админке. */
+  turret: z.string().min(1).optional(),
+  /** Секция [projectile_x] в файле юнита; редактируется только в админке. */
+  projectile: z.string().min(1).optional(),
+  /** При обновлении параметров брать range из limitingRange/maxAttackRange этого орудия. */
+  maxRange: z.boolean().optional(),
   /** Бронебойность снаряда. */
   armourIgnoreAmount: z.number().nonnegative().optional(),
   /** Теги из групп weapon и sector. */

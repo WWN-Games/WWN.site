@@ -58,6 +58,16 @@ function cleanText(
   return en ? { ru: ru || en, en } : { ru: ru || en };
 }
 
+/** Имя секции мода: без пробелов и обрамляющих квадратных скобок. */
+function cleanSectionRef(value: string | undefined): string | undefined {
+  const cleaned = value
+    ?.trim()
+    .replace(/^\[\s*/, "")
+    .replace(/\s*\]$/, "")
+    .trim();
+  return cleaned || undefined;
+}
+
 function cleanTextOrList(
   value: string[] | { ru?: string; en?: string } | undefined,
 ): string[] | { ru: string; en?: string } | undefined {
@@ -84,6 +94,9 @@ function cardPayload(item: Card): Record<string, unknown> {
       count: Math.max(1, Math.round(weapon.count ?? 1)),
       projectileCount: Math.max(1, Math.round(weapon.projectileCount ?? 1)),
       projectileDelay: Math.max(0, weapon.projectileDelay ?? 0),
+      turret: cleanSectionRef(weapon.turret),
+      projectile: cleanSectionRef(weapon.projectile),
+      maxRange: weapon.maxRange || undefined,
       tags: [...new Set(stringArray(weapon.tags))],
     })),
     builder: item.builder
