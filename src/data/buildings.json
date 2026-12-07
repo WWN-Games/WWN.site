@@ -427,7 +427,7 @@
       "hp": 1500,
       "range": 400,
       "buildTime": 50,
-      "armor": 10000,
+      "armor": 0,
       "selfRegen": 0.15,
       "speed": 0.1,
       "weapons": [
@@ -1932,7 +1932,7 @@
       "hp": 3500,
       "shield": 2000,
       "buildTime": 120,
-      "armor": 10000,
+      "armor": 0,
       "speed": 0.2
     },
     {
@@ -1960,7 +1960,7 @@
       "hp": 6000,
       "shield": 3500,
       "buildTime": 50,
-      "armor": 10000,
+      "armor": 0,
       "shieldRegen": 0.5,
       "selfRegen": 0.15,
       "speed": 0.25,
@@ -1995,7 +1995,7 @@
       "energy": 2500,
       "hp": 4000,
       "buildTime": 90,
-      "armor": 10000,
+      "armor": 0,
       "selfRegen": 0.2,
       "speed": 0.05,
       "transports": [
@@ -3452,7 +3452,7 @@
       "cost": 600,
       "energy": 0,
       "hp": 1000,
-      "armor": 20000,
+      "armor": 0,
       "buildTime": 0,
       "image": ""
     },
