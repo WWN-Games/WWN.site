@@ -528,7 +528,7 @@ function toCard(id: string, tab: CardTab, data: CardData): DatabaseCard {
     transports: data.transports ?? [],
     speed: data.speed ?? 0,
     turnSpeed: data.turnSpeed ?? 0,
-    range: data.range ?? 0,
+    range: derived.range ?? 0,
     buildTime: data.buildTime,
     strongVs: data.strongVs,
     weakVs: data.weakVs,

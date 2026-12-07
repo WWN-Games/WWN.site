@@ -37,12 +37,12 @@ export interface WeaponData {
   damage: number;
   fireDelay: number;
   mainDps: boolean;
+  /** Дальность орудия; дальность карточки — максимум по орудиям. */
+  range?: number;
   /** Секция [Turret_x] из файла юнита; заполняется в админке. */
   turret?: string;
   /** Секция [projectile_x] из файла юнита; заполняется в админке. */
   projectile?: string;
-  /** Брать дальность карточки из limitingRange/maxAttackRange этого орудия. */
-  maxRange?: boolean;
   armourIgnoreAmount?: number;
   tags: string[];
   spread?: number;
@@ -475,6 +475,7 @@ function extractWeapons(
       numberValue(merged, "projectile", projectile, "targetgroundspread") ??
       numberValue(merged, "projectile", projectile, "spread");
     const stunDuration = parseStun(projectile);
+    const weaponRange = turretRange(merged, turretName);
     const tags = weaponTags(merged, turret, projectile, range, ctx, unitTags);
     const signature = JSON.stringify({
       projectileRef,
@@ -484,6 +485,7 @@ function extractWeapons(
       splashRadius,
       spread,
       stunDuration,
+      range: weaponRange,
       tags: [...tags].sort(),
     });
 
@@ -503,6 +505,7 @@ function extractWeapons(
         damage,
         fireDelay: Number(fireDelay.toFixed(4)),
         mainDps: false,
+        ...(weaponRange !== undefined ? { range: weaponRange } : {}),
         ...(armourIgnoreAmount !== undefined ? { armourIgnoreAmount } : {}),
         tags,
         ...(spread !== undefined ? { spread } : {}),
@@ -719,7 +722,7 @@ function normalizeTurretRef(raw: string | undefined): string | undefined {
   return `turret_${cleaned}`;
 }
 
-/** Дальность отмеченного орудия: limitingRange, иначе maxAttackRange. */
+/** Дальность орудия: limitingRange, иначе maxAttackRange. */
 function turretRange(merged: MergedIni, rawTurret: string | undefined): number | undefined {
   const turretName = normalizeTurretRef(rawTurret);
   if (!turretName) return undefined;
@@ -733,16 +736,15 @@ function turretRange(merged: MergedIni, rawTurret: string | undefined): number |
   return maxAttackRange !== undefined && maxAttackRange > 0 ? maxAttackRange : undefined;
 }
 
-/** Максимальная дальность среди орудий с галочкой «Максимальный радиус». */
-function markedWeaponRange(
-  merged: MergedIni,
-  weapons: ReadonlyArray<{ turret?: string; maxRange?: boolean }> | undefined,
+/** Максимальная дальность среди орудий. */
+export function maxWeaponRange(
+  weapons: ReadonlyArray<{ range?: number }> | undefined,
 ): number | undefined {
   let result: number | undefined;
   for (const weapon of weapons ?? []) {
-    if (!weapon.maxRange || !weapon.turret) continue;
-    const range = turretRange(merged, weapon.turret);
-    if (range !== undefined && (result === undefined || range > result)) result = range;
+    const range = weapon.range;
+    if (!(range !== undefined && range > 0)) continue;
+    if (result === undefined || range > result) result = range;
   }
   return result;
 }
@@ -753,9 +755,6 @@ export function buildCard(
   existing?: {
     id: string;
     tags?: string[];
-    weapons?:
-      | ReadonlyArray<{ turret?: string; projectile?: string; maxRange?: boolean }>
-      | undefined;
   },
   defaultClass?: string,
 ): CardBuildResult {
@@ -790,12 +789,13 @@ export function buildCard(
     coreNumber(merged, "movespeed") ?? parseNumber(last(merged, "movement", "movespeed"));
   const turnSpeed =
     coreNumber(merged, "maxturnspeed") ?? parseNumber(last(merged, "movement", "maxturnspeed"));
-  const range =
-    markedWeaponRange(merged, existing?.weapons) ??
-    parseNumber(coreText(merged, "maxattackrange") ?? last(merged, "attack", "maxattackrange"));
+  const fallbackRange = parseNumber(
+    coreText(merged, "maxattackrange") ?? last(merged, "attack", "maxattackrange"),
+  );
   const unitTags = sourceTags(merged);
   const tags = buildCardTags(merged, card.isBuilding, existing?.tags ?? [], ctx, defaultClass);
-  const weapons = extractWeapons(merged, range ?? 0, ctx, unitTags);
+  const weapons = extractWeapons(merged, fallbackRange ?? 0, ctx, unitTags);
+  const range = maxWeaponRange(weapons) ?? fallbackRange;
   const abilities = extractAbilities(merged, ctx, name, card.isBuilding);
 
   const id = existing?.id ?? siteIdForSourceName(card.sourceName);

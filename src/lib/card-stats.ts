@@ -11,6 +11,7 @@ export interface WeaponLike {
   projectileCount?: number | undefined;
   damage: number;
   fireDelay: number;
+  range?: number | undefined;
   tags?: readonly string[] | undefined;
   mainDps?: boolean | undefined;
 }
@@ -70,6 +71,16 @@ export function totalWeaponDps(weapons: readonly WeaponLike[] | undefined): numb
   let sum = 0;
   for (const weapon of weapons) sum += weaponDps(weapon);
   return sum;
+}
+
+/** Максимальная дальность среди орудий; undefined, если она нигде не указана. */
+export function maxWeaponRange(weapons: readonly WeaponLike[] | undefined): number | undefined {
+  let result: number | undefined;
+  for (const weapon of weapons ?? []) {
+    if (!(weapon.range !== undefined && weapon.range > 0)) continue;
+    if (result === undefined || weapon.range > result) result = weapon.range;
+  }
+  return result;
 }
 
 /**

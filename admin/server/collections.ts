@@ -1,6 +1,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
+import { maxWeaponRange } from "../../src/lib/card-stats.ts";
 import { COLLECTION_SCHEMAS } from "../../src/lib/collections.ts";
 import type { CollectionName } from "../../src/lib/content-constants.ts";
 import {
@@ -76,6 +77,17 @@ function cleanTextOrList(
 }
 
 function cardPayload(item: Card): Record<string, unknown> {
+  const weapons = item.weapons?.map((weapon) => ({
+    ...weapon,
+    name: cleanText(weapon.name),
+    count: Math.max(1, Math.round(weapon.count ?? 1)),
+    projectileCount: Math.max(1, Math.round(weapon.projectileCount ?? 1)),
+    projectileDelay: Math.max(0, weapon.projectileDelay ?? 0),
+    range: weapon.range !== undefined ? Math.max(0, weapon.range) : undefined,
+    turret: cleanSectionRef(weapon.turret),
+    projectile: cleanSectionRef(weapon.projectile),
+    tags: [...new Set(stringArray(weapon.tags))],
+  }));
   return {
     ...item,
     id: item.id.trim(),
@@ -83,22 +95,13 @@ function cardPayload(item: Card): Record<string, unknown> {
     faction: item.faction.trim(),
     desc: cleanText(item.desc),
     tags: [...new Set(stringArray(item.tags))],
+    range: maxWeaponRange(weapons) ?? item.range,
     image: item.image?.replace(/^\/+/, ""),
     miniIcon: item.miniIcon === "" ? "" : item.miniIcon?.replace(/^\/+/, "") || undefined,
     role: cleanText(item.role),
     strongVs: cleanTextOrList(item.strongVs),
     weakVs: cleanTextOrList(item.weakVs),
-    weapons: item.weapons?.map((weapon) => ({
-      ...weapon,
-      name: cleanText(weapon.name),
-      count: Math.max(1, Math.round(weapon.count ?? 1)),
-      projectileCount: Math.max(1, Math.round(weapon.projectileCount ?? 1)),
-      projectileDelay: Math.max(0, weapon.projectileDelay ?? 0),
-      turret: cleanSectionRef(weapon.turret),
-      projectile: cleanSectionRef(weapon.projectile),
-      maxRange: weapon.maxRange || undefined,
-      tags: [...new Set(stringArray(weapon.tags))],
-    })),
+    weapons,
     builder: item.builder
       ? {
           ...item.builder,

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { mainWeaponDps, weaponDps } from "../../../src/lib/card-stats";
+  import { mainWeaponDps, maxWeaponRange, weaponDps } from "../../../src/lib/card-stats";
   import { UNLOAD_OPTIONS, type UnloadOption } from "../../../src/lib/content-constants";
   import { addMonthsIso, todayIso } from "../../shared/date";
   import type { Bootstrap, Card, ToastFn } from "../../shared/types";
@@ -27,6 +27,7 @@
     weapons.reduce((sum, weapon) => sum + weaponDps(weapon), 0),
   );
   const computedMainDps = $derived(mainWeaponDps(weapons));
+  const computedRange = $derived(maxWeaponRange(weapons));
 
   const simpleAbilities = [
     { key: "tacticalInstallation", label: "Тактическая установка" },
@@ -79,14 +80,23 @@
     ];
   }
 
+  function syncRange(next: typeof weapons): void {
+    const range = maxWeaponRange(next);
+    if (range !== undefined) item.range = range;
+  }
+
   function removeWeapon(index: number): void {
-    item.weapons = weapons.filter((_, position) => position !== index);
+    const next = weapons.filter((_, position) => position !== index);
+    item.weapons = next;
+    syncRange(next);
   }
 
   function updateWeapon(index: number, patch: Partial<(typeof weapons)[number]>): void {
-    item.weapons = weapons.map((weapon, position) =>
+    const next = weapons.map((weapon, position) =>
       position === index ? { ...weapon, ...patch } : weapon,
     );
+    item.weapons = next;
+    syncRange(next);
   }
 
   function updateWeaponTags(index: number, tags: string[]): void {
@@ -340,17 +350,6 @@
         />
         <span>Основной ДПС — учитывается в основном ДПС карточки</span>
       </label>
-      <label class="tag-option" style="padding: 6px 0">
-        <input
-          type="checkbox"
-          checked={weapon.maxRange ?? false}
-          onchange={(event) => updateWeapon(index, { maxRange: event.currentTarget.checked || undefined })}
-        />
-        <span>
-          Максимальный радиус — при обновлении параметров брать дальность из limitingRange этой
-          пушки или maxAttackRange, если limitingRange не указан
-        </span>
-      </label>
       <div class="form-grid form-grid--four">
         <div class="field">
           <label for={`weapon-${index}-count`}>Количество одинаковых</label>
@@ -418,6 +417,19 @@
             placeholder="—"
             oninput={(event) => updateWeapon(index, { armourIgnoreAmount: event.currentTarget.value === "" ? undefined : Number(event.currentTarget.value) })}
           />
+        </div>
+        <div class="field">
+          <label for={`weapon-${index}-range`}>Дальность орудия</label>
+          <input
+            id={`weapon-${index}-range`}
+            type="number"
+            min="0"
+            step="any"
+            value={weapon.range ?? ""}
+            placeholder="—"
+            oninput={(event) => updateWeapon(index, { range: event.currentTarget.value === "" ? undefined : Number(event.currentTarget.value) })}
+          />
+          <span class="field__hint">В карточку идёт максимум по орудиям.</span>
         </div>
       </div>
       <div class="field">
@@ -534,7 +546,18 @@
     {/if}
     <div class="field">
       <label for="card-range">Дальность</label>
-      <input id="card-range" type="number" step="any" value={numberValue("range")} placeholder="—" oninput={(event) => setOptionalNumber("range", event.currentTarget.value)} />
+      <input
+        id="card-range"
+        type="number"
+        step="any"
+        value={computedRange ?? numberValue("range")}
+        placeholder="—"
+        readonly={computedRange !== undefined}
+        oninput={(event) => setOptionalNumber("range", event.currentTarget.value)}
+      />
+      <span class="field__hint">
+        Максимум по дальности орудий; вручную — только если у орудий дальность не указана.
+      </span>
     </div>
   </div>
 </div>

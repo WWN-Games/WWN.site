@@ -7,10 +7,10 @@
     "cost, energy, hp, shield, armor, dps, speed, range, buildTime, turnSpeed — числа;",
     "energy обязательна (0, если энергии нет); полная стоимость = cost + energy / 4.",
     "tags — id обычных тегов из data/tags.json (tier | class | movement | mod).",
-    "weapons — массив орудий: name, count, projectileCount, projectileDelay, damage, fireDelay, armourIgnoreAmount, mainDps, tags (группы weapon и sector), spread, splashRadius, stunDuration, turret, projectile, maxRange (последние три — только для админки и обновления из мода).",
+    "weapons — массив орудий: name, count, projectileCount, projectileDelay, damage, fireDelay, armourIgnoreAmount, mainDps, tags (группы weapon и sector), spread, splashRadius, stunDuration, range, turret, projectile (последние два — только для админки и обновления из мода; дальность карточки — максимум range по орудиям).",
     "DPS = count * projectileCount * damage / fireDelay. Без оружия DPS = 0. mainDps: true — орудие входит в основной ДПС; если ни одно не отмечено, основной = полный.",
     "builder — { buildRange, repairSpeed, buildSpeed, healTags }; factories — список заводов; transports — список отделений.",
-    "shield, armor, selfRegen, shieldRegen, speed, turnSpeed, range можно не писать, если значение 0; допустимы дробные значения.",
+    "shield, armor, selfRegen, shieldRegen, speed, turnSpeed, range можно не писать, если значение 0; допустимы дробные значения. range карточки — максимум range по орудиям, если он указан.",
     "Способности: missileDefense/torpedoDefense { max, recharge } (recharge — секунды на восстановление 1 заряда), laserDefense { radius, points, regen }, domeShield { radius, points, regen }, atmosphere { time }, простые флаги tacticalInstallation, nuclearInstallation, hyperInstallation, tacticalMissileDefense, nuclearMissileDefense, hyperMissileDefense, ftlJump { type: siv | plasma | tele, chargeTime, cooldown, minDistance, jumpSpeed? (только СИВ), energyCost? (только плазма) }.",
     "Необязательное поле image переопределяет картинку, image: \"\" — показать инициалы. miniIcon — мини-иконка из public/img/database/mini/; по умолчанию <id>.avif, \"\" скрывает.",
     "Необязательные поля карточки: role, strongVs, weakVs, draft, new, newUntil (плашка «Новинка!» до даты)."

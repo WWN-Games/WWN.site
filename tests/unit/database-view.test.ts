@@ -5,6 +5,7 @@ import {
   filteredWeaponDps,
   fullCost,
   mainWeaponDps,
+  maxWeaponRange,
   weaponDps,
 } from "../../src/lib/card-stats";
 import { isBadgeNew } from "../../src/lib/cards";
@@ -209,6 +210,12 @@ describe("card stats", () => {
     expect(mainWeaponDps([])).toBe(0);
     expect(filteredMainWeaponDps(weapons, ["laser"], "all")).toBe(10);
     expect(filteredMainWeaponDps(weapons, [], "all")).toBe(10);
+  });
+
+  it("берёт максимальную дальность по орудиям", () => {
+    expect(maxWeaponRange([{ damage: 1, fireDelay: 1, range: 120 }, { damage: 1, fireDelay: 1, range: 480 }])).toBe(480);
+    expect(maxWeaponRange([{ damage: 1, fireDelay: 1 }])).toBeUndefined();
+    expect(maxWeaponRange([])).toBeUndefined();
   });
 
   it("сортирует по основному ДПС", () => {

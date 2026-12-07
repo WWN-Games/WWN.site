@@ -13,6 +13,7 @@ import {
   buildCard,
   type CardBuildResult,
   type CardPatch,
+  maxWeaponRange,
   type WeaponData,
 } from "./extract.ts";
 import { buildMaps, writeMaps } from "./maps.ts";
@@ -41,7 +42,7 @@ interface Card extends Json {
   hp: number;
   buildTime: number;
   image?: string;
-  weapons?: Array<{ turret?: string; projectile?: string; maxRange?: boolean }>;
+  weapons?: Array<{ turret?: string; projectile?: string; range?: number }>;
 }
 
 function keyOf(value: string): string {
@@ -256,7 +257,7 @@ function preserveWeaponMeta(existing: Card["weapons"], next: WeaponData[]): Weap
       ...weapon,
       ...(current.turret ? { turret: current.turret } : {}),
       ...(current.projectile ? { projectile: current.projectile } : {}),
-      ...(current.maxRange ? { maxRange: true } : {}),
+      ...(weapon.range === undefined && current.range !== undefined ? { range: current.range } : {}),
     };
   });
 }
@@ -280,6 +281,11 @@ function mergeExisting(existing: Card, patch: CardPatch): Card {
   if (patch.weapons && patch.weapons.length > 0) {
     merged.weapons = preserveWeaponMeta(existing.weapons, patch.weapons);
   }
+  const range =
+    maxWeaponRange((merged.weapons as Card["weapons"]) ?? []) ??
+    patch.range ??
+    existing.range;
+  if (range !== undefined) merged.range = range;
   for (const key of [
     "missileDefense",
     "torpedoDefense",
@@ -356,7 +362,7 @@ for (const existing of existingCards) {
   const result = buildCard(
     source,
     ctx,
-    { id: existing.id, tags: existing.tags, weapons: existing.weapons },
+    { id: existing.id, tags: existing.tags },
     defaultClassFor(source),
   );
   if (result.unresolved.length > 0)
