@@ -10,6 +10,7 @@ export interface WeaponLike {
   count?: number | undefined;
   projectileCount?: number | undefined;
   damage: number;
+  areaDamage?: number | undefined;
   fireDelay: number;
   range?: number | undefined;
   tags?: readonly string[] | undefined;
@@ -55,14 +56,18 @@ export function fullCost(cost: number, energy: number): number {
   return cost + Math.max(0, energy) / 4;
 }
 
-/** DPS одного орудия: пушки × снаряды за выстрел × урон снаряда / задержка. */
+/**
+ * DPS одного орудия: пушки × снаряды за выстрел × (урон снаряда + урон сплеша) /
+ * задержка между выстрелами.
+ */
 export function weaponDps(weapon: WeaponLike): number {
   const count = Number.isFinite(weapon.count) ? Math.max(1, weapon.count ?? 1) : 1;
   const projectiles = Number.isFinite(weapon.projectileCount)
     ? Math.max(1, weapon.projectileCount ?? 1)
     : 1;
-  if (!(weapon.damage > 0) || !(weapon.fireDelay > 0)) return 0;
-  return (count * projectiles * weapon.damage) / weapon.fireDelay;
+  const damage = weapon.damage + (weapon.areaDamage ?? 0);
+  if (!(damage > 0) || !(weapon.fireDelay > 0)) return 0;
+  return (count * projectiles * damage) / weapon.fireDelay;
 }
 
 /** Суммарный DPS всех орудий. */

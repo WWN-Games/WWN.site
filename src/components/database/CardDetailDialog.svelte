@@ -32,7 +32,10 @@
     | "projectileCount"
     | "projectileDelay"
     | "damage"
+    | "areaDamage"
     | "fireDelay"
+    | "warmup"
+    | "minRange"
     | "armourIgnoreAmount"
     | "mainDps"
     | "dps"
@@ -106,6 +109,15 @@
           break;
         case "splashRadius":
           diff = (a.splashRadius ?? 0) - (b.splashRadius ?? 0);
+          break;
+        case "areaDamage":
+          diff = (a.areaDamage ?? 0) - (b.areaDamage ?? 0);
+          break;
+        case "warmup":
+          diff = (a.warmup ?? 0) - (b.warmup ?? 0);
+          break;
+        case "minRange":
+          diff = (a.minRange ?? 0) - (b.minRange ?? 0);
           break;
         case "stunDuration":
           diff = (a.stunDuration ?? 0) - (b.stunDuration ?? 0);
@@ -309,7 +321,10 @@
                     <th scope="col" aria-sort={ariaSort("projectileCount")}><button type="button" onclick={() => toggleSort("projectileCount")}>{detail.weaponProjectiles}</button></th>
                     <th scope="col" aria-sort={ariaSort("projectileDelay")}><button type="button" onclick={() => toggleSort("projectileDelay")}>{detail.weaponProjectileDelay}</button></th>
                     <th scope="col" aria-sort={ariaSort("damage")}><button type="button" onclick={() => toggleSort("damage")}>{detail.weaponDamage}</button></th>
+                    <th scope="col" aria-sort={ariaSort("areaDamage")}><button type="button" onclick={() => toggleSort("areaDamage")}>{detail.weaponAreaDamage}</button></th>
                     <th scope="col" aria-sort={ariaSort("fireDelay")}><button type="button" onclick={() => toggleSort("fireDelay")}>{detail.weaponFireDelay}</button></th>
+                    <th scope="col" aria-sort={ariaSort("warmup")}><button type="button" onclick={() => toggleSort("warmup")}>{detail.weaponWarmup}</button></th>
+                    <th scope="col" aria-sort={ariaSort("minRange")}><button type="button" onclick={() => toggleSort("minRange")}>{detail.weaponMinRange}</button></th>
                     <th scope="col" aria-sort={ariaSort("armourIgnoreAmount")}><button type="button" onclick={() => toggleSort("armourIgnoreAmount")}>{detail.weaponArmourIgnore}</button></th>
                     <th scope="col" aria-sort={ariaSort("dps")}><button type="button" onclick={() => toggleSort("dps")}>{detail.weaponDps}</button></th>
                     <th scope="col" aria-sort={ariaSort("tags")}><button type="button" onclick={() => toggleSort("tags")}>{detail.weaponTags}</button></th>
@@ -327,7 +342,10 @@
                       <td>{weapon.projectileCount ?? 1}</td>
                       <td>{formatter.format(weapon.projectileDelay ?? 0)}{detail.seconds}</td>
                       <td>{formatter.format(weapon.damage)}</td>
+                      <td>{weapon.areaDamage !== undefined ? formatter.format(weapon.areaDamage) : "—"}</td>
                       <td>{formatter.format(weapon.fireDelay)}{detail.seconds}</td>
+                      <td>{weapon.warmup !== undefined ? `${formatter.format(weapon.warmup)}${detail.seconds}` : "—"}</td>
+                      <td>{weapon.minRange !== undefined ? formatter.format(weapon.minRange) : "—"}</td>
                       <td>{weapon.armourIgnoreAmount !== undefined ? formatter.format(weapon.armourIgnoreAmount) : "—"}</td>
                       <td class="weapon-table__dps">{formatter.format(weapon.dps)}</td>
                       <td>

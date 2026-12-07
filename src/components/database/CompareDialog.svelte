@@ -216,9 +216,15 @@
             ? ` · ${detail.weaponArmourIgnore}: ${formatter.format(weapon.armourIgnoreAmount)}`
             : "";
         const main = weapon.mainDps ? ` · ${detail.weaponMain}` : "";
+        const minRange = weapon.minRange
+          ? ` · ${detail.weaponMinRange}: ${formatter.format(weapon.minRange)}`
+          : "";
+        const area = weapon.areaDamage
+          ? ` + ${formatter.format(weapon.areaDamage)}`
+          : "";
         return {
           display: `${weapon.name}${count}${volley}`,
-          sub: `${formatter.format(weapon.damage)} / ${formatter.format(weapon.fireDelay)} = ${formatter.format(weapon.dps)} DPS${main}${armour} · ${weapon.tags.map(tagName).join(", ") || "—"}`,
+          sub: `${formatter.format(weapon.damage)}${area} / ${formatter.format(weapon.fireDelay)} = ${formatter.format(weapon.dps)} DPS${main}${minRange}${armour} · ${weapon.tags.map(tagName).join(", ") || "—"}`,
           best: false,
         };
       });

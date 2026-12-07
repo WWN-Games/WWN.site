@@ -136,11 +136,14 @@ interface ExplorerWeapon {
   projectileCount?: number | undefined;
   projectileDelay?: number | undefined;
   damage: number;
+  areaDamage?: number | undefined;
   fireDelay: number;
+  warmup?: number | undefined;
   armourIgnoreAmount?: number | undefined;
   mainDps: boolean;
   dps: number;
   tags: string[];
+  minRange?: number | undefined;
   spread?: number | undefined;
   splashRadius?: number | undefined;
   stunDuration?: number | undefined;
@@ -280,7 +283,10 @@ const DETAIL_LABEL_KEYS = {
   weaponProjectiles: "database.weapon.projectiles",
   weaponProjectileDelay: "database.weapon.projectileDelay",
   weaponDamage: "database.weapon.damage",
+  weaponAreaDamage: "database.weapon.areaDamage",
   weaponFireDelay: "database.weapon.fireDelay",
+  weaponWarmup: "database.weapon.warmup",
+  weaponMinRange: "database.weapon.minRange",
   weaponArmourIgnore: "database.weapon.armourIgnore",
   weaponDps: "database.weapon.dps",
   weaponMain: "database.weapon.main",
@@ -778,11 +784,14 @@ export async function loadDatabase(lang: Lang): Promise<DatabaseData> {
         projectileCount: weapon.projectileCount,
         projectileDelay: weapon.projectileDelay,
         damage: weapon.damage,
+        areaDamage: weapon.areaDamage,
         fireDelay: weapon.fireDelay,
+        warmup: weapon.warmup,
         armourIgnoreAmount: weapon.armourIgnoreAmount,
         mainDps: weapon.mainDps,
         dps: weaponDps(weapon),
         tags: [...weapon.tags],
+        minRange: weapon.minRange,
         spread: weapon.spread,
         splashRadius: weapon.splashRadius,
         stunDuration: weapon.stunDuration,

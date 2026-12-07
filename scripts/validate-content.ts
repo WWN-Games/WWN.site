@@ -12,6 +12,7 @@ import { COLLECTION_SCHEMAS } from "../src/lib/collections.ts";
 import { CARD_TAG_GROUPS, WEAPON_TAG_GROUPS } from "../src/lib/content-constants.ts";
 import { parseArticleFrontMatter } from "../src/lib/frontmatter.ts";
 import { type WikiFrontMatter, wikiSchema } from "../src/lib/schemas.ts";
+import { expectedWeaponEnglishName } from "../src/lib/weapon-fields.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const WIKI_DIR = path.join(ROOT, "src", "content", "wiki");
@@ -387,6 +388,12 @@ export function validateContent(): string[] {
         }
       }
       for (const [index, weapon] of (card.weapons ?? []).entries()) {
+        const expectedName = expectedWeaponEnglishName(weapon.name.ru);
+        if (expectedName && weapon.name.en !== expectedName) {
+          errors.push(
+            `src/data/${file}: ${card.id}: оружие ${index + 1}: английское название «${weapon.name.en}» не соответствует русскому «${weapon.name.ru}» (ожидается «${expectedName}»)`,
+          );
+        }
         for (const tag of weapon.tags) {
           if (!tagIds.has(tag)) {
             errors.push(

@@ -52,12 +52,18 @@ const weaponSchema = z.object({
   projectileDelay: z.number().nonnegative().default(0),
   /** Урон одного снаряда. */
   damage: z.number().nonnegative(),
+  /** Урон сплеша; в DPS суммируется с damage. */
+  areaDamage: z.number().nonnegative().optional(),
   /** Задержка между выстрелами в секундах. */
   fireDelay: z.number().positive(),
+  /** Время наведения (warmup) в секундах. */
+  warmup: z.number().nonnegative().optional(),
   /** Основное орудие: его ДПС идёт в основной ДПС карточки. */
   mainDps: z.boolean().default(false),
   /** Дальность орудия; дальность карточки — максимум по орудиям. */
   range: z.number().nonnegative().optional(),
+  /** Минимальная дистанция стрельбы (limitingMinRange). */
+  minRange: z.number().nonnegative().optional(),
   /** Секция [Turret_x] в файле юнита; редактируется только в админке. */
   turret: z.string().min(1).optional(),
   /** Секция [projectile_x] в файле юнита; редактируется только в админке. */

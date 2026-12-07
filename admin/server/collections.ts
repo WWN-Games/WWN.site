@@ -9,6 +9,11 @@ import {
   UNLOAD_OPTIONS,
   WEAPON_TAG_GROUPS,
 } from "../../src/lib/content-constants.ts";
+import {
+  normalizeArmourIgnoreAmount,
+  normalizeArmourValue,
+  normalizeWeaponName,
+} from "../../src/lib/weapon-fields.ts";
 import { isRealDate } from "../shared/date.ts";
 import { isSlug, isTagId } from "../shared/slug.ts";
 import type {
@@ -79,11 +84,15 @@ function cleanTextOrList(
 function cardPayload(item: Card): Record<string, unknown> {
   const weapons = item.weapons?.map((weapon) => ({
     ...weapon,
-    name: cleanText(weapon.name),
+    name: normalizeWeaponName(cleanText(weapon.name) ?? weapon.name),
     count: Math.max(1, Math.round(weapon.count ?? 1)),
     projectileCount: Math.max(1, Math.round(weapon.projectileCount ?? 1)),
     projectileDelay: Math.max(0, weapon.projectileDelay ?? 0),
+    areaDamage: weapon.areaDamage !== undefined ? Math.max(0, weapon.areaDamage) : undefined,
+    warmup: weapon.warmup !== undefined ? Math.max(0, weapon.warmup) : undefined,
     range: weapon.range !== undefined ? Math.max(0, weapon.range) : undefined,
+    minRange: weapon.minRange !== undefined ? Math.max(0, weapon.minRange) : undefined,
+    armourIgnoreAmount: normalizeArmourIgnoreAmount(weapon.armourIgnoreAmount),
     turret: cleanSectionRef(weapon.turret),
     projectile: cleanSectionRef(weapon.projectile),
     tags: [...new Set(stringArray(weapon.tags))],
@@ -95,6 +104,7 @@ function cardPayload(item: Card): Record<string, unknown> {
     faction: item.faction.trim(),
     desc: cleanText(item.desc),
     tags: [...new Set(stringArray(item.tags))],
+    armor: normalizeArmourValue(item.armor),
     range: maxWeaponRange(weapons) ?? item.range,
     image: item.image?.replace(/^\/+/, ""),
     miniIcon: item.miniIcon === "" ? "" : item.miniIcon?.replace(/^\/+/, "") || undefined,
@@ -248,6 +258,24 @@ async function validateCard(
       (!Number.isFinite(weapon.armourIgnoreAmount) || weapon.armourIgnoreAmount < 0)
     ) {
       throw new HttpError(400, `weapons.${index}.armourIgnoreAmount: число не меньше нуля`);
+    }
+    if (
+      weapon.areaDamage !== undefined &&
+      (!Number.isFinite(weapon.areaDamage) || weapon.areaDamage < 0)
+    ) {
+      throw new HttpError(400, `weapons.${index}.areaDamage: число не меньше нуля`);
+    }
+    if (
+      weapon.warmup !== undefined &&
+      (!Number.isFinite(weapon.warmup) || weapon.warmup < 0)
+    ) {
+      throw new HttpError(400, `weapons.${index}.warmup: число не меньше нуля`);
+    }
+    if (
+      weapon.minRange !== undefined &&
+      (!Number.isFinite(weapon.minRange) || weapon.minRange < 0)
+    ) {
+      throw new HttpError(400, `weapons.${index}.minRange: число не меньше нуля`);
     }
     for (const tag of weapon.tags) {
       const entry = tagMap.get(tag);

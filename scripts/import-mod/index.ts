@@ -16,6 +16,7 @@ import {
   maxWeaponRange,
   type WeaponData,
 } from "./extract.ts";
+import { normalizeWeaponName } from "../../src/lib/weapon-fields.ts";
 import { buildMaps, writeMaps } from "./maps.ts";
 import {
   discoverCards,
@@ -42,7 +43,7 @@ interface Card extends Json {
   hp: number;
   buildTime: number;
   image?: string;
-  weapons?: Array<{ turret?: string; projectile?: string; range?: number }>;
+  weapons?: WeaponData[];
 }
 
 function keyOf(value: string): string {
@@ -248,57 +249,111 @@ const usedSources = new Set<string>();
 const updates: Array<{ tab: "units" | "buildings"; id: string; card: Card; source: string }> = [];
 const unresolved: string[] = [];
 
+function weaponRefKey(weapon: WeaponData): string | undefined {
+  return weapon.turret && weapon.projectile
+    ? `${weapon.turret}\u0000${weapon.projectile}`
+    : undefined;
+}
+
+/**
+ * Сохраняет состав и ручные поля оружия: импорт обновляет только поля
+ * найденных орудий и не добавляет/не удаляет строки у существующих карточек.
+ */
 function preserveWeaponMeta(existing: Card["weapons"], next: WeaponData[]): WeaponData[] {
   if (!existing?.length) return next;
-  return next.map((weapon, index) => {
-    const current = existing[index];
-    if (!current) return weapon;
+  const byRef = new Map<string, WeaponData>();
+  for (const weapon of next) {
+    const key = weaponRefKey(weapon);
+    if (key && !byRef.has(key)) byRef.set(key, weapon);
+  }
+  return existing.map((current, index) => {
+    const ref = weaponRefKey(current);
+    const source = (ref ? byRef.get(ref) : undefined) ?? next[index];
+    if (!source) return current;
     return {
-      ...weapon,
-      ...(current.turret ? { turret: current.turret } : {}),
-      ...(current.projectile ? { projectile: current.projectile } : {}),
-      ...(weapon.range === undefined && current.range !== undefined ? { range: current.range } : {}),
+      ...source,
+      ...(current.name ? { name: normalizeWeaponName(current.name) } : {}),
+      ...(Array.isArray(current.tags) ? { tags: [...current.tags] } : {}),
+      ...(!source.turret && current.turret ? { turret: current.turret } : {}),
+      ...(!source.projectile && current.projectile ? { projectile: current.projectile } : {}),
+      ...(source.range === undefined && current.range !== undefined
+        ? { range: current.range }
+        : {}),
+      ...(source.minRange === undefined && current.minRange !== undefined
+        ? { minRange: current.minRange }
+        : {}),
     };
   });
 }
 
-function mergeExisting(existing: Card, patch: CardPatch): Card {
+/** Ручные правки названий, которые не должны теряться при повторном импорте. */
+const UNIT_NAME_FIXES: Record<string, { ru?: string; en?: string }> = {
+  bulyotsp: { en: 'Design Bureau "Bulyot"' },
+  quarterer: { en: "Quarterer" },
+  solpe: { en: "Protonians" },
+  torfzr: { en: "Torpedo boat" },
+};
+
+/** Исправления опечаток в описаниях, пришедших из исходников мода. */
+const UNIT_DESC_REPLACEMENTS: Record<string, Array<[from: string, to: string]>> = {
+  akula: [["потройки", "постройки"]],
+  marschpe: [["аторитет", "авторитет"]],
+  minomprot: [["миномет", "миномёт"]],
+};
+
+function applyUnitNameFix(id: string, name: { ru: string; en: string }): { ru: string; en: string } {
+  const fix = UNIT_NAME_FIXES[id];
+  return fix ? { ...name, ...fix } : name;
+}
+
+function applyUnitDescFix(id: string, desc: { ru: string; en: string }): { ru: string; en: string } {
+  let ru = desc.ru;
+  for (const [from, to] of UNIT_DESC_REPLACEMENTS[id] ?? []) ru = ru.replaceAll(from, to);
+  return ru === desc.ru ? desc : { ...desc, ru };
+}
+
+/** Пишет необязательный числовой стат, не раздувая JSON явными нулями. */
+function setOptionalStat(merged: Json, existing: Json, key: string, value: number | undefined): void {
+  if (value === undefined) return;
+  if (value === 0) {
+    const current = existing[key];
+    if (typeof current === "number" && current > 0) delete merged[key];
+    return;
+  }
+  merged[key] = value;
+}
+
+function mergeExisting(existing: Card, patch: CardPatch, isUnit: boolean): Card {
   const merged: Json = { ...existing };
-  merged.tags = patch.tags ?? existing.tags;
-  if (patch.cost !== undefined && (patch.cost > 0 || existing.cost === 0)) merged.cost = patch.cost;
-  if (patch.energy !== undefined) merged.energy = patch.energy;
-  if (patch.hp !== undefined && (patch.hp > 0 || existing.hp === 0)) merged.hp = patch.hp;
-  if (patch.armor !== undefined) merged.armor = patch.armor;
-  if (patch.shield !== undefined && patch.shield > 0) merged.shield = patch.shield;
-  if (patch.shieldRegen !== undefined) merged.shieldRegen = patch.shieldRegen;
-  if (patch.selfRegen !== undefined) merged.selfRegen = patch.selfRegen;
-  if (patch.speed !== undefined) merged.speed = patch.speed;
-  if (patch.turnSpeed !== undefined) merged.turnSpeed = patch.turnSpeed;
-  if (patch.range !== undefined) merged.range = patch.range;
-  if (patch.buildTime !== undefined && (patch.buildTime > 0 || existing.buildTime === 0)) {
-    merged.buildTime = patch.buildTime;
+  // Теги карточек и оружия не обновляются импортом: это ручные данные.
+  merged.tags = existing.tags;
+  if (isUnit) {
+    if (patch.name) merged.name = applyUnitNameFix(existing.id, patch.name);
+    if (patch.desc) merged.desc = applyUnitDescFix(existing.id, patch.desc);
+    if (patch.cost !== undefined && (patch.cost > 0 || existing.cost === 0)) merged.cost = patch.cost;
+    if (patch.energy !== undefined) merged.energy = patch.energy;
+    if (patch.hp !== undefined && (patch.hp > 0 || existing.hp === 0)) merged.hp = patch.hp;
+    setOptionalStat(merged, existing, "armor", patch.armor);
+    setOptionalStat(merged, existing, "shield", patch.shield);
+    setOptionalStat(merged, existing, "shieldRegen", patch.shieldRegen);
+    setOptionalStat(merged, existing, "selfRegen", patch.selfRegen);
+    setOptionalStat(merged, existing, "speed", patch.speed);
+    setOptionalStat(merged, existing, "turnSpeed", patch.turnSpeed);
+    if (patch.range !== undefined) merged.range = patch.range;
+    if (patch.buildTime !== undefined && (patch.buildTime > 0 || existing.buildTime === 0)) {
+      merged.buildTime = patch.buildTime;
+    }
   }
   if (patch.weapons && patch.weapons.length > 0) {
     merged.weapons = preserveWeaponMeta(existing.weapons, patch.weapons);
   }
   const range =
     maxWeaponRange((merged.weapons as Card["weapons"]) ?? []) ??
-    patch.range ??
+    (isUnit ? patch.range : undefined) ??
     existing.range;
   if (range !== undefined) merged.range = range;
-  for (const key of [
-    "missileDefense",
-    "torpedoDefense",
-    "laserDefense",
-    "domeShield",
-    "atmosphere",
-    "ftlJump",
-    "builder",
-    "factories",
-    "transports",
-  ] as const) {
-    if (patch[key] !== undefined) merged[key] = patch[key];
-  }
+  // Способности, заводы и транспорт не трогаем: в них есть теги и ручные
+  // настройки, а задача импорта — основные параметры и оружие.
   return merged as Card;
 }
 
@@ -367,9 +422,10 @@ for (const existing of existingCards) {
   );
   if (result.unresolved.length > 0)
     unresolved.push(...result.unresolved.map((entry) => `${existing.id}: ${entry}`));
-  const card = mergeExisting(existing, result.card);
+  const isUnit = unitIds.has(existing.id);
+  const card = mergeExisting(existing, result.card, isUnit);
   updates.push({
-    tab: unitIds.has(existing.id) ? "units" : "buildings",
+    tab: isUnit ? "units" : "buildings",
     id: existing.id,
     card,
     source: source.sourceName,

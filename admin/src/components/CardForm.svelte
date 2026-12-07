@@ -350,7 +350,7 @@
         />
         <span>Основной ДПС — учитывается в основном ДПС карточки</span>
       </label>
-      <div class="form-grid form-grid--four">
+      <div class="form-grid form-grid--three">
         <div class="field">
           <label for={`weapon-${index}-count`}>Количество одинаковых</label>
           <input
@@ -431,6 +431,32 @@
           />
           <span class="field__hint">В карточку идёт максимум по орудиям.</span>
         </div>
+        <div class="field">
+          <label for={`weapon-${index}-min-range`}>Минимальная дистанция</label>
+          <input
+            id={`weapon-${index}-min-range`}
+            type="number"
+            min="0"
+            step="any"
+            value={weapon.minRange ?? ""}
+            placeholder="—"
+            oninput={(event) => updateWeapon(index, { minRange: event.currentTarget.value === "" ? undefined : Number(event.currentTarget.value) })}
+          />
+          <span class="field__hint">limitingMinRange из [Turret_x].</span>
+        </div>
+        <div class="field">
+          <label for={`weapon-${index}-warmup`}>Наведение, с</label>
+          <input
+            id={`weapon-${index}-warmup`}
+            type="number"
+            min="0"
+            step="any"
+            value={weapon.warmup ?? ""}
+            placeholder="—"
+            oninput={(event) => updateWeapon(index, { warmup: event.currentTarget.value === "" ? undefined : Number(event.currentTarget.value) })}
+          />
+          <span class="field__hint">warmup из секции [Turret_x].</span>
+        </div>
       </div>
       <div class="field">
         <span class="field__label">Теги орудия</span>
@@ -442,7 +468,7 @@
         />
       </div>
       {#if hasSplash || hasStun}
-        <div class="form-grid form-grid--two">
+        <div class="form-grid form-grid--three">
           {#if hasSplash}
             <div class="field">
               <label for={`weapon-${index}-spread`}>Разброс</label>
@@ -467,6 +493,19 @@
                 placeholder="—"
                 oninput={(event) => updateWeapon(index, { splashRadius: event.currentTarget.value === "" ? undefined : Number(event.currentTarget.value) })}
               />
+            </div>
+            <div class="field">
+              <label for={`weapon-${index}-area-damage`}>Урон сплеша</label>
+              <input
+                id={`weapon-${index}-area-damage`}
+                type="number"
+                min="0"
+                step="any"
+                value={weapon.areaDamage ?? ""}
+                placeholder="—"
+                oninput={(event) => updateWeapon(index, { areaDamage: event.currentTarget.value === "" ? undefined : Number(event.currentTarget.value) })}
+              />
+              <span class="field__hint">areaDamage; входит в DPS вместе с уроном снаряда.</span>
             </div>
           {/if}
           {#if hasStun}

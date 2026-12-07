@@ -23,6 +23,10 @@ import {
   type SourceCard,
   siteIdForSourceName,
 } from "./source.ts";
+import {
+  normalizeArmourIgnoreAmount,
+  normalizeArmourValue,
+} from "../../src/lib/weapon-fields.ts";
 
 export interface Text {
   ru: string;
@@ -35,13 +39,19 @@ export interface WeaponData {
   projectileCount: number;
   projectileDelay: number;
   damage: number;
+  /** Урон сплеша; в DPS суммируется с damage. */
+  areaDamage?: number;
   fireDelay: number;
+  /** Время наведения (warmup) в секундах. */
+  warmup?: number;
   mainDps: boolean;
   /** Дальность орудия; дальность карточки — максимум по орудиям. */
   range?: number;
-  /** Секция [Turret_x] из файла юнита; заполняется в админке. */
+  /** Минимальная дистанция стрельбы (limitingMinRange). */
+  minRange?: number;
+  /** Секция [Turret_x] из файла юнита. */
   turret?: string;
-  /** Секция [projectile_x] из файла юнита; заполняется в админке. */
+  /** Секция [projectile_x] из файла юнита. */
   projectile?: string;
   armourIgnoreAmount?: number;
   tags: string[];
@@ -460,8 +470,7 @@ function extractWeapons(
 
     const direct = numberValue(merged, "projectile", projectile, "directdamage") ?? 0;
     const area = numberValue(merged, "projectile", projectile, "areadamage") ?? 0;
-    const damage = direct > 0 ? direct : area;
-    if (!(damage > 0)) continue;
+    if (!(direct + area > 0)) continue;
 
     const shootDelay = parseTicks(
       entryLast(turret, "shootdelay") ??
@@ -469,23 +478,32 @@ function extractWeapons(
         last(merged, "attack", "shootdelay"),
     );
     const fireDelay = Math.max(shootDelay ?? attackDelay ?? 1, 1 / 60);
-    const armourIgnoreAmount = numberValue(merged, "projectile", projectile, "armourignoreamount");
+    const warmup = parseTicks(entryLast(turret, "warmup"));
+    const armourIgnoreAmount = normalizeArmourIgnoreAmount(
+      numberValue(merged, "projectile", projectile, "armourignoreamount"),
+    );
     const splashRadius = numberValue(merged, "projectile", projectile, "arearadius");
     const spread =
       numberValue(merged, "projectile", projectile, "targetgroundspread") ??
       numberValue(merged, "projectile", projectile, "spread");
     const stunDuration = parseStun(projectile);
     const weaponRange = turretRange(merged, turretName);
+    const minRange = numberValue(merged, turretName, turret, "limitingminrange");
     const tags = weaponTags(merged, turret, projectile, range, ctx, unitTags);
+    const turretSection = getSection(merged, turretName)?.name ?? turretName;
+    const projectileSection = getSection(merged, projectileName)?.name ?? projectileName;
     const signature = JSON.stringify({
       projectileRef,
-      damage,
+      damage: direct,
+      areaDamage: area,
       fireDelay: Number(fireDelay.toFixed(4)),
+      warmup: warmup === undefined ? undefined : Number(warmup.toFixed(4)),
       armourIgnoreAmount,
       splashRadius,
       spread,
       stunDuration,
       range: weaponRange,
+      minRange,
       tags: [...tags].sort(),
     });
 
@@ -502,10 +520,17 @@ function extractWeapons(
         count: 1,
         projectileCount: 1,
         projectileDelay: 0,
-        damage,
+        damage: direct,
+        ...(area > 0 ? { areaDamage: area } : {}),
         fireDelay: Number(fireDelay.toFixed(4)),
+        ...(warmup !== undefined && warmup > 0
+          ? { warmup: Number(warmup.toFixed(4)) }
+          : {}),
         mainDps: false,
         ...(weaponRange !== undefined ? { range: weaponRange } : {}),
+        ...(minRange !== undefined && minRange > 0 ? { minRange } : {}),
+        turret: turretSection,
+        projectile: projectileSection,
         ...(armourIgnoreAmount !== undefined ? { armourIgnoreAmount } : {}),
         tags,
         ...(spread !== undefined ? { spread } : {}),
@@ -520,7 +545,7 @@ function extractWeapons(
   let best = 0;
   let bestScore = -1;
   for (const [index, weapon] of weapons.entries()) {
-    const score = weapon.damage * weapon.count;
+    const score = (weapon.damage + (weapon.areaDamage ?? 0)) * weapon.count;
     if (score > bestScore) {
       bestScore = score;
       best = index;
@@ -763,7 +788,7 @@ export function buildCard(
   const rawDesc = displayDescription(merged);
   const desc = rawDesc
     ? { ru: normalizeText(rawDesc.ru) || name.ru, en: normalizeText(rawDesc.en) || name.en }
-    : { ru: name.ru, en: name.en };
+    : undefined;
 
   const priceRaw = coreText(merged, "price") ?? merged.globals.get("price");
   const priceResolved = priceRaw ? resolveValue(merged, priceRaw) : undefined;
@@ -781,7 +806,9 @@ export function buildCard(
   const hp = globalNumber(merged, "maxhp") ?? coreNumber(merged, "maxhp") ?? 0;
   const buildTime = parseSeconds(coreText(merged, "buildspeed")) ?? 0;
 
-  const armor = coreNumber(merged, "armour") ?? globalNumber(merged, "armour");
+  const armor = normalizeArmourValue(
+    coreNumber(merged, "armour") ?? globalNumber(merged, "armour"),
+  );
   const shield = globalNumber(merged, "maxshield") ?? coreNumber(merged, "maxshield");
   const shieldRegen = coreNumber(merged, "shieldregen");
   const selfRegen = coreNumber(merged, "selfregenrate");
@@ -801,18 +828,18 @@ export function buildCard(
   const id = existing?.id ?? siteIdForSourceName(card.sourceName);
   const patch: CardPatch = {
     name,
-    desc,
+    ...(desc ? { desc } : {}),
     faction: card.faction,
     tags,
     ...(cost !== undefined ? { cost } : {}),
     energy,
     hp,
-    ...(armor !== undefined && armor > 0 ? { armor } : {}),
-    ...(shield !== undefined && shield > 0 ? { shield } : {}),
-    ...(shieldRegen !== undefined && shieldRegen > 0 ? { shieldRegen } : {}),
-    ...(selfRegen !== undefined && selfRegen > 0 ? { selfRegen } : {}),
-    ...(speed !== undefined && speed > 0 ? { speed } : {}),
-    ...(turnSpeed !== undefined && turnSpeed > 0 ? { turnSpeed } : {}),
+    ...(armor !== undefined ? { armor } : {}),
+    ...(shield !== undefined ? { shield } : {}),
+    ...(shieldRegen !== undefined ? { shieldRegen } : {}),
+    ...(selfRegen !== undefined ? { selfRegen } : {}),
+    ...(speed !== undefined ? { speed } : {}),
+    ...(turnSpeed !== undefined ? { turnSpeed } : {}),
     ...(range !== undefined && range > 0 && weapons.length > 0 ? { range } : {}),
     buildTime,
     ...(weapons.length > 0 ? { weapons } : {}),

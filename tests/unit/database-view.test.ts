@@ -188,6 +188,8 @@ describe("card stats", () => {
     expect(fullCost(100, 40)).toBe(110);
     expect(weaponDps({ count: 2, damage: 10, fireDelay: 0.5 })).toBe(40);
     expect(weaponDps({ count: 2, projectileCount: 3, damage: 10, fireDelay: 0.5 })).toBe(120);
+    expect(weaponDps({ count: 2, damage: 10, areaDamage: 5, fireDelay: 0.5 })).toBe(60);
+    expect(weaponDps({ damage: 0, areaDamage: 20, fireDelay: 2 })).toBe(10);
     expect(
       filteredWeaponDps(
         [
