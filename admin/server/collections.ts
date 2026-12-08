@@ -266,10 +266,7 @@ async function validateCard(
     ) {
       throw new HttpError(400, `weapons.${index}.areaDamage: число не меньше нуля`);
     }
-    if (
-      weapon.warmup !== undefined &&
-      (!Number.isFinite(weapon.warmup) || weapon.warmup < 0)
-    ) {
+    if (weapon.warmup !== undefined && (!Number.isFinite(weapon.warmup) || weapon.warmup < 0)) {
       throw new HttpError(400, `weapons.${index}.warmup: число не меньше нуля`);
     }
     if (

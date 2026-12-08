@@ -203,7 +203,9 @@ async function main(): Promise<void> {
     return;
   }
   await writeFile(TARGET, next, "utf8");
-  console.log(`rating: записано игроков ${ratings.length} → ${path.relative(process.cwd(), TARGET)}`);
+  console.log(
+    `rating: записано игроков ${ratings.length} → ${path.relative(process.cwd(), TARGET)}`,
+  );
 }
 
 if (import.meta.main) await main();

@@ -238,7 +238,12 @@ describe("card stats", () => {
   });
 
   it("берёт максимальную дальность по орудиям", () => {
-    expect(maxWeaponRange([{ damage: 1, fireDelay: 1, range: 120 }, { damage: 1, fireDelay: 1, range: 480 }])).toBe(480);
+    expect(
+      maxWeaponRange([
+        { damage: 1, fireDelay: 1, range: 120 },
+        { damage: 1, fireDelay: 1, range: 480 },
+      ]),
+    ).toBe(480);
     expect(maxWeaponRange([{ damage: 1, fireDelay: 1 }])).toBeUndefined();
     expect(maxWeaponRange([])).toBeUndefined();
   });

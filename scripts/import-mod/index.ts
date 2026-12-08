@@ -7,7 +7,7 @@
 
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-
+import { normalizeWeaponName } from "../../src/lib/weapon-fields.ts";
 import {
   type BuildContext,
   buildCard,
@@ -16,7 +16,6 @@ import {
   maxWeaponRange,
   type WeaponData,
 } from "./extract.ts";
-import { normalizeWeaponName } from "../../src/lib/weapon-fields.ts";
 import { buildMaps, writeMaps } from "./maps.ts";
 import {
   discoverCards,
@@ -302,19 +301,30 @@ const UNIT_DESC_REPLACEMENTS: Record<string, Array<[from: string, to: string]>> 
   minomprot: [["миномет", "миномёт"]],
 };
 
-function applyUnitNameFix(id: string, name: { ru: string; en: string }): { ru: string; en: string } {
+function applyUnitNameFix(
+  id: string,
+  name: { ru: string; en: string },
+): { ru: string; en: string } {
   const fix = UNIT_NAME_FIXES[id];
   return fix ? { ...name, ...fix } : name;
 }
 
-function applyUnitDescFix(id: string, desc: { ru: string; en: string }): { ru: string; en: string } {
+function applyUnitDescFix(
+  id: string,
+  desc: { ru: string; en: string },
+): { ru: string; en: string } {
   let ru = desc.ru;
   for (const [from, to] of UNIT_DESC_REPLACEMENTS[id] ?? []) ru = ru.replaceAll(from, to);
   return ru === desc.ru ? desc : { ...desc, ru };
 }
 
 /** Пишет необязательный числовой стат, не раздувая JSON явными нулями. */
-function setOptionalStat(merged: Json, existing: Json, key: string, value: number | undefined): void {
+function setOptionalStat(
+  merged: Json,
+  existing: Json,
+  key: string,
+  value: number | undefined,
+): void {
   if (value === undefined) return;
   if (value === 0) {
     const current = existing[key];
@@ -331,7 +341,8 @@ function mergeExisting(existing: Card, patch: CardPatch, isUnit: boolean): Card 
   if (isUnit) {
     if (patch.name) merged.name = applyUnitNameFix(existing.id, patch.name);
     if (patch.desc) merged.desc = applyUnitDescFix(existing.id, patch.desc);
-    if (patch.cost !== undefined && (patch.cost > 0 || existing.cost === 0)) merged.cost = patch.cost;
+    if (patch.cost !== undefined && (patch.cost > 0 || existing.cost === 0))
+      merged.cost = patch.cost;
     if (patch.energy !== undefined) merged.energy = patch.energy;
     if (patch.hp !== undefined && (patch.hp > 0 || existing.hp === 0)) merged.hp = patch.hp;
     setOptionalStat(merged, existing, "armor", patch.armor);

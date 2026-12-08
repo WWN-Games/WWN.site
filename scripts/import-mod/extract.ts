@@ -2,6 +2,7 @@
    WWN — импорт данных мода: извлечение статов, оружия и способностей.
    ============================================================================ */
 
+import { normalizeArmourIgnoreAmount, normalizeArmourValue } from "../../src/lib/weapon-fields.ts";
 import {
   type IniSection,
   last,
@@ -23,10 +24,6 @@ import {
   type SourceCard,
   siteIdForSourceName,
 } from "./source.ts";
-import {
-  normalizeArmourIgnoreAmount,
-  normalizeArmourValue,
-} from "../../src/lib/weapon-fields.ts";
 
 export interface Text {
   ru: string;
@@ -525,9 +522,7 @@ function extractWeapons(
         damage: direct,
         ...(area > 0 ? { areaDamage: area } : {}),
         fireDelay: Number(fireDelay.toFixed(4)),
-        ...(warmup !== undefined && warmup > 0
-          ? { warmup: Number(warmup.toFixed(4)) }
-          : {}),
+        ...(warmup !== undefined && warmup > 0 ? { warmup: Number(warmup.toFixed(4)) } : {}),
         mainDps: false,
         ...(weaponRange !== undefined ? { range: weaponRange } : {}),
         ...(minRange !== undefined && minRange > 0 ? { minRange } : {}),
