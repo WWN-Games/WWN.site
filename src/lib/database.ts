@@ -280,6 +280,8 @@ const DETAIL_LABEL_KEYS = {
   weapons: "database.weapons",
   noWeapons: "database.weapon.noWeapons",
   weaponName: "database.weapon.name",
+  weaponFilter: "database.compare.weaponFilter",
+  weaponFilterEmpty: "database.compare.weaponFilterEmpty",
   weaponCount: "database.weapon.count",
   weaponProjectiles: "database.weapon.projectiles",
   weaponProjectileDelay: "database.weapon.projectileDelay",

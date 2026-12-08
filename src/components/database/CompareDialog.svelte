@@ -52,9 +52,15 @@
   const formatter = $derived(
     new Intl.NumberFormat(locale, { maximumFractionDigits: 2, minimumFractionDigits: 0 }),
   );
+  const weaponTagIds = $derived(
+    new Set(items.flatMap((item) => item.weapons.flatMap((weapon) => weapon.tags))),
+  );
   const weaponTagOptions = $derived.by(() =>
     tags
-      .filter((tag) => tag.group === "weapon" || tag.group === "sector")
+      .filter(
+        (tag) =>
+          (tag.group === "weapon" || tag.group === "sector") && weaponTagIds.has(tag.id),
+      )
       .toSorted(
         (a, b) =>
           (a.group === "weapon" ? 0 : 1) - (b.group === "weapon" ? 0 : 1) ||
@@ -62,6 +68,7 @@
       )
       .map((tag) => ({ id: tag.id, group: tag.group, label: tag.name[lang] })),
   );
+  const weaponFilterActive = $derived(selectedWeaponTags.length > 0);
 
   function tagName(id: string): string {
     return tagMap.get(id) ?? id;
@@ -93,6 +100,12 @@
       ? selectedWeaponTags.filter((tag) => tag !== id)
       : [...selectedWeaponTags, id];
   }
+
+  $effect(() => {
+    const available = new Set(weaponTagOptions.map((tag) => tag.id));
+    const next = selectedWeaponTags.filter((id) => available.has(id));
+    if (next.length !== selectedWeaponTags.length) selectedWeaponTags = next;
+  });
 
   interface Cell {
     display: string;
@@ -158,9 +171,14 @@
   const metricRows = $derived.by(() => {
     if (items.length < 2) return [];
     return COMPARE_METRICS.flatMap((metric) => {
-      const values = items.map((item) =>
-        metric.key === "dps" ? dpsFor(item) : metricValue(item, metric.key),
-      );
+      if (weaponFilterActive && metric.key === "dpsAll") return [];
+      const values = items.map((item) => {
+        if (metric.key === "dps") return dpsFor(item);
+        if (weaponFilterActive && metric.key === "dpsPerFullCost") {
+          return item.fullCost > 0 ? (dpsFor(item) / item.fullCost) * 100 : null;
+        }
+        return metricValue(item, metric.key);
+      });
       const present = values.filter((value): value is number => value !== null);
       if (!present.length) return [];
       if (
@@ -247,7 +265,10 @@
       group,
       title: labels.group[group],
       rows: rows.filter((row) => row.group === group),
-    })).filter((group) => group.rows.length > 0);
+    })).filter(
+      (group) =>
+        group.rows.length > 0 || (group.group === "weapons" && weaponTagOptions.length > 0),
+    );
   });
 
   const noDiff = $derived(onlyDiff && groups.length === 0);
@@ -316,76 +337,6 @@
       </div>
     </header>
 
-    {#if weaponTagOptions.length > 0}
-      <details class="compare-weapon-filter">
-        <summary>
-          {labels.weaponFilter}{selectedWeaponTags.length ? ` (${selectedWeaponTags.length})` : ""}
-        </summary>
-        <div class="compare-weapon-filter__body">
-          <fieldset class="tag-mode">
-            <legend class="visually-hidden">{labels.weaponFilter}</legend>
-            <button
-              type="button"
-              class="tag-mode__btn"
-              class:is-active={weaponTagMode === "all"}
-              aria-pressed={weaponTagMode === "all"}
-              onclick={() => (weaponTagMode = "all")}
-            >
-              {detail.tagModeAll}
-            </button>
-            <button
-              type="button"
-              class="tag-mode__btn"
-              class:is-active={weaponTagMode === "any"}
-              aria-pressed={weaponTagMode === "any"}
-              onclick={() => (weaponTagMode = "any")}
-            >
-              {detail.tagModeAny}
-            </button>
-          </fieldset>
-          <div class="compare-weapon-filter__sort">
-            <label>
-              <span>{detail.weaponOrder}</span>
-              <select bind:value={weaponSort}>
-                <option value="order">{detail.weaponOrder}</option>
-                <option value="name">{detail.weaponName}</option>
-                <option value="damage">{detail.weaponDamage}</option>
-                <option value="fireDelay">{detail.weaponFireDelay}</option>
-                <option value="dps">{detail.weaponDps}</option>
-                <option value="tags">{detail.weaponTags}</option>
-              </select>
-            </label>
-            <button
-              class="icon-btn compare-weapon-filter__direction"
-              type="button"
-              aria-label={weaponSortDirection === "asc" ? detail.sortAsc : detail.sortDesc}
-              title={weaponSortDirection === "asc" ? detail.sortAsc : detail.sortDesc}
-              onclick={() => (weaponSortDirection = weaponSortDirection === "asc" ? "desc" : "asc")}
-            >
-              {weaponSortDirection === "asc" ? "↑" : "↓"}
-            </button>
-          </div>
-          <div class="compare-weapon-filter__chips">
-            {#each weaponTagOptions as tag (tag.id)}
-              <button
-                type="button"
-                class="tag-chip"
-                aria-pressed={selectedWeaponTags.includes(tag.id)}
-                onclick={() => toggleWeaponTag(tag.id)}
-              >
-                {tag.label}
-              </button>
-            {/each}
-          </div>
-          {#if selectedWeaponTags.length > 0}
-            <button class="btn btn--ghost btn--sm" type="button" onclick={() => (selectedWeaponTags = [])}>
-              {detail.tagClear}
-            </button>
-          {/if}
-        </div>
-      </details>
-    {/if}
-
     <p class="compare-dialog__status" role="status" aria-live="polite">
       {shareStatus === "ok" ? labels.shared : shareStatus === "error" ? labels.shareError : ""}
     </p>
@@ -397,8 +348,14 @@
     {:else}
       <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: горизонтально прокручиваемая таблица должна быть доступна с клавиатуры -->
       <section class="compare-table-wrap" tabindex="0" aria-label={labels.dialogTitle}>
-        <table class="compare-table">
+        <table class="compare-table" style={`--compare-items:${items.length}`}>
           <caption class="visually-hidden">{labels.dialogTitle}</caption>
+          <colgroup>
+            <col class="compare-col--label" />
+            {#each items as item (item.id)}
+              <col class="compare-col--item" />
+            {/each}
+          </colgroup>
           <thead>
             <tr>
               <th class="compare-table__label" scope="col">{labels.column}</th>
@@ -460,6 +417,79 @@
               <tr class="compare-table__group">
                 <th scope="col" colspan={items.length + 1}>{group.title}</th>
               </tr>
+              {#if group.group === "weapons" && weaponTagOptions.length > 0}
+                <tr class="compare-filter-row">
+                  <td class="compare-filter-cell" colspan={items.length + 1}>
+                    <details class="compare-weapon-filter compare-weapon-filter--in-table">
+                      <summary>
+                        {labels.weaponFilter}{selectedWeaponTags.length ? ` (${selectedWeaponTags.length})` : ""}
+                      </summary>
+                      <div class="compare-weapon-filter__body">
+                        <fieldset class="tag-mode">
+                          <legend class="visually-hidden">{labels.weaponFilter}</legend>
+                          <button
+                            type="button"
+                            class="tag-mode__btn"
+                            class:is-active={weaponTagMode === "all"}
+                            aria-pressed={weaponTagMode === "all"}
+                            onclick={() => (weaponTagMode = "all")}
+                          >
+                            {detail.tagModeAll}
+                          </button>
+                          <button
+                            type="button"
+                            class="tag-mode__btn"
+                            class:is-active={weaponTagMode === "any"}
+                            aria-pressed={weaponTagMode === "any"}
+                            onclick={() => (weaponTagMode = "any")}
+                          >
+                            {detail.tagModeAny}
+                          </button>
+                        </fieldset>
+                        <div class="compare-weapon-filter__sort">
+                          <label>
+                            <span>{detail.weaponOrder}</span>
+                            <select bind:value={weaponSort}>
+                              <option value="order">{detail.weaponOrder}</option>
+                              <option value="name">{detail.weaponName}</option>
+                              <option value="damage">{detail.weaponDamage}</option>
+                              <option value="fireDelay">{detail.weaponFireDelay}</option>
+                              <option value="dps">{detail.weaponDps}</option>
+                              <option value="tags">{detail.weaponTags}</option>
+                            </select>
+                          </label>
+                          <button
+                            class="icon-btn compare-weapon-filter__direction"
+                            type="button"
+                            aria-label={weaponSortDirection === "asc" ? detail.sortAsc : detail.sortDesc}
+                            title={weaponSortDirection === "asc" ? detail.sortAsc : detail.sortDesc}
+                            onclick={() => (weaponSortDirection = weaponSortDirection === "asc" ? "desc" : "asc")}
+                          >
+                            {weaponSortDirection === "asc" ? "↑" : "↓"}
+                          </button>
+                        </div>
+                        <div class="compare-weapon-filter__chips">
+                          {#each weaponTagOptions as tag (tag.id)}
+                            <button
+                              type="button"
+                              class="tag-chip"
+                              aria-pressed={selectedWeaponTags.includes(tag.id)}
+                              onclick={() => toggleWeaponTag(tag.id)}
+                            >
+                              {tag.label}
+                            </button>
+                          {/each}
+                        </div>
+                        {#if selectedWeaponTags.length > 0}
+                          <button class="btn btn--ghost btn--sm" type="button" onclick={() => (selectedWeaponTags = [])}>
+                            {detail.tagClear}
+                          </button>
+                        {/if}
+                      </div>
+                    </details>
+                  </td>
+                </tr>
+              {/if}
               {#each group.rows as row (row.key)}
                 <tr>
                   <th scope="row">{row.label}</th>

@@ -1120,11 +1120,20 @@ body.has-compare-tray .database-page {
   border-radius: var(--radius-sm);
 }
 .compare-table {
+  --compare-label-width: 190px;
   width: 100%;
+  min-width: calc(var(--compare-label-width) + var(--compare-items, 2) * 320px);
+  table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
   font-size: 12.5px;
   font-variant-numeric: tabular-nums;
+}
+.compare-col--label {
+  width: var(--compare-label-width);
+}
+.compare-col--item {
+  width: calc((100% - var(--compare-label-width)) / var(--compare-items, 2));
 }
 .compare-table th,
 .compare-table td {
@@ -1401,6 +1410,9 @@ body.has-compare-tray .database-page {
     margin: 0 8px;
     flex: 1 1 auto;
     min-height: 0;
+  }
+  .compare-table {
+    --compare-label-width: 140px;
   }
   .compare-table tbody th {
     width: 140px;
@@ -1756,6 +1768,34 @@ body.has-compare-tray .database-page {
   border: 1px dashed var(--line);
   border-radius: var(--radius-sm);
 }
+.detail-weapon-filter {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  background: rgba(7, 15, 28, 0.55);
+}
+.detail-weapon-filter__head,
+.detail-weapon-filter__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.detail-weapon-filter__title {
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cyan-hi);
+}
+.detail-weapon-filter__foot {
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
 .weapon-table-wrap {
   overflow-x: auto;
   border: 1px solid var(--line);
@@ -1928,6 +1968,8 @@ body.has-compare-tray .database-page {
   margin-top: 3px;
   font-size: 10.5px;
   color: var(--muted-2);
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 @media (max-width: 900px) {
   .detail-hero {
@@ -2161,8 +2203,14 @@ body.has-compare-tray .database-page {
     radial-gradient(80% 60% at 50% 0%, rgba(var(--cyan-rgb), 0.07), transparent 60%),
     linear-gradient(180deg, rgba(12, 26, 46, 0.995), rgba(4, 9, 17, 0.998));
 }
+@media (min-width: 721px) {
+  .compare-dialog {
+    width: calc(100vw - 40px);
+    max-width: none;
+  }
+}
 .compare-cardhead {
-  min-width: 300px;
+  min-width: 0;
   padding: 14px 34px 14px 14px;
   border-top-width: 4px;
   border-radius: var(--radius-3);
@@ -2255,6 +2303,17 @@ body.has-compare-tray .database-page {
   padding-top: 20px;
   color: var(--cyan-hi);
   border-bottom: 1px solid rgba(var(--cyan-rgb), 0.12);
+}
+.compare-table tbody td.compare-filter-cell {
+  padding: 0 12px 12px;
+  background: transparent;
+  border-bottom: 0;
+}
+.compare-table tbody tr.compare-filter-row:hover td.compare-filter-cell {
+  background: transparent;
+}
+.compare-weapon-filter--in-table {
+  margin: 0;
 }
 .compare-table {
   font-size: 13px;

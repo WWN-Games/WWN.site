@@ -8,7 +8,9 @@
   import { Close } from "@icon-park/svg";
 
   import { iconSvg } from "@/components/ui/icon";
+  import { filterWeapons, mainWeaponDps, maxWeaponDps } from "@/lib/card-stats";
   import type { DetailLabels, ExplorerItem, ExplorerTag } from "@/lib/database";
+  import type { TagMatchMode } from "@/lib/database-constants";
   import type { Lang } from "@/lib/site";
 
   interface Props {
@@ -46,6 +48,8 @@
     | "stunDuration";
   let sortKey = $state<WeaponSortKey>("name");
   let sortDirection = $state<"asc" | "desc">("asc");
+  let selectedWeaponTags = $state<string[]>([]);
+  let weaponTagMode = $state<TagMatchMode>("all");
 
   const tagMap = $derived(new Map(tags.map((tag) => [tag.id, tag.name[lang]])));
   const detailColor = $derived(item?.factionColor ?? "#29b8ff");
@@ -92,8 +96,36 @@
     return tags.length ? tags.map(tagName).join(", ") : "—";
   }
 
+  const weaponTagIds = $derived(
+    new Set((item?.weapons ?? []).flatMap((weapon) => weapon.tags)),
+  );
+  const weaponTagOptions = $derived.by(() =>
+    tags
+      .filter(
+        (tag) =>
+          (tag.group === "weapon" || tag.group === "sector") && weaponTagIds.has(tag.id),
+      )
+      .toSorted(
+        (a, b) =>
+          (a.group === "weapon" ? 0 : 1) - (b.group === "weapon" ? 0 : 1) ||
+          a.name[lang].localeCompare(b.name[lang], lang),
+      )
+      .map((tag) => ({ id: tag.id, label: tag.name[lang] })),
+  );
+  const filteredWeapons = $derived(
+    filterWeapons(item?.weapons ?? [], selectedWeaponTags, weaponTagMode),
+  );
+  const filteredMainDps = $derived(mainWeaponDps(filteredWeapons));
+  const filteredMaxDps = $derived(maxWeaponDps(filteredWeapons));
+
+  function toggleWeaponTag(id: string): void {
+    selectedWeaponTags = selectedWeaponTags.includes(id)
+      ? selectedWeaponTags.filter((tag) => tag !== id)
+      : [...selectedWeaponTags, id];
+  }
+
   const weapons = $derived.by(() => {
-    const list = item?.weapons ? [...item.weapons] : [];
+    const list = [...filteredWeapons];
     const collate = new Intl.Collator(locale);
     const sign = sortDirection === "asc" ? 1 : -1;
     const compare = (a: (typeof list)[number], b: (typeof list)[number]): number => {
@@ -171,6 +203,8 @@
     item;
     sortKey = "name";
     sortDirection = "asc";
+    selectedWeaponTags = [];
+    weaponTagMode = "all";
   });
 
   function handleClose(): void {
@@ -240,9 +274,9 @@
               <div><span>{detail.turnSpeed}</span><b>{number(item.turnSpeed)}</b></div>
             {/if}
             <div><span>{detail.range}</span><b>{number(item.range)}</b></div>
-            <div><span>{detail.dpsMain}</span><b>{number(item.mainDps)}</b></div>
-            <div><span>{detail.dpsAll}</span><b>{number(item.dps)}</b></div>
-            <div><span>{detail.dpsPerFullCost}</span><b>{item.fullCost > 0 ? formatter.format((item.dps / item.fullCost) * 100) : "—"}</b></div>
+            <div><span>{detail.dpsMain}</span><b>{number(filteredMainDps)}</b></div>
+            <div><span>{detail.dpsAll}</span><b>{number(filteredMaxDps)}</b></div>
+            <div><span>{detail.dpsPerFullCost}</span><b>{item.fullCost > 0 ? formatter.format((filteredMaxDps / item.fullCost) * 100) : "—"}</b></div>
             <div><span>{detail.totalHpPerFullCost}</span><b>{item.fullCost > 0 ? formatter.format(((item.hp + item.shield) / item.fullCost) * 100) : "—"}</b></div>
           </div>
           {#if item.strongVs.length > 0 || item.weakVs.length > 0}
@@ -311,11 +345,62 @@
         {/if}
 
         <section class="detail-section">
-          <h3>{detail.weapons} <span class="detail-section__count">{item.weapons.length}</span></h3>
+          <h3>{detail.weapons} <span class="detail-section__count">{weapons.length}{#if selectedWeaponTags.length > 0} / {item.weapons.length}{/if}</span></h3>
           {#if item.weapons.length === 0}
             <p class="detail-empty">{detail.noWeapons}</p>
           {:else}
-            <div class="weapon-table-wrap">
+            {#if weaponTagOptions.length > 0}
+              <div class="detail-weapon-filter">
+                <div class="detail-weapon-filter__head">
+                  <span class="detail-weapon-filter__title">{detail.weaponFilter}</span>
+                  <fieldset class="tag-mode">
+                    <legend class="visually-hidden">{detail.weaponFilter}</legend>
+                    <button
+                      type="button"
+                      class="tag-mode__btn"
+                      class:is-active={weaponTagMode === "all"}
+                      aria-pressed={weaponTagMode === "all"}
+                      onclick={() => (weaponTagMode = "all")}
+                    >
+                      {detail.tagModeAll}
+                    </button>
+                    <button
+                      type="button"
+                      class="tag-mode__btn"
+                      class:is-active={weaponTagMode === "any"}
+                      aria-pressed={weaponTagMode === "any"}
+                      onclick={() => (weaponTagMode = "any")}
+                    >
+                      {detail.tagModeAny}
+                    </button>
+                  </fieldset>
+                </div>
+                <div class="compare-weapon-filter__chips">
+                  {#each weaponTagOptions as tag (tag.id)}
+                    <button
+                      type="button"
+                      class="tag-chip"
+                      aria-pressed={selectedWeaponTags.includes(tag.id)}
+                      onclick={() => toggleWeaponTag(tag.id)}
+                    >
+                      {tag.label}
+                    </button>
+                  {/each}
+                </div>
+                {#if selectedWeaponTags.length > 0}
+                  <div class="detail-weapon-filter__foot">
+                    <span>{detail.dpsAll}: {number(filteredMaxDps)}</span>
+                    <button class="btn btn--ghost btn--sm" type="button" onclick={() => (selectedWeaponTags = [])}>
+                      {detail.tagClear}
+                    </button>
+                  </div>
+                {/if}
+              </div>
+            {/if}
+            {#if weapons.length === 0}
+              <p class="detail-empty">{detail.weaponFilterEmpty}</p>
+            {:else}
+              <div class="weapon-table-wrap">
               <table class="weapon-table">
                 <thead>
                   <tr>
@@ -369,7 +454,8 @@
                   {/each}
                 </tbody>
               </table>
-            </div>
+              </div>
+            {/if}
           {/if}
         </section>
 

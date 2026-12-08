@@ -223,6 +223,16 @@ describe("card stats", () => {
     ];
     expect(maxWeaponDps(weapons)).toBe(10);
     expect(filteredWeaponDps(weapons, [], "all")).toBe(10);
+    expect(
+      filteredWeaponDps(
+        [
+          { count: 1, damage: 10, fireDelay: 1, tags: ["rocket"] },
+          { count: 1, damage: 20, fireDelay: 1, tags: ["rocket"], ignoreMaxDps: true },
+        ],
+        ["rocket"],
+        "all",
+      ),
+    ).toBe(10);
     expect(mainWeaponDps(weapons)).toBe(30);
     expect(withDerivedDps({ id: "max-dps", weapons })).toMatchObject({ dps: 10, mainDps: 30 });
   });
