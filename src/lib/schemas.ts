@@ -60,6 +60,8 @@ const weaponSchema = z.object({
   warmup: z.number().nonnegative().optional(),
   /** Основное орудие: его ДПС идёт в основной ДПС карточки. */
   mainDps: z.boolean().default(false),
+  /** Не учитывать орудие в максимальном (полном) ДПС карточки. */
+  ignoreMaxDps: z.boolean().default(false),
   /** Дальность орудия; дальность карточки — максимум по орудиям. */
   range: z.number().nonnegative().optional(),
   /** Минимальная дистанция стрельбы (limitingMinRange). */

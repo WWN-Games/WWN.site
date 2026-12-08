@@ -45,6 +45,8 @@ export interface WeaponData {
   /** Время наведения (warmup) в секундах. */
   warmup?: number;
   mainDps: boolean;
+  /** Не учитывать орудие в максимальном (полном) ДПС. */
+  ignoreMaxDps?: boolean;
   /** Дальность орудия; дальность карточки — максимум по орудиям. */
   range?: number;
   /** Минимальная дистанция стрельбы (limitingMinRange). */

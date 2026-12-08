@@ -274,6 +274,7 @@ function preserveWeaponMeta(existing: Card["weapons"], next: WeaponData[]): Weap
       ...source,
       ...(current.name ? { name: normalizeWeaponName(current.name) } : {}),
       ...(Array.isArray(current.tags) ? { tags: [...current.tags] } : {}),
+      ...(current.ignoreMaxDps === true ? { ignoreMaxDps: true } : {}),
       ...(!source.turret && current.turret ? { turret: current.turret } : {}),
       ...(!source.projectile && current.projectile ? { projectile: current.projectile } : {}),
       ...(source.range === undefined && current.range !== undefined

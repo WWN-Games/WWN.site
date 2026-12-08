@@ -15,6 +15,8 @@ export interface WeaponLike {
   range?: number | undefined;
   tags?: readonly string[] | undefined;
   mainDps?: boolean | undefined;
+  /** Не учитывать орудие в максимальном (полном) ДПС карточки. */
+  ignoreMaxDps?: boolean | undefined;
 }
 
 export const STAT_KEYS = [
@@ -70,11 +72,21 @@ export function weaponDps(weapon: WeaponLike): number {
   return (count * projectiles * damage) / weapon.fireDelay;
 }
 
-/** Суммарный DPS всех орудий. */
+/** Суммарный DPS всех орудий без учёта флагов. */
 export function totalWeaponDps(weapons: readonly WeaponLike[] | undefined): number {
   if (!weapons?.length) return 0;
   let sum = 0;
   for (const weapon of weapons) sum += weaponDps(weapon);
+  return sum;
+}
+
+/** Максимальный ДПС: все орудия, кроме отмеченных «игнорировать». */
+export function maxWeaponDps(weapons: readonly WeaponLike[] | undefined): number {
+  if (!weapons?.length) return 0;
+  let sum = 0;
+  for (const weapon of weapons) {
+    if (!weapon.ignoreMaxDps) sum += weaponDps(weapon);
+  }
   return sum;
 }
 
@@ -121,15 +133,15 @@ export function filterWeapons<T extends WeaponLike>(
   return weapons.filter((weapon) => weaponMatchesTags(weapon, tags, mode));
 }
 
-/** DPS только тех оружий, которые подходят под выбранные теги. */
+/** Максимальный DPS только тех оружий, которые подходят под выбранные теги. */
 export function filteredWeaponDps(
   weapons: readonly WeaponLike[] | undefined,
   tags: readonly string[],
   mode: TagMatchMode,
 ): number {
   if (!weapons?.length) return 0;
-  if (tags.length === 0) return totalWeaponDps(weapons);
-  return totalWeaponDps(filterWeapons(weapons, tags, mode));
+  if (tags.length === 0) return maxWeaponDps(weapons);
+  return maxWeaponDps(filterWeapons(weapons, tags, mode));
 }
 
 /** Основной ДПС только по оружию, подходящему под выбранные теги. */

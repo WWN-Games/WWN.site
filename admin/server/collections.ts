@@ -90,6 +90,7 @@ function cardPayload(item: Card): Record<string, unknown> {
     projectileDelay: Math.max(0, weapon.projectileDelay ?? 0),
     areaDamage: weapon.areaDamage !== undefined ? Math.max(0, weapon.areaDamage) : undefined,
     warmup: weapon.warmup !== undefined ? Math.max(0, weapon.warmup) : undefined,
+    ignoreMaxDps: weapon.ignoreMaxDps === true ? true : undefined,
     range: weapon.range !== undefined ? Math.max(0, weapon.range) : undefined,
     minRange: weapon.minRange !== undefined ? Math.max(0, weapon.minRange) : undefined,
     armourIgnoreAmount: normalizeArmourIgnoreAmount(weapon.armourIgnoreAmount),

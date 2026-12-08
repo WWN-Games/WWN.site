@@ -216,6 +216,7 @@
             ? ` · ${detail.weaponArmourIgnore}: ${formatter.format(weapon.armourIgnoreAmount)}`
             : "";
         const main = weapon.mainDps ? ` · ${detail.weaponMain}` : "";
+        const ignored = weapon.ignoreMaxDps ? ` · ${detail.weaponMaxDps}: —` : "";
         const minRange = weapon.minRange
           ? ` · ${detail.weaponMinRange}: ${formatter.format(weapon.minRange)}`
           : "";
@@ -224,7 +225,7 @@
           : "";
         return {
           display: `${weapon.name}${count}${volley}`,
-          sub: `${formatter.format(weapon.damage)}${area} / ${formatter.format(weapon.fireDelay)} = ${formatter.format(weapon.dps)} DPS${main}${minRange}${armour} · ${weapon.tags.map(tagName).join(", ") || "—"}`,
+          sub: `${formatter.format(weapon.damage)}${area} / ${formatter.format(weapon.fireDelay)} = ${formatter.format(weapon.dps)} DPS${main}${ignored}${minRange}${armour} · ${weapon.tags.map(tagName).join(", ") || "—"}`,
           best: false,
         };
       });

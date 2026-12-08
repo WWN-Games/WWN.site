@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { mainWeaponDps, maxWeaponRange, weaponDps } from "../../../src/lib/card-stats";
+  import { mainWeaponDps, maxWeaponDps, maxWeaponRange, weaponDps } from "../../../src/lib/card-stats";
   import { UNLOAD_OPTIONS, type UnloadOption } from "../../../src/lib/content-constants";
   import { addMonthsIso, todayIso } from "../../shared/date";
   import type { Bootstrap, Card, ToastFn } from "../../shared/types";
@@ -23,9 +23,7 @@
   const weapons = $derived(item.weapons ?? []);
   const factories = $derived(item.factories ?? []);
   const transports = $derived(item.transports ?? []);
-  const computedDps = $derived(
-    weapons.reduce((sum, weapon) => sum + weaponDps(weapon), 0),
-  );
+  const computedDps = $derived(maxWeaponDps(weapons));
   const computedMainDps = $derived(mainWeaponDps(weapons));
   const computedRange = $derived(maxWeaponRange(weapons));
 
@@ -75,6 +73,7 @@
         damage: 0,
         fireDelay: 1,
         mainDps: false,
+        ignoreMaxDps: false,
         tags: [],
       },
     ];
@@ -302,7 +301,7 @@
 <div class="form-section">
   <div class="form-section__title">
     Вооружение
-    <span>{weapons.length} шт. · основной ДПС {computedMainDps.toFixed(2)} · полный {computedDps.toFixed(2)}</span>
+    <span>{weapons.length} шт. · основной ДПС {computedMainDps.toFixed(2)} · максимальный {computedDps.toFixed(2)}</span>
   </div>
   {#if weapons.length === 0}
     <p class="field__hint">Орудий нет — DPS карточки будет 0.</p>
@@ -312,7 +311,7 @@
     {@const hasStun = weapon.tags.includes("stun")}
     <div class="weapon-card">
       <div class="weapon-card__head">
-        <b>Орудие {index + 1} · DPS {weaponDps(weapon).toFixed(2)}{weapon.mainDps ? " · основной" : ""}</b>
+        <b>Орудие {index + 1} · DPS {weaponDps(weapon).toFixed(2)}{weapon.mainDps ? " · основной" : ""}{weapon.ignoreMaxDps ? " · не в макс. ДПС" : ""}</b>
         <button class="btn btn--ghost btn--small" type="button" onclick={() => removeWeapon(index)}>
           Удалить
         </button>
@@ -349,6 +348,14 @@
           onchange={(event) => updateWeapon(index, { mainDps: event.currentTarget.checked })}
         />
         <span>Основной ДПС — учитывается в основном ДПС карточки</span>
+      </label>
+      <label class="tag-option" style="padding: 0 0 6px">
+        <input
+          type="checkbox"
+          checked={weapon.ignoreMaxDps ?? false}
+          onchange={(event) => updateWeapon(index, { ignoreMaxDps: event.currentTarget.checked })}
+        />
+        <span>Игнорировать при подсчёте максимального ДПС</span>
       </label>
       <div class="form-grid form-grid--three">
         <div class="field">

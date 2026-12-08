@@ -141,6 +141,7 @@ interface ExplorerWeapon {
   warmup?: number | undefined;
   armourIgnoreAmount?: number | undefined;
   mainDps: boolean;
+  ignoreMaxDps: boolean;
   dps: number;
   tags: string[];
   minRange?: number | undefined;
@@ -290,6 +291,7 @@ const DETAIL_LABEL_KEYS = {
   weaponArmourIgnore: "database.weapon.armourIgnore",
   weaponDps: "database.weapon.dps",
   weaponMain: "database.weapon.main",
+  weaponMaxDps: "database.weapon.maxDps",
   weaponTags: "database.weapon.tags",
   weaponSpread: "database.weapon.spread",
   weaponSplash: "database.weapon.splash",
@@ -789,6 +791,7 @@ export async function loadDatabase(lang: Lang): Promise<DatabaseData> {
         warmup: weapon.warmup,
         armourIgnoreAmount: weapon.armourIgnoreAmount,
         mainDps: weapon.mainDps,
+        ignoreMaxDps: weapon.ignoreMaxDps,
         dps: weaponDps(weapon),
         tags: [...weapon.tags],
         minRange: weapon.minRange,

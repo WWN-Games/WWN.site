@@ -5,8 +5,8 @@
 import {
   fullCost,
   mainWeaponDps,
+  maxWeaponDps,
   maxWeaponRange,
-  totalWeaponDps,
   type WeaponLike,
 } from "./card-stats.ts";
 
@@ -22,7 +22,7 @@ type CardLike = {
 export function withDerivedDps<T extends CardLike>(item: T): T & { dps: number; mainDps: number } {
   return {
     ...item,
-    dps: totalWeaponDps(item.weapons),
+    dps: maxWeaponDps(item.weapons),
     mainDps: mainWeaponDps(item.weapons),
   };
 }
@@ -34,7 +34,7 @@ export function withDerivedCard<T extends CardLike>(
   const range = maxWeaponRange(item.weapons) ?? item.range;
   return {
     ...item,
-    dps: totalWeaponDps(item.weapons),
+    dps: maxWeaponDps(item.weapons),
     mainDps: mainWeaponDps(item.weapons),
     fullCost: fullCost(item.cost ?? 0, item.energy ?? 0),
     ...(range !== undefined ? { range } : {}),

@@ -5,6 +5,7 @@ import {
   filteredWeaponDps,
   fullCost,
   mainWeaponDps,
+  maxWeaponDps,
   maxWeaponRange,
   weaponDps,
 } from "../../src/lib/card-stats";
@@ -96,6 +97,7 @@ describe("database view", () => {
             damage: 10,
             fireDelay: 1,
             mainDps: false,
+            ignoreMaxDps: false,
             dps: 10,
             tags: ["rocket", "anti-air"],
           },
@@ -212,6 +214,17 @@ describe("card stats", () => {
     expect(mainWeaponDps([])).toBe(0);
     expect(filteredMainWeaponDps(weapons, ["laser"], "all")).toBe(10);
     expect(filteredMainWeaponDps(weapons, [], "all")).toBe(10);
+  });
+
+  it("исключает орудия из максимального ДПС, но не из основного", () => {
+    const weapons = [
+      { count: 1, damage: 10, fireDelay: 1 },
+      { count: 1, damage: 20, fireDelay: 1, ignoreMaxDps: true },
+    ];
+    expect(maxWeaponDps(weapons)).toBe(10);
+    expect(filteredWeaponDps(weapons, [], "all")).toBe(10);
+    expect(mainWeaponDps(weapons)).toBe(30);
+    expect(withDerivedDps({ id: "max-dps", weapons })).toMatchObject({ dps: 10, mainDps: 30 });
   });
 
   it("берёт максимальную дальность по орудиям", () => {
