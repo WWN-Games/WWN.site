@@ -262,6 +262,17 @@ export const ratingSchema = z.object({
   id: z.string().min(1),
   nickname: z.string().min(1),
   rating: z.number(),
+  /** Победы, поражения и количество игр из таблицы. */
+  wins: z.number().int().nonnegative().optional(),
+  losses: z.number().int().nonnegative().optional(),
+  games: z.number().int().nonnegative().optional(),
+  /** Win-rate в процентах (0–100). */
+  winRate: z.number().nonnegative().max(100).optional(),
+  /** Суммарные потери. */
+  lossesTotalCost: z.number().nonnegative().optional(),
+  lossesTotalUnits: z.number().nonnegative().optional(),
+  /** Место из таблицы. */
+  place: z.number().int().positive().optional(),
 });
 
 export type RatingEntry = z.infer<typeof ratingSchema>;

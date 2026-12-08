@@ -448,8 +448,9 @@ export function initialsOf(name: string): string {
 /** Путь картинки: id по умолчанию, item.image переопределяет, "" скрывает. */
 export function resolveImage(image: string | undefined, id: string): string | null {
   if (image === "") return null;
-  const path = image ? image.replace(/^assets\//, "") : `img/database/${id}.avif`;
-  return href(path);
+  if (image) return href(image.replace(/^assets\//, ""));
+  const fallback = `img/database/${id}.avif`;
+  return existsSync(path.join("public", fallback)) ? href(fallback) : null;
 }
 
 /**

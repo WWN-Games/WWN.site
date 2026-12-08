@@ -1,7 +1,62 @@
 {
   "_schema": [
-    "Рейтинг игроков. id — строковый идентификатор; nickname — ник; rating — число.",
-    "На сайте записи автоматически сортируются по rating по убыванию."
+    "Динамический рейтинг из Google Sheets. id — стабильный идентификатор; nickname — ник; rating — рейтинг; wins/losses/games — победы/поражения/игры; winRate — win-rate в процентах; lossesTotalCost/lossesTotalUnits — суммарные потери; place — место из таблицы.",
+    "Файл обновляется scripts/sync-rating.ts и автоматически при сборке сайта; вручную не редактировать."
   ],
-  "ratings": []
+  "ratings": [
+    {
+      "id": "gerc0g",
+      "nickname": "GERC0G",
+      "rating": 100,
+      "wins": 0,
+      "losses": 0,
+      "games": 0,
+      "place": 1
+    },
+    {
+      "id": "big-druzhishe",
+      "nickname": "BIG_DRUZHISHE",
+      "rating": 100,
+      "wins": 0,
+      "losses": 0,
+      "games": 0,
+      "place": 1
+    },
+    {
+      "id": "volren",
+      "nickname": "VolRen",
+      "rating": 100,
+      "wins": 0,
+      "losses": 0,
+      "games": 0,
+      "place": 1
+    },
+    {
+      "id": "vashian",
+      "nickname": "Vashian",
+      "rating": 100,
+      "wins": 0,
+      "losses": 0,
+      "games": 0,
+      "place": 1
+    },
+    {
+      "id": "himmeltrauma",
+      "nickname": "HIMMELTRAUMA",
+      "rating": 100,
+      "wins": 0,
+      "losses": 0,
+      "games": 0,
+      "place": 1
+    },
+    {
+      "id": "loaf",
+      "nickname": "Loaf",
+      "rating": 100,
+      "wins": 0,
+      "losses": 0,
+      "games": 0,
+      "place": 1
+    }
+  ]
 }

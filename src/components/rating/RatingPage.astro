@@ -16,12 +16,25 @@ const entries = (await getCollection("ratings"))
   .map((entry) => entry.data)
   .toSorted(
     (a, b) =>
+      (a.place ?? Number.MAX_SAFE_INTEGER) - (b.place ?? Number.MAX_SAFE_INTEGER) ||
       b.rating - a.rating ||
       a.nickname.localeCompare(b.nickname, lang),
   );
-const formatter = new Intl.NumberFormat(lang === "en" ? "en-US" : "ru-RU", {
-  maximumFractionDigits: 2,
-});
+const locale = lang === "en" ? "en-US" : "ru-RU";
+const formatter = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+const integerFormatter = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
+
+function number(value: number | undefined): string {
+  return value === undefined ? "—" : formatter.format(value);
+}
+
+function integer(value: number | undefined): string {
+  return value === undefined ? "—" : integerFormatter.format(value);
+}
+
+function percent(value: number | undefined): string {
+  return value === undefined ? "—" : `${formatter.format(value)}%`;
+}
 const description = t(lang, "meta.desc.rating");
 const jsonLd = collectionJsonLd({
   lang,
@@ -40,7 +53,7 @@ const jsonLd = collectionJsonLd({
   jsonLd={jsonLd}
 >
   <section class="section section--bordered">
-    <div class="wrap">
+    <div class="wrap rating-page__wrap">
       <PageIntro
         kicker={t(lang, "rating.kicker")}
         title={t(lang, "rating.title")}
@@ -56,14 +69,26 @@ const jsonLd = collectionJsonLd({
                   <th scope="col">{t(lang, "rating.rank")}</th>
                   <th scope="col">{t(lang, "rating.player")}</th>
                   <th scope="col">{t(lang, "rating.score")}</th>
+                  <th scope="col">{t(lang, "rating.wins")}</th>
+                  <th scope="col">{t(lang, "rating.losses")}</th>
+                  <th scope="col">{t(lang, "rating.games")}</th>
+                  <th scope="col">{t(lang, "rating.winRate")}</th>
+                  <th scope="col">{t(lang, "rating.lossesTotalCost")}</th>
+                  <th scope="col">{t(lang, "rating.lossesTotalUnits")}</th>
                 </tr>
               </thead>
               <tbody>
                 {entries.map((entry, index) => (
-                  <tr id={entry.id} class:rating-table__top={index < 3}>
-                    <td class="data-table__num">{index + 1}</td>
+                  <tr id={entry.id} class={index < 3 ? "rating-table__top" : undefined}>
+                    <td class="data-table__num">{entry.place ?? index + 1}</td>
                     <td>{entry.nickname}</td>
                     <td class="data-table__score">{formatter.format(entry.rating)}</td>
+                    <td class="data-table__num">{integer(entry.wins)}</td>
+                    <td class="data-table__num">{integer(entry.losses)}</td>
+                    <td class="data-table__num">{integer(entry.games)}</td>
+                    <td class="data-table__num">{percent(entry.winRate)}</td>
+                    <td class="data-table__num">{number(entry.lossesTotalCost)}</td>
+                    <td class="data-table__num">{number(entry.lossesTotalUnits)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -81,8 +106,25 @@ const jsonLd = collectionJsonLd({
   .rating-table tr {
     scroll-margin-top: calc(var(--header-h) + 24px);
   }
+  @media (min-width: 721px) {
+    .rating-page__wrap {
+      width: calc(100% - 40px);
+      max-width: none;
+    }
+  }
+  .rating-table {
+    min-width: 0;
+  }
+  .rating-table th,
+  .rating-table td {
+    padding-inline: clamp(6px, 0.8vw, 14px);
+  }
+  .rating-table th {
+    white-space: normal;
+  }
   .rating-table td:nth-child(2) {
-    width: 100%;
+    min-width: 140px;
+    overflow-wrap: anywhere;
   }
   .rating-table__top td {
     color: var(--gold);

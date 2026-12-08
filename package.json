@@ -13,6 +13,7 @@
     "preview": "astro preview",
     "check": "astro sync && node scripts/typecheck.ts",
     "validate": "node scripts/validate-content.ts",
+    "sync:rating": "node scripts/sync-rating.ts",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "test": "vitest run",

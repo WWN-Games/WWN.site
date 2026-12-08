@@ -448,8 +448,9 @@ export function validateContent(): string[] {
           errors.push(`src/data/${file}: ${card.id}: нет мини-иконки public/${card.miniIcon}`);
         }
       }
-      if (card.image === "") continue;
-      const image = card.image ?? `img/database/${card.id}.avif`;
+      // Стандартная картинка необязательна: при её отсутствии UI покажет инициалы.
+      if (card.image === undefined || card.image === "") continue;
+      const image = card.image;
       const target = path.resolve(PUBLIC_DIR, image);
       if (!isPathSafe(target, PUBLIC_DIR)) {
         errors.push(`src/data/${file}: ${card.id}: картинка «${image}» выходит за пределы public/`);
