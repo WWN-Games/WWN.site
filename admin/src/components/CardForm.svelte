@@ -38,14 +38,15 @@
   type SimpleAbilityKey = (typeof simpleAbilities)[number]["key"];
 
   let unitOptions = $state<Card[]>([]);
+  let buildingOptions = $state<Card[]>([]);
 
   onMount(async () => {
-    try {
-      const response = await api.get<{ items: Card[] }>("/api/collections/units");
-      unitOptions = response.items;
-    } catch {
-      unitOptions = [];
-    }
+    const [units, buildings] = await Promise.all([
+      api.get<{ items: Card[] }>("/api/collections/units").catch(() => ({ items: [] })),
+      api.get<{ items: Card[] }>("/api/collections/buildings").catch(() => ({ items: [] })),
+    ]);
+    unitOptions = units.items;
+    buildingOptions = buildings.items;
   });
 
   const unloadLabels: Record<UnloadOption, string> = {
@@ -202,7 +203,7 @@
 
   function toggleBuilder(checked: boolean): void {
     item.builder = checked
-      ? { buildRange: 0, repairSpeed: 0, buildSpeed: 0, healTags: [] }
+      ? { buildRange: 0, repairSpeed: 0, buildSpeed: 0, healTags: [], buildings: [] }
       : undefined;
   }
 
@@ -217,6 +218,11 @@
   function updateBuilderHealTags(ids: string[]): void {
     if (!item.builder) return;
     item.builder = { ...item.builder, healTags: ids };
+  }
+
+  function updateBuilderBuildings(ids: string[]): void {
+    if (!item.builder) return;
+    item.builder = { ...item.builder, buildings: ids };
   }
 
   function addFactory(): void {
@@ -793,6 +799,16 @@
         available={bootstrap.tags}
         onchange={updateBuilderHealTags}
       />
+    </div>
+    <div class="field">
+      <span class="field__label">Какие здания строит</span>
+      <UnitPicker
+        selected={item.builder.buildings ?? []}
+        units={buildingOptions}
+        kind="building"
+        onchange={updateBuilderBuildings}
+      />
+      <span class="field__hint">По аналогии с производимыми юнитами завода.</span>
     </div>
   {/if}
 </div>

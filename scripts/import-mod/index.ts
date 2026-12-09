@@ -16,10 +16,13 @@ import {
   maxWeaponRange,
   type WeaponData,
 } from "./extract.ts";
+import { last, parseNumber, resolveValue, splitList, values } from "./ini.ts";
 import { buildMaps, writeMaps } from "./maps.ts";
 import {
   discoverCards,
+  discoverInternalUnits,
   discoverManualCards,
+  displayName,
   MOD_ROOT,
   normalizedSourceName,
   SITE_ROOT,
@@ -180,6 +183,7 @@ const tagAliases = new Map<string, string>([
 const existingCards = [...unitsData.units, ...buildingsData.buildings];
 const existingById = new Map(existingCards.map((card) => [card.id, card]));
 const unitIds = new Set(unitsData.units.map((card) => card.id));
+const buildingIds = new Set(buildingsData.buildings.map((card) => card.id));
 
 const sourceCards = [...discoverCards(), ...discoverManualCards()];
 const sourceByKey = new Map<string, SourceCard>();
@@ -226,10 +230,47 @@ for (const id of sourceToId.values()) {
   }
 }
 
+// Внутренние unit-файлы из [attachment] тоже могут быть заводами.
+const attachmentTargets = new Set<string>();
+for (const card of sourceCards) {
+  for (const sectionName of card.merged.sections.keys()) {
+    if (!sectionName.startsWith("attachment")) continue;
+    for (const raw of values(card.merged, sectionName, "oncreatespawnunitof")) {
+      for (const target of splitList(resolveValue(card.merged, raw))) {
+        if (target.trim()) attachmentTargets.add(target.trim());
+      }
+    }
+  }
+}
+
+const attachedFactories: NonNullable<BuildContext["attachedFactories"]> = new Map();
+for (const [key, internal] of discoverInternalUnits(attachmentTargets)) {
+  const produced = new Set<string>();
+  for (const sectionName of internal.merged.sections.keys()) {
+    if (!sectionName.startsWith("canbuild")) continue;
+    for (const raw of values(internal.merged, sectionName, "name")) {
+      for (const token of splitList(resolveValue(internal.merged, raw))) {
+        if (token.includes("${") || token.includes("(") || token.includes("*")) continue;
+        const id = sourceToId.get(normalizedSourceName(token));
+        if (id && plannedUnitIds.has(id)) produced.add(id);
+      }
+    }
+  }
+  if (produced.size === 0) continue;
+  const speedRaw = last(internal.merged, "core", "nanofactoryspeed");
+  attachedFactories.set(key, {
+    name: displayName(internal.merged) ?? { ru: internal.name, en: internal.name },
+    buildSpeed: speedRaw ? (parseNumber(resolveValue(internal.merged, speedRaw)) ?? 1) : 1,
+    producedUnits: [...produced],
+  });
+}
+
 const ctx: BuildContext = {
   tags: tagMap,
   sourceToId,
   unitIds: plannedUnitIds,
+  buildingIds,
+  attachedFactories,
   tagAliases,
 };
 

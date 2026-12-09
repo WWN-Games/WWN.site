@@ -117,6 +117,7 @@ function cardPayload(item: Card): Record<string, unknown> {
       ? {
           ...item.builder,
           healTags: [...new Set(stringArray(item.builder.healTags))],
+          buildings: [...new Set(stringArray(item.builder.buildings))],
         }
       : undefined,
     factories: item.factories?.length
@@ -318,6 +319,12 @@ async function validateCard(
   }
 
   const buildings = await readItems<Card>("buildings");
+  const buildingIds = new Set(buildings.map((building) => building.id));
+  for (const buildingId of item.builder?.buildings ?? []) {
+    if (!buildingIds.has(buildingId)) {
+      throw new HttpError(400, `Строитель: неизвестное здание «${buildingId}»`);
+    }
+  }
   const misc = await readItems<Card>("misc");
   const other = [...units, ...buildings, ...misc].find(
     (card) => card.id === item.id && card.id !== originalId,

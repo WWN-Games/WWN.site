@@ -468,6 +468,15 @@
               <div><span>{detail.builderBuildSpeed}</span><b>{number(item.builder.buildSpeed)}</b></div>
               <div class="detail-stats__wide"><span>{detail.builderHeals}</span><b>{item.builder.healTags.length ? item.builder.healTags.map(tagName).join(", ") : "—"}</b></div>
             </div>
+            <div class="detail-card__label">{detail.builderBuildings}</div>
+            <div class="detail-links">
+              {#each item.builder.buildings as building (building.id)}
+                <button class="detail-link" type="button" onclick={() => openUnit(building.id)}>
+                  {building.name}
+                </button>
+              {/each}
+              {#if item.builder.buildings.length === 0}—{/if}
+            </div>
           </section>
         {/if}
 

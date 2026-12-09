@@ -310,6 +310,7 @@ export const ru = {
   "database.builder.repairSpeed": "Скорость починки",
   "database.builder.buildSpeed": "Скорость строительства",
   "database.builder.heals": "Кого лечит",
+  "database.builder.buildings": "Строит здания",
   "database.factories": "Заводы",
   "database.factory.speed": "Скорость строительства",
   "database.factory.units": "Производит",

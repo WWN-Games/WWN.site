@@ -6,9 +6,12 @@
     selected: string[];
     units: Card[];
     onchange: (ids: string[]) => void;
+    kind?: "unit" | "building";
   }
 
-  const { selected, units, onchange }: Props = $props();
+  const { selected, units, onchange, kind = "unit" }: Props = $props();
+  const noun = $derived(kind === "building" ? "здание" : "юнит");
+  const emptyText = $derived(kind === "building" ? "Здания не найдены." : "Юниты не найдены.");
 
   let search = $state("");
   const query = $derived(search.trim().toLowerCase());
@@ -41,8 +44,8 @@
     class="input"
     type="search"
     bind:value={search}
-    placeholder="Найти юнит…"
-    aria-label="Поиск юнита"
+    placeholder={`Найти ${noun}…`}
+    aria-label={`Поиск: ${noun}`}
   />
   <div class="tag-picker__panel">
     {#each filtered as unit (unit.id)}
@@ -57,7 +60,7 @@
       </label>
     {/each}
     {#if filtered.length === 0}
-      <p class="aside-note">Юниты не найдены.</p>
+      <p class="aside-note">{emptyText}</p>
     {/if}
   </div>
 </div>

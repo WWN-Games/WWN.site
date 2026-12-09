@@ -2,7 +2,7 @@
    WWN — импорт данных мода: поиск исходных карточек.
    ============================================================================ */
 
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 
 import {
@@ -252,6 +252,30 @@ export function discoverManualCards(): SourceCard[] {
     });
   }
   return cards;
+}
+
+export interface InternalUnitSource {
+  merged: MergedIni;
+  file: string;
+  name: string;
+}
+
+/** Находит внутренние unit-файлы по именам (например, юнитов из [attachment]). */
+export function discoverInternalUnits(names: Iterable<string>): Map<string, InternalUnitSource> {
+  const wanted = new Set([...names].map((name) => name.toLowerCase().replace(/[\s_]+/g, "")));
+  if (wanted.size === 0) return new Map();
+  const result = new Map<string, InternalUnitSource>();
+  const files = walk(MOD_ROOT).filter((file) => /\.(ini|template)$/i.test(file));
+  for (const file of files) {
+    const raw = readFileSync(file, "utf8");
+    if (!/^\s*(?:@global\s+)?name\s*:/im.test(raw)) continue;
+    const merged = loadMerged(file, MOD_ROOT);
+    const name = sourceName(merged);
+    if (!name) continue;
+    const key = name.toLowerCase().replace(/[\s_]+/g, "");
+    if (wanted.has(key) && !result.has(key)) result.set(key, { merged, file, name });
+  }
+  return result;
 }
 
 export function normalizedSourceName(name: string): string {

@@ -89,7 +89,13 @@ export interface CardPatch {
     jumpSpeed?: number;
     energyCost?: number;
   };
-  builder?: { buildRange: number; repairSpeed: number; buildSpeed: number; healTags: string[] };
+  builder?: {
+    buildRange: number;
+    repairSpeed: number;
+    buildSpeed: number;
+    healTags: string[];
+    buildings: string[];
+  };
   factories?: Array<{ name: Text; buildSpeed: number; producedUnits: string[] }>;
   transports?: Array<{ name: Text; seats: number; cargoTags: string[]; unload: string[] }>;
 }
@@ -112,6 +118,9 @@ export interface BuildContext {
   tags: Map<string, TagInfo>;
   sourceToId: Map<string, string>;
   unitIds: Set<string>;
+  buildingIds: Set<string>;
+  /** Фабрики внутренних unit-файлов, на которые ссылаются [attachment]. */
+  attachedFactories?: Map<string, { name: Text; buildSpeed: number; producedUnits: string[] }>;
   tagAliases?: Map<string, string>;
 }
 
@@ -557,7 +566,6 @@ function extractAbilities(
   merged: MergedIni,
   ctx: BuildContext,
   cardName: Text,
-  isBuilding: boolean,
 ): Pick<
   CardPatch,
   | "missileDefense"
@@ -661,35 +669,70 @@ function extractAbilities(
         else if (lower.includes("building")) healTags.push("building");
       }
     }
+    const buildable: string[] = [];
+    for (const sectionName of merged.sections.keys()) {
+      if (!sectionName.startsWith("canbuild")) continue;
+      for (const value of values(merged, sectionName, "name")) {
+        for (const token of splitList(resolveValue(merged, value))) {
+          if (token.includes("${") || token.includes("(") || token.includes("*")) continue;
+          const id = ctx.sourceToId.get(normalizedSourceName(token));
+          if (id && ctx.buildingIds.has(id)) buildable.push(id);
+        }
+      }
+    }
     result.builder = {
       buildRange: nanoRange,
       repairSpeed: coreNumber(merged, "nanorepairspeed") ?? 0,
       buildSpeed: 1,
       healTags: [...new Set(healTags)],
+      buildings: [...new Set(buildable)],
     };
   }
 
-  if (isBuilding) {
-    const produced: string[] = [];
-    for (const name of merged.sections.keys()) {
-      if (!name.startsWith("canbuild")) continue;
-      for (const value of values(merged, name, "name")) {
-        for (const token of splitList(resolveValue(merged, value))) {
-          if (token.includes("${") || token.includes("(") || token.includes("*")) continue;
-          const id = ctx.sourceToId.get(normalizedSourceName(token));
-          if (id && ctx.unitIds.has(id)) produced.push(id);
-        }
+  const produced: string[] = [];
+  for (const name of merged.sections.keys()) {
+    if (!name.startsWith("canbuild")) continue;
+    for (const value of values(merged, name, "name")) {
+      for (const token of splitList(resolveValue(merged, value))) {
+        if (token.includes("${") || token.includes("(") || token.includes("*")) continue;
+        const id = ctx.sourceToId.get(normalizedSourceName(token));
+        if (id && ctx.unitIds.has(id)) produced.push(id);
       }
     }
-    if (produced.length > 0) {
-      result.factories = [
-        {
-          name: cardName,
-          buildSpeed: coreNumber(merged, "nanofactoryspeed") ?? 1,
-          producedUnits: [...new Set(produced)],
-        },
-      ];
+  }
+  const factories: NonNullable<CardPatch["factories"]> = [];
+  if (produced.length > 0) {
+    factories.push({
+      name: cardName,
+      buildSpeed: coreNumber(merged, "nanofactoryspeed") ?? 1,
+      producedUnits: [...new Set(produced)],
+    });
+  }
+
+  if (ctx.attachedFactories) {
+    for (const sectionName of merged.sections.keys()) {
+      if (!sectionName.startsWith("attachment")) continue;
+      for (const value of values(merged, sectionName, "oncreatespawnunitof")) {
+        const target = ctx.attachedFactories.get(normalizedSourceName(value.trim()));
+        if (!target || target.producedUnits.length === 0) continue;
+        factories.push({
+          name: target.name,
+          buildSpeed: target.buildSpeed,
+          producedUnits: [...new Set(target.producedUnits)],
+        });
+      }
     }
+  }
+
+  if (factories.length > 0) {
+    const unique = new Map<string, (typeof factories)[number]>();
+    for (const factory of factories) {
+      unique.set(
+        `${factory.name.ru}\u0000${factory.name.en}\u0000${factory.buildSpeed}\u0000${factory.producedUnits.join(",")}`,
+        factory,
+      );
+    }
+    result.factories = [...unique.values()];
   }
 
   const seats = coreNumber(merged, "maxtransportingunits");
@@ -820,7 +863,7 @@ export function buildCard(
   const tags = buildCardTags(merged, card.isBuilding, existing?.tags ?? [], ctx, defaultClass);
   const weapons = extractWeapons(merged, fallbackRange ?? 0, ctx, unitTags);
   const range = maxWeaponRange(weapons) ?? fallbackRange;
-  const abilities = extractAbilities(merged, ctx, name, card.isBuilding);
+  const abilities = extractAbilities(merged, ctx, name);
 
   const id = existing?.id ?? siteIdForSourceName(card.sourceName);
   const patch: CardPatch = {

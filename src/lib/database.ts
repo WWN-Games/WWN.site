@@ -155,6 +155,7 @@ interface ExplorerBuilder {
   repairSpeed: number;
   buildSpeed: number;
   healTags: string[];
+  buildings: { id: string; name: string }[];
 }
 
 interface ExplorerFactory {
@@ -304,6 +305,7 @@ const DETAIL_LABEL_KEYS = {
   builderRepairSpeed: "database.builder.repairSpeed",
   builderBuildSpeed: "database.builder.buildSpeed",
   builderHeals: "database.builder.heals",
+  builderBuildings: "database.builder.buildings",
   factories: "database.factories",
   factorySpeed: "database.factory.speed",
   factoryUnits: "database.factory.units",
@@ -814,6 +816,10 @@ export async function loadDatabase(lang: Lang): Promise<DatabaseData> {
             repairSpeed: card.builder.repairSpeed,
             buildSpeed: card.builder.buildSpeed,
             healTags: [...card.builder.healTags],
+            buildings: card.builder.buildings.map((id) => ({
+              id,
+              name: cards.find((entry) => entry.id === id)?.name[lang] ?? id,
+            })),
           }
         : undefined,
       factories: card.factories.map((factory) => ({

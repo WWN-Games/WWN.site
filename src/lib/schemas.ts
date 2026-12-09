@@ -87,6 +87,8 @@ const builderSchema = z.object({
   buildSpeed: z.number().nonnegative(),
   /** Обычные теги карточек: кого лечит/чинит. */
   healTags: z.array(z.string().min(1)).default([]),
+  /** id зданий, которые может строить карточка. */
+  buildings: z.array(z.string().min(1)).default([]),
 });
 
 export type Builder = z.infer<typeof builderSchema>;

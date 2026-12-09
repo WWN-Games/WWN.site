@@ -310,6 +310,7 @@ export const en = {
   "database.builder.repairSpeed": "Repair speed",
   "database.builder.buildSpeed": "Build speed",
   "database.builder.heals": "Can heal",
+  "database.builder.buildings": "Builds",
   "database.factories": "Factories",
   "database.factory.speed": "Build speed",
   "database.factory.units": "Produces",

@@ -570,6 +570,43 @@
           "ship",
           "space-ship",
           "building"
+        ],
+        "buildings": [
+          "goldmine2",
+          "turret-t3",
+          "sam",
+          "tankst3",
+          "botst3",
+          "airfzrt3",
+          "seafzrt3",
+          "radarfzr3",
+          "torpfzr",
+          "subhq",
+          "workshop",
+          "horizon",
+          "supershieldfzr",
+          "gilauncherfzr",
+          "antigiperfzr",
+          "fabfzr",
+          "sip",
+          "wecofzr",
+          "kzsfzr",
+          "stabfzr",
+          "turret-t1",
+          "aafzr",
+          "barrackst2",
+          "tankst2",
+          "bott2",
+          "airfzrt2",
+          "seafzrt2",
+          "radarfzr",
+          "kosmfzr",
+          "launcherfzr",
+          "nulauncherfzr",
+          "aorbfzr",
+          "antilauncherfzr",
+          "gaubfzr",
+          "shieldfzr"
         ]
       },
       "transports": [
@@ -1213,6 +1250,26 @@
           "ship",
           "space-ship",
           "building"
+        ],
+        "buildings": [
+          "goldmine1",
+          "turret-t1",
+          "aafzr",
+          "barracks",
+          "tanks",
+          "botfzr",
+          "airfzr",
+          "seafzr",
+          "radarfzr",
+          "subhq",
+          "workshop",
+          "kosmfzr",
+          "launcherfzr",
+          "aorbfzr",
+          "antilauncherfzr",
+          "gaubfzr",
+          "shieldfzr",
+          "airfzrt3"
         ]
       },
       "image": "img/database/buiair.avif"
@@ -1258,6 +1315,26 @@
           "ship",
           "space-ship",
           "building"
+        ],
+        "buildings": [
+          "goldmine1",
+          "turret-t1",
+          "aafzr",
+          "barracks",
+          "tanks",
+          "botfzr",
+          "airfzr",
+          "seafzr",
+          "radarfzr",
+          "subhq",
+          "workshop",
+          "kosmfzr",
+          "launcherfzr",
+          "aorbfzr",
+          "antilauncherfzr",
+          "gaubfzr",
+          "shieldfzr",
+          "botst3"
         ]
       }
     },
@@ -1301,6 +1378,26 @@
           "ship",
           "space-ship",
           "building"
+        ],
+        "buildings": [
+          "goldmine1",
+          "turret-t1",
+          "aafzr",
+          "barracks",
+          "tanks",
+          "botfzr",
+          "airfzr",
+          "seafzr",
+          "radarfzr",
+          "subhq",
+          "workshop",
+          "kosmfzr",
+          "launcherfzr",
+          "aorbfzr",
+          "antilauncherfzr",
+          "gaubfzr",
+          "shieldfzr",
+          "tankst3"
         ]
       },
       "image": "img/database/builandfzr.avif"
@@ -1368,6 +1465,27 @@
           "ship",
           "space-ship",
           "building"
+        ],
+        "buildings": [
+          "pmine1",
+          "pgen1",
+          "pbat",
+          "turret-t1p",
+          "aape",
+          "tmd-p",
+          "barrackspe",
+          "suppe",
+          "tankspe",
+          "amphpe",
+          "airpe",
+          "seape",
+          "radarpe",
+          "sonarpe",
+          "mudb",
+          "aorbpe",
+          "antilauncherpe",
+          "mingun",
+          "workshop"
         ]
       },
       "transports": [
@@ -1432,6 +1550,26 @@
           "ship",
           "space-ship",
           "building"
+        ],
+        "buildings": [
+          "goldmine1",
+          "turret-t1",
+          "aafzr",
+          "barracks",
+          "tanks",
+          "botfzr",
+          "airfzr",
+          "seafzr",
+          "radarfzr",
+          "subhq",
+          "workshop",
+          "kosmfzr",
+          "launcherfzr",
+          "aorbfzr",
+          "antilauncherfzr",
+          "gaubfzr",
+          "shieldfzr",
+          "seafzrt3"
         ]
       },
       "image": "img/database/buiseafzr.avif"
@@ -1498,9 +1636,58 @@
           "ship",
           "space-ship",
           "building"
+        ],
+        "buildings": [
+          "goldmine2",
+          "turret-t3",
+          "sam",
+          "tankst3",
+          "botst3",
+          "airfzrt3",
+          "seafzrt3",
+          "radarfzr3",
+          "torpfzr",
+          "subhq",
+          "workshop",
+          "horizon",
+          "supershieldfzr",
+          "gilauncherfzr",
+          "antigiperfzr",
+          "fabfzr",
+          "sip",
+          "wecofzr",
+          "kzsfzr",
+          "stabfzr",
+          "turret-t1",
+          "aafzr",
+          "barrackst2",
+          "tankst2",
+          "bott2",
+          "airfzrt2",
+          "seafzrt2",
+          "radarfzr",
+          "kosmfzr",
+          "launcherfzr",
+          "nulauncherfzr",
+          "aorbfzr",
+          "antilauncherfzr",
+          "gaubfzr",
+          "shieldfzr"
         ]
       },
-      "image": "img/database/buiseafzr3.avif"
+      "image": "img/database/buiseafzr3.avif",
+      "factories": [
+        {
+          "name": {
+            "ru": "Суперкорабль строитель",
+            "en": "Supership builder"
+          },
+          "buildSpeed": 1,
+          "producedUnits": [
+            "kraken"
+          ]
+        }
+      ]
     },
     {
       "id": "buisp",
@@ -1545,6 +1732,25 @@
           "ship",
           "space-ship",
           "building"
+        ],
+        "buildings": [
+          "goldmine1",
+          "turret-t1",
+          "aafzr",
+          "barracks",
+          "tanks",
+          "botfzr",
+          "airfzr",
+          "seafzr",
+          "radarfzr",
+          "subhq",
+          "workshop",
+          "kosmfzr",
+          "launcherfzr",
+          "aorbfzr",
+          "antilauncherfzr",
+          "gaubfzr",
+          "shieldfzr"
         ]
       },
       "image": "img/database/buisp.avif"
@@ -1926,7 +2132,23 @@
           "space-ship",
           "building"
         ]
-      }
+      },
+      "factories": [
+        {
+          "name": {
+            "ru": "Цербер",
+            "en": "Cerberus"
+          },
+          "buildSpeed": 1.7,
+          "producedUnits": [
+            "engineerfzr",
+            "hillfzr",
+            "scoutsfzr",
+            "solfzr",
+            "artfzr"
+          ]
+        }
+      ]
     },
     {
       "id": "colibri",
@@ -2388,7 +2610,20 @@
           ]
         }
       ],
-      "image": "img/database/crufzr.avif"
+      "image": "img/database/crufzr.avif",
+      "factories": [
+        {
+          "name": {
+            "ru": "Крейсер \"Дельфин\"",
+            "en": "Cruiser \"Dolphin\""
+          },
+          "buildSpeed": 1.7,
+          "producedUnits": [
+            "buiair",
+            "helifzr"
+          ]
+        }
+      ]
     },
     {
       "id": "cutfzr",
@@ -3214,6 +3449,15 @@
           "ship",
           "space-ship",
           "building"
+        ],
+        "buildings": [
+          "goldmine1",
+          "turret-t1",
+          "aafzr",
+          "barracks",
+          "tanks",
+          "botfzr",
+          "radarfzr"
         ]
       },
       "image": "img/database/engineerfzr.avif"
@@ -3259,6 +3503,23 @@
           "ship",
           "space-ship",
           "building"
+        ],
+        "buildings": [
+          "pmine1",
+          "pgen1",
+          "pbat",
+          "turret-t1p",
+          "aape",
+          "tmd-p",
+          "barrackspe",
+          "suppe",
+          "tankspe",
+          "amphpe",
+          "airpe",
+          "seape",
+          "radarpe",
+          "sonarpe",
+          "mudb"
         ]
       }
     },
@@ -4140,7 +4401,28 @@
       "missileDefense": {
         "max": 1,
         "recharge": 16
-      }
+      },
+      "factories": [
+        {
+          "name": {
+            "ru": "Аэродром",
+            "en": "Airfield"
+          },
+          "buildSpeed": 2,
+          "producedUnits": [
+            "buiair",
+            "helifzr",
+            "scfzr",
+            "figfzr",
+            "bomfzr",
+            "torfzr",
+            "drshfzr",
+            "subuiair",
+            "bomfzrt3",
+            "universal"
+          ]
+        }
+      ]
     },
     {
       "id": "lasdef",
@@ -5043,7 +5325,24 @@
           ]
         }
       ],
-      "image": "img/database/megalodon.avif"
+      "image": "img/database/megalodon.avif",
+      "factories": [
+        {
+          "name": {
+            "ru": "Флагман \"Мегалодон\"",
+            "en": "Flagship \"Megalodon\""
+          },
+          "buildSpeed": 2,
+          "producedUnits": [
+            "buiair",
+            "helifzr",
+            "subuiair",
+            "bomfzrt3",
+            "universal",
+            "tri"
+          ]
+        }
+      ]
     },
     {
       "id": "miner",
@@ -5471,6 +5770,28 @@
           "ship",
           "space-ship",
           "building"
+        ],
+        "buildings": [
+          "pmine1",
+          "pgen1",
+          "pbat",
+          "turret-t1p",
+          "aape",
+          "tmd-p",
+          "barrackspe",
+          "suppe",
+          "tankspe",
+          "amphpe",
+          "airpe",
+          "seape",
+          "radarpe",
+          "sonarpe",
+          "mudb",
+          "aorbpe",
+          "antilauncherpe",
+          "mingun",
+          "workshop",
+          "sfacpe"
         ]
       }
     },
@@ -6058,6 +6379,36 @@
           "tags": [
             "anti-orbital",
             "long"
+          ]
+        }
+      ],
+      "factories": [
+        {
+          "name": {
+            "ru": "Санатариада",
+            "en": "Sanatariada"
+          },
+          "buildSpeed": 2.5,
+          "producedUnits": [
+            "builandfzr",
+            "buibotfzr",
+            "buiair",
+            "buiseafzr",
+            "lorryfzr",
+            "artfzr",
+            "tankt1fzr",
+            "btrfzr",
+            "tankt2fzr",
+            "tankus",
+            "lorrymiss",
+            "allter",
+            "lr",
+            "hillfzr",
+            "armp",
+            "guardian",
+            "helifzr",
+            "scfzr",
+            "cutfzr"
           ]
         }
       ]
@@ -6764,7 +7115,97 @@
         "cooldown": 25,
         "minDistance": 2000
       },
-      "image": "img/database/skms.avif"
+      "image": "img/database/skms.avif",
+      "factories": [
+        {
+          "name": {
+            "ru": "Завод",
+            "en": "Factory"
+          },
+          "buildSpeed": 2.5,
+          "producedUnits": [
+            "subuilandfzr",
+            "tigron",
+            "rotank",
+            "zenith",
+            "turmeran",
+            "tridelot",
+            "indestructible",
+            "subuibotfzr",
+            "mobileshield",
+            "dartrekon",
+            "quarterer",
+            "cerberus",
+            "sanatariada",
+            "subuiair",
+            "colibri",
+            "bomfzrt3",
+            "universal",
+            "engineerfzr",
+            "scoutsfzr",
+            "solfzr",
+            "lorryfzr",
+            "artfzr",
+            "builandfzr",
+            "tankt1fzr",
+            "btrfzr",
+            "tankt2fzr",
+            "tankus",
+            "lorrymiss",
+            "buibotfzr",
+            "allter",
+            "lr",
+            "hillfzr",
+            "armp",
+            "guardian",
+            "buiair",
+            "scfzr",
+            "figfzr",
+            "bomfzr",
+            "torfzr",
+            "drshfzr"
+          ]
+        },
+        {
+          "name": {
+            "ru": "Верфь",
+            "en": "Shipyard"
+          },
+          "buildSpeed": 2,
+          "producedUnits": [
+            "buiseafzr3",
+            "cutfzr3",
+            "akula",
+            "megalodon",
+            "buiseafzr",
+            "drefzr",
+            "cutfzr",
+            "esmfzr",
+            "subfzr",
+            "lcfzr",
+            "crufzr",
+            "carifzr"
+          ]
+        },
+        {
+          "name": {
+            "ru": "Ангар",
+            "en": "Hangar"
+          },
+          "buildSpeed": 1.7,
+          "producedUnits": [
+            "buisp",
+            "bjilan",
+            "rafzr",
+            "tri",
+            "bug",
+            "eye",
+            "colibri",
+            "atlas",
+            "bulyotsp"
+          ]
+        }
+      ]
     },
     {
       "id": "solfzr",
@@ -7337,7 +7778,64 @@
           "unload": []
         }
       ],
-      "image": "img/database/starlet.avif"
+      "image": "img/database/starlet.avif",
+      "factories": [
+        {
+          "name": {
+            "ru": "ЗВЁЗДОЧКА",
+            "en": "STARLET"
+          },
+          "buildSpeed": 4,
+          "producedUnits": [
+            "subuilandfzr",
+            "tigron",
+            "rotank",
+            "zenith",
+            "turmeran",
+            "tridelot",
+            "indestructible",
+            "subuibotfzr",
+            "mobileshield",
+            "dartrekon",
+            "quarterer",
+            "cerberus",
+            "sanatariada",
+            "subuiair",
+            "colibri",
+            "bomfzrt3",
+            "universal",
+            "engineerfzr",
+            "scoutsfzr",
+            "solfzr",
+            "lorryfzr",
+            "artfzr",
+            "builandfzr",
+            "tankt1fzr",
+            "btrfzr",
+            "tankt2fzr",
+            "tankus",
+            "lorrymiss",
+            "buibotfzr",
+            "allter",
+            "lr",
+            "hillfzr",
+            "armp",
+            "guardian",
+            "buiair",
+            "scfzr",
+            "figfzr",
+            "bomfzr",
+            "torfzr",
+            "drshfzr",
+            "buiseafzr",
+            "cutfzr",
+            "esmfzr",
+            "lcfzr",
+            "crufzr",
+            "carifzr"
+          ]
+        }
+      ]
     },
     {
       "id": "starwarrior",
@@ -7809,7 +8307,72 @@
         "cooldown": 20,
         "minDistance": 2000
       },
-      "image": "img/database/starwarrior.avif"
+      "image": "img/database/starwarrior.avif",
+      "factories": [
+        {
+          "name": {
+            "ru": "Завод",
+            "en": "Factory"
+          },
+          "buildSpeed": 2,
+          "producedUnits": [
+            "engineerfzr",
+            "scoutsfzr",
+            "solfzr",
+            "lorryfzr",
+            "artfzr",
+            "builandfzr",
+            "tankt1fzr",
+            "btrfzr",
+            "tankt2fzr",
+            "tankus",
+            "lorrymiss",
+            "buibotfzr",
+            "allter",
+            "lr",
+            "hillfzr",
+            "armp",
+            "guardian",
+            "buiair",
+            "helifzr",
+            "scfzr",
+            "figfzr",
+            "bomfzr",
+            "torfzr",
+            "drshfzr"
+          ]
+        },
+        {
+          "name": {
+            "ru": "Верфь",
+            "en": "Shipyard"
+          },
+          "buildSpeed": 1.85,
+          "producedUnits": [
+            "buiseafzr",
+            "drefzr",
+            "cutfzr",
+            "esmfzr",
+            "subfzr",
+            "lcfzr",
+            "crufzr",
+            "carifzr"
+          ]
+        },
+        {
+          "name": {
+            "ru": "Ангар",
+            "en": "Hangar"
+          },
+          "buildSpeed": 1.7,
+          "producedUnits": [
+            "buisp",
+            "bjilan",
+            "rafzr",
+            "tri"
+          ]
+        }
+      ]
     },
     {
       "id": "stealthfzr",
@@ -7956,6 +8519,43 @@
           "ship",
           "space-ship",
           "building"
+        ],
+        "buildings": [
+          "goldmine2",
+          "turret-t3",
+          "sam",
+          "tankst3",
+          "botst3",
+          "airfzrt3",
+          "seafzrt3",
+          "radarfzr3",
+          "torpfzr",
+          "subhq",
+          "workshop",
+          "horizon",
+          "supershieldfzr",
+          "gilauncherfzr",
+          "antigiperfzr",
+          "fabfzr",
+          "sip",
+          "wecofzr",
+          "kzsfzr",
+          "stabfzr",
+          "turret-t1",
+          "aafzr",
+          "barrackst2",
+          "tankst2",
+          "bott2",
+          "airfzrt2",
+          "seafzrt2",
+          "radarfzr",
+          "kosmfzr",
+          "launcherfzr",
+          "nulauncherfzr",
+          "aorbfzr",
+          "antilauncherfzr",
+          "gaubfzr",
+          "shieldfzr"
         ]
       },
       "transports": [
@@ -7972,6 +8572,18 @@
           ],
           "unload": [
             "air"
+          ]
+        }
+      ],
+      "factories": [
+        {
+          "name": {
+            "ru": "Суперсамолет строитель",
+            "en": "Superplane builder"
+          },
+          "buildSpeed": 1,
+          "producedUnits": [
+            "mir"
           ]
         }
       ]
@@ -8018,8 +8630,57 @@
           "ship",
           "space-ship",
           "building"
+        ],
+        "buildings": [
+          "goldmine2",
+          "turret-t3",
+          "sam",
+          "tankst3",
+          "botst3",
+          "airfzrt3",
+          "seafzrt3",
+          "radarfzr3",
+          "torpfzr",
+          "subhq",
+          "workshop",
+          "horizon",
+          "supershieldfzr",
+          "gilauncherfzr",
+          "antigiperfzr",
+          "fabfzr",
+          "sip",
+          "wecofzr",
+          "kzsfzr",
+          "stabfzr",
+          "turret-t1",
+          "aafzr",
+          "barrackst2",
+          "tankst2",
+          "bott2",
+          "airfzrt2",
+          "seafzrt2",
+          "radarfzr",
+          "kosmfzr",
+          "launcherfzr",
+          "nulauncherfzr",
+          "aorbfzr",
+          "antilauncherfzr",
+          "gaubfzr",
+          "shieldfzr"
         ]
-      }
+      },
+      "factories": [
+        {
+          "name": {
+            "ru": "Супербот строитель",
+            "en": "Super builder bot"
+          },
+          "buildSpeed": 1,
+          "producedUnits": [
+            "topchun"
+          ]
+        }
+      ]
     },
     {
       "id": "subuilandfzr",
@@ -8081,9 +8742,58 @@
           "ship",
           "space-ship",
           "building"
+        ],
+        "buildings": [
+          "goldmine2",
+          "turret-t3",
+          "sam",
+          "tankst3",
+          "botst3",
+          "airfzrt3",
+          "seafzrt3",
+          "radarfzr3",
+          "torpfzr",
+          "subhq",
+          "workshop",
+          "horizon",
+          "supershieldfzr",
+          "gilauncherfzr",
+          "antigiperfzr",
+          "fabfzr",
+          "sip",
+          "wecofzr",
+          "kzsfzr",
+          "stabfzr",
+          "turret-t1",
+          "aafzr",
+          "barrackst2",
+          "tankst2",
+          "bott2",
+          "airfzrt2",
+          "seafzrt2",
+          "radarfzr",
+          "kosmfzr",
+          "launcherfzr",
+          "nulauncherfzr",
+          "aorbfzr",
+          "antilauncherfzr",
+          "gaubfzr",
+          "shieldfzr"
         ]
       },
-      "image": "img/database/subuilandfzr.avif"
+      "image": "img/database/subuilandfzr.avif",
+      "factories": [
+        {
+          "name": {
+            "ru": "Суперстроитель",
+            "en": "Superbuilder"
+          },
+          "buildSpeed": 1,
+          "producedUnits": [
+            "levetor"
+          ]
+        }
+      ]
     },
     {
       "id": "taktring",
@@ -9053,7 +9763,34 @@
           "unload": []
         }
       ],
-      "image": "img/database/trident.avif"
+      "image": "img/database/trident.avif",
+      "factories": [
+        {
+          "name": {
+            "ru": "Трезубец",
+            "en": "Trident"
+          },
+          "buildSpeed": 1,
+          "producedUnits": [
+            "buiair",
+            "helifzr",
+            "scfzr",
+            "figfzr"
+          ]
+        },
+        {
+          "name": {
+            "ru": "Ангар",
+            "en": "Hangar"
+          },
+          "buildSpeed": 1,
+          "producedUnits": [
+            "buisp",
+            "bjilan",
+            "rafzr"
+          ]
+        }
+      ]
     },
     {
       "id": "tring",
@@ -9550,7 +10287,20 @@
         "cooldown": 35,
         "minDistance": 1000,
         "energyCost": 1200
-      }
+      },
+      "factories": [
+        {
+          "name": {
+            "ru": "Гнездо колечек",
+            "en": "Ring Nest"
+          },
+          "buildSpeed": 1,
+          "producedUnits": [
+            "tring",
+            "taktring"
+          ]
+        }
+      ]
     },
     {
       "id": "zenith",
@@ -11336,6 +12086,14 @@
           "ship",
           "space-ship",
           "building"
+        ],
+        "buildings": [
+          "imgoldmine",
+          "lmim",
+          "hanim",
+          "padim",
+          "imhq",
+          "tuim"
         ]
       },
       "image": ""

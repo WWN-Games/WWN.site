@@ -2208,7 +2208,34 @@
           "ship"
         ]
       },
-      "image": "img/database/sfacfzr2.avif"
+      "image": "img/database/sfacfzr2.avif",
+      "factories": [
+        {
+          "name": {
+            "ru": "Орбитальная суперверфь",
+            "en": "Orbital supershipyard"
+          },
+          "buildSpeed": 1.2,
+          "producedUnits": [
+            "buisp",
+            "rafzr",
+            "bjilan",
+            "tri",
+            "zhwing",
+            "trident",
+            "starwarrior",
+            "bug",
+            "eye",
+            "colibri",
+            "atlas",
+            "bulyotsp",
+            "resstfzr",
+            "armcld",
+            "servant",
+            "skms"
+          ]
+        }
+      ]
     },
     {
       "id": "sfacpe",
@@ -2443,7 +2470,11 @@
         "buildRange": 150,
         "repairSpeed": 0.6,
         "buildSpeed": 1,
-        "healTags": []
+        "healTags": [],
+        "buildings": [
+          "turret-t1",
+          "aafzr"
+        ]
       },
       "image": "img/database/subhq.avif"
     },
@@ -3258,7 +3289,13 @@
         "buildRange": 200,
         "repairSpeed": 0.5,
         "buildSpeed": 1,
-        "healTags": []
+        "healTags": [],
+        "buildings": [
+          "goldmine1",
+          "barracks",
+          "tanks",
+          "botfzr"
+        ]
       },
       "factories": [
         {
@@ -3425,6 +3462,10 @@
           "ship",
           "space-ship",
           "building"
+        ],
+        "buildings": [
+          "agoldmine1",
+          "hut"
         ]
       },
       "factories": [
@@ -3767,6 +3808,14 @@
           "ship",
           "space-ship",
           "building"
+        ],
+        "buildings": [
+          "imgoldmine",
+          "lmim",
+          "hanim",
+          "padim",
+          "imhq",
+          "tuim"
         ]
       },
       "image": "img/database/imhq.avif"
