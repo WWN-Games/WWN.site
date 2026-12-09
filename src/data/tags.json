@@ -552,6 +552,134 @@
       "group": "mod"
     },
     {
+      "id": "HoverDrop",
+      "name": {
+        "ru": "Десант с зависанием",
+        "en": "Hover drop"
+      },
+      "group": "mod"
+    },
+    {
+      "id": "transportableAIR",
+      "name": {
+        "ru": "Транспортируемая авиация",
+        "en": "Air transportable"
+      },
+      "group": "mod"
+    },
+    {
+      "id": "transportableNAV",
+      "name": {
+        "ru": "Транспортируемый флот",
+        "en": "Naval transportable"
+      },
+      "group": "mod"
+    },
+    {
+      "id": "transportableORBring",
+      "name": {
+        "ru": "Транспортировка на орбитальное кольцо",
+        "en": "Orbital ring transportable"
+      },
+      "group": "mod"
+    },
+    {
+      "id": "transportableRingA",
+      "name": {
+        "ru": "Транспортировка на кольцо",
+        "en": "Ring transportable"
+      },
+      "group": "mod"
+    },
+    {
+      "id": "RepairableAircraft",
+      "name": {
+        "ru": "Ремонтируемая авиация",
+        "en": "Repairable aircraft"
+      },
+      "group": "mod"
+    },
+    {
+      "id": "RepairableAmphibian",
+      "name": {
+        "ru": "Ремонтируемая амфибия",
+        "en": "Repairable amphibian"
+      },
+      "group": "mod"
+    },
+    {
+      "id": "RepairableBeast",
+      "name": {
+        "ru": "Ремонтируемый зверь",
+        "en": "Repairable beast"
+      },
+      "group": "mod"
+    },
+    {
+      "id": "RepairableBot",
+      "name": {
+        "ru": "Ремонтируемый бот",
+        "en": "Repairable bot"
+      },
+      "group": "mod"
+    },
+    {
+      "id": "RepairableBuilding",
+      "name": {
+        "ru": "Ремонтируемое здание",
+        "en": "Repairable structure"
+      },
+      "group": "mod"
+    },
+    {
+      "id": "RepairableCapitalShip",
+      "name": {
+        "ru": "Ремонтируемый капитальный корабль",
+        "en": "Repairable capital ship"
+      },
+      "group": "mod"
+    },
+    {
+      "id": "RepairableInfantry",
+      "name": {
+        "ru": "Ремонтируемая пехота",
+        "en": "Repairable infantry"
+      },
+      "group": "mod"
+    },
+    {
+      "id": "RepairableShip",
+      "name": {
+        "ru": "Ремонтируемый корабль",
+        "en": "Repairable ship"
+      },
+      "group": "mod"
+    },
+    {
+      "id": "RepairableSpacecraft",
+      "name": {
+        "ru": "Ремонтируемый космический корабль",
+        "en": "Repairable spacecraft"
+      },
+      "group": "mod"
+    },
+    {
+      "id": "RepairableSupport",
+      "name": {
+        "ru": "Ремонтируемая поддержка",
+        "en": "Repairable support"
+      },
+      "group": "mod"
+    },
+    {
+      "id": "RepairableTank",
+      "name": {
+        "ru": "Ремонтируемый танк",
+        "en": "Repairable tank"
+      },
+      "group": "mod"
+    },
+    {
       "id": "close",
       "name": {
         "ru": "Ближние",
