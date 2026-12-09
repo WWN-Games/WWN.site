@@ -50,6 +50,7 @@
           "damage": 40,
           "fireDelay": 0.6667,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 260,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -62,7 +63,8 @@
       "missileDefense": {
         "max": 1,
         "recharge": 16
-      }
+      },
+      "image": "img/database/aafzr.avif"
     },
     {
       "id": "aape",
@@ -154,7 +156,8 @@
             "figfzr"
           ]
         }
-      ]
+      ],
+      "image": "img/database/airfzr.avif"
     },
     {
       "id": "airfzrt2",
@@ -206,7 +209,8 @@
             "drshfzr"
           ]
         }
-      ]
+      ],
+      "image": "img/database/airfzrt2.avif"
     },
     {
       "id": "airfzrt3",
@@ -262,7 +266,8 @@
             "bomfzrt3"
           ]
         }
-      ]
+      ],
+      "image": "img/database/airfzrt3.avif"
     },
     {
       "id": "airfzrt4",
@@ -319,7 +324,8 @@
             "universal"
           ]
         }
-      ]
+      ],
+      "image": "img/database/airfzrt4.avif"
     },
     {
       "id": "airpe",
@@ -540,7 +546,8 @@
       "missileDefense": {
         "max": 1,
         "recharge": 80
-      }
+      },
+      "image": "img/database/antilauncherfzr.avif"
     },
     {
       "id": "antilauncherpe",
@@ -605,6 +612,7 @@
           "damage": 330,
           "fireDelay": 3.3333,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 500,
           "turret": "turret_5",
           "projectile": "projectile_2",
@@ -625,6 +633,7 @@
           "damage": 330,
           "fireDelay": 3.3333,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 250,
           "turret": "turret_6",
           "projectile": "projectile_2",
@@ -634,7 +643,8 @@
             "long"
           ]
         }
-      ]
+      ],
+      "image": "img/database/aorbfzr.avif"
     },
     {
       "id": "barracks",
@@ -672,7 +682,8 @@
             "lorryfzr"
           ]
         }
-      ]
+      ],
+      "image": "img/database/barracks.avif"
     },
     {
       "id": "barrackspe",
@@ -762,6 +773,7 @@
           "damage": 15,
           "fireDelay": 0.5,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 250,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -782,6 +794,7 @@
           "fireDelay": 0.5,
           "warmup": 0.1667,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 250,
           "turret": "turret_2",
           "projectile": "projectile_1",
@@ -802,6 +815,7 @@
           "fireDelay": 0.5,
           "warmup": 0.3333,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 250,
           "turret": "turret_3",
           "projectile": "projectile_1",
@@ -834,7 +848,8 @@
             "lorryfzr"
           ]
         }
-      ]
+      ],
+      "image": "img/database/barrackst2.avif"
     },
     {
       "id": "barrackst2pe",
@@ -904,7 +919,8 @@
             "lr"
           ]
         }
-      ]
+      ],
+      "image": "img/database/botfzr.avif"
     },
     {
       "id": "botst3",
@@ -950,7 +966,8 @@
             "quarterer"
           ]
         }
-      ]
+      ],
+      "image": "img/database/botst3.avif"
     },
     {
       "id": "botst4",
@@ -998,7 +1015,8 @@
             "sanatariada"
           ]
         }
-      ]
+      ],
+      "image": "img/database/botst4.avif"
     },
     {
       "id": "bott2",
@@ -1039,7 +1057,8 @@
             "guardian"
           ]
         }
-      ]
+      ],
+      "image": "img/database/bott2.avif"
     },
     {
       "id": "fabfzr",
@@ -1075,6 +1094,7 @@
           "areaDamage": 3000,
           "fireDelay": 1,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "turret": "turret_Nap",
           "projectile": "projectile_Nap",
           "armourIgnoreAmount": 20,
@@ -1083,7 +1103,8 @@
           ],
           "splashRadius": 210
         }
-      ]
+      ],
+      "image": "img/database/fabfzr.avif"
     },
     {
       "id": "gaubfzr",
@@ -1121,6 +1142,7 @@
           "areaDamage": 300,
           "fireDelay": 6,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 100,
           "turret": "turret_0",
           "projectile": "projectile_artycanon1",
@@ -1144,6 +1166,7 @@
           "areaDamage": 300,
           "fireDelay": 6,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 385,
           "minRange": 100,
           "turret": "turret_2",
@@ -1156,7 +1179,8 @@
           "spread": 35,
           "splashRadius": 50
         }
-      ]
+      ],
+      "image": "img/database/gaubfzr.avif"
     },
     {
       "id": "gilauncherfzr",
@@ -1196,6 +1220,7 @@
           "areaDamage": 10000,
           "fireDelay": 1.6667,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 1700,
           "turret": "turret_siloTopGI33",
           "projectile": "projectile_Projectile33",
@@ -1208,7 +1233,8 @@
           ],
           "splashRadius": 400
         }
-      ]
+      ],
+      "image": "img/database/gilauncherfzr.avif"
     },
     {
       "id": "goldmine1",
@@ -1314,6 +1340,7 @@
           "areaDamage": 1000,
           "fireDelay": 10,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 190,
           "turret": "turret_0",
           "projectile": "projectile_artycanon1",
@@ -1338,6 +1365,7 @@
           "areaDamage": 1000,
           "fireDelay": 10,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 800,
           "minRange": 200,
           "turret": "turret_2",
@@ -1362,6 +1390,7 @@
           "damage": 40,
           "fireDelay": 2.5,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 550,
           "turret": "turret_AA",
           "projectile": "projectile_1",
@@ -1384,6 +1413,7 @@
           "fireDelay": 2.5,
           "warmup": 0.5,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 550,
           "turret": "turret_AA2",
           "projectile": "projectile_1",
@@ -1405,6 +1435,7 @@
           "damage": 300,
           "fireDelay": 4.1667,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 550,
           "turret": "turret_5",
           "projectile": "projectile_2",
@@ -1414,7 +1445,8 @@
             "long"
           ]
         }
-      ]
+      ],
+      "image": "img/database/horizon.avif"
     },
     {
       "id": "kosmfzr",
@@ -1436,7 +1468,8 @@
       "cost": 1800,
       "energy": 0,
       "hp": 3000,
-      "buildTime": 110
+      "buildTime": 110,
+      "image": "img/database/kosmfzr.avif"
     },
     {
       "id": "kzsfzr",
@@ -1460,7 +1493,8 @@
       "hp": 10000,
       "range": 100000,
       "buildTime": 1000,
-      "armor": 8
+      "armor": 8,
+      "image": "img/database/kzsfzr.avif"
     },
     {
       "id": "launcherfzr",
@@ -1499,6 +1533,7 @@
           "areaDamage": 1900,
           "fireDelay": 1.6667,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 1700,
           "turret": "turret_siloTopTact11",
           "projectile": "projectile_tacticProjectile22",
@@ -1511,7 +1546,8 @@
           ],
           "splashRadius": 60
         }
-      ]
+      ],
+      "image": "img/database/launcherfzr.avif"
     },
     {
       "id": "mingun",
@@ -1597,6 +1633,7 @@
           "areaDamage": 1900,
           "fireDelay": 1.6667,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 99999999,
           "turret": "turret_siloTopTact11",
           "projectile": "projectile_tacticProjectile22",
@@ -1621,6 +1658,7 @@
           "areaDamage": 4800,
           "fireDelay": 1.6667,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 1700,
           "turret": "turret_siloTopNU22",
           "projectile": "projectile_ProjectileNU22",
@@ -1633,7 +1671,8 @@
           ],
           "splashRadius": 120
         }
-      ]
+      ],
+      "image": "img/database/nulauncherfzr.avif"
     },
     {
       "id": "pbat",
@@ -1743,7 +1782,8 @@
       "energy": 0,
       "hp": 550,
       "range": 1000,
-      "buildTime": 20
+      "buildTime": 20,
+      "image": "img/database/radarfzr.avif"
     },
     {
       "id": "radarfzr3",
@@ -1768,7 +1808,8 @@
       "energy": 0,
       "hp": 1000,
       "range": 1700,
-      "buildTime": 50
+      "buildTime": 50,
+      "image": "img/database/radarfzr3.avif"
     },
     {
       "id": "radarpe",
@@ -1832,6 +1873,7 @@
           "areaDamage": 70,
           "fireDelay": 0.25,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 400,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -1842,7 +1884,8 @@
           ],
           "splashRadius": 50
         }
-      ]
+      ],
+      "image": "img/database/sam.avif"
     },
     {
       "id": "seafzr",
@@ -1940,7 +1983,8 @@
             "carifzr"
           ]
         }
-      ]
+      ],
+      "image": "img/database/seafzrt2.avif"
     },
     {
       "id": "seafzrt3",
@@ -2044,7 +2088,8 @@
             "megalodon"
           ]
         }
-      ]
+      ],
+      "image": "img/database/seafzrt4.avif"
     },
     {
       "id": "seape",
@@ -2122,7 +2167,8 @@
       "shield": 2000,
       "buildTime": 120,
       "armor": 0,
-      "speed": 0.2
+      "speed": 0.2,
+      "image": "img/database/sfacfzr.avif"
     },
     {
       "id": "sfacfzr2",
@@ -2161,7 +2207,8 @@
           "space-ship",
           "ship"
         ]
-      }
+      },
+      "image": "img/database/sfacfzr2.avif"
     },
     {
       "id": "sfacpe",
@@ -2227,7 +2274,8 @@
         "radius": 150,
         "points": 400,
         "regen": 0.1
-      }
+      },
+      "image": "img/database/shieldfzr.avif"
     },
     {
       "id": "sip",
@@ -2269,6 +2317,7 @@
           "fireDelay": 12,
           "warmup": 4,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 900,
           "turret": "turret_SIP1",
           "projectile": "projectile_SIP2",
@@ -2296,6 +2345,7 @@
           "fireDelay": 12,
           "warmup": 4,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 900,
           "turret": "turret_SIP2",
           "projectile": "projectile_SIP1",
@@ -2310,7 +2360,8 @@
           ],
           "stunDuration": 8
         }
-      ]
+      ],
+      "image": "img/database/sip.avif"
     },
     {
       "id": "sonarpe",
@@ -2359,7 +2410,8 @@
       "hp": 7000,
       "range": 200,
       "buildTime": 500,
-      "armor": 8
+      "armor": 8,
+      "image": "img/database/stabfzr.avif"
     },
     {
       "id": "subhq",
@@ -2392,7 +2444,8 @@
         "repairSpeed": 0.6,
         "buildSpeed": 1,
         "healTags": []
-      }
+      },
+      "image": "img/database/subhq.avif"
     },
     {
       "id": "supershieldfzr",
@@ -2542,7 +2595,8 @@
             "btrfzr"
           ]
         }
-      ]
+      ],
+      "image": "img/database/tanks.avif"
     },
     {
       "id": "tankspe",
@@ -2633,7 +2687,8 @@
             "lorrymiss"
           ]
         }
-      ]
+      ],
+      "image": "img/database/tankst2.avif"
     },
     {
       "id": "tankst3",
@@ -2681,7 +2736,8 @@
             "zenith"
           ]
         }
-      ]
+      ],
+      "image": "img/database/tankst3.avif"
     },
     {
       "id": "tankst4",
@@ -2799,6 +2855,7 @@
           "damage": 500,
           "fireDelay": 5,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 500,
           "turret": "turret_1",
           "projectile": "projectile_torpedo",
@@ -2818,6 +2875,7 @@
           "fireDelay": 5,
           "warmup": 0.3333,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 500,
           "turret": "turret_2",
           "projectile": "projectile_torpedo",
@@ -2837,6 +2895,7 @@
           "fireDelay": 5,
           "warmup": 0.6667,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 500,
           "turret": "turret_3",
           "projectile": "projectile_torpedo",
@@ -2856,6 +2915,7 @@
           "fireDelay": 5,
           "warmup": 1,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 500,
           "turret": "turret_4",
           "projectile": "projectile_torpedo",
@@ -2875,6 +2935,7 @@
           "areaDamage": 140,
           "fireDelay": 0.6667,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 500,
           "turret": "turret_5",
           "projectile": "projectile_flak",
@@ -2898,7 +2959,8 @@
         "healTags": [
           "ship"
         ]
-      }
+      },
+      "image": "img/database/torpfzr.avif"
     },
     {
       "id": "turret-t1",
@@ -2935,13 +2997,15 @@
           "damage": 82,
           "fireDelay": 0.4167,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 210,
           "turret": "turret_1",
           "projectile": "projectile_1",
           "armourIgnoreAmount": 5,
           "tags": []
         }
-      ]
+      ],
+      "image": "img/database/turret-t1.avif"
     },
     {
       "id": "turret-t1p",
@@ -3031,6 +3095,7 @@
           "areaDamage": 50,
           "fireDelay": 0.6667,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 270,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -3040,7 +3105,8 @@
           ],
           "splashRadius": 50
         }
-      ]
+      ],
+      "image": "img/database/turret-t3.avif"
     },
     {
       "id": "wecofzr",
@@ -3064,7 +3130,8 @@
       "hp": 10000,
       "range": 999999,
       "buildTime": 900,
-      "armor": 5
+      "armor": 5,
+      "image": "img/database/wecofzr.avif"
     },
     {
       "id": "protonhq",
@@ -3411,7 +3478,7 @@
           "unload": []
         }
       ],
-      "image": ""
+      "image": "img/database/building.avif"
     },
     {
       "id": "building2",
@@ -3450,7 +3517,7 @@
           "unload": []
         }
       ],
-      "image": ""
+      "image": "img/database/building2.avif"
     },
     {
       "id": "shieldse",
@@ -3661,7 +3728,7 @@
           ]
         }
       ],
-      "image": ""
+      "image": "img/database/hanim.avif"
     },
     {
       "id": "imhq",
@@ -3702,7 +3769,7 @@
           "building"
         ]
       },
-      "image": ""
+      "image": "img/database/imhq.avif"
     },
     {
       "id": "lmim",
@@ -3741,7 +3808,7 @@
           ]
         }
       ],
-      "image": ""
+      "image": "img/database/lmim.avif"
     },
     {
       "id": "imgoldmine",
@@ -3789,7 +3856,7 @@
       "hp": 1000,
       "selfRegen": 0.03,
       "buildTime": 7,
-      "image": "",
+      "image": "img/database/padim.avif",
       "factories": [
         {
           "name": {
@@ -3826,7 +3893,7 @@
       "energy": 0,
       "hp": 700,
       "buildTime": 7,
-      "image": ""
+      "image": "img/database/stim.avif"
     },
     {
       "id": "tuim",
@@ -3864,6 +3931,7 @@
           "damage": 170,
           "fireDelay": 1.3333,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 250,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -3874,7 +3942,7 @@
           "spread": 0
         }
       ],
-      "image": ""
+      "image": "img/database/tuim.avif"
     }
   ]
 }
