@@ -287,7 +287,7 @@
           {/if}
         </section>
 
-        {#if item.missileDefense || item.torpedoDefense || item.laserDefense || item.domeShield || item.atmosphere || item.ftlJump}
+        {#if item.missileDefense || item.torpedoDefense || item.laserDefense || item.domeShield || item.atmosphere || item.entrench || item.capture || item.ftlJump}
           <section class="detail-section">
             <h3>{detail.abilities}</h3>
             <div class="detail-stats">
@@ -317,6 +317,18 @@
               {/if}
               {#if item.atmosphere}
                 <div><span>{detail.abilityAtmosphere}</span><b>{formatter.format(item.atmosphere.time)}{detail.seconds}</b></div>
+              {/if}
+              {#if item.entrench}
+                <div class="detail-stats__wide">
+                  <span>{detail.abilityEntrench}</span>
+                  <b>{detail.entrenchDigIn}: {formatter.format(item.entrench.digIn)}{detail.seconds} · {detail.entrenchDigOut}: {formatter.format(item.entrench.digOut)}{detail.seconds}</b>
+                </div>
+              {/if}
+              {#if item.capture}
+                <div>
+                  <span>{detail.abilityCapture}</span>
+                  <b>{detail.captureTime}: {formatter.format(item.capture.time)}{detail.seconds} · {detail.captureRadius}: {formatter.format(item.capture.radius)}</b>
+                </div>
               {/if}
               {#if item.ftlJump}
                 <div class="detail-stats__wide">

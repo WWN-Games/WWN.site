@@ -13,10 +13,20 @@ import {
   buildCard,
   type CardBuildResult,
   type CardPatch,
+  extractTransport,
   maxWeaponRange,
+  type TransportData,
   type WeaponData,
 } from "./extract.ts";
-import { last, parseNumber, resolveValue, splitList, values } from "./ini.ts";
+import {
+  last,
+  loadMerged,
+  parseNumber,
+  parseSeconds,
+  resolveValue,
+  splitList,
+  values,
+} from "./ini.ts";
 import { buildMaps, writeMaps } from "./maps.ts";
 import {
   discoverCards,
@@ -244,7 +254,16 @@ for (const card of sourceCards) {
 }
 
 const attachedFactories: NonNullable<BuildContext["attachedFactories"]> = new Map();
+const attachedTransports = new Map<string, TransportData>();
+// BugSlot — технический слот для жучков, в карточке он не показывается.
+const skippedInternalTransports = new Set(["bugslot"]);
 for (const [key, internal] of discoverInternalUnits(attachmentTargets)) {
+  const name = displayName(internal.merged) ?? { ru: internal.name, en: internal.name };
+  const transport = skippedInternalTransports.has(normalizedSourceName(internal.name))
+    ? undefined
+    : extractTransport(internal.merged, name);
+  if (transport) attachedTransports.set(key, transport);
+
   const produced = new Set<string>();
   for (const sectionName of internal.merged.sections.keys()) {
     if (!sectionName.startsWith("canbuild")) continue;
@@ -259,10 +278,16 @@ for (const [key, internal] of discoverInternalUnits(attachmentTargets)) {
   if (produced.size === 0) continue;
   const speedRaw = last(internal.merged, "core", "nanofactoryspeed");
   attachedFactories.set(key, {
-    name: displayName(internal.merged) ?? { ru: internal.name, en: internal.name },
+    name,
     buildSpeed: speedRaw ? (parseNumber(resolveValue(internal.merged, speedRaw)) ?? 1) : 1,
     producedUnits: [...produced],
   });
+}
+
+function templateActionSeconds(relativePath: string, sectionName: string): number {
+  const merged = loadMerged(path.join(MOD_ROOT, relativePath), MOD_ROOT);
+  const raw = last(merged, sectionName, "buildspeed");
+  return raw ? (parseSeconds(resolveValue(merged, raw)) ?? 0) : 0;
 }
 
 const ctx: BuildContext = {
@@ -271,6 +296,11 @@ const ctx: BuildContext = {
   unitIds: plannedUnitIds,
   buildingIds,
   attachedFactories,
+  attachedTransports,
+  entrenchDefaults: {
+    digIn: templateActionSeconds("Additional/DigIn.template", "action_digin"),
+    digOut: templateActionSeconds("Additional/DigOut.template", "action_digout"),
+  },
   tagAliases,
 };
 
@@ -442,6 +472,8 @@ function newCard(result: CardBuildResult): Card {
     "domeShield",
     "atmosphere",
     "ftlJump",
+    "entrench",
+    "capture",
     "builder",
     "factories",
     "transports",

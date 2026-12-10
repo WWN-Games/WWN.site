@@ -26,8 +26,10 @@ import type {
   Atmosphere,
   Builder,
   Building,
+  Capture,
   ChargeDefense,
   DomeShield,
+  Entrench,
   Faction,
   Factory,
   FtlJump,
@@ -89,6 +91,8 @@ export interface DatabaseCard {
   laserDefense?: DomeShield | undefined;
   domeShield?: DomeShield | undefined;
   atmosphere?: Atmosphere | undefined;
+  entrench?: Entrench | undefined;
+  capture?: Capture | undefined;
   tacticalInstallation: boolean;
   nuclearInstallation: boolean;
   hyperInstallation: boolean;
@@ -192,6 +196,8 @@ export interface ExplorerItem {
   laserDefense?: DomeShield | undefined;
   domeShield?: DomeShield | undefined;
   atmosphere?: Atmosphere | undefined;
+  entrench?: Entrench | undefined;
+  capture?: Capture | undefined;
   ftlJump?: FtlJump | undefined;
   builder?: ExplorerBuilder | undefined;
   factories: ExplorerFactory[];
@@ -259,6 +265,12 @@ const DETAIL_LABEL_KEYS = {
   abilityLaser: "database.ability.laser",
   abilityDome: "database.ability.dome",
   abilityAtmosphere: "database.ability.atmosphere",
+  abilityEntrench: "database.ability.entrench",
+  entrenchDigIn: "database.ability.entrench.digIn",
+  entrenchDigOut: "database.ability.entrench.digOut",
+  abilityCapture: "database.ability.capture",
+  captureTime: "database.ability.capture.time",
+  captureRadius: "database.ability.capture.radius",
   abilityFtl: "database.ability.ftl",
   ftlSiv: "database.ability.ftl.siv",
   ftlPlasma: "database.ability.ftl.plasma",
@@ -529,6 +541,8 @@ function toCard(id: string, tab: CardTab, data: CardData): DatabaseCard {
     laserDefense: data.laserDefense,
     domeShield: data.domeShield,
     atmosphere: data.atmosphere,
+    entrench: data.entrench,
+    capture: data.capture,
     tacticalInstallation: data.tacticalInstallation ?? false,
     nuclearInstallation: data.nuclearInstallation ?? false,
     hyperInstallation: data.hyperInstallation ?? false,
@@ -581,6 +595,8 @@ export function cardSearchText(
     card.laserDefense ? t(lang, "database.ability.laser") : "",
     card.domeShield ? t(lang, "database.ability.dome") : "",
     card.atmosphere ? t(lang, "database.ability.atmosphere") : "",
+    card.entrench ? t(lang, "database.ability.entrench") : "",
+    card.capture ? t(lang, "database.ability.capture") : "",
     jumpText,
   ]
     .filter(Boolean)
@@ -809,6 +825,8 @@ export async function loadDatabase(lang: Lang): Promise<DatabaseData> {
       laserDefense: card.laserDefense,
       domeShield: card.domeShield,
       atmosphere: card.atmosphere,
+      entrench: card.entrench,
+      capture: card.capture,
       ftlJump: card.ftlJump,
       builder: card.builder
         ? {

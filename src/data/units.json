@@ -394,7 +394,11 @@
           "armourIgnoreAmount": 1,
           "tags": []
         }
-      ]
+      ],
+      "entrench": {
+        "digIn": 2,
+        "digOut": 1
+      }
     },
     {
       "id": "armcld",
@@ -411,7 +415,6 @@
         "T4",
         "super-space-ship",
         "AIR",
-        "ORB",
         "AORB",
         "radar15",
         "radar30",
@@ -733,7 +736,11 @@
           "spread": 10,
           "splashRadius": 35
         }
-      ]
+      ],
+      "entrench": {
+        "digIn": 2,
+        "digOut": 1
+      }
     },
     {
       "id": "astohasp",
@@ -750,7 +757,6 @@
         "T1",
         "plane",
         "AIR",
-        "ORB",
         "AORB",
         "transportableORB",
         "RepairableSpacecraft"
@@ -825,7 +831,6 @@
         "T3",
         "super-space-ship",
         "AIR",
-        "ORB",
         "AORB",
         "transportableORB",
         "desant",
@@ -878,7 +883,6 @@
         "T1",
         "space-ship",
         "AIR",
-        "ORB",
         "AORB",
         "transportableORB",
         "desant",
@@ -1166,7 +1170,6 @@
         "T4",
         "super-space-ship",
         "AIR",
-        "ORB",
         "AORB",
         "transportableORB",
         "radar15",
@@ -1704,7 +1707,6 @@
         "T1",
         "space-ship",
         "AIR",
-        "ORB",
         "transportableORB",
         "builder",
         "RepairableSpacecraft"
@@ -1770,7 +1772,6 @@
         "T3",
         "super-space-ship",
         "AIR",
-        "ORB",
         "AORB",
         "transportableORB",
         "RepairableSpacecraft"
@@ -2165,7 +2166,6 @@
         "T3",
         "super-plane",
         "AIR",
-        "ORB",
         "AORB",
         "transportableORB",
         "RepairableSpacecraft"
@@ -3093,7 +3093,11 @@
             "rocket"
           ]
         }
-      ]
+      ],
+      "capture": {
+        "time": 3.5,
+        "radius": 270
+      }
     },
     {
       "id": "drefzr",
@@ -3309,7 +3313,24 @@
           "space-ship",
           "building"
         ]
-      }
+      },
+      "transports": [
+        {
+          "name": {
+            "ru": "Трюм",
+            "en": "Cargo hold"
+          },
+          "seats": 8,
+          "cargoTags": [
+            "infantry",
+            "tank",
+            "bot"
+          ],
+          "unload": [
+            "shore"
+          ]
+        }
+      ]
     },
     {
       "id": "drot",
@@ -3460,7 +3481,11 @@
           "radarfzr"
         ]
       },
-      "image": "img/database/engineerfzr.avif"
+      "image": "img/database/engineerfzr.avif",
+      "entrench": {
+        "digIn": 2,
+        "digOut": 1
+      }
     },
     {
       "id": "engineerprot",
@@ -3626,7 +3651,6 @@
         "T3",
         "super-space-ship",
         "AIR",
-        "ORB",
         "radar15",
         "radar30",
         "radar50",
@@ -3814,7 +3838,6 @@
         "T1",
         "plane",
         "AIR",
-        "ORB",
         "AORB",
         "transportableORB",
         "desant",
@@ -4420,6 +4443,36 @@
             "subuiair",
             "bomfzrt3",
             "universal"
+          ]
+        }
+      ],
+      "transports": [
+        {
+          "name": {
+            "ru": "Аэродром",
+            "en": "Airfield"
+          },
+          "seats": 7,
+          "cargoTags": [
+            "plane"
+          ],
+          "unload": [
+            "shore",
+            "air"
+          ]
+        },
+        {
+          "name": {
+            "ru": "Подводный док",
+            "en": "Underwater dock"
+          },
+          "seats": 6,
+          "cargoTags": [
+            "ship"
+          ],
+          "unload": [
+            "shore",
+            "underwater"
           ]
         }
       ]
@@ -5034,7 +5087,11 @@
           "splashRadius": 25,
           "stunDuration": 6
         }
-      ]
+      ],
+      "capture": {
+        "time": 3.5,
+        "radius": 270
+      }
     },
     {
       "id": "megalodon",
@@ -5656,7 +5713,6 @@
         "T1",
         "plane",
         "AIR",
-        "ORB",
         "AORB",
         "transportableOBR",
         "desant",
@@ -5736,7 +5792,6 @@
         "T1",
         "plane",
         "AIR",
-        "ORB",
         "transportableORB",
         "radar15",
         "builder",
@@ -5950,7 +6005,6 @@
         "T1",
         "tank",
         "AIR",
-        "ORB",
         "radar15",
         "radar30",
         "transportableORB",
@@ -6092,7 +6146,6 @@
         "T1",
         "space-ship",
         "AIR",
-        "ORB",
         "BIG",
         "transportableORBz",
         "builder",
@@ -6587,7 +6640,6 @@
         "T4",
         "super-space-ship",
         "AIR",
-        "ORB",
         "AORB",
         "RepairableCapitalShip"
       ],
@@ -6747,7 +6799,6 @@
         "T4",
         "super-space-ship",
         "AIR",
-        "ORB",
         "AORB",
         "radar15",
         "radar30",
@@ -7205,6 +7256,46 @@
             "bulyotsp"
           ]
         }
+      ],
+      "transports": [
+        {
+          "name": {
+            "ru": "Завод",
+            "en": "Factory"
+          },
+          "seats": 16,
+          "cargoTags": [],
+          "unload": [
+            "shore",
+            "air"
+          ]
+        },
+        {
+          "name": {
+            "ru": "Верфь",
+            "en": "Shipyard"
+          },
+          "seats": 12,
+          "cargoTags": [],
+          "unload": [
+            "shore",
+            "water"
+          ]
+        },
+        {
+          "name": {
+            "ru": "Ангар",
+            "en": "Hangar"
+          },
+          "seats": 12,
+          "cargoTags": [
+            "space-ship"
+          ],
+          "unload": [
+            "shore",
+            "space"
+          ]
+        }
       ]
     },
     {
@@ -7384,7 +7475,15 @@
           "splashRadius": 20
         }
       ],
-      "image": "img/database/solfzr.avif"
+      "image": "img/database/solfzr.avif",
+      "entrench": {
+        "digIn": 2,
+        "digOut": 1
+      },
+      "capture": {
+        "time": 3.5,
+        "radius": 270
+      }
     },
     {
       "id": "solpe",
@@ -7529,7 +7628,11 @@
           "spread": 10,
           "splashRadius": 20
         }
-      ]
+      ],
+      "capture": {
+        "time": 3.5,
+        "radius": 270
+      }
     },
     {
       "id": "spplpe",
@@ -7623,7 +7726,6 @@
         "titan",
         "super-plane",
         "AIR",
-        "ORB",
         "AORB",
         "radar15",
         "radar30",
@@ -7852,7 +7954,6 @@
         "T2",
         "space-ship",
         "AIR",
-        "ORB",
         "AORB",
         "radar15",
         "radar30",
@@ -8372,6 +8473,46 @@
             "tri"
           ]
         }
+      ],
+      "transports": [
+        {
+          "name": {
+            "ru": "Завод",
+            "en": "Factory"
+          },
+          "seats": 10,
+          "cargoTags": [],
+          "unload": [
+            "shore",
+            "air"
+          ]
+        },
+        {
+          "name": {
+            "ru": "Верфь",
+            "en": "Shipyard"
+          },
+          "seats": 8,
+          "cargoTags": [],
+          "unload": [
+            "shore",
+            "water"
+          ]
+        },
+        {
+          "name": {
+            "ru": "Ангар",
+            "en": "Hangar"
+          },
+          "seats": 8,
+          "cargoTags": [
+            "space-ship"
+          ],
+          "unload": [
+            "shore",
+            "space"
+          ]
+        }
       ]
     },
     {
@@ -8810,7 +8951,6 @@
         "T1",
         "AIR",
         "space-ship",
-        "ORB",
         "AORB",
         "transportableORB",
         "RepairableSpacecraft",
@@ -9319,7 +9459,6 @@
         "T2",
         "space-ship",
         "AIR",
-        "ORB",
         "AORB",
         "transportableORB",
         "RepairableSpacecraft"
@@ -9626,7 +9765,6 @@
         "T2",
         "space-ship",
         "AIR",
-        "ORB",
         "AORB",
         "radar15",
         "desant",
@@ -9761,6 +9899,20 @@
             "plane"
           ],
           "unload": []
+        },
+        {
+          "name": {
+            "ru": "Ангар",
+            "en": "Hangar"
+          },
+          "seats": 4,
+          "cargoTags": [
+            "space-ship"
+          ],
+          "unload": [
+            "shore",
+            "space"
+          ]
         }
       ],
       "image": "img/database/trident.avif",
@@ -10148,7 +10300,6 @@
         "T1",
         "plane",
         "AIR",
-        "ORB",
         "AORB",
         "radar15",
         "RepairableCapitalShip"
@@ -10300,6 +10451,24 @@
             "taktring"
           ]
         }
+      ],
+      "transports": [
+        {
+          "name": {
+            "ru": "Гнездо колечек",
+            "en": "Ring Nest"
+          },
+          "seats": 6,
+          "cargoTags": [
+            "plane",
+            "space-ship"
+          ],
+          "unload": [
+            "shore",
+            "air",
+            "space"
+          ]
+        }
       ]
     },
     {
@@ -10400,7 +10569,6 @@
         "T2",
         "space-ship",
         "AIR",
-        "ORB",
         "AORB",
         "desant",
         "RepairableCapitalShip"
@@ -10756,7 +10924,11 @@
           "infantry"
         ]
       },
-      "image": ""
+      "image": "",
+      "capture": {
+        "time": 3.5,
+        "radius": 270
+      }
     },
     {
       "id": "sling",
@@ -10961,7 +11133,11 @@
           "stunDuration": 1
         }
       ],
-      "image": ""
+      "image": "",
+      "capture": {
+        "time": 3.5,
+        "radius": 270
+      }
     },
     {
       "id": "spear",
@@ -11103,7 +11279,11 @@
           "stunDuration": 1
         }
       ],
-      "image": ""
+      "image": "",
+      "capture": {
+        "time": 3.5,
+        "radius": 270
+      }
     },
     {
       "id": "bus",
@@ -11978,7 +12158,6 @@
         "T1",
         "space-ship",
         "AIR",
-        "ORB",
         "AORB",
         "transportableOBR",
         "bmarket",
@@ -12441,7 +12620,11 @@
           ]
         }
       ],
-      "image": ""
+      "image": "",
+      "capture": {
+        "time": 3.5,
+        "radius": 270
+      }
     },
     {
       "id": "sorpariz",
@@ -12458,7 +12641,6 @@
         "T1",
         "space-ship",
         "AIR",
-        "ORB",
         "AORB",
         "transportableOBR",
         "bmarket",

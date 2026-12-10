@@ -134,6 +134,22 @@ const atmosphereSchema = z.object({
 
 export type Atmosphere = z.infer<typeof atmosphereSchema>;
 
+/** Окапывание: время входа в окоп и выхода из него, с. */
+const entrenchSchema = z.object({
+  digIn: z.number().nonnegative(),
+  digOut: z.number().nonnegative(),
+});
+
+export type Entrench = z.infer<typeof entrenchSchema>;
+
+/** Захват зданий: время захвата и радиус поиска цели. */
+const captureSchema = z.object({
+  time: z.number().nonnegative(),
+  radius: z.number().nonnegative(),
+});
+
+export type Capture = z.infer<typeof captureSchema>;
+
 export const FTL_JUMP_TYPES = ["siv", "plasma", "tele"] as const;
 export type FtlJumpType = (typeof FTL_JUMP_TYPES)[number];
 
@@ -179,6 +195,10 @@ const cardBase = z.object({
   domeShield: domeShieldSchema.optional(),
   /** Способность входить в атмосферу: время в секундах. */
   atmosphere: atmosphereSchema.optional(),
+  /** Окапывание: время входа в окоп и выхода из него, с. */
+  entrench: entrenchSchema.optional(),
+  /** Захват зданий: время захвата и радиус, с / ед. */
+  capture: captureSchema.optional(),
   /** Простые способности-метки без параметров. */
   tacticalInstallation: z.boolean().optional(),
   nuclearInstallation: z.boolean().optional(),

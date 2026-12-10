@@ -30,6 +30,23 @@ export interface Text {
   en: string;
 }
 
+export interface TransportData {
+  name: Text;
+  seats: number;
+  cargoTags: string[];
+  unload: string[];
+}
+
+export interface EntrenchData {
+  digIn: number;
+  digOut: number;
+}
+
+export interface CaptureData {
+  time: number;
+  radius: number;
+}
+
 export interface WeaponData {
   name: Text;
   count: number;
@@ -97,7 +114,9 @@ export interface CardPatch {
     buildings: string[];
   };
   factories?: Array<{ name: Text; buildSpeed: number; producedUnits: string[] }>;
-  transports?: Array<{ name: Text; seats: number; cargoTags: string[]; unload: string[] }>;
+  transports?: TransportData[];
+  entrench?: EntrenchData;
+  capture?: CaptureData;
 }
 
 export interface CardBuildResult {
@@ -121,6 +140,10 @@ export interface BuildContext {
   buildingIds: Set<string>;
   /** Фабрики внутренних unit-файлов, на которые ссылаются [attachment]. */
   attachedFactories?: Map<string, { name: Text; buildSpeed: number; producedUnits: string[] }>;
+  /** Транспортные отсеки внутренних unit-файлов из [attachment]. */
+  attachedTransports?: Map<string, TransportData>;
+  /** Время окапывания/выхода по умолчанию из DigIn/DigOut-шаблонов. */
+  entrenchDefaults?: EntrenchData;
   tagAliases?: Map<string, string>;
 }
 
@@ -562,6 +585,88 @@ function extractWeapons(
   return weapons;
 }
 
+/** Транспортный отсек карточки или внутреннего unit-файла из [attachment]. */
+export function extractTransport(merged: MergedIni, name: Text): TransportData | undefined {
+  const seats = coreNumber(merged, "maxtransportingunits");
+  if (seats === undefined || seats <= 0) return undefined;
+
+  const cargoTags: string[] = [];
+  const rawTags: string[] = [];
+  const tagValues = values(merged, "core", "transportunitsrequiretag");
+  const lastTagValue = tagValues[tagValues.length - 1];
+  if (lastTagValue !== undefined) {
+    for (const tag of splitList(resolveValue(merged, lastTagValue))) {
+      const lower = tag.toLowerCase();
+      if (lower === "0" || !lower) continue;
+      rawTags.push(lower);
+      if (lower.includes("sol") || lower.includes("infantry")) cargoTags.push("infantry");
+      if (lower.includes("tank")) cargoTags.push("tank");
+      if (lower.includes("bot")) cargoTags.push("bot");
+      if (lower.includes("air") || lower.includes("ring") || lower.includes("heli"))
+        cargoTags.push("plane");
+      if ((lower.includes("ship") || lower.includes("sub")) && !lower.includes("space"))
+        cargoTags.push("ship");
+      if (lower.includes("space") || lower.includes("orb")) cargoTags.push("space-ship");
+      if (lower.includes("building")) cargoTags.push("building");
+      if (lower === "transportable") cargoTags.push("infantry", "tank", "bot");
+    }
+  }
+
+  const unload: string[] = [];
+  const templates = merged.templates.map((file) => file.toLowerCase());
+  const has = (needle: string): boolean => templates.some((file) => file.includes(needle));
+  if (has("transporterall")) {
+    unload.push("shore", "water", "air", "underwater", "space");
+  } else {
+    if (has("goinorb")) unload.push("space");
+    if (has("goinsub")) unload.push("underwater");
+    if (has("goinship")) unload.push("water");
+    if (has("goina") || has("goinhelic")) unload.push("air");
+    if (has("goinsol") || has("gointransport") || has("goinring")) unload.push("shore");
+  }
+
+  // Шаблоны транспортов добавляют грузовым юнитам теги GoIn*.
+  for (const section of merged.sections.values()) {
+    for (const [key, value] of section.entries) {
+      if (key !== "temporarilyaddtags") continue;
+      for (const tag of splitList(resolveValue(merged, value))) {
+        const lower = tag.toLowerCase();
+        if (lower === "goinorb" || lower === "goinorba") unload.push("space");
+        else if (lower === "goinsub") unload.push("underwater");
+        else if (lower === "goinnav") unload.push("water");
+        else if (lower === "goina" || lower === "goinhelic") unload.push("air");
+        else if (lower === "goinring" || lower === "goinringa") unload.push("air", "shore");
+        else if (lower === "gointransport" || lower === "goinsol") unload.push("shore");
+      }
+    }
+  }
+
+  // Запасной вариант — по требованиям к грузу.
+  for (const tag of rawTags) {
+    if (tag.includes("air") || tag.includes("helic")) unload.push("air");
+    if (tag.includes("sub")) unload.push("underwater");
+    if (tag.includes("nav") || (tag.includes("ship") && !tag.includes("space")))
+      unload.push("water");
+    if (tag.includes("orb") || tag.includes("space")) unload.push("space");
+    if (
+      tag === "transportable" ||
+      tag.includes("sol") ||
+      tag.includes("infantry") ||
+      tag.includes("tank") ||
+      tag.includes("bot")
+    ) {
+      unload.push("shore");
+    }
+  }
+
+  return {
+    name,
+    seats,
+    cargoTags: [...new Set(cargoTags)],
+    unload: [...new Set(unload)],
+  };
+}
+
 function extractAbilities(
   merged: MergedIni,
   ctx: BuildContext,
@@ -574,6 +679,8 @@ function extractAbilities(
   | "domeShield"
   | "atmosphere"
   | "ftlJump"
+  | "entrench"
+  | "capture"
   | "builder"
   | "factories"
   | "transports"
@@ -630,6 +737,51 @@ function extractAbilities(
 
   const atmo = globalNumber(merged, "atmo") ?? coreNumber(merged, "atmo");
   if (atmo !== undefined && atmo > 0) result.atmosphere = { time: atmo };
+
+  const actionSeconds = (sectionName: string): number | undefined => {
+    const raw = last(merged, sectionName, "buildspeed");
+    return raw ? parseSeconds(resolveValue(merged, raw)) : undefined;
+  };
+
+  const hasDigIn = templates.some((file) => file.endsWith("digin.template"));
+  const hasDigOut = templates.some((file) => file.endsWith("digout.template"));
+  if (hasDigIn || hasDigOut) {
+    const defaults = ctx.entrenchDefaults ?? { digIn: 0, digOut: 0 };
+    result.entrench = {
+      digIn: (hasDigIn ? actionSeconds("action_digin") : undefined) ?? defaults.digIn,
+      digOut: (hasDigOut ? actionSeconds("action_digout") : undefined) ?? defaults.digOut,
+    };
+  }
+
+  // Превращение в турель (Всепроходимый) считаем окапыванием.
+  if (!result.entrench) {
+    for (const sectionName of merged.sections.keys()) {
+      const texts = [
+        ...values(merged, sectionName, "text"),
+        ...values(merged, sectionName, "text_ru"),
+      ].map((value) => resolveValue(merged, value));
+      if (!texts.some((text) => /convert to turret|в турель/i.test(text))) continue;
+      const time = actionSeconds(sectionName);
+      if (time === undefined) continue;
+      const defaults = ctx.entrenchDefaults ?? { digIn: 0, digOut: 0 };
+      result.entrench = { digIn: time, digOut: defaults.digOut };
+      break;
+    }
+  }
+
+  if (templates.some((file) => file.endsWith("zahvat.template"))) {
+    let radius = 0;
+    for (const raw of values(merged, "action_zahvat", "islocked")) {
+      const text = resolveValue(merged, raw);
+      for (const match of text.matchAll(/withinRange\s*=\s*(\d+)/gi)) {
+        radius = Math.max(radius, Number(match[1]));
+      }
+    }
+    result.capture = {
+      time: actionSeconds("action_zahvat") ?? 0,
+      radius,
+    };
+  }
 
   const jumpCharge = globalNumber(merged, "jumpwu") ?? coreNumber(merged, "jumpwu");
   const jumpCooldown = globalNumber(merged, "jumpcd") ?? coreNumber(merged, "jumpcd");
@@ -735,42 +887,27 @@ function extractAbilities(
     result.factories = [...unique.values()];
   }
 
-  const seats = coreNumber(merged, "maxtransportingunits");
-  if (seats !== undefined && seats > 0) {
-    const cargoTags: string[] = [];
-    for (const value of values(merged, "core", "transportunitsrequiretag")) {
-      for (const tag of splitList(resolveValue(merged, value))) {
-        const lower = tag.toLowerCase();
-        if (lower.includes("sol") || lower.includes("infantry")) cargoTags.push("infantry");
-        if (lower.includes("tank")) cargoTags.push("tank");
-        if (lower.includes("bot")) cargoTags.push("bot");
-        if (lower.includes("air") || lower.includes("ring")) cargoTags.push("plane");
-        if (lower.includes("ship") && !lower.includes("space")) cargoTags.push("ship");
-        if (lower.includes("space") || lower.includes("orb")) cargoTags.push("space-ship");
-        if (lower.includes("building")) cargoTags.push("building");
-        if (lower === "transportable") {
-          cargoTags.push("infantry", "tank", "bot");
-        }
+  const transports: TransportData[] = [];
+  const directTransport = extractTransport(merged, cardName);
+  if (directTransport) transports.push(directTransport);
+  if (ctx.attachedTransports) {
+    for (const sectionName of merged.sections.keys()) {
+      if (!sectionName.startsWith("attachment")) continue;
+      for (const value of values(merged, sectionName, "oncreatespawnunitof")) {
+        const target = ctx.attachedTransports.get(normalizedSourceName(value.trim()));
+        if (target) transports.push(target);
       }
     }
-    const unload: string[] = [];
-    const has = (needle: string): boolean => hasTemplate(needle);
-    if (has("transporterall")) unload.push("shore", "water", "air", "underwater", "space");
-    else {
-      if (has("goinorb")) unload.push("space");
-      if (has("goinsub")) unload.push("underwater");
-      if (has("goinship")) unload.push("water");
-      if (has("goina") || has("goinhelic")) unload.push("air");
-      if (has("goinsol") || has("gointransport") || has("goinring")) unload.push("shore");
+  }
+  if (transports.length > 0) {
+    const unique = new Map<string, TransportData>();
+    for (const transport of transports) {
+      unique.set(
+        `${transport.name.ru}\u0000${transport.name.en}\u0000${transport.seats}\u0000${transport.cargoTags.join(",")}\u0000${transport.unload.join(",")}`,
+        transport,
+      );
     }
-    result.transports = [
-      {
-        name: cardName,
-        seats,
-        cargoTags: [...new Set(cargoTags)],
-        unload: [...new Set(unload)],
-      },
-    ];
+    result.transports = [...unique.values()];
   }
 
   return result;

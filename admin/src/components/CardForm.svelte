@@ -145,6 +145,24 @@
     item.atmosphere = checked ? (item.atmosphere ?? { time: 0 }) : undefined;
   }
 
+  function toggleEntrench(checked: boolean): void {
+    item.entrench = checked ? (item.entrench ?? { digIn: 0, digOut: 0 }) : undefined;
+  }
+
+  function updateEntrench(patch: Partial<{ digIn: number; digOut: number }>): void {
+    if (!item.entrench) return;
+    item.entrench = { ...item.entrench, ...patch };
+  }
+
+  function toggleCapture(checked: boolean): void {
+    item.capture = checked ? (item.capture ?? { time: 0, radius: 0 }) : undefined;
+  }
+
+  function updateCapture(patch: Partial<{ time: number; radius: number }>): void {
+    if (!item.capture) return;
+    item.capture = { ...item.capture, ...patch };
+  }
+
   function toggleSimpleAbility(key: SimpleAbilityKey, checked: boolean): void {
     item[key] = checked || undefined;
   }
@@ -718,6 +736,40 @@
     <div class="field">
       <label for="atmosphere-time">Время входа, с</label>
       <input id="atmosphere-time" type="number" min="0" step="any" value={item.atmosphere.time} oninput={(event) => updateAtmosphere(Number(event.currentTarget.value) || 0)} />
+    </div>
+  {/if}
+
+  <label class="tag-option" style="padding: 6px 0">
+    <input type="checkbox" checked={!!item.entrench} onchange={(event) => toggleEntrench(event.currentTarget.checked)} />
+    <span>Окапывание</span>
+  </label>
+  {#if item.entrench}
+    <div class="form-grid form-grid--two">
+      <div class="field">
+        <label for="entrench-in">Окапывание, с</label>
+        <input id="entrench-in" type="number" min="0" step="any" value={item.entrench.digIn} oninput={(event) => updateEntrench({ digIn: Number(event.currentTarget.value) || 0 })} />
+      </div>
+      <div class="field">
+        <label for="entrench-out">Покидание окопа, с</label>
+        <input id="entrench-out" type="number" min="0" step="any" value={item.entrench.digOut} oninput={(event) => updateEntrench({ digOut: Number(event.currentTarget.value) || 0 })} />
+      </div>
+    </div>
+  {/if}
+
+  <label class="tag-option" style="padding: 6px 0">
+    <input type="checkbox" checked={!!item.capture} onchange={(event) => toggleCapture(event.currentTarget.checked)} />
+    <span>Захват зданий</span>
+  </label>
+  {#if item.capture}
+    <div class="form-grid form-grid--two">
+      <div class="field">
+        <label for="capture-time">Время захвата, с</label>
+        <input id="capture-time" type="number" min="0" step="any" value={item.capture.time} oninput={(event) => updateCapture({ time: Number(event.currentTarget.value) || 0 })} />
+      </div>
+      <div class="field">
+        <label for="capture-radius">Радиус</label>
+        <input id="capture-radius" type="number" min="0" step="any" value={item.capture.radius} oninput={(event) => updateCapture({ radius: Number(event.currentTarget.value) || 0 })} />
+      </div>
     </div>
   {/if}
 

@@ -296,14 +296,6 @@
       "group": "mod"
     },
     {
-      "id": "ORB",
-      "name": {
-        "ru": "ORB",
-        "en": "ORB"
-      },
-      "group": "mod"
-    },
-    {
       "id": "Gen",
       "name": {
         "ru": "Gen",

@@ -430,7 +430,6 @@
         "T1",
         "building",
         "AIR",
-        "ORB",
         "AORB",
         "transportableORBz"
       ],
@@ -2157,7 +2156,6 @@
         "T1",
         "building",
         "AIR",
-        "ORB",
         "transportableORBz",
         "superORB"
       ],
@@ -2185,7 +2183,6 @@
         "T2",
         "building",
         "AIR",
-        "ORB",
         "superORB",
         "transportableORBz",
         "builder"
@@ -2251,8 +2248,7 @@
       "tags": [
         "T1",
         "building",
-        "AIR",
-        "ORB"
+        "AIR"
       ],
       "cost": 2000,
       "energy": 2500,

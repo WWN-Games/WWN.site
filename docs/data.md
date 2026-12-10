@@ -90,6 +90,8 @@
 | `laserDefense` | нет | `{ radius, points, regen }` — как у купольного щита |
 | `domeShield` | нет | `{ radius, points, regen }` |
 | `atmosphere` | нет | `{ time }` — время входа в атмосферу, с |
+| `entrench` | нет | `{ digIn, digOut }` — время окапывания и покидания окопа, с |
+| `capture` | нет | `{ time, radius }` — время захвата здания, с, и радиус поиска цели |
 | `tacticalInstallation`, `nuclearInstallation`, `hyperInstallation`, `tacticalMissileDefense`, `nuclearMissileDefense`, `hyperMissileDefense` | нет | `true` — простая способность-метка без параметров; выводится чипом в общем списке |
 | `ftlJump` | нет | `{ type: "siv" \\| "plasma" \\| "tele", chargeTime, cooldown, minDistance, jumpSpeed?, energyCost? }`; `jumpSpeed` — только СИВ, `energyCost` — только плазма |
 | `miniIcon` | нет | Мини-иконка: явный путь или `public/img/database/mini/<id>.avif` по умолчанию; `""` скрывает иконку, без файла она не показывается |
@@ -147,7 +149,7 @@
 
 - `builder` доступен и юнитам, и строениям; `healTags` — обычные теги карточек, `buildings` — id зданий из `buildings.json`, которые карточка умеет строить.
 - `factories` — несколько записей; каждая производит только юнитов (`producedUnits` — id из `units.json`). Заводы бывают и у юнитов; если юнит из `[attachment]` умеет производить юнитов, он добавляется отдельной записью.
-- `transports` — несколько отделений; `cargoTags` — обычные теги, `unload` — фиксированные значения `shore | water | air | underwater | space`.
+- `transports` — несколько отделений; `cargoTags` — обычные теги, `unload` — фиксированные значения `shore | water | air | underwater | space`. Отсеки из `[attachment]` с собственной вместимостью (например, аэродром или док) добавляются отдельными записями.
 - Картинок у заводов и транспортных отделений пока нет.
 
 ## Фракции: factions.json
