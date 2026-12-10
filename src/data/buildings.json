@@ -395,7 +395,8 @@
         "buildRange": 150,
         "repairSpeed": 0.1,
         "buildSpeed": 1,
-        "healTags": []
+        "healTags": [],
+        "buildings": []
       },
       "factories": [
         {
@@ -413,7 +414,8 @@
             "drot"
           ]
         }
-      ]
+      ],
+      "image": "img/database/amphpe.avif"
     },
     {
       "id": "ancorp",
@@ -517,7 +519,8 @@
       "missileDefense": {
         "max": 1,
         "recharge": 200
-      }
+      },
+      "image": "img/database/antigiperfzr.avif"
     },
     {
       "id": "antilauncherfzr",
@@ -1254,7 +1257,8 @@
       "cost": 500,
       "energy": 0,
       "hp": 1000,
-      "buildTime": 12
+      "buildTime": 12,
+      "image": "img/database/goldmine1.avif"
     },
     {
       "id": "goldmine2",
@@ -1276,7 +1280,8 @@
       "energy": 0,
       "hp": 2000,
       "buildTime": 25,
-      "selfRegen": 0.05
+      "selfRegen": 0.05,
+      "image": "img/database/goldmine2.avif"
     },
     {
       "id": "goldmine3",
@@ -1298,7 +1303,8 @@
       "energy": 0,
       "hp": 5500,
       "buildTime": 100,
-      "selfRegen": 0.1
+      "selfRegen": 0.1,
+      "image": "img/database/goldmine3.avif"
     },
     {
       "id": "horizon",
@@ -1570,7 +1576,8 @@
       "range": 1000,
       "buildTime": 30,
       "armor": 5,
-      "selfRegen": 0.2
+      "selfRegen": 0.2,
+      "image": "img/database/mingun.avif"
     },
     {
       "id": "mudb",
@@ -1756,8 +1763,10 @@
           "ship",
           "space-ship",
           "building"
-        ]
-      }
+        ],
+        "buildings": []
+      },
+      "image": "img/database/pmine1.avif"
     },
     {
       "id": "radarfzr",
@@ -2502,7 +2511,8 @@
         "radius": 270,
         "points": 1300,
         "regen": 0.2
-      }
+      },
+      "image": "img/database/supershieldfzr.avif"
     },
     {
       "id": "suppe",
@@ -2551,40 +2561,6 @@
           ]
         }
       ]
-    },
-    {
-      "id": "suppe2",
-      "name": {
-        "ru": "Штаб снабжения T2",
-        "en": "Supply headquarters T2"
-      },
-      "faction": "proton",
-      "desc": {
-        "ru": "Производит спецаилизированные мобильные установки • Лечит пехоту и установки в среднем радиусе вокруг • Хороший радиус обзора, есть радар",
-        "en": "Produces specialised mobile installations • Heals infantry and installations in a medium radius around it • Good view radius, has radar"
-      },
-      "tags": [
-        "T1",
-        "building",
-        "BUILDING",
-        "radar15",
-        "building+",
-        "supply",
-        "builder"
-      ],
-      "cost": 800,
-      "energy": 1600,
-      "hp": 1800,
-      "range": 180,
-      "buildTime": 55,
-      "armor": 8,
-      "selfRegen": 0.12,
-      "builder": {
-        "buildRange": 180,
-        "repairSpeed": 0.3,
-        "buildSpeed": 1,
-        "healTags": []
-      }
     },
     {
       "id": "tanks",
@@ -2655,7 +2631,8 @@
         "buildSpeed": 1,
         "healTags": [
           "tank"
-        ]
+        ],
+        "buildings": []
       },
       "factories": [
         {
@@ -2671,7 +2648,8 @@
             "tankt1pe"
           ]
         }
-      ]
+      ],
+      "image": "img/database/tankspe.avif"
     },
     {
       "id": "tankst2",
@@ -2815,7 +2793,8 @@
             "indestructible"
           ]
         }
-      ]
+      ],
+      "image": "img/database/tankst4.avif"
     },
     {
       "id": "tmd-p",
@@ -3197,6 +3176,7 @@
           "damage": 75,
           "fireDelay": 1.3333,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 220,
           "turret": "turret_2",
           "projectile": "projectile_2",
@@ -3205,7 +3185,8 @@
             "laser"
           ]
         }
-      ]
+      ],
+      "image": "img/database/protonhq.avif"
     },
     {
       "id": "fenearthq",
@@ -3247,6 +3228,7 @@
           "areaDamage": 60,
           "fireDelay": 2.5,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 220,
           "turret": "turret_2",
           "projectile": "projectile_2",
@@ -3270,6 +3252,7 @@
           "fireDelay": 2.5,
           "warmup": 1,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 220,
           "turret": "turret_3",
           "projectile": "projectile_2",
@@ -3305,7 +3288,8 @@
             "scoutsfzr"
           ]
         }
-      ]
+      ],
+      "image": "img/database/fenearthq.avif"
     },
     {
       "id": "aorbpe",
@@ -3419,7 +3403,7 @@
       "energy": 0,
       "hp": 600,
       "buildTime": 15,
-      "image": ""
+      "image": "img/database/agoldmine1.avif"
     },
     {
       "id": "temp",
@@ -3609,7 +3593,7 @@
       "armor": 5,
       "selfRegen": 0.1,
       "buildTime": 100,
-      "image": ""
+      "image": "img/database/temptow.avif"
     },
     {
       "id": "workshop",
@@ -3658,7 +3642,7 @@
           ]
         }
       ],
-      "image": ""
+      "image": "img/database/workshop.avif"
     },
     {
       "id": "nestt",
@@ -3876,7 +3860,7 @@
       "hp": 1000,
       "armor": 0,
       "buildTime": 0,
-      "image": ""
+      "image": "img/database/imgoldmine.avif"
     },
     {
       "id": "padim",
@@ -3988,6 +3972,776 @@
         }
       ],
       "image": "img/database/tuim.avif"
+    },
+    {
+      "id": "elt",
+      "name": {
+        "ru": "Эльтодра",
+        "en": "Eltodra"
+      },
+      "faction": "bioforms",
+      "desc": {
+        "ru": "Опасное растение • Станит юниты в небольшом радиусе на и под водой",
+        "en": "Dangerous plant • Stuns units in a small radius above and under water"
+      },
+      "tags": [
+        "T1",
+        "plant",
+        "BUILDING",
+        "building+"
+      ],
+      "cost": 75,
+      "energy": 0,
+      "hp": 650,
+      "shield": 0,
+      "armor": 5,
+      "selfRegen": 0.2,
+      "speed": 0,
+      "turnSpeed": 0,
+      "range": 200,
+      "buildTime": 17,
+      "weapons": [
+        {
+          "name": {
+            "ru": "Орудие 1",
+            "en": "Weapon 1"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 50,
+          "fireDelay": 1.6667,
+          "warmup": 0.5,
+          "mainDps": true,
+          "range": 200,
+          "turret": "turret_1",
+          "projectile": "projectile_1",
+          "tags": [
+            "anti-sub"
+          ]
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "kogoton",
+      "name": {
+        "ru": "Когрек",
+        "en": "Kogreck"
+      },
+      "faction": "bioforms",
+      "desc": {
+        "ru": "Опасное растение • Обладает способностью пространственных прыжков • Может атаковать как наземные так и воздушные юниты",
+        "en": "Dangerous plant • Has the ability to teleport through space • Can attack both ground and air units"
+      },
+      "tags": [
+        "T1",
+        "plant",
+        "BUILDING",
+        "building+"
+      ],
+      "cost": 50,
+      "energy": 0,
+      "hp": 300,
+      "shield": 0,
+      "armor": 3,
+      "selfRegen": 0.2,
+      "shieldRegen": 0,
+      "speed": 0,
+      "turnSpeed": 0,
+      "range": 200,
+      "buildTime": 17,
+      "weapons": [
+        {
+          "name": {
+            "ru": "Орудие 1",
+            "en": "Weapon 1"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 100,
+          "fireDelay": 1.6667,
+          "mainDps": true,
+          "range": 90,
+          "turret": "turret_2",
+          "projectile": "projectile_1",
+          "armourIgnoreAmount": 10,
+          "tags": []
+        },
+        {
+          "name": {
+            "ru": "Орудие 2",
+            "en": "Weapon 2"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 6,
+          "fireDelay": 3.3333,
+          "mainDps": false,
+          "range": 200,
+          "turret": "turret_TP",
+          "projectile": "projectile_TP",
+          "tags": []
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "prip",
+      "name": {
+        "ru": "Припучек",
+        "en": "Pripucheck"
+      },
+      "faction": "bioforms",
+      "desc": {
+        "ru": "Опасное растение • Хватает и притягивает наземные юниты щупалцей после чего съедает",
+        "en": "Dangerous plant • Grabs and pulls in ground units with a tentacle, then eats them"
+      },
+      "tags": [
+        "T1",
+        "plant",
+        "BUILDING",
+        "building+"
+      ],
+      "cost": 50,
+      "energy": 0,
+      "hp": 300,
+      "shield": 0,
+      "armor": 3,
+      "selfRegen": 0.2,
+      "speed": 0,
+      "turnSpeed": 0,
+      "range": 200,
+      "buildTime": 17,
+      "weapons": [
+        {
+          "name": {
+            "ru": "Лазер",
+            "en": "Laser"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 20,
+          "fireDelay": 0.0833,
+          "mainDps": true,
+          "range": 40,
+          "turret": "turret_2",
+          "projectile": "projectile_1",
+          "armourIgnoreAmount": 10,
+          "tags": [
+            "laser"
+          ]
+        },
+        {
+          "name": {
+            "ru": "Лазер",
+            "en": "Laser"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 5,
+          "fireDelay": 0.0833,
+          "mainDps": false,
+          "range": 200,
+          "turret": "turret_1",
+          "projectile": "projectile_beam",
+          "tags": [
+            "laser"
+          ]
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "zal",
+      "name": {
+        "ru": "Заллар",
+        "en": "Zallar"
+      },
+      "faction": "bioforms",
+      "desc": {
+        "ru": "Опасное растение • Выстреливает споровыми мешками по юнитам на расстоянии",
+        "en": "Dangerous plant • Fires spore sacs at units at a distance"
+      },
+      "tags": [
+        "T1",
+        "plant",
+        "BUILDING",
+        "building+"
+      ],
+      "cost": 50,
+      "energy": 0,
+      "hp": 350,
+      "shield": 0,
+      "armor": 3,
+      "selfRegen": 0.1,
+      "speed": 0,
+      "turnSpeed": 0,
+      "range": 210,
+      "buildTime": 17,
+      "weapons": [
+        {
+          "name": {
+            "ru": "Артиллерия",
+            "en": "Artillery"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 0,
+          "areaDamage": 10,
+          "fireDelay": 3.3333,
+          "mainDps": true,
+          "range": 210,
+          "turret": "turret_1",
+          "projectile": "projectile_1",
+          "armourIgnoreAmount": 3,
+          "tags": [
+            "splash"
+          ],
+          "spread": 20,
+          "splashRadius": 10
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "d-lfzr",
+      "name": {
+        "ru": "Одноразовый лазер",
+        "en": "Disposable laser"
+      },
+      "faction": "fenearth",
+      "desc": {
+        "ru": "Внимание! Взрывается после выстрела! • Для выстрела надо дождаться полной зарядки установки • Стреляет мощным одиночным лучом по всей карте • Наносит урон по площади на поверхности • Точечно сбивает единичные космические корабли и титанов при нажатии ПКМ по ним",
+        "en": "Warning! Explodes after firing! • Must wait for the installation to fully charge before firing • Fires a powerful single beam across the entire map • Deals area damage on the surface • Precisely shoots down individual spacecraft and titans when right-clicking them"
+      },
+      "tags": [
+        "T1",
+        "building",
+        "BUILDING",
+        "AORB",
+        "RepairableBuilding"
+      ],
+      "cost": 4000,
+      "energy": 0,
+      "hp": 1000,
+      "shield": 0,
+      "armor": 3,
+      "speed": 0,
+      "turnSpeed": 0,
+      "range": 9999,
+      "buildTime": 40,
+      "weapons": [
+        {
+          "name": {
+            "ru": "Лазер",
+            "en": "Laser"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 4000,
+          "fireDelay": 1,
+          "warmup": 10,
+          "mainDps": true,
+          "ignoreMaxDps": false,
+          "range": 9999,
+          "turret": "turret_2",
+          "projectile": "projectile_1",
+          "armourIgnoreAmount": 0,
+          "tags": [
+            "anti-orbital",
+            "laser",
+            "long"
+          ]
+        }
+      ],
+      "image": "img/database/d-lfzr.avif"
+    },
+    {
+      "id": "minefzr",
+      "name": {
+        "ru": "Наземная мина",
+        "en": "Land mine"
+      },
+      "faction": "fenearth",
+      "desc": {
+        "ru": "Взрывается при соприкосновении с врагом • Может быть обнаружена радарами • Может быть заложена на твёрдой поверхности",
+        "en": "Explodes on contact with an enemy • Can be detected by radars • Can be placed on solid ground"
+      },
+      "tags": [
+        "T1",
+        "building",
+        "OVER_CLIFF_WATER",
+        "building+",
+        "trap",
+        "RepairableBuilding"
+      ],
+      "cost": 50,
+      "energy": 0,
+      "hp": 120,
+      "shield": 0,
+      "armor": 5,
+      "speed": 0,
+      "turnSpeed": 0,
+      "range": 35,
+      "buildTime": 0.8,
+      "weapons": [
+        {
+          "name": {
+            "ru": "Артиллерия",
+            "en": "Artillery"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 0,
+          "areaDamage": 200,
+          "fireDelay": 1.6667,
+          "mainDps": true,
+          "ignoreMaxDps": false,
+          "range": 35,
+          "turret": "turret_1",
+          "projectile": "projectile_1",
+          "tags": [
+            "splash",
+            "close"
+          ],
+          "splashRadius": 40
+        },
+        {
+          "name": {
+            "ru": "Артиллерия",
+            "en": "Artillery"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 0,
+          "areaDamage": 200,
+          "fireDelay": 1.6667,
+          "mainDps": false,
+          "ignoreMaxDps": false,
+          "range": 35,
+          "turret": "turret_2",
+          "projectile": "projectile_1",
+          "tags": [
+            "anti-sub",
+            "splash",
+            "close"
+          ],
+          "splashRadius": 40
+        }
+      ],
+      "image": "img/database/minefzr.avif"
+    },
+    {
+      "id": "minewfzr",
+      "name": {
+        "ru": "Морская мина",
+        "en": "Naval mine"
+      },
+      "faction": "fenearth",
+      "desc": {
+        "ru": "Взрывается при соприкосновении с врагом • Может быть обнаружена радарами и сонарами • Может быть заложена на водной поверхности",
+        "en": "Explodes on contact with the enemy • Can be detected by radars and sonars • Can be placed on the water surface"
+      },
+      "tags": [
+        "T1",
+        "building",
+        "WATER",
+        "building+",
+        "trap",
+        "RepairableBuilding"
+      ],
+      "cost": 65,
+      "energy": 0,
+      "hp": 250,
+      "shield": 0,
+      "armor": 5,
+      "speed": 0,
+      "turnSpeed": 0,
+      "range": 40,
+      "buildTime": 1,
+      "weapons": [
+        {
+          "name": {
+            "ru": "Артиллерия",
+            "en": "Artillery"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 0,
+          "areaDamage": 450,
+          "fireDelay": 1.6667,
+          "mainDps": true,
+          "ignoreMaxDps": false,
+          "range": 40,
+          "turret": "turret_1",
+          "projectile": "projectile_1",
+          "tags": [
+            "anti-sub",
+            "splash",
+            "close"
+          ],
+          "splashRadius": 40
+        }
+      ],
+      "image": "img/database/minewfzr.avif"
+    },
+    {
+      "id": "tapefzr",
+      "name": {
+        "ru": "Колючая суперлента",
+        "en": "Razor wire"
+      },
+      "faction": "fenearth",
+      "desc": {
+        "ru": "Опутывает и останавливает врага на земле • Наносит небольшой урон • Ломается после долгого перебывания врага в ней • Может быть обнаружена радарами",
+        "en": "Entangles and stops the enemy on the ground • Deals minor damage • Breaks after the enemy stays in it for a long time • Can be detected by radars"
+      },
+      "tags": [
+        "T1",
+        "building",
+        "OVER_CLIFF_WATER",
+        "building+",
+        "trap",
+        "RepairableBuilding"
+      ],
+      "cost": 20,
+      "energy": 0,
+      "hp": 100,
+      "shield": 0,
+      "armor": 5,
+      "speed": 0,
+      "turnSpeed": 0,
+      "range": 30,
+      "buildTime": 0.5,
+      "weapons": [
+        {
+          "name": {
+            "ru": "Орудие 1",
+            "en": "Weapon 1"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 5,
+          "fireDelay": 0.5,
+          "mainDps": true,
+          "range": 30,
+          "turret": "turret_1",
+          "projectile": "projectile_1",
+          "armourIgnoreAmount": 5,
+          "tags": [
+            "close"
+          ]
+        },
+        {
+          "name": {
+            "ru": "Орудие 2",
+            "en": "Weapon 2"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 5,
+          "fireDelay": 0.5,
+          "mainDps": false,
+          "range": 30,
+          "turret": "turret_2",
+          "projectile": "projectile_1",
+          "armourIgnoreAmount": 5,
+          "tags": [
+            "anti-sub",
+            "close"
+          ]
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "wallfzr",
+      "name": {
+        "ru": "Стена",
+        "en": "Wall"
+      },
+      "faction": "fenearth",
+      "desc": {
+        "ru": "Не дает врагу пройти дальше",
+        "en": "Prevents the enemy from advancing further"
+      },
+      "tags": [
+        "T1",
+        "building",
+        "BUILDING",
+        "RepairableBuilding"
+      ],
+      "cost": 15,
+      "energy": 0,
+      "hp": 900,
+      "shield": 0,
+      "armor": 5,
+      "speed": 0,
+      "turnSpeed": 0,
+      "buildTime": 20,
+      "image": "img/database/wallfzr.avif"
+    },
+    {
+      "id": "minepe",
+      "name": {
+        "ru": "Стан-мина",
+        "en": "Stun Mine"
+      },
+      "faction": "proton",
+      "desc": {
+        "ru": "Взрывается при соприкосновении с врагом • Может быть обнаружена радарами • Наносит небольшой урон, но вызывает сильное оглушение • Может быть заложена на земле, в воде и в горах",
+        "en": "Explodes on contact with an enemy • Can be detected by radars • -Deals low damage but causes strong stun • Can be placed on land, in water, and in mountains"
+      },
+      "tags": [
+        "T1",
+        "building",
+        "OVER_CLIFF_WATER",
+        "building+",
+        "trap",
+        "RepairableBuilding"
+      ],
+      "cost": 50,
+      "energy": 0,
+      "hp": 120,
+      "shield": 0,
+      "armor": 5,
+      "speed": 0,
+      "turnSpeed": 0,
+      "range": 35,
+      "buildTime": 0.8,
+      "weapons": [
+        {
+          "name": {
+            "ru": "Артиллерия",
+            "en": "Artillery"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 0,
+          "areaDamage": 100,
+          "fireDelay": 1.6667,
+          "mainDps": true,
+          "ignoreMaxDps": false,
+          "range": 35,
+          "turret": "turret_1",
+          "projectile": "projectile_1",
+          "tags": [
+            "splash",
+            "stun",
+            "close"
+          ],
+          "splashRadius": 40,
+          "stunDuration": 3
+        },
+        {
+          "name": {
+            "ru": "Артиллерия",
+            "en": "Artillery"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 0,
+          "areaDamage": 100,
+          "fireDelay": 1.6667,
+          "mainDps": false,
+          "ignoreMaxDps": false,
+          "range": 35,
+          "turret": "turret_2",
+          "projectile": "projectile_1",
+          "tags": [
+            "anti-sub",
+            "splash",
+            "stun",
+            "close"
+          ],
+          "splashRadius": 40,
+          "stunDuration": 3
+        }
+      ],
+      "image": "img/database/minepe.avif"
+    },
+    {
+      "id": "minepesp",
+      "name": {
+        "ru": "Космическая мина",
+        "en": "Space mine"
+      },
+      "faction": "proton",
+      "desc": {
+        "ru": "Взрывается при соприкосновении с врагом • Станит • Может быть обнаружена радарами",
+        "en": "Explodes on contact with an enemy • Stuns • Can be detected by radars"
+      },
+      "tags": [
+        "T1",
+        "building",
+        "AIR",
+        "AORB",
+        "RepairableSpacecraft"
+      ],
+      "cost": 100,
+      "energy": 400,
+      "hp": 60,
+      "shield": 0,
+      "armor": 0,
+      "speed": 1,
+      "turnSpeed": 1,
+      "range": 80,
+      "buildTime": 1,
+      "weapons": [
+        {
+          "name": {
+            "ru": "Артиллерия",
+            "en": "Artillery"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 0,
+          "areaDamage": 500,
+          "fireDelay": 1.6667,
+          "mainDps": true,
+          "ignoreMaxDps": false,
+          "range": 80,
+          "turret": "turret_1",
+          "projectile": "projectile_1",
+          "armourIgnoreAmount": 0,
+          "tags": [
+            "anti-air",
+            "anti-orbital",
+            "splash",
+            "stun",
+            "close"
+          ],
+          "splashRadius": 80,
+          "stunDuration": 3
+        }
+      ],
+      "image": "img/database/minepesp.avif"
+    },
+    {
+      "id": "wminepe",
+      "name": {
+        "ru": "Морская сеть",
+        "en": "Sea net"
+      },
+      "faction": "proton",
+      "desc": {
+        "ru": "Опутывает и останавливает врага на воде • Наносит небольшой урон • Ломается после долгого перебывания врага в ней • Может быть обнаружена радарами",
+        "en": "Entangles and stops the enemy on water • Deals minor damage • Breaks after the enemy stays in it for a long time • Can be detected by radars"
+      },
+      "tags": [
+        "T1",
+        "building",
+        "OVER_CLIFF_WATER",
+        "building+",
+        "trap",
+        "RepairableBuilding"
+      ],
+      "cost": 20,
+      "energy": 50,
+      "hp": 200,
+      "shield": 0,
+      "armor": 5,
+      "speed": 0,
+      "turnSpeed": 0,
+      "range": 50,
+      "buildTime": 0.5,
+      "weapons": [
+        {
+          "name": {
+            "ru": "Орудие 1",
+            "en": "Weapon 1"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 5,
+          "fireDelay": 0.5,
+          "mainDps": true,
+          "ignoreMaxDps": false,
+          "range": 50,
+          "turret": "turret_1",
+          "projectile": "projectile_1",
+          "armourIgnoreAmount": 5,
+          "tags": [
+            "anti-sub",
+            "close"
+          ]
+        }
+      ],
+      "image": "img/database/wminepe.avif"
+    },
+    {
+      "id": "wtoxpe",
+      "name": {
+        "ru": "Бочка с химикатами",
+        "en": "Barrel of chemicals"
+      },
+      "faction": "proton",
+      "desc": {
+        "ru": "Распространяет черезвычайно токсичные химикаты на поверхности, под землёй и под водой • Является побочным продуктом производства",
+        "en": "Spreads extremely toxic chemicals on the surface, underground and underwater • Is a by-product of production"
+      },
+      "tags": [
+        "T1",
+        "building",
+        "OVER_CLIFF_WATER",
+        "building+",
+        "trap",
+        "RepairableBuilding"
+      ],
+      "cost": 20,
+      "energy": 20,
+      "hp": 500,
+      "shield": 0,
+      "armor": 10,
+      "speed": 0,
+      "turnSpeed": 0,
+      "buildTime": 8,
+      "image": "img/database/wtoxpe.avif"
+    },
+    {
+      "id": "wallpe",
+      "name": {
+        "ru": "Валы",
+        "en": "Ramparts"
+      },
+      "faction": "proton",
+      "desc": {
+        "ru": "Обильно перекопанная земля • Не дает врагу пройти дальше • Может быть медлено раскопана врагом",
+        "en": "Heavily dug-up ground • Prevents the enemy from advancing further • Can be slowly dug through by the enemy"
+      },
+      "tags": [
+        "T1",
+        "building",
+        "BUILDING",
+        "building+",
+        "trap",
+        "RepairableBuilding"
+      ],
+      "cost": 10,
+      "energy": 20,
+      "hp": 1000,
+      "shield": 0,
+      "armor": 5,
+      "speed": 0,
+      "turnSpeed": 0,
+      "buildTime": 2.5,
+      "image": ""
     }
   ]
 }

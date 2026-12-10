@@ -232,6 +232,96 @@ export const manualSources: Array<{
     unitFile: path.join(MOD_ROOT, "PE/Units/TaktRing/TaktRingSP.ini"),
     siteId: "taktring",
   },
+  {
+    sourceName: "Elt",
+    faction: "bioforms",
+    isBuilding: true,
+    unitFile: path.join(MOD_ROOT, "PLANETARY_TOOLS/Flora/Eltodra/Eltodra.ini"),
+  },
+  {
+    sourceName: "Kogoton",
+    faction: "bioforms",
+    isBuilding: true,
+    unitFile: path.join(MOD_ROOT, "PLANETARY_TOOLS/Flora/Kogoton/Kogoton.ini"),
+  },
+  {
+    sourceName: "Prip",
+    faction: "bioforms",
+    isBuilding: true,
+    unitFile: path.join(MOD_ROOT, "PLANETARY_TOOLS/Flora/Pripucheck/Pripucheck.ini"),
+  },
+  {
+    sourceName: "Zal",
+    faction: "bioforms",
+    isBuilding: true,
+    unitFile: path.join(MOD_ROOT, "PLANETARY_TOOLS/Flora/Zalar/Zalar.ini"),
+  },
+  {
+    sourceName: "mineFZR",
+    faction: "fenearth",
+    isBuilding: true,
+    unitFile: path.join(MOD_ROOT, "FER/buildings/Its a trap/mine.ini"),
+  },
+  {
+    sourceName: "WmineFZR",
+    faction: "fenearth",
+    isBuilding: true,
+    unitFile: path.join(MOD_ROOT, "FER/buildings/Its a trap/mineW.ini"),
+  },
+  {
+    sourceName: "tapeFZR",
+    faction: "fenearth",
+    isBuilding: true,
+    unitFile: path.join(MOD_ROOT, "FER/buildings/Its a trap/tape.ini"),
+  },
+  {
+    sourceName: "wallFZR",
+    faction: "fenearth",
+    isBuilding: true,
+    unitFile: path.join(MOD_ROOT, "FER/buildings/Its a trap/wall.ini"),
+  },
+  {
+    sourceName: "minePE",
+    faction: "proton",
+    isBuilding: true,
+    unitFile: path.join(MOD_ROOT, "PE/buildings/Its a trap/mine.ini"),
+  },
+  {
+    sourceName: "minePEsp",
+    faction: "proton",
+    isBuilding: true,
+    unitFile: path.join(MOD_ROOT, "PE/buildings/Its a trap/mineSP.ini"),
+  },
+  {
+    sourceName: "WminePE",
+    faction: "proton",
+    isBuilding: true,
+    unitFile: path.join(MOD_ROOT, "PE/buildings/Its a trap/tapeW.ini"),
+  },
+  {
+    sourceName: "WtoxPE",
+    faction: "proton",
+    isBuilding: true,
+    unitFile: path.join(MOD_ROOT, "PE/buildings/Its a trap/barrel.ini"),
+  },
+  {
+    sourceName: "nntox",
+    faction: "proton",
+    isBuilding: true,
+    unitFile: path.join(MOD_ROOT, "PE/buildings/Its a trap/Tox.ini"),
+  },
+  {
+    sourceName: "wallPE",
+    faction: "proton",
+    isBuilding: true,
+    unitFile: path.join(MOD_ROOT, "PE/buildings/Its a trap/wall.ini"),
+  },
+  {
+    sourceName: "Miniring",
+    faction: "proton",
+    isBuilding: false,
+    unitFile: path.join(MOD_ROOT, "PE/Units/TaktRing/MiniRing.ini"),
+  },
 ];
 
 export function discoverManualCards(): SourceCard[] {

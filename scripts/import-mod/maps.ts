@@ -29,6 +29,7 @@ const NAMES: Record<string, { ru: string; en: string }> = {
   "2v2_Balata": { ru: "Балата", en: "Balata" },
   "2v2_Nutriousmstex": { ru: "Нутриусмстекс", en: "Nutriousmstex" },
   "2v2_Protalina": { ru: "Проталина", en: "Protalina" },
+  "3v3_Hor": { ru: "Хор", en: "Hor" },
   "3v3_Kerast": { ru: "Кераст", en: "Kerast" },
   "3v3_Lotra": { ru: "Лотра", en: "Lotra" },
   "4v4_Korganer": { ru: "Корганер", en: "Korganer" },

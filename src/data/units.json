@@ -388,6 +388,7 @@
           "damage": 20,
           "fireDelay": 0.5,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 180,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -398,7 +399,8 @@
       "entrench": {
         "digIn": 2,
         "digOut": 1
-      }
+      },
+      "image": "img/database/allter.avif"
     },
     {
       "id": "armcld",
@@ -677,13 +679,15 @@
           "damage": 60,
           "fireDelay": 2,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 230,
           "turret": "turret_1",
           "projectile": "projectile_1",
           "armourIgnoreAmount": 40,
           "tags": []
         }
-      ]
+      ],
+      "image": "img/database/armp.avif"
     },
     {
       "id": "artfzr",
@@ -726,6 +730,7 @@
           "areaDamage": 100,
           "fireDelay": 5,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 320,
           "turret": "turret_2",
           "projectile": "projectile_artycanon1",
@@ -740,7 +745,8 @@
       "entrench": {
         "digIn": 2,
         "digOut": 1
-      }
+      },
+      "image": "img/database/artfzr.avif"
     },
     {
       "id": "astohasp",
@@ -1339,7 +1345,8 @@
           "shieldfzr",
           "botst3"
         ]
-      }
+      },
+      "image": "img/database/buibotfzr.avif"
     },
     {
       "id": "builandfzr",
@@ -2049,6 +2056,7 @@
           "damage": 180,
           "fireDelay": 1.5,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 250,
           "turret": "turret_3",
           "projectile": "projectile_1",
@@ -2069,6 +2077,7 @@
           "damage": 20,
           "fireDelay": 0.5833,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 250,
           "turret": "turret_21",
           "projectile": "projectile_3",
@@ -2090,6 +2099,7 @@
           "fireDelay": 0.5833,
           "warmup": 0.0833,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 250,
           "turret": "turret_41",
           "projectile": "projectile_3",
@@ -2111,6 +2121,7 @@
           "fireDelay": 3.3333,
           "warmup": 0.1667,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 250,
           "turret": "turret_AORB",
           "projectile": "projectile_AO",
@@ -2132,7 +2143,8 @@
           "ship",
           "space-ship",
           "building"
-        ]
+        ],
+        "buildings": []
       },
       "factories": [
         {
@@ -2149,7 +2161,8 @@
             "artfzr"
           ]
         }
-      ]
+      ],
+      "image": "img/database/cerberus.avif"
     },
     {
       "id": "colibri",
@@ -2907,6 +2920,7 @@
           "damage": 450,
           "fireDelay": 7.5,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 330,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -2926,6 +2940,7 @@
           "damage": 80,
           "fireDelay": 1,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 330,
           "turret": "turret_3",
           "projectile": "projectile_AA",
@@ -2945,6 +2960,7 @@
           "damage": 350,
           "fireDelay": 3.3333,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 330,
           "turret": "turret_5",
           "projectile": "projectile_2",
@@ -2953,7 +2969,8 @@
             "anti-orbital"
           ]
         }
-      ]
+      ],
+      "image": "img/database/dartrekon.avif"
     },
     {
       "id": "deg",
@@ -3944,6 +3961,7 @@
           "damage": 40,
           "fireDelay": 0.5,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 180,
           "turret": "turret_3",
           "projectile": "projectile_1",
@@ -3964,6 +3982,7 @@
           "damage": 150,
           "fireDelay": 3.3333,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 280,
           "turret": "turret_5",
           "projectile": "projectile_2",
@@ -3972,7 +3991,8 @@
             "anti-orbital"
           ]
         }
-      ]
+      ],
+      "image": "img/database/guardian.avif"
     },
     {
       "id": "helifzr",
@@ -4147,8 +4167,10 @@
           "ship",
           "space-ship",
           "building"
-        ]
-      }
+        ],
+        "buildings": []
+      },
+      "image": "img/database/hilpe.avif"
     },
     {
       "id": "indestructible",
@@ -4509,7 +4531,8 @@
         "radius": 130,
         "points": 70,
         "regen": 0.07
-      }
+      },
+      "image": "img/database/lasdef.avif"
     },
     {
       "id": "lcfzr",
@@ -4915,7 +4938,7 @@
           ]
         }
       ],
-      "image": ""
+      "image": "img/database/lorryfzr.avif"
     },
     {
       "id": "lorrymiss",
@@ -4986,6 +5009,7 @@
           "areaDamage": 60,
           "fireDelay": 0.1667,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 260,
           "turret": "turret_1",
           "projectile": "projectile_artycanon1",
@@ -4996,7 +5020,8 @@
           "spread": 55,
           "splashRadius": 40
         }
-      ]
+      ],
+      "image": "img/database/lr.avif"
     },
     {
       "id": "marschpe",
@@ -5681,6 +5706,7 @@
           "areaDamage": 80,
           "fireDelay": 0.6667,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 300,
           "turret": "turret_51",
           "projectile": "projectile_flak",
@@ -5696,7 +5722,8 @@
         "radius": 150,
         "points": 500,
         "regen": 0.15
-      }
+      },
+      "image": "img/database/mobileshield.avif"
     },
     {
       "id": "nahesansp",
@@ -5949,6 +5976,7 @@
           "damage": 80,
           "fireDelay": 0.75,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 210,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -5966,6 +5994,7 @@
           "damage": 20,
           "fireDelay": 0.3333,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 210,
           "turret": "turret_21",
           "projectile": "projectile_3",
@@ -5983,12 +6012,14 @@
           "fireDelay": 0.3333,
           "warmup": 0.0833,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 210,
           "turret": "turret_41",
           "projectile": "projectile_3",
           "tags": []
         }
-      ]
+      ],
+      "image": "img/database/quarterer.avif"
     },
     {
       "id": "rafzr",
@@ -6014,7 +6045,7 @@
       "energy": 0,
       "hp": 350,
       "shield": 300,
-      "speed": 0.7,
+      "speed": 0.9,
       "range": 130,
       "buildTime": 12,
       "armor": 0,
@@ -6070,7 +6101,7 @@
           ]
         }
       ],
-      "image": ""
+      "image": "img/database/raidocycle.avif"
     },
     {
       "id": "recmob",
@@ -6305,6 +6336,7 @@
           "areaDamage": 50,
           "fireDelay": 0.25,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 340,
           "turret": "turret_2",
           "projectile": "projectile_artycanon1",
@@ -6315,7 +6347,8 @@
           "spread": 40,
           "splashRadius": 20
         }
-      ]
+      ],
+      "image": "img/database/rszope.avif"
     },
     {
       "id": "sanatariada",
@@ -6360,6 +6393,7 @@
           "areaDamage": 350,
           "fireDelay": 0.3333,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 380,
           "turret": "turret_2",
           "projectile": "projectile_1",
@@ -6383,6 +6417,7 @@
           "damage": 100,
           "fireDelay": 1.5,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 380,
           "turret": "turret_3",
           "projectile": "projectile_AA",
@@ -6404,6 +6439,7 @@
           "damage": 35,
           "fireDelay": 0.8333,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 380,
           "turret": "turret_21",
           "projectile": "projectile_3",
@@ -6425,6 +6461,7 @@
           "fireDelay": 0.8333,
           "warmup": 0.0833,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 380,
           "turret": "turret_41",
           "projectile": "projectile_3",
@@ -6464,7 +6501,8 @@
             "cutfzr"
           ]
         }
-      ]
+      ],
+      "image": "img/database/sanatariada.avif"
     },
     {
       "id": "scfzr",
@@ -8727,7 +8765,8 @@
             "mir"
           ]
         }
-      ]
+      ],
+      "image": "img/database/subuiair.avif"
     },
     {
       "id": "subuibotfzr",
@@ -8821,7 +8860,8 @@
             "topchun"
           ]
         }
-      ]
+      ],
+      "image": "img/database/subuibotfzr.avif"
     },
     {
       "id": "subuilandfzr",
@@ -10775,6 +10815,7 @@
           "areaDamage": 200,
           "fireDelay": 4.5,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 350,
           "turret": "turret_2",
           "projectile": "projectile_artycanon1",
@@ -10789,7 +10830,7 @@
           "stunDuration": 4
         }
       ],
-      "image": ""
+      "image": "img/database/ballist.avif"
     },
     {
       "id": "constrmech",
@@ -11329,7 +11370,7 @@
           ]
         }
       ],
-      "image": ""
+      "image": "img/database/bus.avif"
     },
     {
       "id": "car",
@@ -11376,7 +11417,7 @@
           ]
         }
       ],
-      "image": ""
+      "image": "img/database/car.avif"
     },
     {
       "id": "gua",
@@ -12275,7 +12316,7 @@
           "tuim"
         ]
       },
-      "image": ""
+      "image": "img/database/engineerim.avif"
     },
     {
       "id": "htankim",
@@ -12318,6 +12359,7 @@
           "areaDamage": 90,
           "fireDelay": 3,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 330,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -12329,7 +12371,7 @@
           "splashRadius": 30
         }
       ],
-      "image": ""
+      "image": "img/database/htankim.avif"
     },
     {
       "id": "killers",
@@ -12372,6 +12414,7 @@
           "damage": 20,
           "fireDelay": 0.25,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 210,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -12393,6 +12436,7 @@
           "fireDelay": 10,
           "warmup": 2.5,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 450,
           "turret": "turret_6",
           "projectile": "projectile_2",
@@ -12404,7 +12448,7 @@
           ]
         }
       ],
-      "image": ""
+      "image": "img/database/killers.avif"
     },
     {
       "id": "lorryim",
@@ -12500,6 +12544,7 @@
           "damage": 25,
           "fireDelay": 1.6667,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 240,
           "turret": "turret_zahvat",
           "projectile": "projectile_ZAHVAT",
@@ -12517,6 +12562,7 @@
           "damage": 20,
           "fireDelay": 0.25,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 240,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -12536,6 +12582,7 @@
           "fireDelay": 0.25,
           "warmup": 0.1667,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 240,
           "turret": "turret_2",
           "projectile": "projectile_1",
@@ -12555,6 +12602,7 @@
           "fireDelay": 0.25,
           "warmup": 0.3333,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 240,
           "turret": "turret_3",
           "projectile": "projectile_1",
@@ -12574,6 +12622,7 @@
           "fireDelay": 0.25,
           "warmup": 0.5,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 240,
           "turret": "turret_4",
           "projectile": "projectile_1",
@@ -12593,6 +12642,7 @@
           "fireDelay": 0.25,
           "warmup": 0.6667,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 240,
           "turret": "turret_5",
           "projectile": "projectile_1",
@@ -12612,6 +12662,7 @@
           "fireDelay": 0.25,
           "warmup": 0.8333,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 240,
           "turret": "turret_6",
           "projectile": "projectile_1",
@@ -12620,7 +12671,7 @@
           ]
         }
       ],
-      "image": "",
+      "image": "img/database/marim.avif",
       "capture": {
         "time": 3.5,
         "radius": 270
@@ -12743,6 +12794,57 @@
         }
       ],
       "image": "img/database/tankim.avif"
+    },
+    {
+      "id": "miniring",
+      "name": {
+        "ru": "Мини кольцо",
+        "en": "Mini ring"
+      },
+      "faction": "proton",
+      "desc": {
+        "ru": "Быстрое • Большой урон под себя",
+        "en": "Fast • High damage around itself"
+      },
+      "tags": [
+        "T1",
+        "plane",
+        "AIR",
+        "RepairableAircraft",
+        "transportableRingA"
+      ],
+      "cost": 100,
+      "energy": 600,
+      "hp": 200,
+      "shield": 0,
+      "armor": 5,
+      "selfRegen": 0.1,
+      "speed": 2,
+      "turnSpeed": 2,
+      "range": 40,
+      "buildTime": 12,
+      "weapons": [
+        {
+          "name": {
+            "ru": "Лазер",
+            "en": "Laser"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 250,
+          "fireDelay": 5,
+          "mainDps": true,
+          "range": 40,
+          "turret": "turret_1",
+          "projectile": "projectile_1",
+          "tags": [
+            "laser",
+            "close"
+          ]
+        }
+      ],
+      "image": ""
     }
   ]
 }

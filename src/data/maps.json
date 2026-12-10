@@ -205,8 +205,30 @@
       }
     },
     {
-      "id": "3v3-kerast",
+      "id": "3v3-hor",
       "order": 10,
+      "name": {
+        "ru": "Хор",
+        "en": "Hor"
+      },
+      "desc": {
+        "ru": "Карта для 3 на 3",
+        "en": "A 3 на 3 map"
+      },
+      "image": "img/maps/3v3-hor.avif",
+      "players": 6,
+      "size": {
+        "ru": "640×470",
+        "en": "640×470"
+      },
+      "mode": {
+        "ru": "3v3",
+        "en": "3v3"
+      }
+    },
+    {
+      "id": "3v3-kerast",
+      "order": 11,
       "name": {
         "ru": "Кераст",
         "en": "Kerast"
@@ -228,7 +250,7 @@
     },
     {
       "id": "3v3-lotra",
-      "order": 11,
+      "order": 12,
       "name": {
         "ru": "Лотра",
         "en": "Lotra"
@@ -250,7 +272,7 @@
     },
     {
       "id": "4v4-korganer",
-      "order": 12,
+      "order": 13,
       "name": {
         "ru": "Корганер",
         "en": "Korganer"
@@ -272,7 +294,7 @@
     },
     {
       "id": "5v5-iatarius",
-      "order": 13,
+      "order": 14,
       "name": {
         "ru": "Иатариус",
         "en": "Iatarius"
