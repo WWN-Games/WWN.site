@@ -12136,55 +12136,6 @@
       "image": ""
     },
     {
-      "id": "bumba",
-      "name": {
-        "ru": "Подрывной заряд",
-        "en": "Demolition charge"
-      },
-      "faction": "darkmarket",
-      "desc": {
-        "ru": "Уровень стелса: 4 • Используется для уничтожения мостов, каналов, тоннелей и зданий • Можно использовать для пробивания прохода как снаружи, так и из под земли • Можно подрывать вражеские здания, сделав к ним подкоп • Есть режим автоматического самоподрыва для ловушек",
-        "en": "Stealth level: 4 • Used to destroy bridges, canals, tunnels and buildings • Can be used to breach a passage both from outside and from underground • Can blow up enemy buildings by tunneling to them • Has an automatic self-destruct mode for traps"
-      },
-      "tags": [
-        "T1",
-        "OVER_CLIFF",
-        "building+",
-        "trap",
-        "RepairableBuilding"
-      ],
-      "cost": 200,
-      "energy": 0,
-      "hp": 500,
-      "range": 25,
-      "buildTime": 6,
-      "weapons": [
-        {
-          "name": {
-            "ru": "Артиллерия",
-            "en": "Artillery"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 1000,
-          "fireDelay": 1,
-          "mainDps": true,
-          "range": 25,
-          "turret": "turret_1",
-          "projectile": "projectile_beam",
-          "armourIgnoreAmount": 15,
-          "tags": [
-            "splash",
-            "close"
-          ],
-          "splashRadius": 60
-        }
-      ],
-      "image": ""
-    },
-    {
       "id": "detraider",
       "name": {
         "ru": "Детраидер",

@@ -73,6 +73,7 @@ function writeJson(file: string, value: unknown): void {
 const tagsFile = path.join(SITE_ROOT, "src/data/tags.json");
 const unitsFile = path.join(SITE_ROOT, "src/data/units.json");
 const buildingsFile = path.join(SITE_ROOT, "src/data/buildings.json");
+const miscFile = path.join(SITE_ROOT, "src/data/misc.json");
 const factionsFile = path.join(SITE_ROOT, "src/data/factions.json");
 
 const tagsData = readJson<{
@@ -81,6 +82,7 @@ const tagsData = readJson<{
 }>(tagsFile);
 const unitsData = readJson<{ _schema?: string[]; units: Card[] }>(unitsFile);
 const buildingsData = readJson<{ _schema?: string[]; buildings: Card[] }>(buildingsFile);
+const miscData = readJson<{ _schema?: string[]; misc: Card[] }>(miscFile);
 const factionsData = readJson<{ _comment?: string; factions: Array<Json> }>(factionsFile);
 
 const factionDescriptions: Record<
@@ -191,7 +193,9 @@ const tagAliases = new Map<string, string>([
 ]);
 
 const existingCards = [...unitsData.units, ...buildingsData.buildings];
-const existingById = new Map(existingCards.map((card) => [card.id, card]));
+const existingById = new Map(
+  [...existingCards, ...miscData.misc].map((card) => [card.id, card]),
+);
 const unitIds = new Set(unitsData.units.map((card) => card.id));
 const buildingIds = new Set(buildingsData.buildings.map((card) => card.id));
 

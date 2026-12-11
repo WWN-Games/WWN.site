@@ -234,48 +234,48 @@
     {
       "id": "AntiTACT",
       "name": {
-        "ru": "AntiTACT",
-        "en": "AntiTACT"
+        "ru": "Тактическая ПРО",
+        "en": "Tactical missile defense"
       },
       "group": "mod"
     },
     {
       "id": "AntiGi",
       "name": {
-        "ru": "AntiGi",
-        "en": "AntiGi"
+        "ru": "Гипер ПРО",
+        "en": "Hyper missile defense"
       },
       "group": "mod"
     },
     {
       "id": "AntiNU",
       "name": {
-        "ru": "AntiNU",
-        "en": "AntiNU"
+        "ru": "Ядерная ПРО",
+        "en": "Nuclear missile defense"
       },
       "group": "mod"
     },
     {
       "id": "RocketTACT",
       "name": {
-        "ru": "RocketTACT",
-        "en": "RocketTACT"
+        "ru": "Тактическая ракета",
+        "en": "Tactical missile"
       },
       "group": "mod"
     },
     {
       "id": "RocketGI",
       "name": {
-        "ru": "RocketGI",
-        "en": "RocketGI"
+        "ru": "Гипер ракета",
+        "en": "Hyper missile"
       },
       "group": "mod"
     },
     {
       "id": "RocketNU",
       "name": {
-        "ru": "RocketNU",
-        "en": "RocketNU"
+        "ru": "Ядерная ракета",
+        "en": "Nuclear missile"
       },
       "group": "mod"
     },
@@ -900,6 +900,54 @@
       "name": {
         "ru": "Погода",
         "en": "Weather"
+      },
+      "group": "mod"
+    },
+    {
+      "id": "channel",
+      "name": {
+        "ru": "Канал",
+        "en": "Channel"
+      },
+      "group": "mod"
+    },
+    {
+      "id": "embankment",
+      "name": {
+        "ru": "Насыпь",
+        "en": "Embankment"
+      },
+      "group": "mod"
+    },
+    {
+      "id": "demolition",
+      "name": {
+        "ru": "Подрыв",
+        "en": "Demolition"
+      },
+      "group": "mod"
+    },
+    {
+      "id": "share",
+      "name": {
+        "ru": "Обмен",
+        "en": "Share"
+      },
+      "group": "mod"
+    },
+    {
+      "id": "hq-upgrade",
+      "name": {
+        "ru": "Улучшение штаба",
+        "en": "HQ upgrade"
+      },
+      "group": "mod"
+    },
+    {
+      "id": "construction",
+      "name": {
+        "ru": "Строительство",
+        "en": "Construction"
       },
       "group": "mod"
     }

@@ -322,6 +322,36 @@ export const manualSources: Array<{
     isBuilding: false,
     unitFile: path.join(MOD_ROOT, "PE/Units/TaktRing/MiniRing.ini"),
   },
+  {
+    sourceName: "bridgeFER",
+    faction: "fenearth",
+    isBuilding: true,
+    unitFile: path.join(MOD_ROOT, "FER/buildings/Bridges/BridgeFER.ini"),
+  },
+  {
+    sourceName: "channelFER",
+    faction: "fenearth",
+    isBuilding: true,
+    unitFile: path.join(MOD_ROOT, "FER/buildings/Bridges/ChannelFER.ini"),
+  },
+  {
+    sourceName: "TunnelEnt",
+    faction: "darkmarket",
+    isBuilding: true,
+    unitFile: path.join(MOD_ROOT, "PLANETARY_TOOLS/Illegal market/Tunnels/TunnelEnt.ini"),
+  },
+  {
+    sourceName: "Tunnel",
+    faction: "darkmarket",
+    isBuilding: true,
+    unitFile: path.join(MOD_ROOT, "PLANETARY_TOOLS/Illegal market/Tunnels/Tunnel.ini"),
+  },
+  {
+    sourceName: "wallIM",
+    faction: "darkmarket",
+    isBuilding: true,
+    unitFile: path.join(MOD_ROOT, "PLANETARY_TOOLS/Illegal market/walls/wall.ini"),
+  },
 ];
 
 export function discoverManualCards(): SourceCard[] {

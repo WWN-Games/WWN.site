@@ -4742,6 +4742,148 @@
       "turnSpeed": 0,
       "buildTime": 2.5,
       "image": ""
+    },
+    {
+      "id": "bridgefer",
+      "name": {
+        "ru": "Мост",
+        "en": "Bridge"
+      },
+      "faction": "fenearth",
+      "desc": {
+        "ru": "ВНИМАНИЕ! Правила строительства! • Заезды на мост должны быть более чем наполовину на суше на ровной поверхности • Для правильного соединения, стройте новые пролеты, соседничающие хотя бы с 2мя клетками другого пролета • Пролеты невозможно строить очень близко друг к другу • Чтобы правильно заехать на мост, поставьте точку маршрута максимально близко к началу моста, затем на сам мост • Для пересечения моста кораблями требуется улучшение Разводной мост",
+        "en": "ATTENTION! Construction rules! • Bridge entrances must be more than half on land, on flat ground • For a proper connection, build new spans adjacent to at least 2 tiles of another span • Spans cannot be built very close to each other • To enter the bridge correctly, set a waypoint as close as possible to the start of the bridge, then on the bridge itself • Ships require the Drawbridge upgrade to cross the bridge"
+      },
+      "tags": [
+        "T1",
+        "building",
+        "AIR",
+        "building+",
+        "bridge",
+        "RepairableBuilding"
+      ],
+      "cost": 50,
+      "energy": 0,
+      "hp": 1000,
+      "shield": 0,
+      "speed": 0,
+      "turnSpeed": 0,
+      "buildTime": 1,
+      "image": ""
+    },
+    {
+      "id": "channelfer",
+      "name": {
+        "ru": "Канал",
+        "en": "Channel"
+      },
+      "faction": "fenearth",
+      "desc": {
+        "ru": "ВНИМАНИЕ! Правила строительства! • Первая и последняя секция канала должны быть более чем наполовину в воде • Для правильного соединения, стройте новые секции, соседничающие хотя бы с 2мя клетками другой секции • Секции невозможно строить очень близко друг к другу • Чтобы правильно заплыть в канал, поставьте точку маршрута максимально близко к началу канала, затем в сам канал • Подводным лодкам требуется всплыть • Для пересечения канала наземным юнитам требуется улучшение Разводной мост",
+        "en": "ATTENTION! Construction rules! • The first and last canal sections must be more than half in the water • For a proper connection, build new sections adjacent to at least 2 tiles of another section • Sections cannot be built very close to each other • To enter the canal correctly, place the waypoint as close as possible to the canal entrance, then into the canal itself • Submarines must surface • Ground units need the Drawbridge upgrade to cross the canal"
+      },
+      "tags": [
+        "T1",
+        "building",
+        "OVER_CLIFF_WATER",
+        "building+",
+        "channel",
+        "RepairableBuilding"
+      ],
+      "cost": 50,
+      "energy": 0,
+      "hp": 2000,
+      "shield": 0,
+      "speed": 0,
+      "turnSpeed": 0,
+      "buildTime": 1,
+      "image": ""
+    },
+    {
+      "id": "tunnelent",
+      "name": {
+        "ru": "Вход в тоннель",
+        "en": "Tunnel entrance"
+      },
+      "faction": "darkmarket",
+      "desc": {
+        "ru": "Внимание! Правила строительства! • Для входа/выхода из тоннеля требуется построить вход в тоннель • Для правильного соединения, стройте новые секции, соседничающие хотя бы с 2мя тайлами другой секции • Тоннель и юниты в нем становятся скрытыми, но могут быть обнаружены радарами",
+        "en": "Attention! Construction rules! • To enter/exit the tunnel, you need to build a tunnel entrance • For a proper connection, build new sections adjacent to at least 2 tiles of another section • The tunnel and the units inside become hidden, but can be detected by radars"
+      },
+      "tags": [
+        "T1",
+        "building",
+        "OVER_CLIFF",
+        "building+",
+        "tunnel",
+        "RepairableBuilding"
+      ],
+      "cost": 200,
+      "energy": 0,
+      "hp": 1500,
+      "shield": 0,
+      "speed": 0,
+      "turnSpeed": 0,
+      "buildTime": 5,
+      "image": ""
+    },
+    {
+      "id": "tunnel",
+      "name": {
+        "ru": "Тоннель",
+        "en": "Tunnel"
+      },
+      "faction": "darkmarket",
+      "desc": {
+        "ru": "Внимание! Правила строительства! • Для входа/выхода из тоннеля требуется построить вход в тоннель • Для правильного соединения, стройте новые секции, соседничающие хотя бы с 2мя тайлами другой секции • Тоннель и юниты в нем становятся скрытыми, но могут быть обнаружены радарами",
+        "en": "Attention! Construction rules! • To enter/exit the tunnel, you need to build a tunnel entrance • For a proper connection, build new sections adjacent to at least 2 tiles of another section • The tunnel and the units inside become hidden, but can be detected by radars"
+      },
+      "tags": [
+        "T1",
+        "building",
+        "AIR",
+        "building+",
+        "tunnel",
+        "RepairableBuilding"
+      ],
+      "cost": 100,
+      "energy": 0,
+      "hp": 1500,
+      "shield": 0,
+      "speed": 0,
+      "turnSpeed": 0,
+      "buildTime": 5,
+      "image": ""
+    },
+    {
+      "id": "wallim",
+      "name": {
+        "ru": "Стена чёрного рынка",
+        "en": "Black market wall"
+      },
+      "faction": "darkmarket",
+      "desc": {
+        "ru": "Не дает врагу пройти дальше",
+        "en": "Prevents the enemy from advancing further"
+      },
+      "tags": [
+        "T1",
+        "building",
+        "BUILDING",
+        "building+",
+        "RepairableBuilding",
+        "wall",
+        "bmarket"
+      ],
+      "cost": 15,
+      "energy": 0,
+      "hp": 900,
+      "shield": 0,
+      "armor": 5,
+      "speed": 0,
+      "turnSpeed": 0,
+      "buildTime": 1,
+      "image": ""
     }
   ]
 }

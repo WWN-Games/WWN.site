@@ -8,5 +8,983 @@
     "DPS = count * projectileCount * damage / fireDelay.",
     "Необязательные поля карточки: role, strongVs, weakVs, draft, new, newUntil, способности."
   ],
-  "misc": []
+  "misc": [
+    {
+      "id": "embankment",
+      "name": {
+        "ru": "Насыпь",
+        "en": "Embankment"
+      },
+      "faction": "neutrals",
+      "desc": {
+        "ru": "Создаёт ровную поверхность для постройки зданий и передвижения юнитов • Можно разместить на воде, лаве или в горах",
+        "en": "Creates a flat surface for building structures and moving units • Can be placed on water, lava or in mountains"
+      },
+      "tags": [
+        "T1",
+        "building",
+        "OVER_CLIFF_WATER",
+        "embankment",
+        "building+",
+        "RepairableBuilding"
+      ],
+      "cost": 50,
+      "energy": 0,
+      "hp": 4000,
+      "speed": 0,
+      "turnSpeed": 0,
+      "buildTime": 30,
+      "image": ""
+    },
+    {
+      "id": "credits-crates",
+      "name": {
+        "ru": "Ящики с кредитами",
+        "en": "Credits crates"
+      },
+      "faction": "neutrals",
+      "desc": {
+        "ru": "creditsCrates",
+        "en": "creditsCrates"
+      },
+      "tags": [
+        "T1",
+        "building",
+        "BUILDING",
+        "RepairableBuilding",
+        "building+",
+        "share"
+      ],
+      "cost": 1000,
+      "energy": 0,
+      "hp": 100,
+      "speed": 0,
+      "turnSpeed": 0,
+      "buildTime": 1,
+      "image": ""
+    },
+    {
+      "id": "unit-share",
+      "name": {
+        "ru": "Передача юнитов",
+        "en": "Transfer units"
+      },
+      "faction": "neutrals",
+      "desc": {
+        "ru": "Специальный маркер для передачи юнитов союзникам • Подведите этит маркер под ваши юниты и выберите, кому вы хотите их передать",
+        "en": "Special marker for transferring units to allies • Place this marker over your units and choose whom you want to transfer them to"
+      },
+      "tags": [
+        "T1",
+        "AIR",
+        "share"
+      ],
+      "cost": 0,
+      "energy": 0,
+      "hp": 100,
+      "speed": 5,
+      "turnSpeed": 0,
+      "buildTime": 1,
+      "image": ""
+    },
+    {
+      "id": "fenearthq1",
+      "name": {
+        "ru": "Штаб I",
+        "en": "HQ I"
+      },
+      "faction": "fenearth",
+      "desc": {
+        "ru": "Может строить здания вокруг себя, имеет простую защиту • Можно установить различные улучшения • Его уничтожение приведет к потере возможности строить, производить юниты и активировать способности • Штабные юниты для замены в случает потери: Под-Штаб, СКМС",
+        "en": "Can build buildings around itself, has basic defense • Various upgrades can be installed • Its destruction will remove the ability to build, produce units and activate abilities • HQ units for replacement in case of loss: Sub HQ, SKMS"
+      },
+      "tags": [
+        "T1",
+        "building",
+        "BUILDING",
+        "hq",
+        "building+",
+        "RepairableBuilding",
+        "builder",
+        "factory",
+        "hq-upgrade"
+      ],
+      "cost": 6500,
+      "energy": 0,
+      "hp": 9500,
+      "shield": 0,
+      "armor": 6,
+      "selfRegen": 0.15,
+      "shieldRegen": 0,
+      "speed": 0,
+      "turnSpeed": 0,
+      "range": 250,
+      "buildTime": 100,
+      "weapons": [
+        {
+          "name": {
+            "ru": "Ракеты",
+            "en": "Missiles"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 125,
+          "areaDamage": 70,
+          "fireDelay": 2.3333,
+          "mainDps": true,
+          "range": 250,
+          "turret": "turret_2",
+          "projectile": "projectile_2",
+          "armourIgnoreAmount": 10,
+          "tags": [
+            "rocket",
+            "splash"
+          ],
+          "splashRadius": 30
+        },
+        {
+          "name": {
+            "ru": "Ракеты",
+            "en": "Missiles"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 125,
+          "areaDamage": 70,
+          "fireDelay": 2.3333,
+          "warmup": 1,
+          "mainDps": false,
+          "range": 250,
+          "turret": "turret_3",
+          "projectile": "projectile_2",
+          "armourIgnoreAmount": 10,
+          "tags": [
+            "rocket",
+            "splash"
+          ],
+          "splashRadius": 30
+        }
+      ],
+      "builder": {
+        "buildRange": 260,
+        "repairSpeed": 0.8,
+        "buildSpeed": 1,
+        "healTags": [],
+        "buildings": []
+      },
+      "image": ""
+    },
+    {
+      "id": "fenearthq2",
+      "name": {
+        "ru": "Штаб II",
+        "en": "HQ II"
+      },
+      "faction": "fenearth",
+      "desc": {
+        "ru": "Может строить здания вокруг себя, имеет простую защиту • Можно установить различные улучшения • Его уничтожение приведет к потере возможности строить, производить юниты и активировать способности • Штабные юниты для замены в случает потери: Под-Штаб, СКМС",
+        "en": "Can build buildings around itself, has basic defense • Various upgrades can be installed • Its destruction will remove the ability to build, produce units and activate abilities • HQ units for replacement in case of loss: Sub HQ, SKMS"
+      },
+      "tags": [
+        "T2",
+        "building",
+        "BUILDING",
+        "hq",
+        "building+",
+        "RepairableBuilding",
+        "radar15",
+        "builder",
+        "factory",
+        "hq-upgrade"
+      ],
+      "cost": 8600,
+      "energy": 0,
+      "hp": 15000,
+      "shield": 0,
+      "armor": 8,
+      "selfRegen": 0.35,
+      "shieldRegen": 0,
+      "speed": 0,
+      "turnSpeed": 0,
+      "range": 300,
+      "buildTime": 100,
+      "weapons": [
+        {
+          "name": {
+            "ru": "Ракеты",
+            "en": "Missiles"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 150,
+          "areaDamage": 100,
+          "fireDelay": 2.1667,
+          "mainDps": true,
+          "range": 300,
+          "turret": "turret_2",
+          "projectile": "projectile_2",
+          "armourIgnoreAmount": 15,
+          "tags": [
+            "rocket",
+            "splash"
+          ],
+          "splashRadius": 40
+        },
+        {
+          "name": {
+            "ru": "Ракеты",
+            "en": "Missiles"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 150,
+          "areaDamage": 100,
+          "fireDelay": 2.1667,
+          "warmup": 1,
+          "mainDps": false,
+          "range": 300,
+          "turret": "turret_3",
+          "projectile": "projectile_2",
+          "armourIgnoreAmount": 15,
+          "tags": [
+            "rocket",
+            "splash"
+          ],
+          "splashRadius": 40
+        }
+      ],
+      "builder": {
+        "buildRange": 320,
+        "repairSpeed": 1.5,
+        "buildSpeed": 1,
+        "healTags": [],
+        "buildings": []
+      },
+      "image": ""
+    },
+    {
+      "id": "fenearthq3",
+      "name": {
+        "ru": "Штаб III",
+        "en": "HQ III"
+      },
+      "faction": "fenearth",
+      "desc": {
+        "ru": "Может строить здания вокруг себя, имеет простую защиту • Можно установить различные улучшения • Его уничтожение приведет к потере возможности строить, производить юниты и активировать способности • Штабные юниты для замены в случает потери: Под-Штаб, СКМС",
+        "en": "Can build buildings around itself, has basic defense • Various upgrades can be installed • Its destruction will remove the ability to build, produce units and activate abilities • HQ units for replacement in case of loss: Sub HQ, SKMS"
+      },
+      "tags": [
+        "T2",
+        "building",
+        "BUILDING",
+        "hq",
+        "building+",
+        "RepairableBuilding",
+        "radar15",
+        "radar30",
+        "builder",
+        "factory",
+        "hq-upgrade"
+      ],
+      "cost": 13600,
+      "energy": 0,
+      "hp": 21000,
+      "shield": 0,
+      "armor": 10,
+      "selfRegen": 0.7,
+      "shieldRegen": 0,
+      "speed": 0,
+      "turnSpeed": 0,
+      "range": 370,
+      "buildTime": 100,
+      "weapons": [
+        {
+          "name": {
+            "ru": "Ракеты",
+            "en": "Missiles"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 250,
+          "areaDamage": 150,
+          "fireDelay": 2,
+          "mainDps": true,
+          "range": 370,
+          "turret": "turret_2",
+          "projectile": "projectile_2",
+          "armourIgnoreAmount": 20,
+          "tags": [
+            "rocket",
+            "splash",
+            "long"
+          ],
+          "splashRadius": 45
+        },
+        {
+          "name": {
+            "ru": "Ракеты",
+            "en": "Missiles"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 250,
+          "areaDamage": 150,
+          "fireDelay": 2,
+          "warmup": 1,
+          "mainDps": false,
+          "range": 370,
+          "turret": "turret_3",
+          "projectile": "projectile_2",
+          "armourIgnoreAmount": 20,
+          "tags": [
+            "rocket",
+            "splash",
+            "long"
+          ],
+          "splashRadius": 45
+        }
+      ],
+      "builder": {
+        "buildRange": 380,
+        "repairSpeed": 3,
+        "buildSpeed": 1,
+        "healTags": [
+          "infantry",
+          "tank",
+          "bot",
+          "plane",
+          "ship",
+          "space-ship",
+          "building"
+        ],
+        "buildings": []
+      },
+      "image": ""
+    },
+    {
+      "id": "protonhq2",
+      "name": {
+        "ru": "Штаб Протона II",
+        "en": "Proton HQ II"
+      },
+      "faction": "proton",
+      "desc": {
+        "ru": "Может строить базовые юниты, имеет простую защиту • Есть 2 слота для различных модульных улучшений • Его уничтожение приведет к потере возможности строить, производить юниты и активировать способности • Штабные юниты для замены в случае потери: Грандфельдмаршал",
+        "en": "Can build basic units, has simple defenses • Has 2 slots for various modular upgrades • Its destruction removes the ability to build, produce units and activate abilities • Replacement HQ units in case of loss: Grand Field Marshal"
+      },
+      "tags": [
+        "T1",
+        "building",
+        "BUILDING",
+        "hq",
+        "building+",
+        "RepairableBuilding",
+        "hq-upgrade"
+      ],
+      "cost": 10500,
+      "energy": 0,
+      "hp": 12000,
+      "shield": 0,
+      "armor": 10,
+      "selfRegen": 0.3,
+      "shieldRegen": 0,
+      "speed": 0,
+      "turnSpeed": 0,
+      "range": 250,
+      "buildTime": 100,
+      "weapons": [
+        {
+          "name": {
+            "ru": "Лазер",
+            "en": "Laser"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 100,
+          "fireDelay": 1.0833,
+          "mainDps": true,
+          "range": 250,
+          "turret": "turret_2",
+          "projectile": "projectile_2",
+          "armourIgnoreAmount": 4,
+          "tags": [
+            "laser"
+          ]
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "bumba",
+      "name": {
+        "ru": "Подрывной заряд",
+        "en": "Demolition charge"
+      },
+      "faction": "darkmarket",
+      "desc": {
+        "ru": "Уровень стелса: 4 • Используется для уничтожения мостов, каналов, тоннелей и зданий • Можно использовать для пробивания прохода как снаружи, так и из под земли • Можно подрывать вражеские здания, сделав к ним подкоп • Есть режим автоматического самоподрыва для ловушек",
+        "en": "Stealth level: 4 • Used to destroy bridges, canals, tunnels and buildings • Can be used to breach a passage both from outside and from underground • Can blow up enemy buildings by tunneling to them • Has an automatic self-destruct mode for traps"
+      },
+      "tags": [
+        "T1",
+        "OVER_CLIFF",
+        "building+",
+        "trap",
+        "RepairableBuilding",
+        "demolition"
+      ],
+      "cost": 200,
+      "energy": 0,
+      "hp": 500,
+      "range": 25,
+      "buildTime": 6,
+      "weapons": [
+        {
+          "name": {
+            "ru": "Артиллерия",
+            "en": "Artillery"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 0,
+          "areaDamage": 1000,
+          "fireDelay": 1,
+          "mainDps": true,
+          "range": 25,
+          "turret": "turret_1",
+          "projectile": "projectile_beam",
+          "armourIgnoreAmount": 15,
+          "tags": [
+            "splash",
+            "close"
+          ],
+          "splashRadius": 60
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "tactical-missile",
+      "name": {
+        "ru": "Тактическая ракета",
+        "en": "Tactical missile"
+      },
+      "faction": "fenearth",
+      "desc": {
+        "ru": "Ракета тактического класса. Запускается тактической ракетной установкой и поражает выбранную цель на карте.",
+        "en": "A tactical-class missile. Launched by a tactical missile launcher and strikes a selected target anywhere on the map."
+      },
+      "tags": [
+        "RocketTACT"
+      ],
+      "cost": 1000,
+      "energy": 0,
+      "hp": 0,
+      "buildTime": 20,
+      "image": ""
+    },
+    {
+      "id": "nuclear-missile",
+      "name": {
+        "ru": "Ядерная ракета",
+        "en": "Nuclear missile"
+      },
+      "faction": "fenearth",
+      "desc": {
+        "ru": "Стратегическая ядерная ракета. Запускается ядерной ракетной установкой и наносит огромный урон по площади.",
+        "en": "A strategic nuclear missile. Launched by a nuclear missile silo and deals massive area damage."
+      },
+      "tags": [
+        "RocketNU"
+      ],
+      "cost": 2700,
+      "energy": 0,
+      "hp": 0,
+      "buildTime": 120,
+      "image": ""
+    },
+    {
+      "id": "hyper-missile",
+      "name": {
+        "ru": "Гипер ракета",
+        "en": "Hyper missile"
+      },
+      "faction": "fenearth",
+      "desc": {
+        "ru": "Гипер ракета. Запускается гипер ракетной установкой и предназначена для уничтожения особо прочных целей.",
+        "en": "A hyper missile. Launched by a hyper missile silo and designed to destroy heavily protected targets."
+      },
+      "tags": [
+        "RocketGI"
+      ],
+      "cost": 9000,
+      "energy": 0,
+      "hp": 0,
+      "buildTime": 240,
+      "image": ""
+    },
+    {
+      "id": "tactical-defense",
+      "name": {
+        "ru": "Тактическая ПРО",
+        "en": "Tactical missile defense"
+      },
+      "faction": "fenearth",
+      "desc": {
+        "ru": "Перехватывает тактические ракеты и мелкие снаряды в радиусе 400.",
+        "en": "Intercepts tactical missiles and small projectiles within a radius of 400."
+      },
+      "tags": [
+        "AntiTACT"
+      ],
+      "cost": 400,
+      "energy": 0,
+      "hp": 0,
+      "range": 400,
+      "buildTime": 16,
+      "image": ""
+    },
+    {
+      "id": "nuclear-defense",
+      "name": {
+        "ru": "Ядерная ПРО",
+        "en": "Nuclear missile defense"
+      },
+      "faction": "fenearth",
+      "desc": {
+        "ru": "Перехватывает ядерные ракеты, крупные снаряды и астероиды в радиусе 1000.",
+        "en": "Intercepts nuclear missiles, large projectiles and asteroids within a radius of 1000."
+      },
+      "tags": [
+        "AntiNU"
+      ],
+      "cost": 2200,
+      "energy": 0,
+      "hp": 0,
+      "range": 1000,
+      "buildTime": 80,
+      "image": ""
+    },
+    {
+      "id": "hyper-defense",
+      "name": {
+        "ru": "Гипер ПРО",
+        "en": "Hyper missile defense"
+      },
+      "faction": "fenearth",
+      "desc": {
+        "ru": "Перехватывает гипер ракеты в радиусе 1200.",
+        "en": "Intercepts hyper missiles within a radius of 1200."
+      },
+      "tags": [
+        "AntiGi"
+      ],
+      "cost": 5000,
+      "energy": 0,
+      "hp": 0,
+      "range": 1200,
+      "buildTime": 200,
+      "image": ""
+    },
+    {
+      "id": "sdf",
+      "name": {
+        "ru": "Система защиты",
+        "en": "Defense system"
+      },
+      "faction": "fenearth",
+      "desc": {
+        "ru": "Система защиты • Имеет мощный урон и большую дальность • Атакует наземные и воздушные цели",
+        "en": "Defense system • Has powerful damage and long range • Attacks ground and air targets"
+      },
+      "tags": [
+        "T1",
+        "building",
+        "BUILDING",
+        "hq-upgrade"
+      ],
+      "cost": 1500,
+      "energy": 0,
+      "hp": 800,
+      "range": 350,
+      "buildTime": 70,
+      "weapons": [
+        {
+          "name": {
+            "ru": "Орудие 1",
+            "en": "Weapon 1"
+          },
+          "count": 4,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 75,
+          "fireDelay": 1,
+          "mainDps": true,
+          "range": 350,
+          "turret": "turret_1",
+          "projectile": "projectile_1",
+          "tags": [
+            "long"
+          ]
+        },
+        {
+          "name": {
+            "ru": "Ракеты",
+            "en": "Missiles"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 100,
+          "areaDamage": 60,
+          "fireDelay": 1.3333,
+          "warmup": 0.8333,
+          "mainDps": false,
+          "range": 350,
+          "turret": "turret_6",
+          "projectile": "projectile_2",
+          "tags": [
+            "rocket",
+            "splash",
+            "long"
+          ],
+          "splashRadius": 60
+        },
+        {
+          "name": {
+            "ru": "Ракеты",
+            "en": "Missiles"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 100,
+          "areaDamage": 60,
+          "fireDelay": 1.3333,
+          "warmup": 1.3333,
+          "mainDps": false,
+          "range": 350,
+          "turret": "turret_7",
+          "projectile": "projectile_2",
+          "tags": [
+            "rocket",
+            "splash",
+            "long"
+          ],
+          "splashRadius": 60
+        },
+        {
+          "name": {
+            "ru": "Ракеты",
+            "en": "Missiles"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 100,
+          "areaDamage": 60,
+          "fireDelay": 1.3333,
+          "warmup": 1.1667,
+          "mainDps": false,
+          "range": 350,
+          "turret": "turret_8",
+          "projectile": "projectile_2",
+          "tags": [
+            "rocket",
+            "splash",
+            "long"
+          ],
+          "splashRadius": 60
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "srr",
+      "name": {
+        "ru": "СРР",
+        "en": "RAS"
+      },
+      "faction": "fenearth",
+      "desc": {
+        "ru": "Система распределения ресурсов • Генерирует ресурсы • Есть возможность улучшения",
+        "en": "Resource allocation system • Generates resources • Can be upgraded"
+      },
+      "tags": [
+        "T1",
+        "building",
+        "BUILDING",
+        "hq-upgrade"
+      ],
+      "cost": 2000,
+      "energy": 0,
+      "hp": 800,
+      "buildTime": 90,
+      "image": ""
+    },
+    {
+      "id": "psrr",
+      "name": {
+        "ru": "ПСРР",
+        "en": "Advanced RAS"
+      },
+      "faction": "fenearth",
+      "desc": {
+        "ru": "Система распределения ресурсов • Генерирует ресурсы",
+        "en": "Resource Allocation System • Generates resources"
+      },
+      "tags": [
+        "T1",
+        "building",
+        "BUILDING",
+        "hq-upgrade"
+      ],
+      "cost": 3800,
+      "energy": 0,
+      "hp": 800,
+      "buildTime": 150,
+      "image": ""
+    },
+    {
+      "id": "facfzr",
+      "name": {
+        "ru": "Завод",
+        "en": "Factory"
+      },
+      "faction": "fenearth",
+      "desc": {
+        "ru": "Позволяет максимально быстро получить Т2 технологии строительства • Считается Т2 заводами для танков и ботов • Считается Т1 заводами для самолетов и кораблей • Ускоренно производит юниты",
+        "en": "Allows you to get T2 construction tech as fast as possible • Counts as a T2 factory for tanks and bots • Counts as a T1 factory for aircraft and ships • Produces units faster"
+      },
+      "tags": [
+        "T2",
+        "building",
+        "BUILDING",
+        "factory",
+        "hq-upgrade"
+      ],
+      "cost": 1900,
+      "energy": 0,
+      "hp": 800,
+      "buildTime": 40,
+      "image": ""
+    },
+    {
+      "id": "enfab",
+      "name": {
+        "ru": "Энергогенератор",
+        "en": "Energy generator"
+      },
+      "faction": "proton",
+      "desc": {
+        "ru": "Энергогенератор",
+        "en": "Energy generator"
+      },
+      "tags": [
+        "T1",
+        "building",
+        "BUILDING",
+        "hq-upgrade"
+      ],
+      "cost": 1000,
+      "energy": 1500,
+      "hp": 800,
+      "buildTime": 70,
+      "image": ""
+    },
+    {
+      "id": "resfab",
+      "name": {
+        "ru": "Ресурсная система",
+        "en": "Resource system"
+      },
+      "faction": "proton",
+      "desc": {
+        "ru": "Ресурсная система",
+        "en": "Resource system"
+      },
+      "tags": [
+        "T1",
+        "building",
+        "BUILDING",
+        "hq-upgrade"
+      ],
+      "cost": 1100,
+      "energy": 2000,
+      "hp": 800,
+      "buildTime": 80,
+      "image": ""
+    },
+    {
+      "id": "pad",
+      "name": {
+        "ru": "Аэроплощадка",
+        "en": "Airfield"
+      },
+      "faction": "proton",
+      "desc": {
+        "ru": "Аэроплощадка",
+        "en": "Airfield"
+      },
+      "tags": [
+        "T1",
+        "building",
+        "BUILDING",
+        "hq-upgrade"
+      ],
+      "cost": 500,
+      "energy": 900,
+      "hp": 800,
+      "buildTime": 55,
+      "image": ""
+    },
+    {
+      "id": "hilp",
+      "name": {
+        "ru": "Станция починки",
+        "en": "Repair station"
+      },
+      "faction": "proton",
+      "desc": {
+        "ru": "Станция починки",
+        "en": "Repair station"
+      },
+      "tags": [
+        "T1",
+        "building",
+        "BUILDING",
+        "builder",
+        "hq-upgrade"
+      ],
+      "cost": 1000,
+      "energy": 2000,
+      "hp": 800,
+      "buildTime": 75,
+      "builder": {
+        "buildRange": 140,
+        "repairSpeed": 0.3,
+        "buildSpeed": 1,
+        "healTags": [
+          "infantry",
+          "tank",
+          "bot",
+          "plane",
+          "ship",
+          "space-ship",
+          "building"
+        ],
+        "buildings": []
+      },
+      "image": ""
+    },
+    {
+      "id": "pupu",
+      "name": {
+        "ru": "Пушка КХАТАТ",
+        "en": "KHATAT cannon"
+      },
+      "faction": "proton",
+      "desc": {
+        "ru": "Пушка КХАТАТ",
+        "en": "KHATAT cannon"
+      },
+      "tags": [
+        "T1",
+        "building",
+        "BUILDING",
+        "hq-upgrade"
+      ],
+      "cost": 800,
+      "energy": 1500,
+      "hp": 800,
+      "range": 270,
+      "buildTime": 70,
+      "weapons": [
+        {
+          "name": {
+            "ru": "Орудие 1",
+            "en": "Weapon 1"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 80,
+          "fireDelay": 0.75,
+          "mainDps": true,
+          "range": 270,
+          "turret": "turret_1",
+          "projectile": "projectile_1",
+          "tags": []
+        }
+      ],
+      "image": ""
+    },
+    {
+      "id": "sfacfzr-construction",
+      "name": {
+        "ru": "Строящаяся суперверфь",
+        "en": "Supershipyard under construction"
+      },
+      "faction": "fenearth",
+      "desc": {
+        "ru": "Производит космические суперкорабли • Космические корабли многозадачны, имеют хорошую прочность и урон, могут перемещаться по всей карте, но очень дорогие • Верфи могут достаточно быстро перемещаться своим ходом или быть транспортированы Броненосцем • Большая часть кораблей имеет возможность спуска в атмосферу для поддержки и выгрузки наземных сил • Малые космические корабли зачастую могут обслуживаться в некоторых юнитах как вертолёты или самолёты",
+        "en": "Produces space super-ships • Spacecraft are multi-role, with good durability and damage, can move across the whole map, but are very expensive • Shipyards can move fairly fast on their own or be transported by an Ironclad • Most ships can descend into the atmosphere to support and unload ground forces • Small spacecraft can often be serviced by certain units like helicopters or aircraft"
+      },
+      "tags": [
+        "T2",
+        "building",
+        "AIR",
+        "transportableORBz",
+        "superORB",
+        "RepairableCapitalShip",
+        "construction"
+      ],
+      "cost": 3500,
+      "energy": 0,
+      "hp": 3500,
+      "shield": 0,
+      "armor": 0,
+      "speed": 0.2,
+      "turnSpeed": 0,
+      "buildTime": 120,
+      "image": ""
+    },
+    {
+      "id": "starlet-construction",
+      "name": {
+        "ru": "Строящаяся «Звёздочка»",
+        "en": "Starlet under construction"
+      },
+      "faction": "fenearth",
+      "desc": {
+        "ru": "Медленная, уязвимая, далеко стреляет • Имеет мощный лазер для стрельбы по поверхности • Производит и десантирует юниты с орбиты",
+        "en": "Slow, vulnerable, shoots from afar • Has a powerful laser for firing at the surface • Produces and drops units from orbit"
+      },
+      "tags": [
+        "titan",
+        "space-ship",
+        "AIR",
+        "RepairableCapitalShip",
+        "construction"
+      ],
+      "cost": 15000,
+      "energy": 0,
+      "hp": 7000,
+      "shield": 0,
+      "armor": 0,
+      "selfRegen": 0,
+      "speed": 0.16,
+      "turnSpeed": 0,
+      "buildTime": 200,
+      "image": ""
+    }
+  ]
 }
