@@ -1563,7 +1563,7 @@ body.has-compare-tray .database-page {
 
 /* — полная карточка — */
 .detail-dialog {
-  width: min(1180px, calc(100vw - 28px));
+  width: min(1320px, calc(100vw - 28px));
   max-width: none;
   max-height: calc(100dvh - 36px);
   margin: auto;
@@ -1811,7 +1811,7 @@ body.has-compare-tray .database-page {
 }
 .weapon-table th,
 .weapon-table td {
-  padding: 8px;
+  padding: 7px 4px;
   text-align: left;
   vertical-align: top;
   border-bottom: 1px solid var(--line-soft);
@@ -1825,10 +1825,10 @@ body.has-compare-tray .database-page {
 }
 .weapon-table thead th button {
   width: 100%;
-  padding: 9px 10px;
+  padding: 8px 5px;
   font-family: var(--font-display);
-  font-size: 9.5px;
-  letter-spacing: 0.08em;
+  font-size: 9px;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   text-align: left;
   color: var(--muted);
@@ -2055,9 +2055,10 @@ body.has-compare-tray .database-page {
   }
 }
 
-/* Таблица оружия: не даём колонкам слипаться на широком составе. */
+/* Таблица оружия: фиксированные пропорции, чтобы все колонки помещались. */
 .weapon-table {
   min-width: 0;
+  table-layout: fixed;
 }
 .weapon-table thead th {
   white-space: normal;
@@ -2067,24 +2068,17 @@ body.has-compare-tray .database-page {
 }
 .weapon-table th:nth-child(1),
 .weapon-table td:nth-child(1) {
-  min-width: 90px;
+  width: 12%;
 }
-.weapon-table th:nth-child(5),
-.weapon-table td:nth-child(5) {
-  min-width: 60px;
+.weapon-table th:nth-child(13),
+.weapon-table td:nth-child(13) {
+  width: 14%;
 }
-.weapon-table th:nth-child(6),
-.weapon-table td:nth-child(6) {
-  min-width: 90px;
-}
-.weapon-table th:nth-child(7),
-.weapon-table td:nth-child(7),
-.weapon-table th:nth-child(8),
-.weapon-table td:nth-child(8),
-.weapon-table th:nth-child(9),
-.weapon-table td:nth-child(9) {
-  min-width: 60px;
-  white-space: nowrap;
+@media (max-width: 900px) {
+  .weapon-table {
+    table-layout: auto;
+    min-width: 900px;
+  }
 }
 
 .compare-weapon-filter__sort {

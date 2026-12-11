@@ -184,6 +184,8 @@ const cardBase = z.object({
   speed: stat,
   turnSpeed: stat,
   range: stat,
+  /** Радиус обзора (fogOfWarSightRange). */
+  vision: stat,
   weapons: z.array(weaponSchema).optional(),
   /** Защита от ракет: максимум зарядов и время восстановления 1 заряда (с). */
   missileDefense: chargeDefenseSchema.optional(),

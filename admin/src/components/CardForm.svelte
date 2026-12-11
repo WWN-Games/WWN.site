@@ -592,6 +592,10 @@
       <input id="card-armor" type="number" step="any" value={numberValue("armor")} placeholder="—" oninput={(event) => setOptionalNumber("armor", event.currentTarget.value)} />
     </div>
     <div class="field">
+      <label for="card-vision">Радиус обзора</label>
+      <input id="card-vision" type="number" step="any" min="0" value={numberValue("vision")} placeholder="—" oninput={(event) => setOptionalNumber("vision", event.currentTarget.value)} />
+    </div>
+    <div class="field">
       <label for="card-self-regen">Реген</label>
       <input id="card-self-regen" type="number" step="any" value={numberValue("selfRegen")} placeholder="—" oninput={(event) => setOptionalNumber("selfRegen", event.currentTarget.value)} />
     </div>

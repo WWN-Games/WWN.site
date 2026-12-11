@@ -106,6 +106,7 @@ export interface DatabaseCard {
   speed: number;
   turnSpeed: number;
   range: number;
+  vision: number;
   buildTime: number;
   strongVs?: string[] | Text | undefined;
   weakVs?: string[] | Text | undefined;
@@ -148,6 +149,7 @@ interface ExplorerWeapon {
   ignoreMaxDps: boolean;
   dps: number;
   tags: string[];
+  range?: number | undefined;
   minRange?: number | undefined;
   spread?: number | undefined;
   splashRadius?: number | undefined;
@@ -205,6 +207,7 @@ export interface ExplorerItem {
   speed: number;
   turnSpeed: number;
   range: number;
+  vision: number;
   buildTime: number;
   /** Локализованные поля для полной карточки. */
   name: string;
@@ -253,6 +256,7 @@ const DETAIL_LABEL_KEYS = {
   speed: "database.speed",
   turnSpeed: "database.turnSpeed",
   range: "database.range",
+  vision: "database.vision",
   dpsMain: "database.dpsMain",
   dpsAll: "database.dpsAll",
   dpsPerFullCost: "database.compare.metric.dpsPerFullCost",
@@ -300,6 +304,7 @@ const DETAIL_LABEL_KEYS = {
   weaponProjectileDelay: "database.weapon.projectileDelay",
   weaponDamage: "database.weapon.damage",
   weaponAreaDamage: "database.weapon.areaDamage",
+  weaponRange: "database.weapon.range",
   weaponFireDelay: "database.weapon.fireDelay",
   weaponWarmup: "database.weapon.warmup",
   weaponMinRange: "database.weapon.minRange",
@@ -502,7 +507,7 @@ export function buildBars(card: DatabaseCard, lang: Lang, scale: StatScale): Sta
     bars.push({
       key,
       value,
-      label: t(lang, `database.${key}`),
+      label: t(lang, key === "vision" ? "database.visionShort" : `database.${key}`),
       display,
       percent: barPercent(value, entry.max),
       medianPercent: barPercent(entry.median, entry.max),
@@ -556,6 +561,7 @@ function toCard(id: string, tab: CardTab, data: CardData): DatabaseCard {
     speed: data.speed ?? 0,
     turnSpeed: data.turnSpeed ?? 0,
     range: derived.range ?? 0,
+    vision: data.vision ?? 0,
     buildTime: data.buildTime,
     strongVs: data.strongVs,
     weakVs: data.weakVs,
@@ -630,6 +636,7 @@ function explorerLabels(lang: Lang): ExplorerLabels {
       dps: t(lang, "database.sort.dps"),
       speed: t(lang, "database.sort.speed"),
       range: t(lang, "database.sort.range"),
+      vision: t(lang, "database.sort.vision"),
     },
     tagPanelTitle: t(lang, "database.tag.panelTitle"),
     weaponTagPanelTitle: t(lang, "database.weaponTag.panelTitle"),
@@ -815,6 +822,7 @@ export async function loadDatabase(lang: Lang): Promise<DatabaseData> {
         ignoreMaxDps: weapon.ignoreMaxDps,
         dps: weaponDps(weapon),
         tags: [...weapon.tags],
+        range: weapon.range,
         minRange: weapon.minRange,
         spread: weapon.spread,
         splashRadius: weapon.splashRadius,
@@ -857,6 +865,7 @@ export async function loadDatabase(lang: Lang): Promise<DatabaseData> {
       speed: card.speed,
       turnSpeed: card.turnSpeed,
       range: card.range,
+      vision: card.vision,
       buildTime: card.buildTime,
       name,
       desc: card.desc[lang],

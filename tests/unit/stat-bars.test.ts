@@ -7,8 +7,7 @@ function source(overrides: Partial<StatValueSource> = {}): StatValueSource {
     hp: 100,
     shield: 0,
     armor: 0,
-    selfRegen: 0,
-    shieldRegen: 0,
+    vision: 0,
     mainDps: 0,
     speed: 0,
     range: 0,
@@ -45,26 +44,16 @@ describe("stat bars", () => {
     expect(shieldBigger.shield?.max).toBe(1200);
   });
 
-  it("делит максимум регена и регена щита по большему значению", () => {
-    const regenBigger = computeStatScale([
-      source({ selfRegen: 5, shieldRegen: 1 }),
-      source({ selfRegen: 3, shieldRegen: 2 }),
-    ]);
-    expect(regenBigger.selfRegen?.max).toBe(5);
-    expect(regenBigger.shieldRegen?.max).toBe(5);
-
-    const shieldRegenBigger = computeStatScale([
-      source({ selfRegen: 1, shieldRegen: 4 }),
-      source({ selfRegen: 2, shieldRegen: 6 }),
-    ]);
-    expect(shieldRegenBigger.selfRegen?.max).toBe(6);
-    expect(shieldRegenBigger.shieldRegen?.max).toBe(6);
+  it("считает шкалу радиуса обзора", () => {
+    const scale = computeStatScale([source({ vision: 5 }), source({ vision: 10 })]);
+    expect(scale.vision).toEqual({ max: 10, median: 7.5 });
   });
 
-  it("оставляет DPS и броню видимыми даже при нулях", () => {
+  it("оставляет DPS, броню и обзор видимыми даже при нулях", () => {
     const scale = computeStatScale([source()]);
     expect(scale.armor).toEqual({ max: 0, median: 0 });
     expect(scale.dps).toEqual({ max: 0, median: 0 });
+    expect(scale.vision).toEqual({ max: 0, median: 0 });
     expect(scale.hp).toEqual({ max: 100, median: 100 });
   });
 

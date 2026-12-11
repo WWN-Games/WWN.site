@@ -43,6 +43,7 @@
   "speed": 0.9,
   "turnSpeed": 60,
   "range": 245,
+  "vision": 20,
   "buildTime": 6,
   "weapons": [
     {
@@ -84,7 +85,7 @@
 | `faction` | да | `id` из `factions.json` |
 | `tags` | да | Массив `id` обычных тегов из `tags.json` |
 | `cost`, `energy`, `hp`, `buildTime` | да | Числа; `energy` обязательна даже при 0 |
-| `shield`, `armor`, `selfRegen`, `shieldRegen`, `speed`, `turnSpeed`, `range` | нет | Числа, допустимы дробные; можно не писать, если 0 |
+| `shield`, `armor`, `selfRegen`, `shieldRegen`, `speed`, `turnSpeed`, `range`, `vision` | нет | Числа, допустимы дробные; можно не писать, если 0. `vision` — радиус обзора (`fogOfWarSightRange`) |
 | `weapons` | нет | Массив орудий (см. ниже) |
 | `missileDefense`, `torpedoDefense` | нет | `{ max, recharge }`: максимум зарядов и время восстановления 1 заряда, с |
 | `laserDefense` | нет | `{ radius, points, regen }` — как у купольного щита |
@@ -144,6 +145,11 @@
 Теги оружия: `close`, `long`, `anti-air`, `anti-ground`, `anti-orbital`, `anti-sub`, `splash`, `stun`, `laser`, `plasma`, `blaster`, `rocket`, `space-only`, `surface-only`. Секторы: `front`, `left`, `right`, `rear`.
 
 Поля `turret` и `projectile` нужны только для обновления данных из исходников мода и не выводятся на сайте; импорт заполняет их именами секций автоматически. Дальность карточки считается автоматически как максимум `range` по орудиям; если ни у одного орудия дальность не указана, используется поле `range` карточки.
+
+- Если у орудия есть `energyUsage` и в `[core]` включён `energyNeedsToRechargeToFull`, оно считается залповым: `projectileCount` — сколько выстрелов даёт полный запас (`energyMax / energyUsage`) с учётом числа одинаковых турелей, `projectileDelay` — базовый `shootDelay`, `fireDelay` — время восстановления энергии (`energyMax / (energyRegen * 60)`). Если базовый интервал длиннее цикла, орудие остаётся с одним снарядом и базовым интервалом.
+- Без `energyNeedsToRechargeToFull` турель стреляет непрерывно: `projectileCount` = 1, `fireDelay` = максимум из базового интервала и `число турелей × energyUsage / (energyRegen × 60)`. Энергия через `resourceUsage:energy` (например, «Звёздочка») считается залповой.
+- Для `resourceUsage` цикл берётся из действия, которое выдаёт или тратит ресурс: `addActionCooldownTime + buildSpeed`. Выданное количество ресурса задаёт число выстрелов, а `fireDelay` включает время залпа. Например, «Булёт» — 63 с (60 с откат + 3 с сборка), «Клин» — 10 бомб за 64 с.
+- Не пересчитываются ракетные шахты (`turret_siloTop*`), захват (`zahvat`), защита (`MD`/`TMD`/`SMD`), одноразовые орудия (`dieOnAttack`) и `resourceUsage:power` — это ресурс игрока, а не заряд юнита.
 
 ### Строитель, заводы и транспорт
 

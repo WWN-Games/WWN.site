@@ -23,8 +23,7 @@ export const STAT_KEYS = [
   "hp",
   "shield",
   "armor",
-  "selfRegen",
-  "shieldRegen",
+  "vision",
   "dps",
   "speed",
   "range",
@@ -36,8 +35,7 @@ export interface StatValueSource {
   hp: number;
   shield: number;
   armor: number;
-  selfRegen: number;
-  shieldRegen: number;
+  vision: number;
   mainDps: number;
   speed: number;
   range: number;
@@ -51,7 +49,7 @@ export interface StatScaleEntry {
 export type StatScale = Record<StatKey, StatScaleEntry | null>;
 
 /** Эти полосы показываются даже при нулевых значениях у всей выборки. */
-const ALWAYS_VISIBLE_STATS = new Set<StatKey>(["dps", "armor"]);
+const ALWAYS_VISIBLE_STATS = new Set<StatKey>(["dps", "armor", "vision"]);
 
 /** Полная стоимость = цена + энергия / 4. */
 export function fullCost(cost: number, energy: number): number {
@@ -173,7 +171,7 @@ function medianOf(values: readonly number[]): number {
 
 /**
  * Линейная шкала по текущей выборке: максимум каждого стата становится 100%.
- * HP и щит, а также реген и реген щита делят максимум внутри своей пары.
+ * HP и щит делят максимум внутри своей пары.
  * Нулевые значения не участвуют в расчёте шкалы и медианы.
  */
 export function computeStatScale(items: readonly StatValueSource[]): StatScale {
@@ -196,10 +194,6 @@ export function computeStatScale(items: readonly StatValueSource[]): StatScale {
   const hpShieldMax = Math.max(scale.hp?.max ?? 0, scale.shield?.max ?? 0);
   if (scale.hp) scale.hp.max = hpShieldMax;
   if (scale.shield) scale.shield.max = hpShieldMax;
-
-  const regenMax = Math.max(scale.selfRegen?.max ?? 0, scale.shieldRegen?.max ?? 0);
-  if (scale.selfRegen) scale.selfRegen.max = regenMax;
-  if (scale.shieldRegen) scale.shieldRegen.max = regenMax;
 
   return scale;
 }

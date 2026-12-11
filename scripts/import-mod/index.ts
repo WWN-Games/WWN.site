@@ -348,7 +348,9 @@ function preserveWeaponMeta(existing: Card["weapons"], next: WeaponData[]): Weap
       ...source,
       ...(current.name ? { name: normalizeWeaponName(current.name) } : {}),
       ...(Array.isArray(current.tags) ? { tags: [...current.tags] } : {}),
-      ...(current.ignoreMaxDps === true ? { ignoreMaxDps: true } : {}),
+      ...(current.ignoreMaxDps !== undefined
+        ? { ignoreMaxDps: current.ignoreMaxDps }
+        : {}),
       ...(!source.turret && current.turret ? { turret: current.turret } : {}),
       ...(!source.projectile && current.projectile ? { projectile: current.projectile } : {}),
       ...(source.range === undefined && current.range !== undefined
@@ -439,6 +441,7 @@ function mergeExisting(existing: Card, patch: CardPatch, isUnit: boolean): Card 
     (isUnit ? patch.range : undefined) ??
     existing.range;
   if (range !== undefined) merged.range = range;
+  if (patch.vision !== undefined) merged.vision = patch.vision;
   // Способности, заводы и транспорт не трогаем: в них есть теги и ручные
   // настройки, а задача импорта — основные параметры и оружие.
   return merged as Card;
@@ -464,9 +467,11 @@ function newCard(result: CardBuildResult): Card {
     "speed",
     "turnSpeed",
     "range",
+    "vision",
   ] as const) {
     if (patch[key] !== undefined) card[key] = patch[key];
   }
+  if (card.vision === undefined) card.vision = 0;
   card.buildTime = patch.buildTime ?? 0;
   if (patch.weapons && patch.weapons.length > 0) card.weapons = patch.weapons;
   for (const key of [

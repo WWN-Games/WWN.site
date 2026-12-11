@@ -51,6 +51,7 @@ function item(overrides: Partial<SearchableExplorerItem> = {}): SearchableExplor
     speed: 1,
     turnSpeed: 0,
     range: 200,
+    vision: 20,
     buildTime: 10,
     searchText: "тестовый танк наземная",
     name: "Тестовый танк",
@@ -181,6 +182,15 @@ describe("database view", () => {
       "a",
       "c",
       "b",
+    ]);
+
+    const visionItems = [
+      item({ id: "a", name: "Альфа", vision: 10 }),
+      item({ id: "b", name: "Бета", vision: 30 }),
+    ];
+    expect(sortItems(visionItems, "vision", "desc", "ru").map((entry) => entry.id)).toEqual([
+      "b",
+      "a",
     ]);
   });
 });

@@ -50,18 +50,18 @@
             "en": "Missiles"
           },
           "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
+          "projectileCount": 2,
+          "projectileDelay": 0.8333,
           "damage": 80,
-          "fireDelay": 0.8333,
+          "fireDelay": 3.3333,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 245,
           "turret": "turret_1",
           "projectile": "projectile_1",
           "tags": [
             "rocket"
-          ]
+          ],
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -75,7 +75,6 @@
           "areaDamage": 100,
           "fireDelay": 3,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 100,
           "turret": "turret_Nap",
           "projectile": "projectile_Nap",
@@ -85,10 +84,12 @@
             "stun"
           ],
           "splashRadius": 80,
-          "stunDuration": 1
+          "stunDuration": 1,
+          "ignoreMaxDps": false
         }
       ],
-      "image": "img/database/ahaosa.avif"
+      "image": "img/database/ahaosa.avif",
+      "vision": 16
     },
     {
       "id": "akula",
@@ -127,14 +128,13 @@
             "ru": "Артиллерия",
             "en": "Artillery"
           },
-          "count": 1,
+          "count": 2,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 0,
           "areaDamage": 250,
           "fireDelay": 4.1667,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 300,
           "turret": "turret_Sub",
           "projectile": "projectile_Sub",
@@ -158,7 +158,6 @@
           "areaDamage": 700,
           "fireDelay": 6.6667,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 600,
           "turret": "turret_0",
           "projectile": "projectile_artycanon1",
@@ -176,14 +175,13 @@
             "ru": "Артиллерия",
             "en": "Artillery"
           },
-          "count": 1,
+          "count": 2,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 0,
           "areaDamage": 80,
           "fireDelay": 0.8333,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 400,
           "turret": "turret_51",
           "projectile": "projectile_flak",
@@ -198,56 +196,6 @@
         },
         {
           "name": {
-            "ru": "Артиллерия",
-            "en": "Artillery"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 80,
-          "fireDelay": 0.4167,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 400,
-          "turret": "turret_52",
-          "projectile": "projectile_flak",
-          "tags": [
-            "anti-air",
-            "anti-orbital",
-            "splash",
-            "long"
-          ],
-          "spread": 150,
-          "splashRadius": 70
-        },
-        {
-          "name": {
-            "ru": "Артиллерия",
-            "en": "Artillery"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 250,
-          "fireDelay": 4.1667,
-          "warmup": 0.8333,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 300,
-          "turret": "turret_Sub2",
-          "projectile": "projectile_Sub",
-          "tags": [
-            "anti-sub",
-            "anti-orbital",
-            "splash",
-            "long"
-          ],
-          "splashRadius": 50
-        },
-        {
-          "name": {
             "ru": "Лазер",
             "en": "Laser"
           },
@@ -258,7 +206,6 @@
           "fireDelay": 8.3333,
           "warmup": 3.3333,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 400,
           "turret": "turret_ORBlas",
           "projectile": "projectile_ORBlas",
@@ -271,16 +218,15 @@
         },
         {
           "name": {
-            "ru": "Орудие 7",
-            "en": "Weapon 7"
+            "ru": "Орудие 5",
+            "en": "Weapon 5"
           },
-          "count": 1,
+          "count": 2,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 180,
           "fireDelay": 1.3333,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 300,
           "turret": "turret_at1",
           "projectile": "projectile_at1",
@@ -291,29 +237,8 @@
         },
         {
           "name": {
-            "ru": "Орудие 8",
-            "en": "Weapon 8"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 180,
-          "fireDelay": 1.3333,
-          "warmup": 0.3333,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 300,
-          "turret": "turret_at2",
-          "projectile": "projectile_at1",
-          "tags": [
-            "anti-orbital",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Орудие 9",
-            "en": "Weapon 9"
+            "ru": "Орудие 6",
+            "en": "Weapon 6"
           },
           "count": 1,
           "projectileCount": 1,
@@ -321,7 +246,6 @@
           "damage": 250,
           "fireDelay": 3.3333,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 600,
           "turret": "turret_AORB",
           "projectile": "projectile_AO",
@@ -346,7 +270,8 @@
         "regen": 0.2
       },
       "image": "img/database/akula.avif",
-      "new": false
+      "new": false,
+      "vision": 30
     },
     {
       "id": "allter",
@@ -388,19 +313,20 @@
           "damage": 20,
           "fireDelay": 0.5,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 180,
           "turret": "turret_1",
           "projectile": "projectile_1",
           "armourIgnoreAmount": 1,
-          "tags": []
+          "tags": [],
+          "ignoreMaxDps": false
         }
       ],
       "entrench": {
         "digIn": 2,
         "digOut": 1
       },
-      "image": "img/database/allter.avif"
+      "image": "img/database/allter.avif",
+      "vision": 20
     },
     {
       "id": "armcld",
@@ -441,13 +367,12 @@
             "ru": "Ракеты",
             "en": "Missiles"
           },
-          "count": 1,
+          "count": 2,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 300,
           "fireDelay": 5.8333,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 500,
           "turret": "turret_00",
           "projectile": "projectile_22",
@@ -460,31 +385,8 @@
         },
         {
           "name": {
-            "ru": "Ракеты",
-            "en": "Missiles"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 300,
-          "fireDelay": 5,
-          "warmup": 0.8333,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 500,
-          "turret": "turret_000",
-          "projectile": "projectile_22",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-orbital",
-            "rocket",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Орудие 3",
-            "en": "Weapon 3"
+            "ru": "Орудие 2",
+            "en": "Weapon 2"
           },
           "count": 2,
           "projectileCount": 1,
@@ -492,7 +394,6 @@
           "damage": 600,
           "fireDelay": 7.5,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 500,
           "turret": "turret_2",
           "projectile": "projectile_1",
@@ -515,7 +416,6 @@
           "fireDelay": 7.5,
           "warmup": 3.3333,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 500,
           "turret": "turret_4",
           "projectile": "projectile_2",
@@ -538,7 +438,6 @@
           "damage": 45,
           "fireDelay": 0.5,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 350,
           "turret": "turret_6",
           "projectile": "projectile_5",
@@ -637,7 +536,8 @@
           ]
         }
       ],
-      "image": "img/database/armcld.avif"
+      "image": "img/database/armcld.avif",
+      "vision": 25
     },
     {
       "id": "armp",
@@ -679,15 +579,16 @@
           "damage": 60,
           "fireDelay": 2,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 230,
           "turret": "turret_1",
           "projectile": "projectile_1",
           "armourIgnoreAmount": 40,
-          "tags": []
+          "tags": [],
+          "ignoreMaxDps": false
         }
       ],
-      "image": "img/database/armp.avif"
+      "image": "img/database/armp.avif",
+      "vision": 17
     },
     {
       "id": "artfzr",
@@ -730,7 +631,6 @@
           "areaDamage": 100,
           "fireDelay": 5,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 320,
           "turret": "turret_2",
           "projectile": "projectile_artycanon1",
@@ -739,14 +639,16 @@
             "splash"
           ],
           "spread": 10,
-          "splashRadius": 35
+          "splashRadius": 35,
+          "ignoreMaxDps": false
         }
       ],
       "entrench": {
         "digIn": 2,
         "digOut": 1
       },
-      "image": "img/database/artfzr.avif"
+      "image": "img/database/artfzr.avif",
+      "vision": 15
     },
     {
       "id": "astohasp",
@@ -820,7 +722,8 @@
             "space"
           ]
         }
-      ]
+      ],
+      "vision": 18
     },
     {
       "id": "atlas",
@@ -872,7 +775,8 @@
           ]
         }
       ],
-      "image": "img/database/atlas.avif"
+      "image": "img/database/atlas.avif",
+      "vision": 18
     },
     {
       "id": "bjilan",
@@ -917,7 +821,6 @@
           "fireDelay": 5,
           "warmup": 3.3333,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 360,
           "turret": "turret_2",
           "projectile": "projectile_1",
@@ -925,7 +828,8 @@
           "tags": [
             "anti-orbital",
             "long"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
       "atmosphere": {
@@ -954,7 +858,8 @@
           ]
         }
       ],
-      "image": "img/database/bjilan.avif"
+      "image": "img/database/bjilan.avif",
+      "vision": 18
     },
     {
       "id": "bombpe",
@@ -986,7 +891,8 @@
         "radius": 130,
         "points": 5,
         "regen": 0.005
-      }
+      },
+      "vision": 14
     },
     {
       "id": "bomfzr",
@@ -1020,13 +926,12 @@
             "en": "Artillery"
           },
           "count": 2,
-          "projectileCount": 1,
-          "projectileDelay": 0,
+          "projectileCount": 4,
+          "projectileDelay": 0.1,
           "damage": 0,
           "areaDamage": 150,
-          "fireDelay": 0.1,
+          "fireDelay": 6.6667,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 100,
           "turret": "turret_1",
           "projectile": "projectile_bomb",
@@ -1035,10 +940,12 @@
             "splash"
           ],
           "spread": 35,
-          "splashRadius": 55
+          "splashRadius": 55,
+          "ignoreMaxDps": false
         }
       ],
-      "image": "img/database/bomfzr.avif"
+      "image": "img/database/bomfzr.avif",
+      "vision": 18
     },
     {
       "id": "bomfzrt3",
@@ -1073,13 +980,12 @@
             "en": "Artillery"
           },
           "count": 2,
-          "projectileCount": 1,
-          "projectileDelay": 0,
+          "projectileCount": 4,
+          "projectileDelay": 0.1,
           "damage": 0,
           "areaDamage": 280,
-          "fireDelay": 0.1,
+          "fireDelay": 6.6667,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 120,
           "turret": "turret_1",
           "projectile": "projectile_bomb",
@@ -1088,10 +994,12 @@
             "splash"
           ],
           "spread": 50,
-          "splashRadius": 65
+          "splashRadius": 65,
+          "ignoreMaxDps": false
         }
       ],
-      "image": "img/database/bomfzrt3.avif"
+      "image": "img/database/bomfzrt3.avif",
+      "vision": 20
     },
     {
       "id": "btrfzr",
@@ -1134,12 +1042,12 @@
           "damage": 9,
           "fireDelay": 0.3,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 190,
           "turret": "turret_1",
           "projectile": "projectile_1",
           "armourIgnoreAmount": 5,
-          "tags": []
+          "tags": [],
+          "ignoreMaxDps": false
         }
       ],
       "transports": [
@@ -1159,7 +1067,8 @@
           ]
         }
       ],
-      "image": "img/database/btrfzr.avif"
+      "image": "img/database/btrfzr.avif",
+      "vision": 16
     },
     {
       "id": "bug",
@@ -1219,7 +1128,8 @@
           ]
         }
       ],
-      "image": "img/database/bug.avif"
+      "image": "img/database/bug.avif",
+      "vision": 25
     },
     {
       "id": "buiair",
@@ -1281,7 +1191,8 @@
           "airfzrt3"
         ]
       },
-      "image": "img/database/buiair.avif"
+      "image": "img/database/buiair.avif",
+      "vision": 15
     },
     {
       "id": "buibotfzr",
@@ -1346,7 +1257,8 @@
           "botst3"
         ]
       },
-      "image": "img/database/buibotfzr.avif"
+      "image": "img/database/buibotfzr.avif",
+      "vision": 15
     },
     {
       "id": "builandfzr",
@@ -1410,7 +1322,8 @@
           "tankst3"
         ]
       },
-      "image": "img/database/builandfzr.avif"
+      "image": "img/database/builandfzr.avif",
+      "vision": 15
     },
     {
       "id": "builandpe",
@@ -1453,14 +1366,14 @@
           "damage": 15,
           "fireDelay": 0.3667,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 160,
           "turret": "turret_2",
           "projectile": "projectile_1",
           "armourIgnoreAmount": 3,
           "tags": [
             "laser"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
       "builder": {
@@ -1515,7 +1428,8 @@
           ]
         }
       ],
-      "image": "img/database/builandpe.avif"
+      "image": "img/database/builandpe.avif",
+      "vision": 14
     },
     {
       "id": "buiseafzr",
@@ -1582,7 +1496,8 @@
           "seafzrt3"
         ]
       },
-      "image": "img/database/buiseafzr.avif"
+      "image": "img/database/buiseafzr.avif",
+      "vision": 16
     },
     {
       "id": "buiseafzr3",
@@ -1618,16 +1533,16 @@
             "en": "Weapon 1"
           },
           "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
+          "projectileCount": 2,
+          "projectileDelay": 0.5833,
           "damage": 150,
-          "fireDelay": 0.5833,
+          "fireDelay": 9.5238,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 290,
           "turret": "turret_TT",
           "projectile": "projectile_torpedo",
-          "tags": []
+          "tags": [],
+          "ignoreMaxDps": false
         }
       ],
       "torpedoDefense": {
@@ -1697,7 +1612,8 @@
             "kraken"
           ]
         }
-      ]
+      ],
+      "vision": 19
     },
     {
       "id": "buisp",
@@ -1762,7 +1678,8 @@
           "shieldfzr"
         ]
       },
-      "image": "img/database/buisp.avif"
+      "image": "img/database/buisp.avif",
+      "vision": 18
     },
     {
       "id": "bulyotsp",
@@ -1827,7 +1744,7 @@
           "projectileDelay": 0,
           "damage": 0,
           "areaDamage": 5600,
-          "fireDelay": 10,
+          "fireDelay": 63,
           "warmup": 0.1667,
           "mainDps": true,
           "range": 650,
@@ -1852,7 +1769,8 @@
         "chargeTime": 4,
         "cooldown": 20,
         "minDistance": 2000
-      }
+      },
+      "vision": 20
     },
     {
       "id": "carifzr",
@@ -1895,7 +1813,6 @@
           "damage": 60,
           "fireDelay": 1,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 320,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -1908,14 +1825,13 @@
             "ru": "Артиллерия",
             "en": "Artillery"
           },
-          "count": 1,
+          "count": 2,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 0,
           "areaDamage": 80,
           "fireDelay": 0.6667,
-          "mainDps": false,
-          "ignoreMaxDps": false,
+          "mainDps": true,
           "range": 320,
           "turret": "turret_5",
           "projectile": "projectile_flak",
@@ -1929,33 +1845,8 @@
         },
         {
           "name": {
-            "ru": "Артиллерия",
-            "en": "Artillery"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 80,
-          "fireDelay": 0.6667,
-          "warmup": 0.3333,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 320,
-          "turret": "turret_6",
-          "projectile": "projectile_flak",
-          "tags": [
-            "anti-air",
-            "anti-orbital",
-            "splash"
-          ],
-          "spread": 150,
-          "splashRadius": 70
-        },
-        {
-          "name": {
-            "ru": "Орудие 4",
-            "en": "Weapon 4"
+            "ru": "Орудие 3",
+            "en": "Weapon 3"
           },
           "count": 1,
           "projectileCount": 1,
@@ -1963,8 +1854,7 @@
           "damage": 150,
           "fireDelay": 3.3333,
           "warmup": 0.1667,
-          "mainDps": true,
-          "ignoreMaxDps": false,
+          "mainDps": false,
           "range": 320,
           "turret": "turret_AORB",
           "projectile": "projectile_AO",
@@ -2009,7 +1899,8 @@
           ]
         }
       ],
-      "image": "img/database/carifzr.avif"
+      "image": "img/database/carifzr.avif",
+      "vision": 21
     },
     {
       "id": "cerberus",
@@ -2056,7 +1947,6 @@
           "damage": 180,
           "fireDelay": 1.5,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 250,
           "turret": "turret_3",
           "projectile": "projectile_1",
@@ -2071,13 +1961,12 @@
             "ru": "Лазер",
             "en": "Laser"
           },
-          "count": 2,
+          "count": 4,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 20,
           "fireDelay": 0.5833,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 250,
           "turret": "turret_21",
           "projectile": "projectile_3",
@@ -2089,30 +1978,8 @@
         },
         {
           "name": {
-            "ru": "Лазер",
-            "en": "Laser"
-          },
-          "count": 2,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 20,
-          "fireDelay": 0.5833,
-          "warmup": 0.0833,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 250,
-          "turret": "turret_41",
-          "projectile": "projectile_3",
-          "armourIgnoreAmount": 30,
-          "tags": [
-            "anti-orbital",
-            "laser"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Орудие 4",
-            "en": "Weapon 4"
+            "ru": "Орудие 3",
+            "en": "Weapon 3"
           },
           "count": 1,
           "projectileCount": 1,
@@ -2121,7 +1988,6 @@
           "fireDelay": 3.3333,
           "warmup": 0.1667,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 250,
           "turret": "turret_AORB",
           "projectile": "projectile_AO",
@@ -2162,7 +2028,8 @@
           ]
         }
       ],
-      "image": "img/database/cerberus.avif"
+      "image": "img/database/cerberus.avif",
+      "vision": 30
     },
     {
       "id": "colibri",
@@ -2199,37 +2066,14 @@
             "ru": "ПВО",
             "en": "AA"
           },
-          "count": 1,
+          "count": 4,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 5,
           "fireDelay": 0.3333,
-          "mainDps": false,
-          "ignoreMaxDps": false,
+          "mainDps": true,
           "range": 240,
           "turret": "turret_1",
-          "projectile": "projectile_1",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-air",
-            "anti-orbital"
-          ]
-        },
-        {
-          "name": {
-            "ru": "ПВО",
-            "en": "AA"
-          },
-          "count": 3,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 5,
-          "fireDelay": 0.3333,
-          "warmup": 0.0833,
-          "mainDps": true,
-          "ignoreMaxDps": false,
-          "range": 240,
-          "turret": "turret_2",
           "projectile": "projectile_1",
           "armourIgnoreAmount": 0,
           "tags": [
@@ -2247,7 +2091,8 @@
         "cooldown": 20,
         "minDistance": 2000
       },
-      "image": "img/database/colibri.avif"
+      "image": "img/database/colibri.avif",
+      "vision": 20
     },
     {
       "id": "crab",
@@ -2274,7 +2119,7 @@
       "energy": 0,
       "hp": 3500,
       "speed": 0.8,
-      "range": 1700,
+      "range": 500,
       "buildTime": 200,
       "armor": 9,
       "selfRegen": 0.07,
@@ -2282,64 +2127,15 @@
       "weapons": [
         {
           "name": {
-            "ru": "Артиллерия",
-            "en": "Artillery"
+            "ru": "Орудие 1",
+            "en": "Weapon 1"
           },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 1900,
-          "fireDelay": 1.6667,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 1500,
-          "turret": "turret_siloTopTact11",
-          "projectile": "projectile_tacticProjectile22",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-orbital",
-            "splash",
-            "long"
-          ],
-          "splashRadius": 60
-        },
-        {
-          "name": {
-            "ru": "Артиллерия",
-            "en": "Artillery"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 4800,
-          "fireDelay": 1.6667,
-          "mainDps": true,
-          "ignoreMaxDps": false,
-          "range": 1700,
-          "turret": "turret_siloTopNU22",
-          "projectile": "projectile_ProjectileNU22",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-orbital",
-            "splash",
-            "long"
-          ],
-          "splashRadius": 120
-        },
-        {
-          "name": {
-            "ru": "Орудие 3",
-            "en": "Weapon 3"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
+          "count": 2,
+          "projectileCount": 3,
+          "projectileDelay": 1.3333,
           "damage": 350,
-          "fireDelay": 1.3333,
-          "mainDps": false,
-          "ignoreMaxDps": false,
+          "fireDelay": 10,
+          "mainDps": true,
           "range": 350,
           "turret": "turret_TT",
           "projectile": "projectile_torpedo",
@@ -2359,7 +2155,6 @@
           "damage": 60,
           "fireDelay": 1.3333,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 400,
           "turret": "turret_11",
           "projectile": "projectile_1",
@@ -2371,29 +2166,8 @@
         },
         {
           "name": {
-            "ru": "Орудие 5",
-            "en": "Weapon 5"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 350,
-          "fireDelay": 1.3333,
-          "warmup": 0.5,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 350,
-          "turret": "turret_TT2",
-          "projectile": "projectile_torpedo",
-          "tags": [
-            "anti-orbital",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Орудие 6",
-            "en": "Weapon 6"
+            "ru": "Орудие 3",
+            "en": "Weapon 3"
           },
           "count": 1,
           "projectileCount": 1,
@@ -2401,7 +2175,6 @@
           "damage": 250,
           "fireDelay": 3.3333,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 500,
           "turret": "turret_AORB",
           "projectile": "projectile_AO",
@@ -2416,7 +2189,8 @@
         "max": 1,
         "recharge": 10
       },
-      "image": "img/database/crab.avif"
+      "image": "img/database/crab.avif",
+      "vision": 22
     },
     {
       "id": "crufzr",
@@ -2461,7 +2235,6 @@
           "areaDamage": 210,
           "fireDelay": 5,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 420,
           "turret": "turret_0",
           "projectile": "projectile_artycanon1",
@@ -2479,36 +2252,14 @@
             "ru": "Орудие 2",
             "en": "Weapon 2"
           },
-          "count": 2,
+          "count": 4,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 60,
           "fireDelay": 1,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 230,
           "turret": "turret_1",
-          "projectile": "projectile_1",
-          "tags": [
-            "anti-orbital",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Орудие 3",
-            "en": "Weapon 3"
-          },
-          "count": 2,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 60,
-          "fireDelay": 1,
-          "warmup": 0.3333,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 230,
-          "turret": "turret_2",
           "projectile": "projectile_1",
           "tags": [
             "anti-orbital",
@@ -2520,13 +2271,12 @@
             "ru": "ПВО",
             "en": "AA"
           },
-          "count": 1,
+          "count": 2,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 30,
           "fireDelay": 0.5,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 250,
           "turret": "turret_5",
           "projectile": "projectile_2",
@@ -2538,62 +2288,17 @@
         },
         {
           "name": {
-            "ru": "ПВО",
-            "en": "AA"
+            "ru": "Орудие 4",
+            "en": "Weapon 4"
           },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 30,
-          "fireDelay": 0.5,
-          "warmup": 0.1667,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 250,
-          "turret": "turret_6",
-          "projectile": "projectile_2",
-          "tags": [
-            "anti-air",
-            "anti-orbital",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Орудие 6",
-            "en": "Weapon 6"
-          },
-          "count": 1,
+          "count": 2,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 100,
           "fireDelay": 3.3333,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 420,
           "turret": "turret_AORB",
-          "projectile": "projectile_AO",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-orbital",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Орудие 7",
-            "en": "Weapon 7"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 100,
-          "fireDelay": 3.3333,
-          "warmup": 0.1667,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 420,
-          "turret": "turret_AORB2",
           "projectile": "projectile_AO",
           "armourIgnoreAmount": 0,
           "tags": [
@@ -2636,7 +2341,8 @@
             "helifzr"
           ]
         }
-      ]
+      ],
+      "vision": 20
     },
     {
       "id": "cutfzr",
@@ -2676,11 +2382,11 @@
           "damage": 25,
           "fireDelay": 0.5,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 240,
           "turret": "turret_1",
           "projectile": "projectile_1",
-          "tags": []
+          "tags": [],
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -2693,16 +2399,17 @@
           "damage": 25,
           "fireDelay": 0.9167,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 240,
           "turret": "turret_2",
           "projectile": "projectile_2",
           "tags": [
             "anti-air"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
-      "image": "img/database/cutfzr.avif"
+      "image": "img/database/cutfzr.avif",
+      "vision": 17
     },
     {
       "id": "cutfzr3",
@@ -2737,14 +2444,13 @@
             "ru": "Артиллерия",
             "en": "Artillery"
           },
-          "count": 1,
+          "count": 3,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 0,
           "areaDamage": 120,
           "fireDelay": 2.5,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 550,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -2755,59 +2461,10 @@
           ],
           "spread": 50,
           "splashRadius": 45
-        },
-        {
-          "name": {
-            "ru": "Артиллерия",
-            "en": "Artillery"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 120,
-          "fireDelay": 1.6667,
-          "warmup": 0.8333,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 550,
-          "turret": "turret_2",
-          "projectile": "projectile_1",
-          "armourIgnoreAmount": 10,
-          "tags": [
-            "splash",
-            "long"
-          ],
-          "spread": 50,
-          "splashRadius": 45
-        },
-        {
-          "name": {
-            "ru": "Артиллерия",
-            "en": "Artillery"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 120,
-          "fireDelay": 0.8333,
-          "warmup": 1.6667,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 550,
-          "turret": "turret_3",
-          "projectile": "projectile_1",
-          "armourIgnoreAmount": 10,
-          "tags": [
-            "splash",
-            "long"
-          ],
-          "spread": 50,
-          "splashRadius": 45
         }
       ],
-      "image": "img/database/cutfzr3.avif"
+      "image": "img/database/cutfzr3.avif",
+      "vision": 20
     },
     {
       "id": "cutpe",
@@ -2860,10 +2517,10 @@
             "en": "Missiles"
           },
           "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
+          "projectileCount": 2,
+          "projectileDelay": 0.6667,
           "damage": 60,
-          "fireDelay": 0.6667,
+          "fireDelay": 4.1667,
           "mainDps": false,
           "range": 280,
           "turret": "turret_1",
@@ -2876,7 +2533,8 @@
       "torpedoDefense": {
         "max": 1,
         "recharge": 10
-      }
+      },
+      "vision": 16
     },
     {
       "id": "dartrekon",
@@ -2920,14 +2578,14 @@
           "damage": 450,
           "fireDelay": 7.5,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 330,
           "turret": "turret_1",
           "projectile": "projectile_1",
           "tags": [
             "anti-orbital",
             "laser"
-          ]
+          ],
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -2940,14 +2598,14 @@
           "damage": 80,
           "fireDelay": 1,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 330,
           "turret": "turret_3",
           "projectile": "projectile_AA",
           "tags": [
             "anti-orbital",
             "rocket"
-          ]
+          ],
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -2960,17 +2618,18 @@
           "damage": 350,
           "fireDelay": 3.3333,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 330,
           "turret": "turret_5",
           "projectile": "projectile_2",
           "armourIgnoreAmount": 0,
           "tags": [
             "anti-orbital"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
-      "image": "img/database/dartrekon.avif"
+      "image": "img/database/dartrekon.avif",
+      "vision": 17
     },
     {
       "id": "deg",
@@ -3022,7 +2681,7 @@
             "ru": "Лазер",
             "en": "Laser"
           },
-          "count": 1,
+          "count": 4,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 10,
@@ -3030,63 +2689,6 @@
           "mainDps": false,
           "range": 170,
           "turret": "turret_1",
-          "projectile": "projectile_1",
-          "tags": [
-            "laser"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Лазер",
-            "en": "Laser"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 10,
-          "fireDelay": 0.8333,
-          "warmup": 0.1667,
-          "mainDps": false,
-          "range": 170,
-          "turret": "turret_2",
-          "projectile": "projectile_1",
-          "tags": [
-            "laser"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Лазер",
-            "en": "Laser"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 10,
-          "fireDelay": 0.8333,
-          "warmup": 0.3333,
-          "mainDps": false,
-          "range": 170,
-          "turret": "turret_3",
-          "projectile": "projectile_1",
-          "tags": [
-            "laser"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Лазер",
-            "en": "Laser"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 10,
-          "fireDelay": 0.8333,
-          "warmup": 0.5,
-          "mainDps": false,
-          "range": 170,
-          "turret": "turret_4",
           "projectile": "projectile_1",
           "tags": [
             "laser"
@@ -3114,7 +2716,8 @@
       "capture": {
         "time": 3.5,
         "radius": 270
-      }
+      },
+      "vision": 12
     },
     {
       "id": "drefzr",
@@ -3157,11 +2760,11 @@
           "damage": 20,
           "fireDelay": 0.4167,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 230,
           "turret": "turret_1",
           "projectile": "projectile_1",
-          "tags": []
+          "tags": [],
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -3174,13 +2777,13 @@
           "damage": 25,
           "fireDelay": 0.6667,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 230,
           "turret": "turret_2",
           "projectile": "projectile_2",
           "tags": [
             "anti-air"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
       "transports": [
@@ -3200,7 +2803,8 @@
           ]
         }
       ],
-      "image": "img/database/drefzr.avif"
+      "image": "img/database/drefzr.avif",
+      "vision": 15
     },
     {
       "id": "dronpe",
@@ -3243,7 +2847,6 @@
           "areaDamage": 150,
           "fireDelay": 1,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 60,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -3253,10 +2856,12 @@
             "close"
           ],
           "splashRadius": 85,
-          "stunDuration": 5
+          "stunDuration": 5,
+          "ignoreMaxDps": false
         }
       ],
-      "image": "img/database/dronpe.avif"
+      "image": "img/database/dronpe.avif",
+      "vision": 27
     },
     {
       "id": "drooppe",
@@ -3347,7 +2952,8 @@
             "shore"
           ]
         }
-      ]
+      ],
+      "vision": 14
     },
     {
       "id": "drot",
@@ -3400,7 +3006,8 @@
           ],
           "stunDuration": 0.1
         }
-      ]
+      ],
+      "vision": 20
     },
     {
       "id": "drshfzr",
@@ -3445,7 +3052,8 @@
           ]
         }
       ],
-      "image": "img/database/drshfzr.avif"
+      "image": "img/database/drshfzr.avif",
+      "vision": 18
     },
     {
       "id": "engineerfzr",
@@ -3502,7 +3110,8 @@
       "entrench": {
         "digIn": 2,
         "digOut": 1
-      }
+      },
+      "vision": 10
     },
     {
       "id": "engineerprot",
@@ -3563,7 +3172,8 @@
           "sonarpe",
           "mudb"
         ]
-      }
+      },
+      "vision": 12
     },
     {
       "id": "esmfzr",
@@ -3599,16 +3209,16 @@
             "en": "Weapon 1"
           },
           "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
+          "projectileCount": 2,
+          "projectileDelay": 1,
           "damage": 150,
-          "fireDelay": 1,
+          "fireDelay": 11.9048,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 260,
           "turret": "turret_TT",
           "projectile": "projectile_torpedo",
-          "tags": []
+          "tags": [],
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -3621,11 +3231,11 @@
           "damage": 100,
           "fireDelay": 2,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 260,
           "turret": "turret_1",
           "projectile": "projectile_1",
-          "tags": []
+          "tags": [],
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -3638,20 +3248,21 @@
           "damage": 25,
           "fireDelay": 1,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 260,
           "turret": "turret_2",
           "projectile": "projectile_2",
           "tags": [
             "anti-air"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
       "torpedoDefense": {
         "max": 1,
         "recharge": 10
       },
-      "image": "img/database/esmfzr.avif"
+      "image": "img/database/esmfzr.avif",
+      "vision": 17
     },
     {
       "id": "eye",
@@ -3679,7 +3290,7 @@
       "energy": 0,
       "hp": 1000,
       "shield": 500,
-      "speed": 0.6,
+      "speed": 0.75,
       "range": 250,
       "buildTime": 12,
       "armor": 0,
@@ -3696,7 +3307,6 @@
           "damage": 150,
           "fireDelay": 3.3333,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 250,
           "turret": "turret_5",
           "projectile": "projectile_2",
@@ -3705,10 +3315,12 @@
             "anti-orbital",
             "stun"
           ],
-          "stunDuration": 4
+          "stunDuration": 4,
+          "ignoreMaxDps": false
         }
       ],
-      "image": "img/database/eye.avif"
+      "image": "img/database/eye.avif",
+      "vision": 90
     },
     {
       "id": "figfzr",
@@ -3740,14 +3352,13 @@
             "ru": "Ракеты",
             "en": "Missiles"
           },
-          "count": 1,
+          "count": 2,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 35,
           "fireDelay": 5,
           "warmup": 0.1667,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 230,
           "turret": "turret_3",
           "projectile": "projectile_0",
@@ -3755,30 +3366,10 @@
           "tags": [
             "rocket"
           ]
-        },
-        {
-          "name": {
-            "ru": "Ракеты",
-            "en": "Missiles"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 35,
-          "fireDelay": 5,
-          "warmup": 0.8333,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 230,
-          "turret": "turret_4",
-          "projectile": "projectile_0",
-          "armourIgnoreAmount": 10,
-          "tags": [
-            "rocket"
-          ]
         }
       ],
-      "image": "img/database/figfzr.avif"
+      "image": "img/database/figfzr.avif",
+      "vision": 15
     },
     {
       "id": "figpe",
@@ -3810,7 +3401,8 @@
         "radius": 130,
         "points": 5,
         "regen": 0.004
-      }
+      },
+      "vision": 14
     },
     {
       "id": "flibot",
@@ -3838,7 +3430,8 @@
       "armor": 5,
       "selfRegen": 0.2,
       "turnSpeed": 2,
-      "image": "img/database/flibot.avif"
+      "image": "img/database/flibot.avif",
+      "vision": 14
     },
     {
       "id": "grap",
@@ -3918,7 +3511,8 @@
             "space"
           ]
         }
-      ]
+      ],
+      "vision": 20
     },
     {
       "id": "guardian",
@@ -3961,7 +3555,6 @@
           "damage": 40,
           "fireDelay": 0.5,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 180,
           "turret": "turret_3",
           "projectile": "projectile_1",
@@ -3969,7 +3562,8 @@
           "tags": [
             "anti-orbital",
             "laser"
-          ]
+          ],
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -3982,17 +3576,18 @@
           "damage": 150,
           "fireDelay": 3.3333,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 280,
           "turret": "turret_5",
           "projectile": "projectile_2",
           "armourIgnoreAmount": 0,
           "tags": [
             "anti-orbital"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
-      "image": "img/database/guardian.avif"
+      "image": "img/database/guardian.avif",
+      "vision": 18
     },
     {
       "id": "helifzr",
@@ -4026,37 +3621,15 @@
             "ru": "Ракеты",
             "en": "Missiles"
           },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
+          "count": 2,
+          "projectileCount": 2,
+          "projectileDelay": 0.5,
           "damage": 40,
-          "fireDelay": 0.6667,
+          "fireDelay": 3.3333,
           "warmup": 0.1667,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 140,
           "turret": "turret_1",
-          "projectile": "projectile_1",
-          "armourIgnoreAmount": 3,
-          "tags": [
-            "rocket"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Ракеты",
-            "en": "Missiles"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 40,
-          "fireDelay": 0.6667,
-          "warmup": 0.3333,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 140,
-          "turret": "turret_2",
           "projectile": "projectile_1",
           "armourIgnoreAmount": 3,
           "tags": [
@@ -4081,7 +3654,8 @@
           ]
         }
       ],
-      "image": "img/database/helifzr.avif"
+      "image": "img/database/helifzr.avif",
+      "vision": 15
     },
     {
       "id": "hillfzr",
@@ -4125,7 +3699,8 @@
           "building"
         ]
       },
-      "image": "img/database/hillfzr.avif"
+      "image": "img/database/hillfzr.avif",
+      "vision": 12
     },
     {
       "id": "hilpe",
@@ -4170,7 +3745,8 @@
         ],
         "buildings": []
       },
-      "image": "img/database/hilpe.avif"
+      "image": "img/database/hilpe.avif",
+      "vision": 10
     },
     {
       "id": "indestructible",
@@ -4213,7 +3789,6 @@
           "areaDamage": 2100,
           "fireDelay": 16.6667,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 380,
           "minRange": 100,
           "turret": "turret_1",
@@ -4223,7 +3798,8 @@
             "long"
           ],
           "spread": 40,
-          "splashRadius": 150
+          "splashRadius": 150,
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -4237,7 +3813,6 @@
           "areaDamage": 350,
           "fireDelay": 2,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 380,
           "turret": "turret_2",
           "projectile": "projectile_artycanon1",
@@ -4247,10 +3822,12 @@
             "long"
           ],
           "spread": 35,
-          "splashRadius": 60
+          "splashRadius": 60,
+          "ignoreMaxDps": false
         }
       ],
-      "image": "img/database/indestructible.avif"
+      "image": "img/database/indestructible.avif",
+      "vision": 20
     },
     {
       "id": "kraken",
@@ -4276,10 +3853,10 @@
       ],
       "cost": 19500,
       "energy": 0,
-      "hp": 18000,
+      "hp": 21000,
       "speed": 0.5,
       "range": 700,
-      "buildTime": 1600,
+      "buildTime": 650,
       "armor": 13,
       "selfRegen": 0.3,
       "turnSpeed": 0.4,
@@ -4313,35 +3890,10 @@
         },
         {
           "name": {
-            "ru": "Лазер",
-            "en": "Laser"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 5000,
-          "fireDelay": 15,
-          "warmup": 4,
-          "mainDps": false,
-          "range": 700,
-          "turret": "turret_SIP2",
-          "projectile": "projectile_SIP1",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-air",
-            "anti-orbital",
-            "laser",
-            "stun",
-            "long"
-          ],
-          "stunDuration": 8
-        },
-        {
-          "name": {
             "ru": "ПВО",
             "en": "AA"
           },
-          "count": 2,
+          "count": 8,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 150,
@@ -4349,69 +3901,6 @@
           "mainDps": false,
           "range": 400,
           "turret": "turret_10",
-          "projectile": "projectile_11",
-          "tags": [
-            "anti-air",
-            "anti-orbital",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "ПВО",
-            "en": "AA"
-          },
-          "count": 2,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 150,
-          "fireDelay": 2,
-          "warmup": 0.0833,
-          "mainDps": false,
-          "range": 400,
-          "turret": "turret_11",
-          "projectile": "projectile_11",
-          "tags": [
-            "anti-air",
-            "anti-orbital",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "ПВО",
-            "en": "AA"
-          },
-          "count": 2,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 150,
-          "fireDelay": 2,
-          "warmup": 0.1667,
-          "mainDps": false,
-          "range": 400,
-          "turret": "turret_12",
-          "projectile": "projectile_11",
-          "tags": [
-            "anti-air",
-            "anti-orbital",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "ПВО",
-            "en": "AA"
-          },
-          "count": 2,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 150,
-          "fireDelay": 2,
-          "warmup": 0.25,
-          "mainDps": false,
-          "range": 400,
-          "turret": "turret_13",
           "projectile": "projectile_11",
           "tags": [
             "anti-air",
@@ -4441,6 +3930,31 @@
           ],
           "spread": 40,
           "splashRadius": 110
+        },
+        {
+          "name": {
+            "ru": "Лазер",
+            "en": "Laser"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 5000,
+          "fireDelay": 15,
+          "warmup": 4,
+          "mainDps": false,
+          "range": 700,
+          "turret": "turret_SIP2",
+          "projectile": "projectile_SIP1",
+          "armourIgnoreAmount": 0,
+          "tags": [
+            "anti-air",
+            "anti-orbital",
+            "laser",
+            "stun",
+            "long"
+          ],
+          "stunDuration": 8
         }
       ],
       "missileDefense": {
@@ -4497,7 +4011,8 @@
             "underwater"
           ]
         }
-      ]
+      ],
+      "vision": 40
     },
     {
       "id": "lasdef",
@@ -4532,7 +4047,8 @@
         "points": 70,
         "regen": 0.07
       },
-      "image": "img/database/lasdef.avif"
+      "image": "img/database/lasdef.avif",
+      "vision": 10
     },
     {
       "id": "lcfzr",
@@ -4557,7 +4073,7 @@
       "energy": 0,
       "hp": 2000,
       "speed": 0.9,
-      "range": 1200,
+      "range": 450,
       "buildTime": 45,
       "armor": 4,
       "selfRegen": 0.11,
@@ -4572,34 +4088,9 @@
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 0,
-          "areaDamage": 1900,
-          "fireDelay": 1.6667,
-          "mainDps": true,
-          "ignoreMaxDps": false,
-          "range": 1200,
-          "turret": "turret_siloTopTact11",
-          "projectile": "projectile_tacticProjectile22",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-orbital",
-            "splash",
-            "long"
-          ],
-          "splashRadius": 60
-        },
-        {
-          "name": {
-            "ru": "Артиллерия",
-            "en": "Artillery"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
           "areaDamage": 180,
           "fireDelay": 1.6667,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 150,
           "turret": "turret_Sub",
           "projectile": "projectile_Sub",
@@ -4613,28 +4104,8 @@
         },
         {
           "name": {
-            "ru": "Орудие 3",
-            "en": "Weapon 3"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 110,
-          "fireDelay": 1,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 1200,
-          "turret": "turret_0",
-          "projectile": "projectile_1",
-          "tags": [
-            "anti-orbital",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Орудие 4",
-            "en": "Weapon 4"
+            "ru": "Орудие 2",
+            "en": "Weapon 2"
           },
           "count": 1,
           "projectileCount": 1,
@@ -4642,7 +4113,6 @@
           "damage": 110,
           "fireDelay": 2,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 360,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -4662,7 +4132,6 @@
           "damage": 30,
           "fireDelay": 0.4167,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 320,
           "turret": "turret_2",
           "projectile": "projectile_2",
@@ -4677,43 +4146,15 @@
             "ru": "Ракеты",
             "en": "Missiles"
           },
-          "count": 1,
+          "count": 2,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 100,
           "areaDamage": 50,
           "fireDelay": 3.3333,
-          "mainDps": false,
-          "ignoreMaxDps": false,
+          "mainDps": true,
           "range": 450,
           "turret": "turret_3",
-          "projectile": "projectile_3",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-air",
-            "anti-orbital",
-            "rocket",
-            "splash",
-            "long"
-          ],
-          "splashRadius": 40
-        },
-        {
-          "name": {
-            "ru": "Ракеты",
-            "en": "Missiles"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 100,
-          "areaDamage": 50,
-          "fireDelay": 3.3333,
-          "warmup": 0.8333,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 450,
-          "turret": "turret_4",
           "projectile": "projectile_3",
           "armourIgnoreAmount": 0,
           "tags": [
@@ -4730,7 +4171,8 @@
         "max": 1,
         "recharge": 10
       },
-      "image": "img/database/lcfzr.avif"
+      "image": "img/database/lcfzr.avif",
+      "vision": 19
     },
     {
       "id": "levetor",
@@ -4757,10 +4199,10 @@
       "cost": 18000,
       "energy": 0,
       "hp": 15000,
-      "shield": 5000,
+      "shield": 7000,
       "speed": 0.4,
       "range": 700,
-      "buildTime": 700,
+      "buildTime": 450,
       "armor": 13,
       "shieldRegen": 0.4,
       "selfRegen": 0.55,
@@ -4779,7 +4221,6 @@
           "fireDelay": 15,
           "warmup": 4,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 700,
           "turret": "turret_SIP1",
           "projectile": "projectile_SIP2",
@@ -4799,64 +4240,14 @@
             "ru": "Лазер",
             "en": "Laser"
           },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 5000,
-          "fireDelay": 15,
-          "warmup": 4,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 700,
-          "turret": "turret_SIP2",
-          "projectile": "projectile_SIP1",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-air",
-            "anti-orbital",
-            "laser",
-            "stun",
-            "long"
-          ],
-          "stunDuration": 8
-        },
-        {
-          "name": {
-            "ru": "Лазер",
-            "en": "Laser"
-          },
-          "count": 3,
+          "count": 4,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 200,
           "fireDelay": 3,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 400,
           "turret": "turret_4",
-          "projectile": "projectile_3",
-          "armourIgnoreAmount": 10,
-          "tags": [
-            "anti-orbital",
-            "laser",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Лазер",
-            "en": "Laser"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 200,
-          "fireDelay": 3,
-          "warmup": 0.0833,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 400,
-          "turret": "turret_43",
           "projectile": "projectile_3",
           "armourIgnoreAmount": 10,
           "tags": [
@@ -4876,7 +4267,6 @@
           "damage": 100,
           "fireDelay": 3,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 400,
           "turret": "turret_5",
           "projectile": "projectile_4",
@@ -4886,13 +4276,39 @@
             "laser",
             "long"
           ]
+        },
+        {
+          "name": {
+            "ru": "Лазер",
+            "en": "Laser"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 5000,
+          "fireDelay": 15,
+          "warmup": 4,
+          "mainDps": false,
+          "range": 700,
+          "turret": "turret_SIP2",
+          "projectile": "projectile_SIP1",
+          "armourIgnoreAmount": 0,
+          "tags": [
+            "anti-air",
+            "anti-orbital",
+            "laser",
+            "stun",
+            "long"
+          ],
+          "stunDuration": 8
         }
       ],
       "missileDefense": {
         "max": 1,
         "recharge": 80
       },
-      "image": "img/database/levetor.avif"
+      "image": "img/database/levetor.avif",
+      "vision": 25
     },
     {
       "id": "lorryfzr",
@@ -4938,7 +4354,8 @@
           ]
         }
       ],
-      "image": "img/database/lorryfzr.avif"
+      "image": "img/database/lorryfzr.avif",
+      "vision": 17
     },
     {
       "id": "lorrymiss",
@@ -4966,7 +4383,8 @@
       "buildTime": 15,
       "armor": 4,
       "turnSpeed": 1.5,
-      "image": "img/database/lorrymiss.avif"
+      "image": "img/database/lorrymiss.avif",
+      "vision": 17
     },
     {
       "id": "lr",
@@ -5003,13 +4421,12 @@
             "en": "Artillery"
           },
           "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
+          "projectileCount": 8,
+          "projectileDelay": 0.1667,
           "damage": 0,
           "areaDamage": 60,
-          "fireDelay": 0.1667,
+          "fireDelay": 6.6667,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 260,
           "turret": "turret_1",
           "projectile": "projectile_artycanon1",
@@ -5018,10 +4435,12 @@
             "splash"
           ],
           "spread": 55,
-          "splashRadius": 40
+          "splashRadius": 40,
+          "ignoreMaxDps": false
         }
       ],
-      "image": "img/database/lr.avif"
+      "image": "img/database/lr.avif",
+      "vision": 15
     },
     {
       "id": "marschpe",
@@ -5116,7 +4535,8 @@
       "capture": {
         "time": 3.5,
         "radius": 270
-      }
+      },
+      "vision": 16
     },
     {
       "id": "megalodon",
@@ -5163,7 +4583,6 @@
           "areaDamage": 700,
           "fireDelay": 6.6667,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 700,
           "turret": "turret_1111",
           "projectile": "projectile_artycanon2",
@@ -5181,14 +4600,13 @@
             "ru": "Ракеты",
             "en": "Missiles"
           },
-          "count": 1,
+          "count": 2,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 700,
           "fireDelay": 15,
           "warmup": 0.8333,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 700,
           "turret": "turret_00",
           "projectile": "projectile_22",
@@ -5204,29 +4622,6 @@
             "ru": "Ракеты",
             "en": "Missiles"
           },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 700,
-          "fireDelay": 15,
-          "warmup": 1.6667,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 700,
-          "turret": "turret_000",
-          "projectile": "projectile_22",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-orbital",
-            "rocket",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Артиллерия",
-            "en": "Artillery"
-          },
           "count": 2,
           "projectileCount": 1,
           "projectileDelay": 0,
@@ -5234,14 +4629,13 @@
           "areaDamage": 900,
           "fireDelay": 10.8333,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 700,
-          "turret": "turret_-1",
+          "turret": "turret_0",
           "projectile": "projectile_artycanon1",
           "armourIgnoreAmount": 15,
           "tags": [
             "anti-orbital",
-            "splash",
+            "rocket",
             "long"
           ],
           "spread": 20,
@@ -5249,39 +4643,17 @@
         },
         {
           "name": {
-            "ru": "Орудие 5",
-            "en": "Weapon 5"
+            "ru": "Орудие 4",
+            "en": "Weapon 4"
           },
-          "count": 1,
+          "count": 2,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 150,
           "fireDelay": 1.3333,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 300,
           "turret": "turret_1",
-          "projectile": "projectile_1",
-          "tags": [
-            "anti-orbital",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Орудие 6",
-            "en": "Weapon 6"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 150,
-          "fireDelay": 1.3333,
-          "warmup": 0.3333,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 300,
-          "turret": "turret_2",
           "projectile": "projectile_1",
           "tags": [
             "anti-orbital",
@@ -5293,14 +4665,13 @@
             "ru": "Ракеты",
             "en": "Missiles"
           },
-          "count": 1,
+          "count": 2,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 140,
           "areaDamage": 50,
           "fireDelay": 3.3333,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 450,
           "turret": "turret_3",
           "projectile": "projectile_3",
@@ -5316,67 +4687,17 @@
         },
         {
           "name": {
-            "ru": "Ракеты",
-            "en": "Missiles"
+            "ru": "Орудие 6",
+            "en": "Weapon 6"
           },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 140,
-          "areaDamage": 50,
-          "fireDelay": 3.3333,
-          "warmup": 0.8333,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 450,
-          "turret": "turret_4",
-          "projectile": "projectile_3",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-air",
-            "anti-orbital",
-            "rocket",
-            "splash",
-            "long"
-          ],
-          "splashRadius": 40
-        },
-        {
-          "name": {
-            "ru": "Орудие 9",
-            "en": "Weapon 9"
-          },
-          "count": 1,
+          "count": 2,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 70,
           "fireDelay": 3.3333,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 700,
           "turret": "turret_AORB",
-          "projectile": "projectile_AO",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-orbital",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Орудие 10",
-            "en": "Weapon 10"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 70,
-          "fireDelay": 3.3333,
-          "warmup": 0.1667,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 700,
-          "turret": "turret_AORB2",
           "projectile": "projectile_AO",
           "armourIgnoreAmount": 0,
           "tags": [
@@ -5424,7 +4745,8 @@
             "tri"
           ]
         }
-      ]
+      ],
+      "vision": 40
     },
     {
       "id": "miner",
@@ -5466,7 +4788,7 @@
           "projectileDelay": 0,
           "damage": 0,
           "areaDamage": 100,
-          "fireDelay": 0.5,
+          "fireDelay": 8.3333,
           "mainDps": true,
           "range": 220,
           "turret": "turret_1",
@@ -5485,7 +4807,8 @@
         "repairSpeed": 0.2,
         "buildSpeed": 1,
         "healTags": []
-      }
+      },
+      "vision": 15
     },
     {
       "id": "minomprot",
@@ -5538,7 +4861,8 @@
           "spread": 10,
           "splashRadius": 20
         }
-      ]
+      ],
+      "vision": 14
     },
     {
       "id": "mir",
@@ -5562,10 +4886,10 @@
       ],
       "cost": 17500,
       "energy": 0,
-      "hp": 14000,
+      "hp": 18000,
       "speed": 1.4,
       "range": 600,
-      "buildTime": 650,
+      "buildTime": 450,
       "armor": 8,
       "selfRegen": 0.4,
       "turnSpeed": 0.6,
@@ -5579,10 +4903,9 @@
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 3000,
-          "fireDelay": 0.1667,
+          "fireDelay": 55.5556,
           "warmup": 3.3333,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 600,
           "turret": "turret_6",
           "projectile": "projectile_5",
@@ -5592,7 +4915,8 @@
             "anti-orbital",
             "laser",
             "long"
-          ]
+          ],
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -5606,7 +4930,6 @@
           "areaDamage": 1200,
           "fireDelay": 5,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 600,
           "turret": "turret_0",
           "projectile": "projectile_artycanon1",
@@ -5618,7 +4941,8 @@
             "long"
           ],
           "spread": 25,
-          "splashRadius": 80
+          "splashRadius": 80,
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -5631,7 +4955,6 @@
           "damage": 45,
           "fireDelay": 0.0833,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 600,
           "turret": "turret_1",
           "projectile": "projectile_beam",
@@ -5641,7 +4964,8 @@
             "anti-orbital",
             "laser",
             "long"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
       "transports": [
@@ -5659,7 +4983,8 @@
           "unload": []
         }
       ],
-      "image": "img/database/mir.avif"
+      "image": "img/database/mir.avif",
+      "vision": 30
     },
     {
       "id": "mobileshield",
@@ -5706,7 +5031,6 @@
           "areaDamage": 80,
           "fireDelay": 0.6667,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 300,
           "turret": "turret_51",
           "projectile": "projectile_flak",
@@ -5715,7 +5039,8 @@
             "splash"
           ],
           "spread": 150,
-          "splashRadius": 70
+          "splashRadius": 70,
+          "ignoreMaxDps": false
         }
       ],
       "domeShield": {
@@ -5723,7 +5048,8 @@
         "points": 500,
         "regen": 0.15
       },
-      "image": "img/database/mobileshield.avif"
+      "image": "img/database/mobileshield.avif",
+      "vision": 18
     },
     {
       "id": "nahesansp",
@@ -5802,7 +5128,8 @@
             "space"
           ]
         }
-      ]
+      ],
+      "vision": 15
     },
     {
       "id": "pbuisp",
@@ -5875,7 +5202,8 @@
           "workshop",
           "sfacpe"
         ]
-      }
+      },
+      "vision": 15
     },
     {
       "id": "plarm",
@@ -5912,11 +5240,11 @@
             "en": "Laser"
           },
           "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
+          "projectileCount": 9,
+          "projectileDelay": 0.1667,
           "damage": 0,
           "areaDamage": 200,
-          "fireDelay": 0.1667,
+          "fireDelay": 7.5,
           "mainDps": true,
           "range": 440,
           "minRange": 200,
@@ -5931,7 +5259,8 @@
           "spread": 80,
           "splashRadius": 55
         }
-      ]
+      ],
+      "vision": 14
     },
     {
       "id": "quarterer",
@@ -5976,7 +5305,6 @@
           "damage": 80,
           "fireDelay": 0.75,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 210,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -5988,38 +5316,20 @@
             "ru": "Орудие 2",
             "en": "Weapon 2"
           },
-          "count": 2,
+          "count": 4,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 20,
           "fireDelay": 0.3333,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 210,
           "turret": "turret_21",
           "projectile": "projectile_3",
           "tags": []
-        },
-        {
-          "name": {
-            "ru": "Орудие 3",
-            "en": "Weapon 3"
-          },
-          "count": 2,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 20,
-          "fireDelay": 0.3333,
-          "warmup": 0.0833,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 210,
-          "turret": "turret_41",
-          "projectile": "projectile_3",
-          "tags": []
         }
       ],
-      "image": "img/database/quarterer.avif"
+      "image": "img/database/quarterer.avif",
+      "vision": 30
     },
     {
       "id": "rafzr",
@@ -6051,7 +5361,8 @@
       "armor": 0,
       "shieldRegen": 0.1,
       "turnSpeed": 1,
-      "image": "img/database/rafzr.avif"
+      "image": "img/database/rafzr.avif",
+      "vision": 45
     },
     {
       "id": "raidocycle",
@@ -6092,16 +5403,17 @@
           "damage": 40,
           "fireDelay": 1,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 150,
           "turret": "turret_1",
           "projectile": "projectile_1",
           "tags": [
             "laser"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
-      "image": "img/database/raidocycle.avif"
+      "image": "img/database/raidocycle.avif",
+      "vision": 16
     },
     {
       "id": "recmob",
@@ -6144,14 +5456,14 @@
           "damage": 8,
           "fireDelay": 0.25,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 150,
           "turret": "turret_2",
           "projectile": "projectile_1",
           "armourIgnoreAmount": 3,
           "tags": [
             "laser"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
       "builder": {
@@ -6160,7 +5472,8 @@
         "buildSpeed": 1,
         "healTags": []
       },
-      "image": "img/database/recmob.avif"
+      "image": "img/database/recmob.avif",
+      "vision": 15
     },
     {
       "id": "resstfzr",
@@ -6196,7 +5509,8 @@
         "buildSpeed": 1,
         "healTags": []
       },
-      "image": "img/database/resstfzr.avif"
+      "image": "img/database/resstfzr.avif",
+      "vision": 20
     },
     {
       "id": "rotank",
@@ -6238,14 +5552,14 @@
           "damage": 220,
           "fireDelay": 1.6667,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 210,
           "turret": "turret_1",
           "projectile": "projectile_1",
           "armourIgnoreAmount": 10,
           "tags": [
             "long"
-          ]
+          ],
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -6253,13 +5567,12 @@
             "en": "Missiles"
           },
           "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
+          "projectileCount": 8,
+          "projectileDelay": 0.25,
           "damage": 0,
           "areaDamage": 120,
-          "fireDelay": 0.25,
+          "fireDelay": 8.8889,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 390,
           "turret": "turret_2",
           "projectile": "projectile_2",
@@ -6270,7 +5583,8 @@
             "long"
           ],
           "spread": 60,
-          "splashRadius": 50
+          "splashRadius": 50,
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -6278,12 +5592,11 @@
             "en": "Missiles"
           },
           "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
+          "projectileCount": 8,
+          "projectileDelay": 0.25,
           "damage": 120,
-          "fireDelay": 0.25,
+          "fireDelay": 8.8889,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 250,
           "turret": "turret_3",
           "projectile": "projectile_3",
@@ -6291,10 +5604,12 @@
             "anti-air",
             "rocket",
             "long"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
-      "image": "img/database/rotank.avif"
+      "image": "img/database/rotank.avif",
+      "vision": 19
     },
     {
       "id": "rszope",
@@ -6330,13 +5645,12 @@
             "en": "Artillery"
           },
           "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
+          "projectileCount": 5,
+          "projectileDelay": 0.25,
           "damage": 0,
           "areaDamage": 50,
-          "fireDelay": 0.25,
+          "fireDelay": 4.1667,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 340,
           "turret": "turret_2",
           "projectile": "projectile_artycanon1",
@@ -6345,10 +5659,12 @@
             "splash"
           ],
           "spread": 40,
-          "splashRadius": 20
+          "splashRadius": 20,
+          "ignoreMaxDps": false
         }
       ],
-      "image": "img/database/rszope.avif"
+      "image": "img/database/rszope.avif",
+      "vision": 10
     },
     {
       "id": "sanatariada",
@@ -6387,13 +5703,12 @@
             "en": "Artillery"
           },
           "count": 2,
-          "projectileCount": 1,
-          "projectileDelay": 0,
+          "projectileCount": 8,
+          "projectileDelay": 0.3333,
           "damage": 0,
           "areaDamage": 350,
-          "fireDelay": 0.3333,
+          "fireDelay": 12.1212,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 380,
           "turret": "turret_2",
           "projectile": "projectile_1",
@@ -6417,7 +5732,6 @@
           "damage": 100,
           "fireDelay": 1.5,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 380,
           "turret": "turret_3",
           "projectile": "projectile_AA",
@@ -6433,37 +5747,14 @@
             "ru": "Орудие 3",
             "en": "Weapon 3"
           },
-          "count": 2,
+          "count": 4,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 35,
           "fireDelay": 0.8333,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 380,
           "turret": "turret_21",
-          "projectile": "projectile_3",
-          "armourIgnoreAmount": 4,
-          "tags": [
-            "anti-orbital",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Орудие 4",
-            "en": "Weapon 4"
-          },
-          "count": 2,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 35,
-          "fireDelay": 0.8333,
-          "warmup": 0.0833,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 380,
-          "turret": "turret_41",
           "projectile": "projectile_3",
           "armourIgnoreAmount": 4,
           "tags": [
@@ -6502,7 +5793,8 @@
           ]
         }
       ],
-      "image": "img/database/sanatariada.avif"
+      "image": "img/database/sanatariada.avif",
+      "vision": 20
     },
     {
       "id": "scfzr",
@@ -6528,7 +5820,8 @@
       "speed": 3,
       "buildTime": 7,
       "turnSpeed": 3,
-      "image": "img/database/scfzr.avif"
+      "image": "img/database/scfzr.avif",
+      "vision": 22
     },
     {
       "id": "scoutsfzr",
@@ -6551,7 +5844,7 @@
       ],
       "cost": 110,
       "energy": 0,
-      "hp": 130,
+      "hp": 150,
       "speed": 0.7,
       "range": 260,
       "buildTime": 6,
@@ -6570,17 +5863,18 @@
           "damage": 15,
           "fireDelay": 1,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 260,
           "turret": "turret_1",
           "projectile": "projectile_1",
           "armourIgnoreAmount": 15,
           "tags": [
             "laser"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
-      "image": "img/database/scoutsfzr.avif"
+      "image": "img/database/scoutsfzr.avif",
+      "vision": 20
     },
     {
       "id": "scoutspe",
@@ -6628,7 +5922,8 @@
           "armourIgnoreAmount": 15,
           "tags": []
         }
-      ]
+      ],
+      "vision": 16
     },
     {
       "id": "scpe",
@@ -6661,7 +5956,8 @@
         "points": 10,
         "regen": 0.006
       },
-      "image": "img/database/scpe.avif"
+      "image": "img/database/scpe.avif",
+      "vision": 18
     },
     {
       "id": "servant",
@@ -6698,38 +5994,14 @@
             "ru": "ПВО",
             "en": "AA"
           },
-          "count": 1,
+          "count": 4,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 150,
           "fireDelay": 1.6667,
-          "mainDps": false,
-          "ignoreMaxDps": false,
+          "mainDps": true,
           "range": 400,
           "turret": "turret_6",
-          "projectile": "projectile_5",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-air",
-            "anti-orbital",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "ПВО",
-            "en": "AA"
-          },
-          "count": 3,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 150,
-          "fireDelay": 1.6667,
-          "warmup": 0.5,
-          "mainDps": true,
-          "ignoreMaxDps": false,
-          "range": 400,
-          "turret": "turret_7",
           "projectile": "projectile_5",
           "armourIgnoreAmount": 0,
           "tags": [
@@ -6745,7 +6017,8 @@
         "cooldown": 25,
         "minDistance": 2000
       },
-      "image": "img/database/servant.avif"
+      "image": "img/database/servant.avif",
+      "vision": 30
     },
     {
       "id": "shipampf",
@@ -6820,7 +6093,8 @@
             "anti-orbital"
           ]
         }
-      ]
+      ],
+      "vision": 22
     },
     {
       "id": "skms",
@@ -6849,7 +6123,7 @@
       "hp": 10000,
       "shield": 6500,
       "speed": 0.35,
-      "range": 30000,
+      "range": 550,
       "buildTime": 250,
       "armor": 0,
       "shieldRegen": 0.5,
@@ -6858,88 +6132,15 @@
       "weapons": [
         {
           "name": {
-            "ru": "Артиллерия",
-            "en": "Artillery"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 1900,
-          "fireDelay": 1.6667,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 1500,
-          "turret": "turret_siloTopTact11",
-          "projectile": "projectile_tacticProjectile22",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-orbital",
-            "splash",
-            "long"
-          ],
-          "splashRadius": 60
-        },
-        {
-          "name": {
-            "ru": "Артиллерия",
-            "en": "Artillery"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 4800,
-          "fireDelay": 1.6667,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 1700,
-          "turret": "turret_siloTopNU22",
-          "projectile": "projectile_ProjectileNU22",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-orbital",
-            "splash",
-            "long"
-          ],
-          "splashRadius": 120
-        },
-        {
-          "name": {
-            "ru": "Артиллерия",
-            "en": "Artillery"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 10000,
-          "fireDelay": 1.6667,
-          "mainDps": true,
-          "ignoreMaxDps": false,
-          "range": 1700,
-          "turret": "turret_siloTopGI33",
-          "projectile": "projectile_Projectile33",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-orbital",
-            "splash",
-            "long"
-          ],
-          "splashRadius": 400
-        },
-        {
-          "name": {
-            "ru": "Орудие 4",
-            "en": "Weapon 4"
+            "ru": "Орудие 1",
+            "en": "Weapon 1"
           },
           "count": 6,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 400,
           "fireDelay": 5,
-          "mainDps": false,
-          "ignoreMaxDps": false,
+          "mainDps": true,
           "range": 550,
           "turret": "turret_01",
           "projectile": "projectile_00",
@@ -6951,16 +6152,15 @@
         },
         {
           "name": {
-            "ru": "Орудие 5",
-            "en": "Weapon 5"
+            "ru": "Орудие 2",
+            "en": "Weapon 2"
           },
-          "count": 2,
+          "count": 6,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 200,
           "fireDelay": 1.6667,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 430,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -6972,61 +6172,16 @@
         },
         {
           "name": {
-            "ru": "Орудие 6",
-            "en": "Weapon 6"
-          },
-          "count": 2,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 200,
-          "fireDelay": 1.6667,
-          "warmup": 0.5,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 430,
-          "turret": "turret_2",
-          "projectile": "projectile_1",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-orbital",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Орудие 7",
-            "en": "Weapon 7"
-          },
-          "count": 2,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 200,
-          "fireDelay": 1.6667,
-          "warmup": 1,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 430,
-          "turret": "turret_3",
-          "projectile": "projectile_1",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-orbital",
-            "long"
-          ]
-        },
-        {
-          "name": {
             "ru": "Лазер",
             "en": "Laser"
           },
-          "count": 1,
+          "count": 6,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 0,
           "areaDamage": 360,
           "fireDelay": 1.6667,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 430,
           "turret": "turret_11",
           "projectile": "projectile_2",
@@ -7038,157 +6193,6 @@
           ],
           "spread": 50,
           "splashRadius": 60
-        },
-        {
-          "name": {
-            "ru": "Лазер",
-            "en": "Laser"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 360,
-          "fireDelay": 1.6667,
-          "warmup": 0.5,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 430,
-          "turret": "turret_12",
-          "projectile": "projectile_2",
-          "tags": [
-            "anti-orbital",
-            "laser",
-            "splash",
-            "long"
-          ],
-          "spread": 50,
-          "splashRadius": 60
-        },
-        {
-          "name": {
-            "ru": "Лазер",
-            "en": "Laser"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 360,
-          "fireDelay": 1.6667,
-          "warmup": 1,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 430,
-          "turret": "turret_13",
-          "projectile": "projectile_2",
-          "tags": [
-            "anti-orbital",
-            "laser",
-            "splash",
-            "long"
-          ],
-          "spread": 50,
-          "splashRadius": 60
-        },
-        {
-          "name": {
-            "ru": "Лазер",
-            "en": "Laser"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 360,
-          "fireDelay": 1.6667,
-          "warmup": 1.5,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 430,
-          "turret": "turret_14",
-          "projectile": "projectile_2",
-          "tags": [
-            "anti-orbital",
-            "laser",
-            "splash",
-            "long"
-          ],
-          "spread": 50,
-          "splashRadius": 60
-        },
-        {
-          "name": {
-            "ru": "Лазер",
-            "en": "Laser"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 360,
-          "fireDelay": 1.6667,
-          "warmup": 2,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 430,
-          "turret": "turret_15",
-          "projectile": "projectile_2",
-          "tags": [
-            "anti-orbital",
-            "laser",
-            "splash",
-            "long"
-          ],
-          "spread": 50,
-          "splashRadius": 60
-        },
-        {
-          "name": {
-            "ru": "Лазер",
-            "en": "Laser"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 360,
-          "fireDelay": 1.6667,
-          "warmup": 2.5,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 430,
-          "turret": "turret_16",
-          "projectile": "projectile_2",
-          "tags": [
-            "anti-orbital",
-            "laser",
-            "splash",
-            "long"
-          ],
-          "spread": 50,
-          "splashRadius": 60
-        },
-        {
-          "name": {
-            "ru": "Орудие 14",
-            "en": "Weapon 14"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 200,
-          "fireDelay": 1.6667,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 30000,
-          "turret": "turret_0",
-          "projectile": "projectile_1",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-orbital",
-            "long"
-          ]
         }
       ],
       "missileDefense": {
@@ -7334,7 +6338,8 @@
             "space"
           ]
         }
-      ]
+      ],
+      "vision": 40
     },
     {
       "id": "solfzr",
@@ -7375,7 +6380,6 @@
           "damage": 25,
           "fireDelay": 1.6667,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 180,
           "turret": "turret_zahvat",
           "projectile": "projectile_ZAHVAT",
@@ -7387,105 +6391,14 @@
             "ru": "Орудие 2",
             "en": "Weapon 2"
           },
-          "count": 1,
+          "count": 6,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 5,
           "fireDelay": 0.5,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 180,
           "turret": "turret_1",
-          "projectile": "projectile_1",
-          "tags": []
-        },
-        {
-          "name": {
-            "ru": "Орудие 3",
-            "en": "Weapon 3"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 5,
-          "fireDelay": 0.5,
-          "warmup": 0.1667,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 180,
-          "turret": "turret_2",
-          "projectile": "projectile_1",
-          "tags": []
-        },
-        {
-          "name": {
-            "ru": "Орудие 4",
-            "en": "Weapon 4"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 5,
-          "fireDelay": 0.5,
-          "warmup": 0.3333,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 180,
-          "turret": "turret_3",
-          "projectile": "projectile_1",
-          "tags": []
-        },
-        {
-          "name": {
-            "ru": "Орудие 5",
-            "en": "Weapon 5"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 5,
-          "fireDelay": 0.5,
-          "warmup": 0.5,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 180,
-          "turret": "turret_4",
-          "projectile": "projectile_1",
-          "tags": []
-        },
-        {
-          "name": {
-            "ru": "Орудие 6",
-            "en": "Weapon 6"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 5,
-          "fireDelay": 0.5,
-          "warmup": 0.6667,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 180,
-          "turret": "turret_5",
-          "projectile": "projectile_1",
-          "tags": []
-        },
-        {
-          "name": {
-            "ru": "Орудие 7",
-            "en": "Weapon 7"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 5,
-          "fireDelay": 0.5,
-          "warmup": 0.8333,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 180,
-          "turret": "turret_6",
           "projectile": "projectile_1",
           "tags": []
         },
@@ -7501,7 +6414,6 @@
           "areaDamage": 30,
           "fireDelay": 5,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 180,
           "turret": "turret_7",
           "projectile": "projectile_2",
@@ -7521,7 +6433,8 @@
       "capture": {
         "time": 3.5,
         "radius": 270
-      }
+      },
+      "vision": 15
     },
     {
       "id": "solpe",
@@ -7574,7 +6487,7 @@
             "ru": "Лазер",
             "en": "Laser"
           },
-          "count": 1,
+          "count": 4,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 16,
@@ -7582,63 +6495,6 @@
           "mainDps": false,
           "range": 170,
           "turret": "turret_1",
-          "projectile": "projectile_1",
-          "tags": [
-            "laser"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Лазер",
-            "en": "Laser"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 16,
-          "fireDelay": 0.6667,
-          "warmup": 0.1667,
-          "mainDps": false,
-          "range": 170,
-          "turret": "turret_2",
-          "projectile": "projectile_1",
-          "tags": [
-            "laser"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Лазер",
-            "en": "Laser"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 16,
-          "fireDelay": 0.6667,
-          "warmup": 0.3333,
-          "mainDps": false,
-          "range": 170,
-          "turret": "turret_3",
-          "projectile": "projectile_1",
-          "tags": [
-            "laser"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Лазер",
-            "en": "Laser"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 16,
-          "fireDelay": 0.6667,
-          "warmup": 0.5,
-          "mainDps": false,
-          "range": 170,
-          "turret": "turret_4",
           "projectile": "projectile_1",
           "tags": [
             "laser"
@@ -7670,7 +6526,8 @@
       "capture": {
         "time": 3.5,
         "radius": 270
-      }
+      },
+      "vision": 12
     },
     {
       "id": "spplpe",
@@ -7700,32 +6557,6 @@
       "buildTime": 30,
       "selfRegen": 0.15,
       "turnSpeed": 0.65,
-      "weapons": [
-        {
-          "name": {
-            "ru": "Артиллерия",
-            "en": "Artillery"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 2820,
-          "fireDelay": 0.1667,
-          "warmup": 0.8333,
-          "mainDps": true,
-          "range": 700,
-          "turret": "turret_siloTopOrb",
-          "projectile": "projectile_tacticProjectileO",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-orbital",
-            "splash",
-            "long"
-          ],
-          "splashRadius": 50
-        }
-      ],
       "laserDefense": {
         "radius": 180,
         "points": 10,
@@ -7747,7 +6578,8 @@
             "air"
           ]
         }
-      ]
+      ],
+      "vision": 15
     },
     {
       "id": "starlet",
@@ -7776,7 +6608,7 @@
       "hp": 14000,
       "shield": 9000,
       "speed": 0.25,
-      "range": 3000,
+      "range": 600,
       "buildTime": 50,
       "armor": 0,
       "shieldRegen": 0.5,
@@ -7787,7 +6619,7 @@
             "ru": "ПВО",
             "en": "AA"
           },
-          "count": 2,
+          "count": 8,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 300,
@@ -7806,87 +6638,18 @@
         },
         {
           "name": {
-            "ru": "ПВО",
-            "en": "AA"
-          },
-          "count": 2,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 300,
-          "fireDelay": 5,
-          "warmup": 0.1667,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 600,
-          "turret": "turret_7",
-          "projectile": "projectile_5",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-air",
-            "anti-orbital",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "ПВО",
-            "en": "AA"
-          },
-          "count": 2,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 300,
-          "fireDelay": 5,
-          "warmup": 0.3333,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 600,
-          "turret": "turret_8",
-          "projectile": "projectile_5",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-air",
-            "anti-orbital",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "ПВО",
-            "en": "AA"
-          },
-          "count": 2,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 300,
-          "fireDelay": 5,
-          "warmup": 0.5,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 600,
-          "turret": "turret_9",
-          "projectile": "projectile_5",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-air",
-            "anti-orbital",
-            "long"
-          ]
-        },
-        {
-          "name": {
             "ru": "Лазер",
             "en": "Laser"
           },
           "count": 1,
           "projectileCount": 1,
-          "projectileDelay": 0,
+          "projectileDelay": 1,
           "damage": 9000,
-          "fireDelay": 1,
+          "fireDelay": 222.2222,
           "warmup": 5,
           "mainDps": true,
           "ignoreMaxDps": false,
-          "range": 3000,
+          "range": 600,
           "turret": "turret_main2",
           "projectile": "projectile_0",
           "armourIgnoreAmount": 0,
@@ -7905,7 +6668,8 @@
         "healTags": [
           "space-ship",
           "ship"
-        ]
+        ],
+        "buildings": []
       },
       "transports": [
         {
@@ -7975,7 +6739,8 @@
             "carifzr"
           ]
         }
-      ]
+      ],
+      "vision": 60
     },
     {
       "id": "starwarrior",
@@ -8002,7 +6767,7 @@
       "hp": 6000,
       "shield": 4500,
       "speed": 0.5,
-      "range": 30000,
+      "range": 430,
       "buildTime": 170,
       "armor": 0,
       "shieldRegen": 0.4,
@@ -8011,154 +6776,17 @@
       "weapons": [
         {
           "name": {
-            "ru": "Артиллерия",
-            "en": "Artillery"
+            "ru": "Орудие 1",
+            "en": "Weapon 1"
           },
-          "count": 1,
+          "count": 10,
           "projectileCount": 1,
           "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 1900,
-          "fireDelay": 1.6667,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 1500,
-          "turret": "turret_siloTopTact11",
-          "projectile": "projectile_tacticProjectile22",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-orbital",
-            "splash",
-            "long"
-          ],
-          "splashRadius": 60
-        },
-        {
-          "name": {
-            "ru": "Артиллерия",
-            "en": "Artillery"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 4800,
+          "damage": 130,
           "fireDelay": 1.6667,
           "mainDps": true,
-          "ignoreMaxDps": false,
-          "range": 1700,
-          "turret": "turret_siloTopNU22",
-          "projectile": "projectile_ProjectileNU22",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-orbital",
-            "splash",
-            "long"
-          ],
-          "splashRadius": 120
-        },
-        {
-          "name": {
-            "ru": "Орудие 3",
-            "en": "Weapon 3"
-          },
-          "count": 2,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 130,
-          "fireDelay": 1.6667,
-          "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 430,
           "turret": "turret_1",
-          "projectile": "projectile_1",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-orbital",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Орудие 4",
-            "en": "Weapon 4"
-          },
-          "count": 2,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 130,
-          "fireDelay": 1.6667,
-          "warmup": 0.5,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 430,
-          "turret": "turret_2",
-          "projectile": "projectile_1",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-orbital",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Орудие 5",
-            "en": "Weapon 5"
-          },
-          "count": 2,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 130,
-          "fireDelay": 1.6667,
-          "warmup": 1,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 430,
-          "turret": "turret_3",
-          "projectile": "projectile_1",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-orbital",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Орудие 6",
-            "en": "Weapon 6"
-          },
-          "count": 2,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 130,
-          "fireDelay": 1.6667,
-          "warmup": 1.5,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 430,
-          "turret": "turret_4",
-          "projectile": "projectile_1",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-orbital",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Орудие 7",
-            "en": "Weapon 7"
-          },
-          "count": 2,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 130,
-          "fireDelay": 1.6667,
-          "warmup": 2,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 430,
-          "turret": "turret_5",
           "projectile": "projectile_1",
           "armourIgnoreAmount": 0,
           "tags": [
@@ -8171,14 +6799,13 @@
             "ru": "Лазер",
             "en": "Laser"
           },
-          "count": 1,
+          "count": 6,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 0,
           "areaDamage": 210,
           "fireDelay": 1.6667,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 430,
           "turret": "turret_11",
           "projectile": "projectile_2",
@@ -8193,167 +6820,15 @@
         },
         {
           "name": {
-            "ru": "Лазер",
-            "en": "Laser"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 210,
-          "fireDelay": 1.6667,
-          "warmup": 0.5,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 430,
-          "turret": "turret_12",
-          "projectile": "projectile_2",
-          "tags": [
-            "anti-orbital",
-            "laser",
-            "splash",
-            "long"
-          ],
-          "spread": 50,
-          "splashRadius": 50
-        },
-        {
-          "name": {
-            "ru": "Лазер",
-            "en": "Laser"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 210,
-          "fireDelay": 1.6667,
-          "warmup": 1,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 430,
-          "turret": "turret_13",
-          "projectile": "projectile_2",
-          "tags": [
-            "anti-orbital",
-            "laser",
-            "splash",
-            "long"
-          ],
-          "spread": 50,
-          "splashRadius": 50
-        },
-        {
-          "name": {
-            "ru": "Лазер",
-            "en": "Laser"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 210,
-          "fireDelay": 1.6667,
-          "warmup": 1.5,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 430,
-          "turret": "turret_14",
-          "projectile": "projectile_2",
-          "tags": [
-            "anti-orbital",
-            "laser",
-            "splash",
-            "long"
-          ],
-          "spread": 50,
-          "splashRadius": 50
-        },
-        {
-          "name": {
-            "ru": "Лазер",
-            "en": "Laser"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 210,
-          "fireDelay": 1.6667,
-          "warmup": 2,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 430,
-          "turret": "turret_15",
-          "projectile": "projectile_2",
-          "tags": [
-            "anti-orbital",
-            "laser",
-            "splash",
-            "long"
-          ],
-          "spread": 50,
-          "splashRadius": 50
-        },
-        {
-          "name": {
-            "ru": "Лазер",
-            "en": "Laser"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 210,
-          "fireDelay": 1.6667,
-          "warmup": 2.5,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 430,
-          "turret": "turret_16",
-          "projectile": "projectile_2",
-          "tags": [
-            "anti-orbital",
-            "laser",
-            "splash",
-            "long"
-          ],
-          "spread": 50,
-          "splashRadius": 50
-        },
-        {
-          "name": {
-            "ru": "Орудие 14",
-            "en": "Weapon 14"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 130,
-          "fireDelay": 1.6667,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 30000,
-          "turret": "turret_0",
-          "projectile": "projectile_1",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-orbital",
-            "long"
-          ]
-        },
-        {
-          "name": {
             "ru": "Ракеты",
             "en": "Missiles"
           },
-          "count": 1,
+          "count": 2,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 200,
           "fireDelay": 4.1667,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 400,
           "turret": "turret_17",
           "projectile": "projectile_3",
@@ -8369,61 +6844,14 @@
             "ru": "Ракеты",
             "en": "Missiles"
           },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 200,
-          "fireDelay": 4.1667,
-          "warmup": 1.4167,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 400,
-          "turret": "turret_18",
-          "projectile": "projectile_3",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-orbital",
-            "rocket",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Ракеты",
-            "en": "Missiles"
-          },
-          "count": 1,
+          "count": 2,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 200,
           "fireDelay": 4.1667,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 430,
           "turret": "turret_19",
-          "projectile": "projectile_3.1",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-orbital",
-            "rocket",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Ракеты",
-            "en": "Missiles"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 200,
-          "fireDelay": 4.1667,
-          "warmup": 1.4167,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 430,
-          "turret": "turret_20",
           "projectile": "projectile_3.1",
           "armourIgnoreAmount": 0,
           "tags": [
@@ -8551,7 +6979,8 @@
             "space"
           ]
         }
-      ]
+      ],
+      "vision": 30
     },
     {
       "id": "stealthfzr",
@@ -8592,8 +7021,9 @@
           "projectileDelay": 0,
           "damage": 123,
           "areaDamage": 8000,
-          "fireDelay": 0.0167,
+          "fireDelay": 111.111,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 330,
           "turret": "turret_1",
           "projectile": "projectile_bomb",
@@ -8603,7 +7033,9 @@
           ],
           "splashRadius": 350
         }
-      ]
+      ],
+      "vision": 20,
+      "image": ""
     },
     {
       "id": "subfzr",
@@ -8641,12 +7073,11 @@
             "en": "Missiles"
           },
           "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
+          "projectileCount": 3,
+          "projectileDelay": 1,
           "damage": 100,
-          "fireDelay": 1,
+          "fireDelay": 5,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 300,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -8654,10 +7085,12 @@
           "tags": [
             "anti-orbital",
             "rocket"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
-      "image": "img/database/subfzr.avif"
+      "image": "img/database/subfzr.avif",
+      "vision": 16
     },
     {
       "id": "subuiair",
@@ -8766,7 +7199,8 @@
           ]
         }
       ],
-      "image": "img/database/subuiair.avif"
+      "image": "img/database/subuiair.avif",
+      "vision": 22
     },
     {
       "id": "subuibotfzr",
@@ -8861,7 +7295,8 @@
           ]
         }
       ],
-      "image": "img/database/subuibotfzr.avif"
+      "image": "img/database/subuibotfzr.avif",
+      "vision": 16
     },
     {
       "id": "subuilandfzr",
@@ -8904,11 +7339,11 @@
           "damage": 30,
           "fireDelay": 0.75,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 230,
           "turret": "turret_2",
           "projectile": "projectile_1",
-          "tags": []
+          "tags": [],
+          "ignoreMaxDps": false
         }
       ],
       "builder": {
@@ -8974,7 +7409,8 @@
             "levetor"
           ]
         }
-      ]
+      ],
+      "vision": 17
     },
     {
       "id": "taktring",
@@ -9030,7 +7466,8 @@
       ],
       "atmosphere": {
         "time": 3
-      }
+      },
+      "vision": 10
     },
     {
       "id": "tankt1fzr",
@@ -9070,15 +7507,16 @@
           "damage": 35,
           "fireDelay": 0.9167,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 180,
           "turret": "turret_1",
           "projectile": "projectile_1",
           "armourIgnoreAmount": 4,
-          "tags": []
+          "tags": [],
+          "ignoreMaxDps": false
         }
       ],
-      "image": "img/database/tankt1fzr.avif"
+      "image": "img/database/tankt1fzr.avif",
+      "vision": 16
     },
     {
       "id": "tankt1pe",
@@ -9127,7 +7565,8 @@
             "laser"
           ]
         }
-      ]
+      ],
+      "vision": 13
     },
     {
       "id": "tankt2fzr",
@@ -9167,15 +7606,16 @@
           "damage": 95,
           "fireDelay": 1.3333,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 190,
           "turret": "turret_1",
           "projectile": "projectile_1",
           "armourIgnoreAmount": 10,
-          "tags": []
+          "tags": [],
+          "ignoreMaxDps": false
         }
       ],
-      "image": "img/database/tankt2fzr.avif"
+      "image": "img/database/tankt2fzr.avif",
+      "vision": 17
     },
     {
       "id": "tankus",
@@ -9216,7 +7656,6 @@
           "areaDamage": 10,
           "fireDelay": 1.8333,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 190,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -9224,10 +7663,12 @@
           "tags": [
             "splash"
           ],
-          "splashRadius": 25
+          "splashRadius": 25,
+          "ignoreMaxDps": false
         }
       ],
-      "image": "img/database/tankus.avif"
+      "image": "img/database/tankus.avif",
+      "vision": 15
     },
     {
       "id": "tigron",
@@ -9270,16 +7711,17 @@
           "damage": 750,
           "fireDelay": 5.8333,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 280,
           "turret": "turret_1",
           "projectile": "projectile_1",
           "tags": [
             "laser"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
-      "image": "img/database/tigron.avif"
+      "image": "img/database/tigron.avif",
+      "vision": 18
     },
     {
       "id": "topchun",
@@ -9303,10 +7745,10 @@
       ],
       "cost": 15000,
       "energy": 0,
-      "hp": 13000,
+      "hp": 18500,
       "speed": 0.6,
       "range": 750,
-      "buildTime": 600,
+      "buildTime": 400,
       "armor": 11,
       "selfRegen": 0.65,
       "turnSpeed": 1,
@@ -9323,7 +7765,6 @@
           "areaDamage": 250,
           "fireDelay": 1.6667,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 250,
           "turret": "turret_Sub",
           "projectile": "projectile_Sub",
@@ -9346,7 +7787,6 @@
           "areaDamage": 700,
           "fireDelay": 20,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 750,
           "turret": "turret_2",
           "projectile": "projectile_1",
@@ -9370,7 +7810,6 @@
           "damage": 100,
           "fireDelay": 0.25,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 300,
           "turret": "turret_3",
           "projectile": "projectile_2",
@@ -9384,36 +7823,14 @@
             "ru": "ПВО",
             "en": "AA"
           },
-          "count": 1,
+          "count": 2,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 200,
           "fireDelay": 3,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 400,
           "turret": "turret_5",
-          "projectile": "projectile_4",
-          "tags": [
-            "anti-air",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "ПВО",
-            "en": "AA"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 200,
-          "fireDelay": 3,
-          "warmup": 0.1667,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 400,
-          "turret": "turret_52",
           "projectile": "projectile_4",
           "tags": [
             "anti-air",
@@ -9429,7 +7846,8 @@
         "max": 1,
         "recharge": 10
       },
-      "image": "img/database/topchun.avif"
+      "image": "img/database/topchun.avif",
+      "vision": 35
     },
     {
       "id": "torfzr",
@@ -9463,26 +7881,27 @@
             "en": "AA"
           },
           "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
+          "projectileCount": 5,
+          "projectileDelay": 0.25,
           "damage": 145,
-          "fireDelay": 0.25,
+          "fireDelay": 8.3333,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 180,
           "minRange": 20,
           "turret": "turret_TT",
           "projectile": "projectile_torpedo",
           "tags": [
             "anti-air"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
       "torpedoDefense": {
         "max": 1,
         "recharge": 10
       },
-      "image": "img/database/torfzr.avif"
+      "image": "img/database/torfzr.avif",
+      "vision": 18
     },
     {
       "id": "tri",
@@ -9519,13 +7938,12 @@
             "ru": "ПВО",
             "en": "AA"
           },
-          "count": 1,
+          "count": 2,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 25,
           "fireDelay": 0.8333,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 310,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -9537,32 +7955,10 @@
         },
         {
           "name": {
-            "ru": "ПВО",
-            "en": "AA"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 25,
-          "fireDelay": 0.8333,
-          "warmup": 0.0833,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 310,
-          "turret": "turret_2",
-          "projectile": "projectile_1",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-air",
-            "anti-orbital"
-          ]
-        },
-        {
-          "name": {
             "ru": "Ракеты",
             "en": "Missiles"
           },
-          "count": 1,
+          "count": 2,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 100,
@@ -9570,36 +7966,8 @@
           "fireDelay": 10,
           "warmup": 0.25,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 310,
           "turret": "turret_3",
-          "projectile": "projectile_0",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-orbital",
-            "rocket",
-            "splash",
-            "stun"
-          ],
-          "splashRadius": 30,
-          "stunDuration": 0.5
-        },
-        {
-          "name": {
-            "ru": "Ракеты",
-            "en": "Missiles"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 100,
-          "areaDamage": 15,
-          "fireDelay": 10,
-          "warmup": 1.3333,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 310,
-          "turret": "turret_4",
           "projectile": "projectile_0",
           "armourIgnoreAmount": 0,
           "tags": [
@@ -9622,7 +7990,6 @@
           "damage": 35,
           "fireDelay": 0.8333,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 310,
           "turret": "turret_5",
           "projectile": "projectile_5",
@@ -9642,7 +8009,8 @@
         "cooldown": 15,
         "minDistance": 2000
       },
-      "image": "img/database/tri.avif"
+      "image": "img/database/tri.avif",
+      "vision": 18
     },
     {
       "id": "tridelot",
@@ -9669,7 +8037,7 @@
       "energy": 0,
       "hp": 6000,
       "speed": 0.75,
-      "range": 1200,
+      "range": 300,
       "buildTime": 95,
       "armor": 12,
       "selfRegen": 0.3,
@@ -9677,32 +8045,8 @@
       "weapons": [
         {
           "name": {
-            "ru": "Артиллерия",
-            "en": "Artillery"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 1900,
-          "fireDelay": 1.6667,
-          "mainDps": true,
-          "ignoreMaxDps": false,
-          "range": 1200,
-          "turret": "turret_siloTopTact11",
-          "projectile": "projectile_tacticProjectile22",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-orbital",
-            "splash",
-            "long"
-          ],
-          "splashRadius": 60
-        },
-        {
-          "name": {
-            "ru": "Орудие 2",
-            "en": "Weapon 2"
+            "ru": "Орудие 1",
+            "en": "Weapon 1"
           },
           "count": 1,
           "projectileCount": 1,
@@ -9710,8 +8054,7 @@
           "damage": 250,
           "fireDelay": 1.6667,
           "warmup": 0.5,
-          "mainDps": false,
-          "ignoreMaxDps": false,
+          "mainDps": true,
           "range": 200,
           "turret": "turret_0",
           "projectile": "projectile_2",
@@ -9732,8 +8075,7 @@
           "damage": 15,
           "fireDelay": 0.0833,
           "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 1200,
+          "range": 300,
           "turret": "turret_AA",
           "projectile": "projectile_5",
           "tags": [
@@ -9754,7 +8096,6 @@
           "areaDamage": 70,
           "fireDelay": 0.4167,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 300,
           "turret": "turret_2",
           "projectile": "projectile_1",
@@ -9769,8 +8110,8 @@
         },
         {
           "name": {
-            "ru": "Орудие 5",
-            "en": "Weapon 5"
+            "ru": "Орудие 4",
+            "en": "Weapon 4"
           },
           "count": 1,
           "projectileCount": 1,
@@ -9778,7 +8119,6 @@
           "damage": 60,
           "fireDelay": 0.75,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 200,
           "turret": "turret_4",
           "projectile": "projectile_3",
@@ -9788,7 +8128,8 @@
           ]
         }
       ],
-      "image": "img/database/tridelot.avif"
+      "image": "img/database/tridelot.avif",
+      "vision": 18
     },
     {
       "id": "trident",
@@ -9833,7 +8174,6 @@
           "damage": 550,
           "fireDelay": 12,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 500,
           "turret": "turret_2",
           "projectile": "projectile_1",
@@ -9857,7 +8197,6 @@
           "fireDelay": 12,
           "warmup": 3.3333,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 500,
           "turret": "turret_4",
           "projectile": "projectile_2",
@@ -9875,38 +8214,14 @@
             "ru": "ПВО",
             "en": "AA"
           },
-          "count": 1,
+          "count": 2,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 90,
           "fireDelay": 1.3333,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 500,
           "turret": "turret_6",
-          "projectile": "projectile_5",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-air",
-            "anti-orbital",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "ПВО",
-            "en": "AA"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 90,
-          "fireDelay": 1.3333,
-          "warmup": 0.5,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 500,
-          "turret": "turret_7",
           "projectile": "projectile_5",
           "armourIgnoreAmount": 0,
           "tags": [
@@ -9982,7 +8297,8 @@
             "rafzr"
           ]
         }
-      ]
+      ],
+      "vision": 25
     },
     {
       "id": "tring",
@@ -10028,7 +8344,8 @@
           ]
         }
       ],
-      "image": "img/database/tring.avif"
+      "image": "img/database/tring.avif",
+      "vision": 10
     },
     {
       "id": "tur",
@@ -10048,7 +8365,8 @@
       "energy": 0,
       "hp": 800,
       "range": 300,
-      "buildTime": 9
+      "buildTime": 9,
+      "vision": 0
     },
     {
       "id": "turmeran",
@@ -10095,7 +8413,6 @@
           "areaDamage": 200,
           "fireDelay": 1.6667,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 160,
           "turret": "turret_Sub",
           "projectile": "projectile_Sub",
@@ -10112,14 +8429,13 @@
             "ru": "Ракеты",
             "en": "Missiles"
           },
-          "count": 1,
+          "count": 2,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 400,
-          "fireDelay": 0.1667,
+          "fireDelay": 6.6667,
           "warmup": 0.4167,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 410,
           "turret": "turret_00",
           "projectile": "projectile_2",
@@ -10132,24 +8448,21 @@
         },
         {
           "name": {
-            "ru": "Ракеты",
-            "en": "Missiles"
+            "ru": "Орудие 3",
+            "en": "Weapon 3"
           },
           "count": 1,
           "projectileCount": 1,
           "projectileDelay": 0,
-          "damage": 400,
+          "damage": 35,
           "fireDelay": 0.1667,
-          "warmup": 1.1667,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 410,
-          "turret": "turret_3",
-          "projectile": "projectile_2",
-          "armourIgnoreAmount": 0,
+          "turret": "turret_1",
+          "projectile": "projectile_1",
+          "armourIgnoreAmount": 15,
           "tags": [
             "anti-orbital",
-            "rocket",
             "long"
           ]
         },
@@ -10164,28 +8477,6 @@
           "damage": 35,
           "fireDelay": 0.1667,
           "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 410,
-          "turret": "turret_1",
-          "projectile": "projectile_1",
-          "armourIgnoreAmount": 15,
-          "tags": [
-            "anti-orbital",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Орудие 5",
-            "en": "Weapon 5"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 35,
-          "fireDelay": 0.1667,
-          "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 230,
           "turret": "turret_2",
           "projectile": "projectile_1",
@@ -10200,7 +8491,8 @@
         "max": 1,
         "recharge": 10
       },
-      "image": "img/database/turmeran.avif"
+      "image": "img/database/turmeran.avif",
+      "vision": 40
     },
     {
       "id": "universal",
@@ -10273,7 +8565,8 @@
           "splashRadius": 35,
           "stunDuration": 3
         }
-      ]
+      ],
+      "vision": 20
     },
     {
       "id": "wbdpe",
@@ -10323,7 +8616,8 @@
           ],
           "splashRadius": 85
         }
-      ]
+      ],
+      "vision": 13
     },
     {
       "id": "wedge",
@@ -10359,12 +8653,12 @@
             "ru": "Лазер",
             "en": "Laser"
           },
-          "count": 1,
+          "count": 3,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 400,
-          "fireDelay": 3.8333,
-          "mainDps": false,
+          "fireDelay": 10,
+          "mainDps": true,
           "range": 430,
           "turret": "turret_2",
           "projectile": "projectile_1",
@@ -10377,87 +8671,18 @@
         },
         {
           "name": {
-            "ru": "Лазер",
-            "en": "Laser"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 400,
-          "fireDelay": 3.8333,
-          "warmup": 0.5,
-          "mainDps": false,
-          "range": 430,
-          "turret": "turret_3",
-          "projectile": "projectile_1",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-orbital",
-            "laser",
-            "long"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Лазер",
-            "en": "Laser"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 400,
-          "fireDelay": 3.8333,
-          "warmup": 1,
-          "mainDps": false,
-          "range": 430,
-          "turret": "turret_4",
-          "projectile": "projectile_1",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-orbital",
-            "laser",
-            "long"
-          ]
-        },
-        {
-          "name": {
             "ru": "Артиллерия",
             "en": "Artillery"
           },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
+          "count": 2,
+          "projectileCount": 5,
+          "projectileDelay": 1,
           "damage": 0,
           "areaDamage": 550,
-          "fireDelay": 1,
-          "mainDps": true,
+          "fireDelay": 64,
+          "mainDps": false,
           "range": 150,
           "turret": "turret_bombs",
-          "projectile": "projectile_bomb",
-          "tags": [
-            "anti-air",
-            "anti-orbital",
-            "splash",
-            "long"
-          ],
-          "spread": 75,
-          "splashRadius": 65
-        },
-        {
-          "name": {
-            "ru": "Артиллерия",
-            "en": "Artillery"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 550,
-          "fireDelay": 1,
-          "warmup": 0.5,
-          "mainDps": false,
-          "range": 150,
-          "turret": "turret_bombs2",
           "projectile": "projectile_bomb",
           "tags": [
             "anti-air",
@@ -10509,7 +8734,8 @@
             "space"
           ]
         }
-      ]
+      ],
+      "vision": 22
     },
     {
       "id": "zenith",
@@ -10553,7 +8779,6 @@
           "areaDamage": 170,
           "fireDelay": 6,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 480,
           "minRange": 200,
           "turret": "turret_1",
@@ -10565,7 +8790,8 @@
             "anti-ground"
           ],
           "spread": 50,
-          "splashRadius": 65
+          "splashRadius": 65,
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -10579,7 +8805,6 @@
           "areaDamage": 100,
           "fireDelay": 1.1667,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 350,
           "turret": "turret_3",
           "projectile": "projectile_flak",
@@ -10589,10 +8814,12 @@
             "long"
           ],
           "spread": 150,
-          "splashRadius": 70
+          "splashRadius": 70,
+          "ignoreMaxDps": false
         }
       ],
-      "image": "img/database/zenith.avif"
+      "image": "img/database/zenith.avif",
+      "vision": 19
     },
     {
       "id": "zhwing",
@@ -10629,14 +8856,13 @@
             "ru": "Артиллерия",
             "en": "Artillery"
           },
-          "count": 1,
+          "count": 2,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 100,
           "areaDamage": 100,
           "fireDelay": 8.3333,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 470,
           "turret": "turret_2",
           "projectile": "projectile_flak",
@@ -10654,67 +8880,15 @@
             "ru": "Артиллерия",
             "en": "Artillery"
           },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 100,
-          "areaDamage": 100,
-          "fireDelay": 8.3333,
-          "warmup": 3.3333,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 470,
-          "turret": "turret_3",
-          "projectile": "projectile_flak",
-          "armourIgnoreAmount": 0,
-          "tags": [
-            "anti-orbital",
-            "splash",
-            "long"
-          ],
-          "spread": 150,
-          "splashRadius": 80
-        },
-        {
-          "name": {
-            "ru": "Артиллерия",
-            "en": "Artillery"
-          },
-          "count": 1,
+          "count": 2,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 0,
           "areaDamage": 350,
           "fireDelay": 8.3333,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 470,
           "turret": "turret_4",
-          "projectile": "projectile_2",
-          "tags": [
-            "anti-orbital",
-            "splash",
-            "long"
-          ],
-          "spread": 15,
-          "splashRadius": 45
-        },
-        {
-          "name": {
-            "ru": "Артиллерия",
-            "en": "Artillery"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 350,
-          "fireDelay": 8.3333,
-          "warmup": 3.3333,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 470,
-          "turret": "turret_5",
           "projectile": "projectile_2",
           "tags": [
             "anti-orbital",
@@ -10735,7 +8909,6 @@
           "damage": 10,
           "fireDelay": 0.1667,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 300,
           "turret": "turret_6",
           "projectile": "projectile_5",
@@ -10771,7 +8944,8 @@
           "unload": []
         }
       ],
-      "image": "img/database/zhwing.avif"
+      "image": "img/database/zhwing.avif",
+      "vision": 20
     },
     {
       "id": "ballist",
@@ -10815,7 +8989,6 @@
           "areaDamage": 200,
           "fireDelay": 4.5,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 350,
           "turret": "turret_2",
           "projectile": "projectile_artycanon1",
@@ -10827,10 +9000,12 @@
           ],
           "spread": 10,
           "splashRadius": 35,
-          "stunDuration": 4
+          "stunDuration": 4,
+          "ignoreMaxDps": false
         }
       ],
-      "image": "img/database/ballist.avif"
+      "image": "img/database/ballist.avif",
+      "vision": 15
     },
     {
       "id": "constrmech",
@@ -10859,7 +9034,8 @@
       "speed": 0.4,
       "turnSpeed": 0.8,
       "buildTime": 15,
-      "image": ""
+      "image": "",
+      "vision": 12
     },
     {
       "id": "dreabo",
@@ -10904,7 +9080,8 @@
           ]
         }
       ],
-      "image": ""
+      "image": "",
+      "vision": 15
     },
     {
       "id": "shamans",
@@ -10969,7 +9146,8 @@
       "capture": {
         "time": 3.5,
         "radius": 270
-      }
+      },
+      "vision": 15
     },
     {
       "id": "sling",
@@ -11023,7 +9201,7 @@
             "ru": "Артиллерия",
             "en": "Artillery"
           },
-          "count": 1,
+          "count": 6,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 0,
@@ -11042,143 +9220,14 @@
           "spread": 20,
           "splashRadius": 25,
           "stunDuration": 1
-        },
-        {
-          "name": {
-            "ru": "Артиллерия",
-            "en": "Artillery"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 50,
-          "fireDelay": 3.3333,
-          "warmup": 0.1667,
-          "mainDps": false,
-          "range": 200,
-          "turret": "turret_2",
-          "projectile": "projectile_1",
-          "armourIgnoreAmount": 7,
-          "tags": [
-            "anti-air",
-            "splash",
-            "stun"
-          ],
-          "spread": 20,
-          "splashRadius": 25,
-          "stunDuration": 1
-        },
-        {
-          "name": {
-            "ru": "Артиллерия",
-            "en": "Artillery"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 50,
-          "fireDelay": 3.3333,
-          "warmup": 0.3333,
-          "mainDps": false,
-          "range": 200,
-          "turret": "turret_3",
-          "projectile": "projectile_1",
-          "armourIgnoreAmount": 7,
-          "tags": [
-            "anti-air",
-            "splash",
-            "stun"
-          ],
-          "spread": 20,
-          "splashRadius": 25,
-          "stunDuration": 1
-        },
-        {
-          "name": {
-            "ru": "Артиллерия",
-            "en": "Artillery"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 50,
-          "fireDelay": 3.3333,
-          "warmup": 0.5,
-          "mainDps": false,
-          "range": 200,
-          "turret": "turret_4",
-          "projectile": "projectile_1",
-          "armourIgnoreAmount": 7,
-          "tags": [
-            "anti-air",
-            "splash",
-            "stun"
-          ],
-          "spread": 20,
-          "splashRadius": 25,
-          "stunDuration": 1
-        },
-        {
-          "name": {
-            "ru": "Артиллерия",
-            "en": "Artillery"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 50,
-          "fireDelay": 3.3333,
-          "warmup": 0.6667,
-          "mainDps": false,
-          "range": 200,
-          "turret": "turret_5",
-          "projectile": "projectile_1",
-          "armourIgnoreAmount": 7,
-          "tags": [
-            "anti-air",
-            "splash",
-            "stun"
-          ],
-          "spread": 20,
-          "splashRadius": 25,
-          "stunDuration": 1
-        },
-        {
-          "name": {
-            "ru": "Артиллерия",
-            "en": "Artillery"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 0,
-          "areaDamage": 50,
-          "fireDelay": 3.3333,
-          "warmup": 0.8333,
-          "mainDps": false,
-          "range": 200,
-          "turret": "turret_6",
-          "projectile": "projectile_1",
-          "armourIgnoreAmount": 7,
-          "tags": [
-            "anti-air",
-            "splash",
-            "stun"
-          ],
-          "spread": 20,
-          "splashRadius": 25,
-          "stunDuration": 1
         }
       ],
       "image": "",
       "capture": {
         "time": 3.5,
         "radius": 270
-      }
+      },
+      "vision": 20
     },
     {
       "id": "spear",
@@ -11233,7 +9282,7 @@
             "ru": "Орудие 2",
             "en": "Weapon 2"
           },
-          "count": 1,
+          "count": 4,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 30,
@@ -11249,82 +9298,14 @@
           ],
           "spread": 0,
           "stunDuration": 1
-        },
-        {
-          "name": {
-            "ru": "Орудие 3",
-            "en": "Weapon 3"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 30,
-          "fireDelay": 0.25,
-          "warmup": 0.1667,
-          "mainDps": false,
-          "range": 5,
-          "turret": "turret_2",
-          "projectile": "projectile_1",
-          "tags": [
-            "anti-sub",
-            "stun",
-            "close"
-          ],
-          "spread": 0,
-          "stunDuration": 1
-        },
-        {
-          "name": {
-            "ru": "Орудие 4",
-            "en": "Weapon 4"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 30,
-          "fireDelay": 0.25,
-          "warmup": 0.3333,
-          "mainDps": false,
-          "range": 5,
-          "turret": "turret_3",
-          "projectile": "projectile_1",
-          "tags": [
-            "anti-sub",
-            "stun",
-            "close"
-          ],
-          "spread": 0,
-          "stunDuration": 1
-        },
-        {
-          "name": {
-            "ru": "Орудие 5",
-            "en": "Weapon 5"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 30,
-          "fireDelay": 0.25,
-          "warmup": 0.5,
-          "mainDps": false,
-          "range": 5,
-          "turret": "turret_4",
-          "projectile": "projectile_1",
-          "tags": [
-            "anti-sub",
-            "stun",
-            "close"
-          ],
-          "spread": 0,
-          "stunDuration": 1
         }
       ],
       "image": "",
       "capture": {
         "time": 3.5,
         "radius": 270
-      }
+      },
+      "vision": 15
     },
     {
       "id": "bus",
@@ -11370,7 +9351,8 @@
           ]
         }
       ],
-      "image": "img/database/bus.avif"
+      "image": "img/database/bus.avif",
+      "vision": 15
     },
     {
       "id": "car",
@@ -11417,7 +9399,8 @@
           ]
         }
       ],
-      "image": "img/database/car.avif"
+      "image": "img/database/car.avif",
+      "vision": 15
     },
     {
       "id": "gua",
@@ -11487,7 +9470,8 @@
           ]
         }
       ],
-      "image": ""
+      "image": "",
+      "vision": 16
     },
     {
       "id": "mea",
@@ -11556,7 +9540,8 @@
           ]
         }
       ],
-      "image": ""
+      "image": "",
+      "vision": 16
     },
     {
       "id": "osm",
@@ -11640,7 +9625,8 @@
           ]
         }
       ],
-      "image": ""
+      "image": "",
+      "vision": 20
     },
     {
       "id": "pig",
@@ -11709,7 +9695,8 @@
           ]
         }
       ],
-      "image": ""
+      "image": "",
+      "vision": 17
     },
     {
       "id": "voy",
@@ -11778,7 +9765,8 @@
           ]
         }
       ],
-      "image": ""
+      "image": "",
+      "vision": 20
     },
     {
       "id": "hanbula",
@@ -11849,7 +9837,8 @@
           ]
         }
       ],
-      "image": ""
+      "image": "",
+      "vision": 17
     },
     {
       "id": "hanskal",
@@ -11920,7 +9909,8 @@
           ]
         }
       ],
-      "image": ""
+      "image": "",
+      "vision": 17
     },
     {
       "id": "hanslet",
@@ -11991,7 +9981,8 @@
           ]
         }
       ],
-      "image": ""
+      "image": "",
+      "vision": 17
     },
     {
       "id": "hantam",
@@ -12062,7 +10053,8 @@
           ]
         }
       ],
-      "image": ""
+      "image": "",
+      "vision": 17
     },
     {
       "id": "hanuno",
@@ -12133,7 +10125,8 @@
           ]
         }
       ],
-      "image": ""
+      "image": "",
+      "vision": 17
     },
     {
       "id": "detraider",
@@ -12179,14 +10172,14 @@
           "damage": 20,
           "fireDelay": 0.5,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 280,
           "turret": "turret_1",
           "projectile": "projectile_1",
           "armourIgnoreAmount": 0,
           "tags": [
             "anti-orbital"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
       "atmosphere": {
@@ -12215,7 +10208,8 @@
           ]
         }
       ],
-      "image": "img/database/detraider.avif"
+      "image": "img/database/detraider.avif",
+      "vision": 18
     },
     {
       "id": "engineerim",
@@ -12267,7 +10261,8 @@
           "tuim"
         ]
       },
-      "image": "img/database/engineerim.avif"
+      "image": "img/database/engineerim.avif",
+      "vision": 18
     },
     {
       "id": "htankim",
@@ -12310,7 +10305,6 @@
           "areaDamage": 90,
           "fireDelay": 3,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 330,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -12319,10 +10313,12 @@
             "splash"
           ],
           "spread": 15,
-          "splashRadius": 30
+          "splashRadius": 30,
+          "ignoreMaxDps": false
         }
       ],
-      "image": "img/database/htankim.avif"
+      "image": "img/database/htankim.avif",
+      "vision": 17
     },
     {
       "id": "killers",
@@ -12346,7 +10342,7 @@
       ],
       "cost": 300,
       "energy": 0,
-      "hp": 150,
+      "hp": 100,
       "armor": 1,
       "selfRegen": 0.05,
       "speed": 0.5,
@@ -12365,7 +10361,6 @@
           "damage": 20,
           "fireDelay": 0.25,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 210,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -12373,7 +10368,8 @@
             "anti-orbital",
             "laser",
             "long"
-          ]
+          ],
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -12387,7 +10383,6 @@
           "fireDelay": 10,
           "warmup": 2.5,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 450,
           "turret": "turret_6",
           "projectile": "projectile_2",
@@ -12396,10 +10391,12 @@
             "anti-orbital",
             "laser",
             "long"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
-      "image": "img/database/killers.avif"
+      "image": "img/database/killers.avif",
+      "vision": 20
     },
     {
       "id": "lorryim",
@@ -12453,7 +10450,8 @@
           ]
         }
       ],
-      "image": "img/database/lorryim.avif"
+      "image": "img/database/lorryim.avif",
+      "vision": 15
     },
     {
       "id": "marim",
@@ -12494,8 +10492,7 @@
           "projectileDelay": 0,
           "damage": 25,
           "fireDelay": 1.6667,
-          "mainDps": true,
-          "ignoreMaxDps": false,
+          "mainDps": false,
           "range": 240,
           "turret": "turret_zahvat",
           "projectile": "projectile_ZAHVAT",
@@ -12507,115 +10504,14 @@
             "ru": "Лазер",
             "en": "Laser"
           },
-          "count": 1,
+          "count": 6,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 20,
           "fireDelay": 0.25,
-          "mainDps": false,
-          "ignoreMaxDps": false,
+          "mainDps": true,
           "range": 240,
           "turret": "turret_1",
-          "projectile": "projectile_1",
-          "tags": [
-            "laser"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Лазер",
-            "en": "Laser"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 20,
-          "fireDelay": 0.25,
-          "warmup": 0.1667,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 240,
-          "turret": "turret_2",
-          "projectile": "projectile_1",
-          "tags": [
-            "laser"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Лазер",
-            "en": "Laser"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 20,
-          "fireDelay": 0.25,
-          "warmup": 0.3333,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 240,
-          "turret": "turret_3",
-          "projectile": "projectile_1",
-          "tags": [
-            "laser"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Лазер",
-            "en": "Laser"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 20,
-          "fireDelay": 0.25,
-          "warmup": 0.5,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 240,
-          "turret": "turret_4",
-          "projectile": "projectile_1",
-          "tags": [
-            "laser"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Лазер",
-            "en": "Laser"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 20,
-          "fireDelay": 0.25,
-          "warmup": 0.6667,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 240,
-          "turret": "turret_5",
-          "projectile": "projectile_1",
-          "tags": [
-            "laser"
-          ]
-        },
-        {
-          "name": {
-            "ru": "Лазер",
-            "en": "Laser"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 20,
-          "fireDelay": 0.25,
-          "warmup": 0.8333,
-          "mainDps": false,
-          "ignoreMaxDps": false,
-          "range": 240,
-          "turret": "turret_6",
           "projectile": "projectile_1",
           "tags": [
             "laser"
@@ -12626,7 +10522,8 @@
       "capture": {
         "time": 3.5,
         "radius": 270
-      }
+      },
+      "vision": 15
     },
     {
       "id": "sorpariz",
@@ -12672,14 +10569,14 @@
           "fireDelay": 0.8333,
           "warmup": 3.3333,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 280,
           "turret": "turret_2",
           "projectile": "projectile_1",
           "armourIgnoreAmount": 0,
           "tags": [
             "anti-orbital"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
       "atmosphere": {
@@ -12691,7 +10588,8 @@
         "cooldown": 10,
         "minDistance": 2500
       },
-      "image": "img/database/sorpariz.avif"
+      "image": "img/database/sorpariz.avif",
+      "vision": 18
     },
     {
       "id": "tankim",
@@ -12733,7 +10631,6 @@
           "damage": 100,
           "fireDelay": 1.5,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 230,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -12741,10 +10638,12 @@
           "tags": [
             "laser"
           ],
-          "spread": 0
+          "spread": 0,
+          "ignoreMaxDps": false
         }
       ],
-      "image": "img/database/tankim.avif"
+      "image": "img/database/tankim.avif",
+      "vision": 18
     },
     {
       "id": "miniring",
@@ -12795,7 +10694,8 @@
           ]
         }
       ],
-      "image": ""
+      "image": "",
+      "vision": 10
     }
   ]
 }

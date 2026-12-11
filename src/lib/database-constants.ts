@@ -19,6 +19,7 @@ export const SORT_KEYS = [
   "dps",
   "speed",
   "range",
+  "vision",
 ] as const;
 export type SortKey = (typeof SORT_KEYS)[number];
 

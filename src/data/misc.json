@@ -34,7 +34,8 @@
       "speed": 0,
       "turnSpeed": 0,
       "buildTime": 30,
-      "image": ""
+      "image": "",
+      "vision": 0
     },
     {
       "id": "credits-crates",
@@ -61,7 +62,8 @@
       "speed": 0,
       "turnSpeed": 0,
       "buildTime": 1,
-      "image": ""
+      "image": "",
+      "vision": 0
     },
     {
       "id": "unit-share",
@@ -85,7 +87,8 @@
       "speed": 5,
       "turnSpeed": 0,
       "buildTime": 1,
-      "image": ""
+      "image": "",
+      "vision": 0
     },
     {
       "id": "fenearthq1",
@@ -126,7 +129,7 @@
             "ru": "Ракеты",
             "en": "Missiles"
           },
-          "count": 1,
+          "count": 2,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 125,
@@ -135,29 +138,6 @@
           "mainDps": true,
           "range": 250,
           "turret": "turret_2",
-          "projectile": "projectile_2",
-          "armourIgnoreAmount": 10,
-          "tags": [
-            "rocket",
-            "splash"
-          ],
-          "splashRadius": 30
-        },
-        {
-          "name": {
-            "ru": "Ракеты",
-            "en": "Missiles"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 125,
-          "areaDamage": 70,
-          "fireDelay": 2.3333,
-          "warmup": 1,
-          "mainDps": false,
-          "range": 250,
-          "turret": "turret_3",
           "projectile": "projectile_2",
           "armourIgnoreAmount": 10,
           "tags": [
@@ -174,7 +154,8 @@
         "healTags": [],
         "buildings": []
       },
-      "image": ""
+      "image": "",
+      "vision": 22
     },
     {
       "id": "fenearthq2",
@@ -216,7 +197,7 @@
             "ru": "Ракеты",
             "en": "Missiles"
           },
-          "count": 1,
+          "count": 2,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 150,
@@ -225,29 +206,6 @@
           "mainDps": true,
           "range": 300,
           "turret": "turret_2",
-          "projectile": "projectile_2",
-          "armourIgnoreAmount": 15,
-          "tags": [
-            "rocket",
-            "splash"
-          ],
-          "splashRadius": 40
-        },
-        {
-          "name": {
-            "ru": "Ракеты",
-            "en": "Missiles"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 150,
-          "areaDamage": 100,
-          "fireDelay": 2.1667,
-          "warmup": 1,
-          "mainDps": false,
-          "range": 300,
-          "turret": "turret_3",
           "projectile": "projectile_2",
           "armourIgnoreAmount": 15,
           "tags": [
@@ -264,7 +222,8 @@
         "healTags": [],
         "buildings": []
       },
-      "image": ""
+      "image": "",
+      "vision": 31
     },
     {
       "id": "fenearthq3",
@@ -307,7 +266,7 @@
             "ru": "Ракеты",
             "en": "Missiles"
           },
-          "count": 1,
+          "count": 2,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 250,
@@ -316,30 +275,6 @@
           "mainDps": true,
           "range": 370,
           "turret": "turret_2",
-          "projectile": "projectile_2",
-          "armourIgnoreAmount": 20,
-          "tags": [
-            "rocket",
-            "splash",
-            "long"
-          ],
-          "splashRadius": 45
-        },
-        {
-          "name": {
-            "ru": "Ракеты",
-            "en": "Missiles"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 250,
-          "areaDamage": 150,
-          "fireDelay": 2,
-          "warmup": 1,
-          "mainDps": false,
-          "range": 370,
-          "turret": "turret_3",
           "projectile": "projectile_2",
           "armourIgnoreAmount": 20,
           "tags": [
@@ -365,7 +300,8 @@
         ],
         "buildings": []
       },
-      "image": ""
+      "image": "",
+      "vision": 42
     },
     {
       "id": "protonhq2",
@@ -419,7 +355,8 @@
           ]
         }
       ],
-      "image": ""
+      "image": "",
+      "vision": 16
     },
     {
       "id": "bumba",
@@ -469,7 +406,8 @@
           "splashRadius": 60
         }
       ],
-      "image": ""
+      "image": "",
+      "vision": 6
     },
     {
       "id": "tactical-missile",
@@ -489,7 +427,8 @@
       "energy": 0,
       "hp": 0,
       "buildTime": 20,
-      "image": ""
+      "image": "",
+      "vision": 0
     },
     {
       "id": "nuclear-missile",
@@ -509,7 +448,8 @@
       "energy": 0,
       "hp": 0,
       "buildTime": 120,
-      "image": ""
+      "image": "",
+      "vision": 0
     },
     {
       "id": "hyper-missile",
@@ -529,7 +469,8 @@
       "energy": 0,
       "hp": 0,
       "buildTime": 240,
-      "image": ""
+      "image": "",
+      "vision": 0
     },
     {
       "id": "tactical-defense",
@@ -550,7 +491,8 @@
       "hp": 0,
       "range": 400,
       "buildTime": 16,
-      "image": ""
+      "image": "",
+      "vision": 0
     },
     {
       "id": "nuclear-defense",
@@ -571,7 +513,8 @@
       "hp": 0,
       "range": 1000,
       "buildTime": 80,
-      "image": ""
+      "image": "",
+      "vision": 0
     },
     {
       "id": "hyper-defense",
@@ -592,7 +535,8 @@
       "hp": 0,
       "range": 1200,
       "buildTime": 200,
-      "image": ""
+      "image": "",
+      "vision": 0
     },
     {
       "id": "sdf",
@@ -627,7 +571,7 @@
           "projectileDelay": 0,
           "damage": 75,
           "fireDelay": 1,
-          "mainDps": true,
+          "mainDps": false,
           "range": 350,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -640,14 +584,14 @@
             "ru": "Ракеты",
             "en": "Missiles"
           },
-          "count": 1,
+          "count": 3,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 100,
           "areaDamage": 60,
           "fireDelay": 1.3333,
           "warmup": 0.8333,
-          "mainDps": false,
+          "mainDps": true,
           "range": 350,
           "turret": "turret_6",
           "projectile": "projectile_2",
@@ -657,55 +601,10 @@
             "long"
           ],
           "splashRadius": 60
-        },
-        {
-          "name": {
-            "ru": "Ракеты",
-            "en": "Missiles"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 100,
-          "areaDamage": 60,
-          "fireDelay": 1.3333,
-          "warmup": 1.3333,
-          "mainDps": false,
-          "range": 350,
-          "turret": "turret_7",
-          "projectile": "projectile_2",
-          "tags": [
-            "rocket",
-            "splash",
-            "long"
-          ],
-          "splashRadius": 60
-        },
-        {
-          "name": {
-            "ru": "Ракеты",
-            "en": "Missiles"
-          },
-          "count": 1,
-          "projectileCount": 1,
-          "projectileDelay": 0,
-          "damage": 100,
-          "areaDamage": 60,
-          "fireDelay": 1.3333,
-          "warmup": 1.1667,
-          "mainDps": false,
-          "range": 350,
-          "turret": "turret_8",
-          "projectile": "projectile_2",
-          "tags": [
-            "rocket",
-            "splash",
-            "long"
-          ],
-          "splashRadius": 60
         }
       ],
-      "image": ""
+      "image": "",
+      "vision": 0
     },
     {
       "id": "srr",
@@ -728,7 +627,8 @@
       "energy": 0,
       "hp": 800,
       "buildTime": 90,
-      "image": ""
+      "image": "",
+      "vision": 0
     },
     {
       "id": "psrr",
@@ -751,7 +651,8 @@
       "energy": 0,
       "hp": 800,
       "buildTime": 150,
-      "image": ""
+      "image": "",
+      "vision": 0
     },
     {
       "id": "facfzr",
@@ -775,7 +676,8 @@
       "energy": 0,
       "hp": 800,
       "buildTime": 40,
-      "image": ""
+      "image": "",
+      "vision": 0
     },
     {
       "id": "enfab",
@@ -798,7 +700,8 @@
       "energy": 1500,
       "hp": 800,
       "buildTime": 70,
-      "image": ""
+      "image": "",
+      "vision": 0
     },
     {
       "id": "resfab",
@@ -821,7 +724,8 @@
       "energy": 2000,
       "hp": 800,
       "buildTime": 80,
-      "image": ""
+      "image": "",
+      "vision": 0
     },
     {
       "id": "pad",
@@ -844,7 +748,8 @@
       "energy": 900,
       "hp": 800,
       "buildTime": 55,
-      "image": ""
+      "image": "",
+      "vision": 0
     },
     {
       "id": "hilp",
@@ -883,7 +788,8 @@
         ],
         "buildings": []
       },
-      "image": ""
+      "image": "",
+      "vision": 0
     },
     {
       "id": "pupu",
@@ -925,7 +831,8 @@
           "tags": []
         }
       ],
-      "image": ""
+      "image": "",
+      "vision": 0
     },
     {
       "id": "sfacfzr-construction",
@@ -955,7 +862,8 @@
       "speed": 0.2,
       "turnSpeed": 0,
       "buildTime": 120,
-      "image": ""
+      "image": "",
+      "vision": 20
     },
     {
       "id": "starlet-construction",
@@ -984,7 +892,8 @@
       "speed": 0.16,
       "turnSpeed": 0,
       "buildTime": 200,
-      "image": ""
+      "image": "",
+      "vision": 20
     }
   ]
 }

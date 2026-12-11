@@ -91,6 +91,7 @@ export interface CardPatch {
   speed?: number;
   turnSpeed?: number;
   range?: number;
+  vision?: number;
   buildTime?: number;
   weapons?: WeaponData[];
   missileDefense?: { max: number; recharge: number };
@@ -461,17 +462,212 @@ function weaponName(tags: string[], index: number): Text {
   return { ru: `Орудие ${index}`, en: `Weapon ${index}` };
 }
 
+/** Ресурсы, которые тратятся не на атаку, а на защиту/способности. */
+const NON_ATTACK_RESOURCES = new Set([
+  "zahvat",
+  "md",
+  "mdh",
+  "tmd",
+  "tmdlimit",
+  "smd",
+  "smdlimit",
+  "gmd",
+  "gmdlimit",
+  "can",
+  "shield",
+  "hp",
+  "power",
+  "stun",
+  "jumpcd",
+  "extraenergy",
+  "energyreload",
+  "mode",
+]);
+
+interface ResourceAmounts {
+  resources: Map<string, number>;
+  credits: number;
+}
+
+interface WeaponCycle {
+  kind: "energy" | "resource" | "sustained";
+  /** Сколько выстрелов даёт полный запас энергии или одна порция ресурса. */
+  totalShots: number;
+  /** Время восстановления запаса/порции в секундах. */
+  cycle: number;
+  /** Базовый интервал между выстрелами залпа. */
+  baseDelay: number;
+}
+
+/** Разбирает `SORB=1,3200`, `price: 500,power=3000` и похожие записи. */
+function parseResourceAmounts(raw: string | undefined): ResourceAmounts {
+  const resources = new Map<string, number>();
+  let credits = 0;
+  for (const part of splitList(raw ?? "")) {
+    const eq = part.indexOf("=");
+    if (eq < 0) {
+      const value = parseNumber(part);
+      if (value !== undefined) credits += value;
+      continue;
+    }
+    const key = part.slice(0, eq).trim().toLowerCase();
+    const value = parseNumber(part.slice(eq + 1));
+    if (!key || value === undefined) continue;
+    resources.set(key, (resources.get(key) ?? 0) + value);
+  }
+  return { resources, credits };
+}
+
+/** Время полного восстановления энергии: energyRegen задан в тиках. */
+function energyCycle(
+  merged: MergedIni,
+  energyUsage: number | undefined,
+): { totalShots: number; cycle: number } | undefined {
+  if (!(energyUsage !== undefined && energyUsage > 0)) return undefined;
+  const energyMax = coreNumber(merged, "energymax");
+  const energyRegen = coreNumber(merged, "energyregen");
+  if (!(energyMax !== undefined && energyMax > 0)) return undefined;
+  if (!(energyRegen !== undefined && energyRegen > 0)) return undefined;
+  const totalShots = Math.floor(energyMax / energyUsage + 1e-9);
+  if (totalShots <= 0) return undefined;
+  return {
+    totalShots,
+    cycle: (totalShots * energyUsage) / (energyRegen * 60),
+  };
+}
+
+/** Пассивная регенерация энергии в секунду. */
+function energyRegenPerSecond(merged: MergedIni): number | undefined {
+  const energyRegen = coreNumber(merged, "energyregen");
+  return energyRegen !== undefined && energyRegen > 0 ? energyRegen * 60 : undefined;
+}
+
+/**
+ * Цикл ресурса ищется по действиям, которые его выдают или тратят.
+ * Для Bulyot это SORB (60+1) и цена в кредитах (60+3), поэтому побеждает 63 с.
+ */
+function resourceCycle(
+  merged: MergedIni,
+  usage: ResourceAmounts,
+): { totalShots: number; cycle: number } | undefined {
+  const resources = new Map(
+    [...usage.resources].filter(([key, amount]) => amount > 0 && !NON_ATTACK_RESOURCES.has(key)),
+  );
+  if (resources.size === 0 && usage.credits <= 0) return undefined;
+
+  const candidates: Array<{ cycle: number; shots: number }> = [];
+  for (const [sectionName] of merged.sections) {
+    if (!sectionName.startsWith("action") && !sectionName.startsWith("hiddenaction")) continue;
+    const cooldown = parseSeconds(last(merged, sectionName, "addactioncooldowntime")) ?? 0;
+    const build = parseSeconds(last(merged, sectionName, "buildspeed")) ?? 0;
+    const cycle = cooldown + build;
+    if (!(cycle > 0)) continue;
+
+    const grants = new Map<string, number>();
+    const consumes = new Map<string, number>();
+    const addAmounts = (amounts: ResourceAmounts): void => {
+      for (const [key, amount] of amounts.resources) {
+        const target = amount >= 0 ? grants : consumes;
+        target.set(key, (target.get(key) ?? 0) + Math.abs(amount));
+      }
+      if (amounts.credits > 0) {
+        grants.set("credits", (grants.get("credits") ?? 0) + amounts.credits);
+      } else if (amounts.credits < 0) {
+        consumes.set("credits", (consumes.get("credits") ?? 0) + -amounts.credits);
+      }
+    };
+    for (const key of ["addresources", "setresourceswithlogic", "addresourceswithlogic"]) {
+      addAmounts(parseResourceAmounts(last(merged, sectionName, key)));
+    }
+    // price — расход; отрицательный addResources тоже расход.
+    const price = parseResourceAmounts(last(merged, sectionName, "price"));
+    for (const [key, amount] of price.resources) {
+      if (amount > 0) consumes.set(key, (consumes.get(key) ?? 0) + amount);
+    }
+    if (price.credits > 0) {
+      consumes.set("credits", (consumes.get("credits") ?? 0) + price.credits);
+    }
+
+    for (const [key, perShot] of resources) {
+      const grant = grants.get(key) ?? 0;
+      const spent = consumes.get(key) ?? 0;
+      if (grant >= perShot) {
+        candidates.push({ cycle, shots: Math.floor(grant / perShot + 1e-9) });
+      } else if (spent >= perShot) {
+        candidates.push({ cycle, shots: Math.floor(spent / perShot + 1e-9) });
+      }
+    }
+    if (usage.credits > 0 && (consumes.get("credits") ?? 0) >= usage.credits) {
+      candidates.push({
+        cycle,
+        shots: Math.floor((consumes.get("credits") ?? 0) / usage.credits + 1e-9),
+      });
+    }
+  }
+
+  let best: { cycle: number; shots: number } | undefined;
+  for (const candidate of candidates) {
+    if (candidate.shots <= 0) continue;
+    if (
+      !best ||
+      candidate.cycle > best.cycle + 1e-9 ||
+      (Math.abs(candidate.cycle - best.cycle) <= 1e-9 && candidate.shots > best.shots)
+    ) {
+      best = candidate;
+    }
+  }
+  return best ? { totalShots: best.shots, cycle: best.cycle } : undefined;
+}
+
+/** Корневая турель для скопированных пушек: copyFrom / @copyFromSection. */
+function turretRootName(merged: MergedIni, name: string, stack = new Set<string>()): string {
+  const key = name.toLowerCase();
+  if (stack.has(key)) return name;
+  const section = getSection(merged, name);
+  if (!section) return name;
+  const refs = [
+    ...entryValues(section.entries, "copyfrom"),
+    ...entryValues(section.entries, "@copyfromsection"),
+  ];
+  for (const value of refs) {
+    for (const ref of splitList(value)) {
+      if (ref.includes("${")) continue;
+      const exact = getSection(merged, ref);
+      const candidate = exact ? ref : `turret_${ref}`;
+      if (!getSection(merged, candidate)) continue;
+      stack.add(key);
+      return turretRootName(merged, candidate, stack);
+    }
+  }
+  return name;
+}
+
 function extractWeapons(
   merged: MergedIni,
   range: number,
   ctx: BuildContext,
   unitTags: string[],
+  isBuilding: boolean,
+  skipTurretZero: boolean,
 ): WeaponData[] {
-  const turretNames = [...merged.sections.keys()].filter((name) => /^turret[_-]/.test(name));
+  const turretNames = [...merged.sections.keys()]
+    .filter((name) => /^turret[_-]/.test(name))
+    .sort((a, b) => Number(turretRootName(merged, a) !== a) - Number(turretRootName(merged, b) !== b));
   const attackDelay = parseTicks(last(merged, "attack", "shootdelay"));
-  const groups = new Map<string, { weapon: WeaponData; count: number }>();
+  const oneShot = parseBool(last(merged, "attack", "dieonattack"), false);
+  const energyFull = parseBool(coreText(merged, "energyneedstorechargetofull"), false);
+  const groups = new Map<
+    string,
+    { weapon: WeaponData; count: number; cycle?: WeaponCycle | undefined }
+  >();
+  /** Алиасы «корневая турель + параметры без delay» → существующая группа. */
+  const copyAliases = new Map<string, string>();
 
   for (const turretName of turretNames) {
+    // Стандартные тактические/ядерные/гипер ракеты у юнитов не показываем:
+    // это отдельное вооружение, а не обычные орудия. У ракетных шахт оставляем.
+    if (!isBuilding && /^turret[_-]siloTop/i.test(turretName)) continue;
+    if (skipTurretZero && /^turret[_-]0$/i.test(turretName)) continue;
     if (
       /^(turret_stun|turret_md|turret_md2|turret_td|turret_td2|turret_tmd|turret_antisilo|turret_antisilogi|turret_sva|turret_ice|turret_nu|turret_land)/i.test(
         turretName,
@@ -508,7 +704,45 @@ function extractWeapons(
         entryLast(turret, "delay") ??
         last(merged, "attack", "shootdelay"),
     );
-    const fireDelay = Math.max(shootDelay ?? attackDelay ?? 1, 1 / 60);
+    const baseFireDelay = Math.max(shootDelay ?? attackDelay ?? 1, 1 / 60);
+    const isSilo = /^turret[_-]silotop/i.test(turretName);
+    const energyUsage = numberValue(merged, turretName, turret, "energyusage");
+    const resourceUsage = parseResourceAmounts(
+      fieldValue(merged, turretName, turret, "resourceusage"),
+    );
+    // Некоторые турели тратят энергию через resourceUsage:energy=1, а не energyUsage.
+    const energyFromResource = energyUsage === undefined && resourceUsage.resources.has("energy");
+    const effectiveEnergyUsage = energyUsage ?? resourceUsage.resources.get("energy");
+    let cycle: WeaponCycle | undefined;
+    if (!oneShot && !isSilo) {
+      const energy = energyCycle(merged, effectiveEnergyUsage);
+      const resource = resourceCycle(merged, resourceUsage);
+      // energyNeedsToRechargeToFull задаёт залп; без него турель стреляет
+      // непрерывно, как только энергия успевает восстановиться.
+      if (energy && (energyFull || energyFromResource)) {
+        if (energy.cycle > baseFireDelay + 1e-9) {
+          cycle = { kind: "energy", ...energy, baseDelay: baseFireDelay };
+        }
+      } else if (energy && effectiveEnergyUsage) {
+        const regen = energyRegenPerSecond(merged);
+        if (regen) {
+          cycle = {
+            kind: "sustained",
+            totalShots: 1,
+            cycle: effectiveEnergyUsage / regen,
+            baseDelay: baseFireDelay,
+          };
+        }
+      }
+      if (
+        resource &&
+        resource.cycle > baseFireDelay + 1e-9 &&
+        (!cycle || resource.cycle > cycle.cycle + 1e-9)
+      ) {
+        cycle = { kind: "resource", ...resource, baseDelay: baseFireDelay };
+      }
+    }
+    const fireDelay = cycle?.cycle ?? baseFireDelay;
     const warmup = parseTicks(entryLast(turret, "warmup"));
     const armourIgnoreAmount = normalizeArmourIgnoreAmount(
       numberValue(merged, "projectile", projectile, "armourignoreamount"),
@@ -523,12 +757,18 @@ function extractWeapons(
     const tags = weaponTags(merged, turret, projectile, range, ctx, unitTags);
     const turretSection = getSection(merged, turretName)?.name ?? turretName;
     const projectileSection = getSection(merged, projectileName)?.name ?? projectileName;
-    const signature = JSON.stringify({
+    // Скопированные турели (copyFrom) считаем тем же орудием: небольшие
+    // отличия delay/warmup нужны только для эффекта и не создают новую пушку.
+    // Одинаковые самостоятельные турели, как и раньше, объединяются по полному
+    // набору параметров.
+    const rootName = turretRootName(merged, turretName).toLowerCase();
+    const cycleKey = cycle
+      ? `${cycle.kind}:${cycle.totalShots}:${cycle.cycle.toFixed(4)}`
+      : "";
+    const baseKey = `${rootName}\u0000${cycleKey}\u0000${JSON.stringify({
       projectileRef,
       damage: direct,
       areaDamage: area,
-      fireDelay: Number(fireDelay.toFixed(4)),
-      warmup: warmup === undefined ? undefined : Number(warmup.toFixed(4)),
       armourIgnoreAmount,
       splashRadius,
       spread,
@@ -536,16 +776,34 @@ function extractWeapons(
       range: weaponRange,
       minRange,
       tags: [...tags].sort(),
-    });
+    })}`;
+    const isCopy = rootName !== turretName.toLowerCase();
+    const ownSignature = `own\u0000${cycleKey}\u0000${JSON.stringify({
+      projectileRef,
+      damage: direct,
+      areaDamage: area,
+      fireDelay: Number(fireDelay.toFixed(4)),
+      armourIgnoreAmount,
+      splashRadius,
+      spread,
+      stunDuration,
+      range: weaponRange,
+      minRange,
+      tags: [...tags].sort(),
+    })}`;
+    const signature = isCopy ? (copyAliases.get(baseKey) ?? `copy\u0000${baseKey}`) : ownSignature;
 
     const existing = groups.get(signature);
     if (existing) {
       existing.count += 1;
+      if (!copyAliases.has(baseKey)) copyAliases.set(baseKey, signature);
       continue;
     }
     const name = weaponName(tags, groups.size + 1);
+    if (!copyAliases.has(baseKey)) copyAliases.set(baseKey, signature);
     groups.set(signature, {
       count: 1,
+      ...(cycle ? { cycle } : {}),
       weapon: {
         name,
         count: 1,
@@ -569,7 +827,33 @@ function extractWeapons(
     });
   }
 
-  const weapons = [...groups.values()].map(({ weapon, count }) => ({ ...weapon, count }));
+  const weapons = [...groups.values()].map(({ weapon, count, cycle }) => {
+    if (!cycle) return { ...weapon, count };
+    if (cycle.kind === "sustained") {
+      return {
+        ...weapon,
+        count,
+        projectileCount: 1,
+        projectileDelay: 0,
+        fireDelay: Number(Math.max(cycle.baseDelay, count * cycle.cycle).toFixed(4)),
+      };
+    }
+    const perTurret = Math.max(1, Math.round(cycle.totalShots / count));
+    const actualShots = perTurret * count;
+    const volleyDelay = (perTurret - 1) * cycle.baseDelay;
+    let delay = cycle.kind === "energy" ? cycle.cycle : cycle.cycle + volleyDelay;
+    // Если запас не делится на число одинаковых турелей, сохраняем средний DPS.
+    if (actualShots !== cycle.totalShots) {
+      delay *= actualShots / cycle.totalShots;
+    }
+    return {
+      ...weapon,
+      count,
+      projectileCount: perTurret,
+      projectileDelay: perTurret > 1 ? Number(cycle.baseDelay.toFixed(4)) : 0,
+      fireDelay: Number(delay.toFixed(4)),
+    };
+  });
   if (weapons.length === 0) return [];
   let best = 0;
   let bestScore = -1;
@@ -996,9 +1280,21 @@ export function buildCard(
   const fallbackRange = parseNumber(
     coreText(merged, "maxattackrange") ?? last(merged, "attack", "maxattackrange"),
   );
+  const vision =
+    globalNumber(merged, "fogofwarsightrange") ?? coreNumber(merged, "fogofwarsightrange");
   const unitTags = sourceTags(merged);
   const tags = buildCardTags(merged, card.isBuilding, existing?.tags ?? [], ctx, defaultClass);
-  const weapons = extractWeapons(merged, fallbackRange ?? 0, ctx, unitTags);
+  const skipTurretZero = new Set(["skms", "starwarrior", "lcfzr"]).has(
+    normalizedSourceName(card.sourceName),
+  );
+  const weapons = extractWeapons(
+    merged,
+    fallbackRange ?? 0,
+    ctx,
+    unitTags,
+    card.isBuilding,
+    skipTurretZero,
+  );
   const range = maxWeaponRange(weapons) ?? fallbackRange;
   const abilities = extractAbilities(merged, ctx, name);
 
@@ -1018,6 +1314,7 @@ export function buildCard(
     ...(speed !== undefined ? { speed } : {}),
     ...(turnSpeed !== undefined ? { turnSpeed } : {}),
     ...(range !== undefined && range > 0 && weapons.length > 0 ? { range } : {}),
+    ...(vision !== undefined ? { vision } : {}),
     buildTime,
     ...(weapons.length > 0 ? { weapons } : {}),
     ...abilities,
