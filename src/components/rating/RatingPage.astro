@@ -24,10 +24,6 @@ const locale = lang === "en" ? "en-US" : "ru-RU";
 const formatter = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
 const integerFormatter = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
 
-function number(value: number | undefined): string {
-  return value === undefined ? "—" : formatter.format(value);
-}
-
 function integer(value: number | undefined): string {
   return value === undefined ? "—" : integerFormatter.format(value);
 }
@@ -73,8 +69,6 @@ const jsonLd = collectionJsonLd({
                   <th scope="col">{t(lang, "rating.losses")}</th>
                   <th scope="col">{t(lang, "rating.games")}</th>
                   <th scope="col">{t(lang, "rating.winRate")}</th>
-                  <th scope="col">{t(lang, "rating.lossesTotalCost")}</th>
-                  <th scope="col">{t(lang, "rating.lossesTotalUnits")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -87,8 +81,6 @@ const jsonLd = collectionJsonLd({
                     <td class="data-table__num">{integer(entry.losses)}</td>
                     <td class="data-table__num">{integer(entry.games)}</td>
                     <td class="data-table__num">{percent(entry.winRate)}</td>
-                    <td class="data-table__num">{number(entry.lossesTotalCost)}</td>
-                    <td class="data-table__num">{number(entry.lossesTotalUnits)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -109,11 +101,16 @@ const jsonLd = collectionJsonLd({
   @media (min-width: 721px) {
     .rating-page__wrap {
       width: calc(100% - 40px);
-      max-width: none;
+      max-width: 780px;
     }
   }
+  .rating-table-wrap {
+    max-width: 780px;
+    margin-inline: auto;
+  }
   .rating-table {
-    min-width: 0;
+    min-width: 680px;
+    table-layout: fixed;
   }
   .rating-table th,
   .rating-table td {
@@ -122,8 +119,21 @@ const jsonLd = collectionJsonLd({
   .rating-table th {
     white-space: normal;
   }
+  .rating-table th:nth-child(1),
+  .rating-table td:nth-child(1) {
+    width: 56px;
+  }
+  .rating-table th:nth-child(3),
+  .rating-table td:nth-child(3) {
+    width: 84px;
+  }
+  .rating-table th:nth-child(n + 4),
+  .rating-table td:nth-child(n + 4) {
+    width: 80px;
+    text-align: center;
+  }
   .rating-table td:nth-child(2) {
-    min-width: 140px;
+    min-width: 180px;
     overflow-wrap: anywhere;
   }
   .rating-table__top td {

@@ -193,11 +193,10 @@ const tagAliases = new Map<string, string>([
 ]);
 
 const existingCards = [...unitsData.units, ...buildingsData.buildings];
-const existingById = new Map(
-  [...existingCards, ...miscData.misc].map((card) => [card.id, card]),
-);
+const existingById = new Map([...existingCards, ...miscData.misc].map((card) => [card.id, card]));
 const unitIds = new Set(unitsData.units.map((card) => card.id));
 const buildingIds = new Set(buildingsData.buildings.map((card) => card.id));
+const miscIds = new Set(miscData.misc.map((card) => card.id));
 
 const sourceCards = [...discoverCards(), ...discoverManualCards()];
 const sourceByKey = new Map<string, SourceCard>();
@@ -215,7 +214,11 @@ for (const card of sourceCards) {
 }
 sourceToId.set("suppe2", "suppe2");
 sourceToId.set("proton", "protonhq");
+sourceToId.set("proton2", "protonhq2");
 sourceToId.set("fzhq", "fenearthq");
+sourceToId.set("fzhq1", "fenearthq1");
+sourceToId.set("fzhq2", "fenearthq2");
+sourceToId.set("fzhq3", "fenearthq3");
 sourceToId.set("stratring", "taktring");
 sourceToId.set("taktring", "taktring");
 sourceToId.set("sorpariza", "sorpariz");
@@ -259,9 +262,11 @@ for (const card of sourceCards) {
 
 const attachedFactories: NonNullable<BuildContext["attachedFactories"]> = new Map();
 const attachedTransports = new Map<string, TransportData>();
+const internalUnits: NonNullable<BuildContext["internalUnits"]> = new Map();
 // BugSlot — технический слот для жучков, в карточке он не показывается.
 const skippedInternalTransports = new Set(["bugslot"]);
 for (const [key, internal] of discoverInternalUnits(attachmentTargets)) {
+  internalUnits.set(key, internal.merged);
   const name = displayName(internal.merged) ?? { ru: internal.name, en: internal.name };
   const transport = skippedInternalTransports.has(normalizedSourceName(internal.name))
     ? undefined
@@ -299,8 +304,10 @@ const ctx: BuildContext = {
   sourceToId,
   unitIds: plannedUnitIds,
   buildingIds,
+  miscIds,
   attachedFactories,
   attachedTransports,
+  internalUnits,
   entrenchDefaults: {
     digIn: templateActionSeconds("Additional/DigIn.template", "action_digin"),
     digOut: templateActionSeconds("Additional/DigOut.template", "action_digout"),
@@ -332,15 +339,20 @@ function weaponRefKey(weapon: WeaponData): string | undefined {
 /**
  * Сохраняет состав и ручные поля оружия: импорт обновляет только поля
  * найденных орудий и не добавляет/не удаляет строки у существующих карточек.
+ * Для карточек из WEAPON_ADDITION_CARDS недостающие орудия источника добавляются.
  */
-function preserveWeaponMeta(existing: Card["weapons"], next: WeaponData[]): WeaponData[] {
+function preserveWeaponMeta(
+  existing: Card["weapons"],
+  next: WeaponData[],
+  allowAdditions = false,
+): WeaponData[] {
   if (!existing?.length) return next;
   const byRef = new Map<string, WeaponData>();
   for (const weapon of next) {
     const key = weaponRefKey(weapon);
     if (key && !byRef.has(key)) byRef.set(key, weapon);
   }
-  return existing.map((current, index) => {
+  const result = existing.map((current, index) => {
     const ref = weaponRefKey(current);
     const source = (ref ? byRef.get(ref) : undefined) ?? next[index];
     if (!source) return current;
@@ -348,9 +360,7 @@ function preserveWeaponMeta(existing: Card["weapons"], next: WeaponData[]): Weap
       ...source,
       ...(current.name ? { name: normalizeWeaponName(current.name) } : {}),
       ...(Array.isArray(current.tags) ? { tags: [...current.tags] } : {}),
-      ...(current.ignoreMaxDps !== undefined
-        ? { ignoreMaxDps: current.ignoreMaxDps }
-        : {}),
+      ...(current.ignoreMaxDps !== undefined ? { ignoreMaxDps: current.ignoreMaxDps } : {}),
       ...(!source.turret && current.turret ? { turret: current.turret } : {}),
       ...(!source.projectile && current.projectile ? { projectile: current.projectile } : {}),
       ...(source.range === undefined && current.range !== undefined
@@ -361,7 +371,23 @@ function preserveWeaponMeta(existing: Card["weapons"], next: WeaponData[]): Weap
         : {}),
     };
   });
+  const usedRefs = new Set(
+    result.map((weapon) => weaponRefKey(weapon)).filter((ref): ref is string => Boolean(ref)),
+  );
+  for (const weapon of next) {
+    const ref = weaponRefKey(weapon);
+    if (!ref || usedRefs.has(ref)) continue;
+    // Орудия из [attachment] (TurX) добавляются всегда; остальные — только
+    // для карточек из WEAPON_ADDITION_CARDS.
+    if (!allowAdditions && !ref.includes("/")) continue;
+    usedRefs.add(ref);
+    result.push(weapon);
+  }
+  return result;
 }
+
+/** Карточки, у которых импорт может добавить недостающие орудия источника. */
+const WEAPON_ADDITION_CARDS = new Set(["servant", "starlet"]);
 
 /** Ручные правки названий, которые не должны теряться при повторном импорте. */
 const UNIT_NAME_FIXES: Record<string, { ru?: string; en?: string }> = {
@@ -434,7 +460,11 @@ function mergeExisting(existing: Card, patch: CardPatch, isUnit: boolean): Card 
     }
   }
   if (patch.weapons && patch.weapons.length > 0) {
-    merged.weapons = preserveWeaponMeta(existing.weapons, patch.weapons);
+    merged.weapons = preserveWeaponMeta(
+      existing.weapons,
+      patch.weapons,
+      WEAPON_ADDITION_CARDS.has(existing.id),
+    );
   }
   const range =
     maxWeaponRange((merged.weapons as Card["weapons"]) ?? []) ??
@@ -442,6 +472,8 @@ function mergeExisting(existing: Card, patch: CardPatch, isUnit: boolean): Card 
     existing.range;
   if (range !== undefined) merged.range = range;
   if (patch.vision !== undefined) merged.vision = patch.vision;
+  // Улучшение заполняем, если его ещё нет; ручные правки способностей сохраняем.
+  if (patch.upgrade && !merged.upgrade) merged.upgrade = patch.upgrade;
   // Способности, заводы и транспорт не трогаем: в них есть теги и ручные
   // настройки, а задача импорта — основные параметры и оружие.
   return merged as Card;
@@ -483,6 +515,7 @@ function newCard(result: CardBuildResult): Card {
     "ftlJump",
     "entrench",
     "capture",
+    "upgrade",
     "builder",
     "factories",
     "transports",

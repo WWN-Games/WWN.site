@@ -281,7 +281,7 @@
           {/if}
         </section>
 
-        {#if item.missileDefense || item.torpedoDefense || item.laserDefense || item.domeShield || item.atmosphere || item.entrench || item.capture || item.ftlJump}
+        {#if item.missileDefense || item.torpedoDefense || item.laserDefense || item.domeShield || item.atmosphere || item.entrench || item.capture || item.upgrade || item.ftlJump}
           <section class="detail-section">
             <h3>{detail.abilities}</h3>
             <div class="detail-stats">
@@ -322,6 +322,25 @@
                 <div>
                   <span>{detail.abilityCapture}</span>
                   <b>{detail.captureTime}: {formatter.format(item.capture.time)}{detail.seconds} · {detail.captureRadius}: {formatter.format(item.capture.radius)}</b>
+                </div>
+              {/if}
+              {#if item.upgrade}
+                <div class="detail-stats__wide">
+                  <span>{detail.abilityUpgrade}</span>
+                  <div class="detail-card__label">{detail.upgradeUnits}</div>
+                  <div class="detail-links">
+                    {#each item.upgrade.units as unit (unit.id)}
+                      <button class="detail-link" type="button" onclick={() => openUnit(unit.id)}>
+                        {unit.name}
+                      </button>
+                    {/each}
+                    {#if item.upgrade.units.length === 0}—{/if}
+                  </div>
+                  <b>
+                    {#if item.upgrade.cost > 0}{detail.cost}: {formatter.format(item.upgrade.cost)}{/if}
+                    {#if item.upgrade.energy > 0}{#if item.upgrade.cost > 0} · {/if}{detail.energy}: {formatter.format(item.upgrade.energy)}{/if}
+                    {#if item.upgrade.time > 0}{#if item.upgrade.cost > 0 || item.upgrade.energy > 0} · {/if}{detail.upgradeTime}: {formatter.format(item.upgrade.time)}{detail.seconds}{/if}
+                  </b>
                 </div>
               {/if}
               {#if item.ftlJump}

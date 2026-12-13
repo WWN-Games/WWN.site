@@ -39,14 +39,18 @@
 
   let unitOptions = $state<Card[]>([]);
   let buildingOptions = $state<Card[]>([]);
+  let miscOptions = $state<Card[]>([]);
+  const upgradeTargets = $derived([...unitOptions, ...buildingOptions, ...miscOptions]);
 
   onMount(async () => {
-    const [units, buildings] = await Promise.all([
+    const [units, buildings, misc] = await Promise.all([
       api.get<{ items: Card[] }>("/api/collections/units").catch(() => ({ items: [] })),
       api.get<{ items: Card[] }>("/api/collections/buildings").catch(() => ({ items: [] })),
+      api.get<{ items: Card[] }>("/api/collections/misc").catch(() => ({ items: [] })),
     ]);
     unitOptions = units.items;
     buildingOptions = buildings.items;
+    miscOptions = misc.items;
   });
 
   const unloadLabels: Record<UnloadOption, string> = {
@@ -161,6 +165,19 @@
   function updateCapture(patch: Partial<{ time: number; radius: number }>): void {
     if (!item.capture) return;
     item.capture = { ...item.capture, ...patch };
+  }
+
+  function toggleUpgrade(checked: boolean): void {
+    item.upgrade = checked
+      ? (item.upgrade ?? { units: [], cost: 0, energy: 0, time: 0 })
+      : undefined;
+  }
+
+  function updateUpgrade(
+    patch: Partial<{ units: string[]; cost: number; energy: number; time: number }>,
+  ): void {
+    if (!item.upgrade) return;
+    item.upgrade = { ...item.upgrade, ...patch };
   }
 
   function toggleSimpleAbility(key: SimpleAbilityKey, checked: boolean): void {
@@ -773,6 +790,36 @@
       <div class="field">
         <label for="capture-radius">Радиус</label>
         <input id="capture-radius" type="number" min="0" step="any" value={item.capture.radius} oninput={(event) => updateCapture({ radius: Number(event.currentTarget.value) || 0 })} />
+      </div>
+    </div>
+  {/if}
+
+  <label class="tag-option" style="padding: 6px 0">
+    <input type="checkbox" checked={!!item.upgrade} onchange={(event) => toggleUpgrade(event.currentTarget.checked)} />
+    <span>Улучшение</span>
+  </label>
+  {#if item.upgrade}
+    <div class="field">
+      <label>Улучшается в</label>
+      <UnitPicker
+        selected={item.upgrade.units}
+        units={upgradeTargets}
+        kind="card"
+        onchange={(ids) => updateUpgrade({ units: ids })}
+      />
+    </div>
+    <div class="form-grid form-grid--three">
+      <div class="field">
+        <label for="upgrade-cost">Стоимость</label>
+        <input id="upgrade-cost" type="number" min="0" step="any" value={item.upgrade.cost} oninput={(event) => updateUpgrade({ cost: Number(event.currentTarget.value) || 0 })} />
+      </div>
+      <div class="field">
+        <label for="upgrade-energy">Энергия</label>
+        <input id="upgrade-energy" type="number" min="0" step="any" value={item.upgrade.energy} oninput={(event) => updateUpgrade({ energy: Number(event.currentTarget.value) || 0 })} />
+      </div>
+      <div class="field">
+        <label for="upgrade-time">Время улучшения, с</label>
+        <input id="upgrade-time" type="number" min="0" step="any" value={item.upgrade.time} oninput={(event) => updateUpgrade({ time: Number(event.currentTarget.value) || 0 })} />
       </div>
     </div>
   {/if}

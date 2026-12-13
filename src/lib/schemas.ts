@@ -150,6 +150,20 @@ const captureSchema = z.object({
 
 export type Capture = z.infer<typeof captureSchema>;
 
+/** Улучшение в другие зарегистрированные карточки. */
+const upgradeSchema = z.object({
+  /** id карточек, в которые превращается эта карточка. */
+  units: z.array(z.string().min(1)).default([]),
+  /** Стоимость в кредитах. */
+  cost: z.number().nonnegative().default(0),
+  /** Стоимость в энергии. */
+  energy: z.number().nonnegative().default(0),
+  /** Время улучшения в секундах. */
+  time: z.number().nonnegative().default(0),
+});
+
+export type Upgrade = z.infer<typeof upgradeSchema>;
+
 export const FTL_JUMP_TYPES = ["siv", "plasma", "tele"] as const;
 export type FtlJumpType = (typeof FTL_JUMP_TYPES)[number];
 
@@ -201,6 +215,8 @@ const cardBase = z.object({
   entrench: entrenchSchema.optional(),
   /** Захват зданий: время захвата и радиус, с / ед. */
   capture: captureSchema.optional(),
+  /** Улучшение в другие зарегистрированные карточки. */
+  upgrade: upgradeSchema.optional(),
   /** Простые способности-метки без параметров. */
   tacticalInstallation: z.boolean().optional(),
   nuclearInstallation: z.boolean().optional(),

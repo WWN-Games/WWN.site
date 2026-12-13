@@ -34,7 +34,7 @@
       "speed": 0,
       "turnSpeed": 0,
       "buildTime": 30,
-      "image": "",
+      "image": "img/database/embankment.avif",
       "vision": 0
     },
     {
@@ -62,7 +62,7 @@
       "speed": 0,
       "turnSpeed": 0,
       "buildTime": 1,
-      "image": "",
+      "image": "img/database/credits-crates.avif",
       "vision": 0
     },
     {
@@ -87,7 +87,7 @@
       "speed": 5,
       "turnSpeed": 0,
       "buildTime": 1,
-      "image": "",
+      "image": "img/database/unit-share.avif",
       "vision": 0
     },
     {
@@ -155,7 +155,15 @@
         "buildings": []
       },
       "image": "",
-      "vision": 22
+      "vision": 22,
+      "upgrade": {
+        "units": [
+          "fenearthq2"
+        ],
+        "cost": 2100,
+        "energy": 0,
+        "time": 90
+      }
     },
     {
       "id": "fenearthq2",
@@ -223,7 +231,15 @@
         "buildings": []
       },
       "image": "",
-      "vision": 31
+      "vision": 31,
+      "upgrade": {
+        "units": [
+          "fenearthq3"
+        ],
+        "cost": 3000,
+        "energy": 0,
+        "time": 150
+      }
     },
     {
       "id": "fenearthq3",
@@ -395,6 +411,7 @@
           "areaDamage": 1000,
           "fireDelay": 1,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 25,
           "turret": "turret_1",
           "projectile": "projectile_beam",
@@ -406,7 +423,7 @@
           "splashRadius": 60
         }
       ],
-      "image": "",
+      "image": "img/database/bumba.avif",
       "vision": 6
     },
     {
@@ -850,7 +867,6 @@
         "building",
         "AIR",
         "transportableORBz",
-        "superORB",
         "RepairableCapitalShip",
         "construction"
       ],
@@ -862,8 +878,16 @@
       "speed": 0.2,
       "turnSpeed": 0,
       "buildTime": 120,
-      "image": "",
-      "vision": 20
+      "image": "img/database/sfacfzr-construction.avif",
+      "vision": 20,
+      "upgrade": {
+        "units": [
+          "sfacfzr2"
+        ],
+        "cost": 4000,
+        "energy": 0,
+        "time": 90
+      }
     },
     {
       "id": "starlet-construction",
@@ -892,8 +916,16 @@
       "speed": 0.16,
       "turnSpeed": 0,
       "buildTime": 200,
-      "image": "",
-      "vision": 20
+      "image": "img/database/starlet-construction.avif",
+      "vision": 20,
+      "upgrade": {
+        "units": [
+          "starlet"
+        ],
+        "cost": 15000,
+        "energy": 0,
+        "time": 250
+      }
     }
   ]
 }

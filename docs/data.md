@@ -93,6 +93,7 @@
 | `atmosphere` | нет | `{ time }` — время входа в атмосферу, с |
 | `entrench` | нет | `{ digIn, digOut }` — время окапывания и покидания окопа, с |
 | `capture` | нет | `{ time, radius }` — время захвата здания, с, и радиус поиска цели |
+| `upgrade` | нет | `{ units, cost, energy, time }` — улучшение в другие зарегистрированные карточки; `units` — массив `id`, `time` — секунды |
 | `tacticalInstallation`, `nuclearInstallation`, `hyperInstallation`, `tacticalMissileDefense`, `nuclearMissileDefense`, `hyperMissileDefense` | нет | `true` — простая способность-метка без параметров; выводится чипом в общем списке |
 | `ftlJump` | нет | `{ type: "siv" \\| "plasma" \\| "tele", chargeTime, cooldown, minDistance, jumpSpeed?, energyCost? }`; `jumpSpeed` — только СИВ, `energyCost` — только плазма |
 | `miniIcon` | нет | Мини-иконка: явный путь или `public/img/database/mini/<id>.avif` по умолчанию; `""` скрывает иконку, без файла она не показывается |
@@ -110,6 +111,7 @@
 - Максимальный DPS карточки: сумма `count * projectileCount * (damage + areaDamage) / fireDelay` по всем орудиям, кроме отмеченных `ignoreMaxDps: true`. Без оружия DPS = 0.
 - Основной DPS: сумма только орудий с `mainDps: true`. Если ни одно не отмечено, основной DPS равен максимальному. В списке карточка показывает `ДПС: основной – максимальный`, сортировка идёт по основному. Если орудие отмечено и в `mainDps`, и в `ignoreMaxDps`, основной ДПС может быть больше максимального.
 - `buildTime` — секунды при скорости 1; в интерфейсе подписывается `с (×1)`.
+- `upgrade` заполняется импортом из действий `convertTo` в зарегистрированную карточку, если у действия есть `price` или `buildSpeed`. `energy` берётся из `energy`, а если его нет — из `power` (например, улучшение протонного Штаба). Смена состояния (например, `convertTo` в себя без цены и времени) улучшением не считается.
 - Служебные значения брони и бронебойности в диапазоне `9900…10100` считаются маркером `10000`: из них вычитается `10000`, результат не бывает отрицательным (`9980` → `0`, `10010` → `10`, `10000` → `0`).
 - Импорт не перезаписывает теги карточек и теги оружия; английское название оружия должно соответствовать русскому.
 - Обычные теги карточки берутся из групп `tier | class | movement | mod`.
@@ -149,6 +151,8 @@
 - Если у орудия есть `energyUsage` и в `[core]` включён `energyNeedsToRechargeToFull`, оно считается залповым: `projectileCount` — сколько выстрелов даёт полный запас (`energyMax / energyUsage`) с учётом числа одинаковых турелей, `projectileDelay` — базовый `shootDelay`, `fireDelay` — время восстановления энергии (`energyMax / (energyRegen * 60)`). Если базовый интервал длиннее цикла, орудие остаётся с одним снарядом и базовым интервалом.
 - Без `energyNeedsToRechargeToFull` турель стреляет непрерывно: `projectileCount` = 1, `fireDelay` = максимум из базового интервала и `число турелей × energyUsage / (energyRegen × 60)`. Энергия через `resourceUsage:energy` (например, «Звёздочка») считается залповой.
 - Для `resourceUsage` цикл берётся из действия, которое выдаёт или тратит ресурс: `addActionCooldownTime + buildSpeed`. Выданное количество ресурса задаёт число выстрелов, а `fireDelay` включает время залпа. Например, «Булёт» — 63 с (60 с откат + 3 с сборка), «Клин» — 10 бомб за 64 с.
+- `canOnlyAttackUnitsWithTags: ORB` даёт тег `anti-orbital`, а `canOnlyAttackUnitsWithoutTags: ORB` — наоборот, наземное/воздушное орудие: теги берутся из `canAttackFlyingUnits`, `canAttackLandUnits` и `canAttackUnderwaterUnits`. Орудия, стреляющие через `fireTurretXAtGround` (например, «Слуга» и «Звёздочка»), добавляются отдельными орудиями, а их цикл считается по действию.
+- Турели из `[attachment]` с `onCreateSpawnUnitOf: TurX` добавляются к родительской карточке как оружие. В `turret` и `projectile` пишется префикс `TurX/`, а несколько одинаковых вложений умножают `count`.
 - Не пересчитываются ракетные шахты (`turret_siloTop*`), захват (`zahvat`), защита (`MD`/`TMD`/`SMD`), одноразовые орудия (`dieOnAttack`) и `resourceUsage:power` — это ресурс игрока, а не заряд юнита.
 
 ### Строитель, заводы и транспорт

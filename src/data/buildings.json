@@ -54,6 +54,8 @@
           "turret": "turret_1",
           "projectile": "projectile_1",
           "tags": [
+            "anti-air",
+            "anti-ground",
             "rocket",
             "long"
           ],
@@ -106,11 +108,14 @@
           "turret": "turret_1",
           "projectile": "projectile_1",
           "tags": [
+            "anti-air",
             "rocket"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
-      "vision": 15
+      "vision": 15,
+      "image": "img/database/aape.avif"
     },
     {
       "id": "airfzr",
@@ -160,7 +165,15 @@
         }
       ],
       "image": "img/database/airfzr.avif",
-      "vision": 18
+      "vision": 18,
+      "upgrade": {
+        "units": [
+          "airfzrt2"
+        ],
+        "cost": 1600,
+        "energy": 0,
+        "time": 80
+      }
     },
     {
       "id": "airfzrt2",
@@ -229,7 +242,7 @@
       },
       "tags": [
         "T3",
-        "super-building",
+        "building",
         "BUILDING",
         "building+",
         "builder",
@@ -272,7 +285,15 @@
         }
       ],
       "image": "img/database/airfzrt3.avif",
-      "vision": 26
+      "vision": 26,
+      "upgrade": {
+        "units": [
+          "airfzrt4"
+        ],
+        "cost": 3200,
+        "energy": 0,
+        "time": 260
+      }
     },
     {
       "id": "airfzrt4",
@@ -287,7 +308,7 @@
       },
       "tags": [
         "T4",
-        "super-building",
+        "building",
         "BUILDING",
         "building+",
         "builder",
@@ -372,7 +393,8 @@
           ]
         }
       ],
-      "vision": 16
+      "vision": 16,
+      "image": "img/database/airpe.avif"
     },
     {
       "id": "amphpe",
@@ -472,7 +494,8 @@
             "anti-air",
             "anti-orbital",
             "long"
-          ]
+          ],
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -492,15 +515,17 @@
           "projectile": "projectile_2",
           "tags": [
             "anti-air",
-            "anti-orbital",
+            "anti-ground",
             "splash",
             "long"
           ],
           "spread": 10,
-          "splashRadius": 40
+          "splashRadius": 40,
+          "ignoreMaxDps": false
         }
       ],
-      "vision": 20
+      "vision": 20,
+      "image": "img/database/ancorp.avif"
     },
     {
       "id": "antigiperfzr",
@@ -515,7 +540,7 @@
       },
       "tags": [
         "T3",
-        "super-building",
+        "building",
         "BUILDING",
         "AntiGi"
       ],
@@ -589,7 +614,8 @@
         "max": 1,
         "recharge": 80
       },
-      "vision": 15
+      "vision": 15,
+      "image": "img/database/antilauncherpe.avif"
     },
     {
       "id": "aorbfzr",
@@ -604,7 +630,7 @@
       },
       "tags": [
         "T3",
-        "super-building",
+        "building",
         "BUILDING",
         "AORB"
       ],
@@ -699,7 +725,15 @@
         }
       ],
       "image": "img/database/barracks.avif",
-      "vision": 15
+      "vision": 15,
+      "upgrade": {
+        "units": [
+          "barrackst2"
+        ],
+        "cost": 650,
+        "energy": 0,
+        "time": 60
+      }
     },
     {
       "id": "barrackspe",
@@ -731,7 +765,8 @@
         "buildSpeed": 1,
         "healTags": [
           "infantry"
-        ]
+        ],
+        "buildings": []
       },
       "factories": [
         {
@@ -749,7 +784,8 @@
           ]
         }
       ],
-      "vision": 13
+      "vision": 13,
+      "image": "img/database/barrackspe.avif"
     },
     {
       "id": "barrackst2",
@@ -827,40 +863,6 @@
       "vision": 25
     },
     {
-      "id": "barrackst2pe",
-      "name": {
-        "ru": "Бараки Т2",
-        "en": "Barracks T2"
-      },
-      "faction": "proton",
-      "desc": {
-        "ru": "ПАТХОНРИ ЛХАКАПФЕЭАЙО • Производит, оснащает и лечит солдат • Бонус к скорости производства при нахождении рядом с генератором • Все пехотинцы могут плавать • Пехота дешевая, но сильная, подходит дерзких рейдов и обходных манёвров",
-        "en": "PATHONRI LHAKAPFEAYO • Produces, equips and heals soldiers • Production speed bonus when near a generator • All infantry can swim • Infantry is cheap but strong, suited for daring raids and flanking manoeuvres"
-      },
-      "tags": [
-        "T2",
-        "building",
-        "BUILDING",
-        "builder"
-      ],
-      "cost": 700,
-      "energy": 1500,
-      "hp": 1600,
-      "range": 180,
-      "buildTime": 40,
-      "armor": 8,
-      "selfRegen": 0.15,
-      "builder": {
-        "buildRange": 180,
-        "repairSpeed": 0.3,
-        "buildSpeed": 1,
-        "healTags": [
-          "infantry"
-        ]
-      },
-      "vision": 25
-    },
-    {
       "id": "botfzr",
       "name": {
         "ru": "Завод ботов",
@@ -897,7 +899,15 @@
         }
       ],
       "image": "img/database/botfzr.avif",
-      "vision": 15
+      "vision": 15,
+      "upgrade": {
+        "units": [
+          "bott2"
+        ],
+        "cost": 1500,
+        "energy": 0,
+        "time": 80
+      }
     },
     {
       "id": "botst3",
@@ -912,7 +922,7 @@
       },
       "tags": [
         "T3",
-        "super-building",
+        "building",
         "BUILDING",
         "building+",
         "factory"
@@ -945,7 +955,15 @@
         }
       ],
       "image": "img/database/botst3.avif",
-      "vision": 18
+      "vision": 18,
+      "upgrade": {
+        "units": [
+          "botst4"
+        ],
+        "cost": 3000,
+        "energy": 0,
+        "time": 290
+      }
     },
     {
       "id": "botst4",
@@ -960,7 +978,7 @@
       },
       "tags": [
         "T4",
-        "super-building",
+        "building",
         "BUILDING",
         "building+",
         "factory"
@@ -1053,7 +1071,7 @@
       },
       "tags": [
         "T4",
-        "super-building",
+        "building",
         "BUILDING"
       ],
       "cost": 5500,
@@ -1177,7 +1195,7 @@
       },
       "tags": [
         "T3",
-        "super-building",
+        "building",
         "BUILDING",
         "building+",
         "AORB",
@@ -1200,7 +1218,7 @@
           "projectileDelay": 0,
           "damage": 0,
           "areaDamage": 10000,
-          "fireDelay": 1.6667,
+          "fireDelay": 240,
           "mainDps": true,
           "range": 1700,
           "turret": "turret_siloTopGI33",
@@ -1240,7 +1258,15 @@
       "hp": 1000,
       "buildTime": 12,
       "image": "img/database/goldmine1.avif",
-      "vision": 10
+      "vision": 10,
+      "upgrade": {
+        "units": [
+          "goldmine2"
+        ],
+        "cost": 1700,
+        "energy": 0,
+        "time": 60
+      }
     },
     {
       "id": "goldmine2",
@@ -1264,7 +1290,15 @@
       "buildTime": 25,
       "selfRegen": 0.05,
       "image": "img/database/goldmine2.avif",
-      "vision": 0
+      "vision": 0,
+      "upgrade": {
+        "units": [
+          "goldmine3"
+        ],
+        "cost": 3200,
+        "energy": 0,
+        "time": 120
+      }
     },
     {
       "id": "goldmine3",
@@ -1279,7 +1313,7 @@
       },
       "tags": [
         "T3",
-        "super-building",
+        "building",
         "BUILDING"
       ],
       "cost": 5400,
@@ -1303,7 +1337,7 @@
       },
       "tags": [
         "T3",
-        "super-building",
+        "building",
         "BUILDING",
         "building+",
         "radar15",
@@ -1334,7 +1368,6 @@
           "projectile": "projectile_artycanon1",
           "armourIgnoreAmount": 15,
           "tags": [
-            "anti-orbital",
             "splash",
             "long"
           ],
@@ -1359,7 +1392,7 @@
           "projectile": "projectile_artycanon1",
           "armourIgnoreAmount": 15,
           "tags": [
-            "anti-orbital",
+            "anti-ground",
             "splash",
             "long"
           ],
@@ -1382,7 +1415,6 @@
           "projectile": "projectile_1",
           "tags": [
             "anti-air",
-            "anti-orbital",
             "rocket",
             "long"
           ]
@@ -1448,7 +1480,7 @@
       },
       "tags": [
         "titan",
-        "super-structure",
+        "building",
         "BUILDING",
         "building+"
       ],
@@ -1496,7 +1528,7 @@
           "projectileDelay": 0,
           "damage": 0,
           "areaDamage": 1900,
-          "fireDelay": 1.6667,
+          "fireDelay": 20,
           "mainDps": true,
           "range": 1700,
           "turret": "turret_siloTopTact11",
@@ -1513,7 +1545,15 @@
         }
       ],
       "image": "img/database/launcherfzr.avif",
-      "vision": 15
+      "vision": 15,
+      "upgrade": {
+        "units": [
+          "nulauncherfzr"
+        ],
+        "cost": 3400,
+        "energy": 0,
+        "time": 110
+      }
     },
     {
       "id": "mingun",
@@ -1562,7 +1602,8 @@
       "hp": 50,
       "buildTime": 15,
       "selfRegen": 0.1,
-      "vision": 5
+      "vision": 5,
+      "image": "img/database/mudb.avif"
     },
     {
       "id": "nulauncherfzr",
@@ -1600,7 +1641,7 @@
           "projectileDelay": 0,
           "damage": 0,
           "areaDamage": 1900,
-          "fireDelay": 1.6667,
+          "fireDelay": 20,
           "mainDps": false,
           "range": 999999,
           "turret": "turret_siloTopTact11",
@@ -1625,7 +1666,7 @@
           "projectileDelay": 0,
           "damage": 0,
           "areaDamage": 4800,
-          "fireDelay": 1.6667,
+          "fireDelay": 120,
           "mainDps": true,
           "range": 1700,
           "turret": "turret_siloTopNU22",
@@ -1668,7 +1709,8 @@
       "buildTime": 15,
       "armor": 1,
       "selfRegen": 0.05,
-      "vision": 5
+      "vision": 5,
+      "image": "img/database/pbat.avif"
     },
     {
       "id": "pgen1",
@@ -1692,7 +1734,8 @@
       "buildTime": 25,
       "armor": 2,
       "selfRegen": 0.05,
-      "vision": 5
+      "vision": 5,
+      "image": "img/database/pgen1.avif"
     },
     {
       "id": "pmine1",
@@ -1774,7 +1817,7 @@
       },
       "tags": [
         "T3",
-        "super-building",
+        "building",
         "BUILDING",
         "radar15",
         "radar30",
@@ -1811,7 +1854,8 @@
       "range": 1100,
       "buildTime": 20,
       "selfRegen": 0.1,
-      "vision": 30
+      "vision": 30,
+      "image": "img/database/radarpe.avif"
     },
     {
       "id": "sam",
@@ -1855,6 +1899,7 @@
           "turret": "turret_1",
           "projectile": "projectile_1",
           "tags": [
+            "anti-air",
             "rocket",
             "splash",
             "long"
@@ -1895,7 +1940,8 @@
         "buildSpeed": 1,
         "healTags": [
           "ship"
-        ]
+        ],
+        "buildings": []
       },
       "factories": [
         {
@@ -1912,7 +1958,16 @@
           ]
         }
       ],
-      "vision": 18
+      "vision": 18,
+      "upgrade": {
+        "units": [
+          "seafzrt2"
+        ],
+        "cost": 2000,
+        "energy": 0,
+        "time": 85
+      },
+      "image": "img/database/seafzr.avif"
     },
     {
       "id": "seafzrt2",
@@ -1980,7 +2035,7 @@
       },
       "tags": [
         "T3",
-        "super-building",
+        "building",
         "BUILDING",
         "building+",
         "builder",
@@ -1998,7 +2053,8 @@
         "buildSpeed": 1,
         "healTags": [
           "ship"
-        ]
+        ],
+        "buildings": []
       },
       "factories": [
         {
@@ -2017,7 +2073,16 @@
           ]
         }
       ],
-      "vision": 25
+      "vision": 25,
+      "upgrade": {
+        "units": [
+          "seafzrt4"
+        ],
+        "cost": 3500,
+        "energy": 0,
+        "time": 330
+      },
+      "image": "img/database/seafzrt3.avif"
     },
     {
       "id": "seafzrt4",
@@ -2032,7 +2097,7 @@
       },
       "tags": [
         "T4",
-        "super-building",
+        "building",
         "BUILDING",
         "building+",
         "builder",
@@ -2124,7 +2189,8 @@
           "unload": []
         }
       ],
-      "vision": 17
+      "vision": 17,
+      "image": "img/database/seape.avif"
     },
     {
       "id": "sfacfzr",
@@ -2141,8 +2207,7 @@
         "T1",
         "building",
         "AIR",
-        "transportableORBz",
-        "superORB"
+        "transportableORBz"
       ],
       "cost": 3500,
       "energy": 0,
@@ -2152,7 +2217,15 @@
       "armor": 0,
       "speed": 0.2,
       "image": "img/database/sfacfzr.avif",
-      "vision": 20
+      "vision": 20,
+      "upgrade": {
+        "units": [
+          "sfacfzr2"
+        ],
+        "cost": 4000,
+        "energy": 0,
+        "time": 90
+      }
     },
     {
       "id": "sfacfzr2",
@@ -2169,7 +2242,6 @@
         "T2",
         "building",
         "AIR",
-        "superORB",
         "transportableORBz",
         "builder"
       ],
@@ -2255,7 +2327,8 @@
           "unload": []
         }
       ],
-      "vision": 20
+      "vision": 20,
+      "image": "img/database/sfacpe.avif"
     },
     {
       "id": "shieldfzr",
@@ -2335,7 +2408,7 @@
           "tags": [
             "anti-air",
             "anti-sub",
-            "anti-orbital",
+            "anti-ground",
             "laser",
             "splash",
             "stun",
@@ -2363,7 +2436,6 @@
           "armourIgnoreAmount": 0,
           "tags": [
             "anti-air",
-            "anti-sub",
             "anti-orbital",
             "laser",
             "stun",
@@ -2400,7 +2472,8 @@
       "armor": 5,
       "selfRegen": 0.1,
       "speed": 0.25,
-      "vision": 35
+      "vision": 35,
+      "image": "img/database/sonarpe.avif"
     },
     {
       "id": "stabfzr",
@@ -2480,7 +2553,7 @@
       },
       "tags": [
         "T3",
-        "super-building",
+        "building",
         "BUILDING",
         "shield"
       ],
@@ -2529,7 +2602,8 @@
         "buildRange": 150,
         "repairSpeed": 0.1,
         "buildSpeed": 1,
-        "healTags": []
+        "healTags": [],
+        "buildings": []
       },
       "factories": [
         {
@@ -2546,7 +2620,8 @@
           ]
         }
       ],
-      "vision": 20
+      "vision": 20,
+      "image": "img/database/suppe.avif"
     },
     {
       "id": "tanks",
@@ -2586,7 +2661,15 @@
         }
       ],
       "image": "img/database/tanks.avif",
-      "vision": 15
+      "vision": 15,
+      "upgrade": {
+        "units": [
+          "tankst2"
+        ],
+        "cost": 1500,
+        "energy": 0,
+        "time": 75
+      }
     },
     {
       "id": "tankspe",
@@ -2697,7 +2780,7 @@
       },
       "tags": [
         "T3",
-        "super-building",
+        "building",
         "BUILDING",
         "building+",
         "factory"
@@ -2732,7 +2815,15 @@
         }
       ],
       "image": "img/database/tankst3.avif",
-      "vision": 18
+      "vision": 18,
+      "upgrade": {
+        "units": [
+          "tankst4"
+        ],
+        "cost": 3000,
+        "energy": 0,
+        "time": 260
+      }
     },
     {
       "id": "tankst4",
@@ -2747,7 +2838,7 @@
       },
       "tags": [
         "T4",
-        "super-building",
+        "building",
         "BUILDING",
         "building+",
         "factory"
@@ -2800,7 +2891,7 @@
       },
       "tags": [
         "T3",
-        "super-building",
+        "building",
         "BUILDING"
       ],
       "cost": 600,
@@ -2810,7 +2901,8 @@
       "buildTime": 11,
       "armor": 3,
       "selfRegen": 0.1,
-      "vision": 15
+      "vision": 15,
+      "image": "img/database/tmd-p.avif"
     },
     {
       "id": "torpfzr",
@@ -2825,7 +2917,7 @@
       },
       "tags": [
         "T3",
-        "super-building",
+        "building",
         "WATER",
         "building+",
         "radar15",
@@ -2857,6 +2949,8 @@
           "turret": "turret_1",
           "projectile": "projectile_torpedo",
           "tags": [
+            "anti-ground",
+            "anti-sub",
             "long"
           ]
         },
@@ -2987,7 +3081,8 @@
           "armourIgnoreAmount": 4,
           "tags": [
             "laser"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
       "laserDefense": {
@@ -2995,7 +3090,8 @@
         "points": 50,
         "regen": 0.05
       },
-      "vision": 0
+      "vision": 0,
+      "image": "img/database/turret-t1p.avif"
     },
     {
       "id": "turret-t3",
@@ -3061,7 +3157,7 @@
       },
       "tags": [
         "titan",
-        "super-structure",
+        "building",
         "BUILDING",
         "building+"
       ],
@@ -3087,7 +3183,7 @@
       },
       "tags": [
         "titan",
-        "super-structure",
+        "building",
         "BUILDING",
         "hq",
         "building+"
@@ -3122,7 +3218,15 @@
         }
       ],
       "image": "img/database/protonhq.avif",
-      "vision": 12
+      "vision": 12,
+      "upgrade": {
+        "units": [
+          "protonhq2"
+        ],
+        "cost": 2000,
+        "energy": 3500,
+        "time": 85
+      }
     },
     {
       "id": "fenearthq",
@@ -3137,7 +3241,7 @@
       },
       "tags": [
         "titan",
-        "super-structure",
+        "building",
         "BUILDING",
         "hq",
         "building+",
@@ -3201,7 +3305,15 @@
         }
       ],
       "image": "img/database/fenearthq.avif",
-      "vision": 17
+      "vision": 17,
+      "upgrade": {
+        "units": [
+          "fenearthq1"
+        ],
+        "cost": 1500,
+        "energy": 0,
+        "time": 40
+      }
     },
     {
       "id": "aorbpe",
@@ -3248,10 +3360,11 @@
             "anti-orbital",
             "laser",
             "long"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
-      "image": "",
+      "image": "img/database/aorbpe.avif",
       "vision": 0
     },
     {
@@ -3293,7 +3406,7 @@
           ]
         }
       ],
-      "image": "",
+      "image": "img/database/hut.avif",
       "vision": 15
     },
     {
@@ -3375,7 +3488,7 @@
           ]
         }
       ],
-      "image": "",
+      "image": "img/database/temp.avif",
       "vision": 15
     },
     {
@@ -3487,7 +3600,7 @@
         "points": 500,
         "regen": 0.15
       },
-      "image": "",
+      "image": "img/database/shieldse.avif",
       "vision": 15
     },
     {
@@ -3592,7 +3705,8 @@
         "buildRange": 250,
         "repairSpeed": 0.3,
         "buildSpeed": 1,
-        "healTags": []
+        "healTags": [],
+        "buildings": []
       },
       "factories": [
         {
@@ -3608,7 +3722,7 @@
           ]
         }
       ],
-      "image": "",
+      "image": "img/database/nestt.avif",
       "vision": 15
     },
     {
@@ -3632,7 +3746,7 @@
       "energy": 0,
       "hp": 5000,
       "buildTime": 10,
-      "image": "",
+      "image": "img/database/door.avif",
       "vision": 6
     },
     {
@@ -3894,6 +4008,8 @@
           "projectile": "projectile_1",
           "armourIgnoreAmount": 30,
           "tags": [
+            "anti-ground",
+            "anti-sub",
             "laser"
           ],
           "spread": 0,
@@ -3948,10 +4064,11 @@
           "projectile": "projectile_1",
           "tags": [
             "anti-sub"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
-      "image": "",
+      "image": "img/database/elt.avif",
       "vision": 17
     },
     {
@@ -3998,7 +4115,8 @@
           "turret": "turret_2",
           "projectile": "projectile_1",
           "armourIgnoreAmount": 10,
-          "tags": []
+          "tags": [],
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -4014,10 +4132,11 @@
           "range": 200,
           "turret": "turret_TP",
           "projectile": "projectile_TP",
-          "tags": []
+          "tags": [],
+          "ignoreMaxDps": false
         }
       ],
-      "image": "",
+      "image": "img/database/kogoton.avif",
       "vision": 0
     },
     {
@@ -4065,7 +4184,8 @@
           "armourIgnoreAmount": 10,
           "tags": [
             "laser"
-          ]
+          ],
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -4083,10 +4203,11 @@
           "projectile": "projectile_beam",
           "tags": [
             "laser"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
-      "image": "",
+      "image": "img/database/prip.avif",
       "vision": 0
     },
     {
@@ -4137,10 +4258,11 @@
             "splash"
           ],
           "spread": 20,
-          "splashRadius": 10
+          "splashRadius": 10,
+          "ignoreMaxDps": false
         }
       ],
-      "image": "",
+      "image": "img/database/zal.avif",
       "vision": 17
     },
     {
@@ -4180,7 +4302,7 @@
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 4000,
-          "fireDelay": 1,
+          "fireDelay": 83.3333,
           "warmup": 10,
           "mainDps": true,
           "range": 9999,
@@ -4378,7 +4500,8 @@
           "armourIgnoreAmount": 5,
           "tags": [
             "close"
-          ]
+          ],
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -4398,10 +4521,11 @@
           "tags": [
             "anti-sub",
             "close"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
-      "image": "",
+      "image": "img/database/tapefzr.avif",
       "vision": 0
     },
     {
@@ -4684,7 +4808,7 @@
       "speed": 0,
       "turnSpeed": 0,
       "buildTime": 2.5,
-      "image": "",
+      "image": "img/database/wallpe.avif",
       "vision": 0
     },
     {
@@ -4713,7 +4837,7 @@
       "speed": 0,
       "turnSpeed": 0,
       "buildTime": 1,
-      "image": "",
+      "image": "img/database/bridgefer.avif",
       "vision": 0
     },
     {
@@ -4742,7 +4866,7 @@
       "speed": 0,
       "turnSpeed": 0,
       "buildTime": 1,
-      "image": "",
+      "image": "img/database/channelfer.avif",
       "vision": 0
     },
     {
@@ -4771,7 +4895,7 @@
       "speed": 0,
       "turnSpeed": 0,
       "buildTime": 5,
-      "image": "",
+      "image": "img/database/tunnelent.avif",
       "vision": 0
     },
     {
@@ -4800,7 +4924,7 @@
       "speed": 0,
       "turnSpeed": 0,
       "buildTime": 5,
-      "image": "",
+      "image": "img/database/tunnel.avif",
       "vision": 0
     },
     {
@@ -4831,7 +4955,7 @@
       "speed": 0,
       "turnSpeed": 0,
       "buildTime": 1,
-      "image": "",
+      "image": "img/database/wallim.avif",
       "vision": 0
     }
   ]

@@ -6,12 +6,18 @@
     selected: string[];
     units: Card[];
     onchange: (ids: string[]) => void;
-    kind?: "unit" | "building";
+    kind?: "unit" | "building" | "card";
   }
 
   const { selected, units, onchange, kind = "unit" }: Props = $props();
-  const noun = $derived(kind === "building" ? "здание" : "юнит");
-  const emptyText = $derived(kind === "building" ? "Здания не найдены." : "Юниты не найдены.");
+  const noun = $derived(kind === "building" ? "здание" : kind === "card" ? "карточка" : "юнит");
+  const emptyText = $derived(
+    kind === "building"
+      ? "Здания не найдены."
+      : kind === "card"
+        ? "Карточки не найдены."
+        : "Юниты не найдены.",
+  );
 
   let search = $state("");
   const query = $derived(search.trim().toLowerCase());

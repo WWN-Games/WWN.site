@@ -360,6 +360,7 @@ export function validateContent(): string[] {
   uniqueIds("news.json", news, errors);
   uniqueIds("ratings.json", ratings, errors);
   const unitIds = new Set(units.map((unit) => unit.id));
+  const allCardIds = new Set([...units, ...buildings, ...misc].map((card) => card.id));
   const cardIds = new Map<string, string>();
   const tagGroups = new Map(tags.map((tag) => [tag.id, tag.group]));
   const cardTagGroups = new Set<string>(CARD_TAG_GROUPS);
@@ -422,6 +423,13 @@ export function validateContent(): string[] {
               `src/data/${file}: ${card.id}: завод ${index + 1}: неизвестный юнит «${unitId}»`,
             );
           }
+        }
+      }
+      for (const target of card.upgrade?.units ?? []) {
+        if (!allCardIds.has(target)) {
+          errors.push(`src/data/${file}: ${card.id}: улучшение: неизвестная карточка «${target}»`);
+        } else if (target === card.id) {
+          errors.push(`src/data/${file}: ${card.id}: улучшение не может вести в саму карточку`);
         }
       }
       for (const [index, transport] of (card.transports ?? []).entries()) {

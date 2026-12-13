@@ -38,6 +38,7 @@ import type {
   Text,
   Transport,
   Unit,
+  Upgrade,
   Weapon,
 } from "./schemas";
 import { href, type Lang, localeHref } from "./site";
@@ -93,6 +94,7 @@ export interface DatabaseCard {
   atmosphere?: Atmosphere | undefined;
   entrench?: Entrench | undefined;
   capture?: Capture | undefined;
+  upgrade?: Upgrade | undefined;
   tacticalInstallation: boolean;
   nuclearInstallation: boolean;
   hyperInstallation: boolean;
@@ -170,6 +172,13 @@ interface ExplorerFactory {
   producedUnits: { id: string; name: string }[];
 }
 
+interface ExplorerUpgrade {
+  units: { id: string; name: string }[];
+  cost: number;
+  energy: number;
+  time: number;
+}
+
 interface ExplorerTransport {
   name: string;
   seats: number;
@@ -200,6 +209,7 @@ export interface ExplorerItem {
   atmosphere?: Atmosphere | undefined;
   entrench?: Entrench | undefined;
   capture?: Capture | undefined;
+  upgrade?: ExplorerUpgrade | undefined;
   ftlJump?: FtlJump | undefined;
   builder?: ExplorerBuilder | undefined;
   factories: ExplorerFactory[];
@@ -275,6 +285,9 @@ const DETAIL_LABEL_KEYS = {
   abilityCapture: "database.ability.capture",
   captureTime: "database.ability.capture.time",
   captureRadius: "database.ability.capture.radius",
+  abilityUpgrade: "database.ability.upgrade",
+  upgradeUnits: "database.ability.upgrade.units",
+  upgradeTime: "database.ability.upgrade.time",
   abilityFtl: "database.ability.ftl",
   ftlSiv: "database.ability.ftl.siv",
   ftlPlasma: "database.ability.ftl.plasma",
@@ -548,6 +561,7 @@ function toCard(id: string, tab: CardTab, data: CardData): DatabaseCard {
     atmosphere: data.atmosphere,
     entrench: data.entrench,
     capture: data.capture,
+    upgrade: data.upgrade,
     tacticalInstallation: data.tacticalInstallation ?? false,
     nuclearInstallation: data.nuclearInstallation ?? false,
     hyperInstallation: data.hyperInstallation ?? false,
@@ -603,6 +617,7 @@ export function cardSearchText(
     card.atmosphere ? t(lang, "database.ability.atmosphere") : "",
     card.entrench ? t(lang, "database.ability.entrench") : "",
     card.capture ? t(lang, "database.ability.capture") : "",
+    card.upgrade ? `${t(lang, "database.ability.upgrade")} ${card.upgrade.units.join(" ")}` : "",
     jumpText,
   ]
     .filter(Boolean)
@@ -835,6 +850,17 @@ export async function loadDatabase(lang: Lang): Promise<DatabaseData> {
       atmosphere: card.atmosphere,
       entrench: card.entrench,
       capture: card.capture,
+      upgrade: card.upgrade
+        ? {
+            units: card.upgrade.units.map((id) => ({
+              id,
+              name: cards.find((entry) => entry.id === id)?.name[lang] ?? id,
+            })),
+            cost: card.upgrade.cost,
+            energy: card.upgrade.energy,
+            time: card.upgrade.time,
+          }
+        : undefined,
       ftlJump: card.ftlJump,
       builder: card.builder
         ? {

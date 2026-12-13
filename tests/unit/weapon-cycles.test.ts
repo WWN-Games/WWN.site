@@ -4,9 +4,11 @@ import { describe, expect, it } from "vitest";
 
 interface Weapon {
   turret?: string;
+  count?: number;
   projectileCount?: number;
   projectileDelay?: number;
   fireDelay: number;
+  tags?: string[];
 }
 
 interface Card {
@@ -80,8 +82,7 @@ describe("залпы и циклы ресурсов", () => {
     expect(entry.fireDelay).toBe(12);
   });
 
-  it("не считает цикл для одноразовых орудий", () => {
-    expect(weapon(buildings, "d-lfzr", "turret_2").fireDelay).toBe(1);
+  it("не считает цикл для одноразовых орудий без энергии", () => {
     expect(weapon(units, "dronpe", "turret_1").fireDelay).toBe(1);
   });
 
@@ -95,5 +96,76 @@ describe("залпы и циклы ресурсов", () => {
     expect(entry.projectileCount).toBe(1);
     expect(entry.fireDelay).toBeCloseTo(16.6667, 4);
     expect(weapon(units, "wedge", "turret_2").fireDelay).toBe(10);
+  });
+
+  it("ракетные шахты и одноразовый лазер считаются по циклу", () => {
+    expect(weapon(buildings, "launcherfzr", "turret_siloTopTact11").fireDelay).toBe(20);
+    expect(weapon(buildings, "nulauncherfzr", "turret_siloTopTact11").fireDelay).toBe(20);
+    expect(weapon(buildings, "nulauncherfzr", "turret_siloTopNU22").fireDelay).toBe(120);
+    expect(weapon(buildings, "gilauncherfzr", "turret_siloTopGI33").fireDelay).toBe(240);
+    expect(weapon(buildings, "d-lfzr", "turret_2").fireDelay).toBeCloseTo(83.3333, 4);
+  });
+
+  it("Стелс: ядерная бомба действия ждёт восстановления энергии", () => {
+    const entry = weapon(units, "stealthfzr", "turret_1");
+    expect(entry.projectileCount).toBe(1);
+    expect(entry.fireDelay).toBeCloseTo(111.1111, 4);
+    expect(entry.tags).toContain("splash");
+  });
+
+  it("Слуга: добавляет орудие действия и не считает его орбитальным", () => {
+    const entry = weapon(units, "servant", "turret_4");
+    expect(entry.fireDelay).toBeCloseTo(111.1111, 4);
+    expect(entry.projectileCount).toBe(1);
+    expect(entry.tags).toEqual(
+      expect.arrayContaining(["anti-air", "anti-ground", "laser", "splash"]),
+    );
+    expect(entry.tags).not.toContain("anti-orbital");
+    expect(weapon(units, "servant", "turret_6").tags).toContain("anti-orbital");
+  });
+
+  it("Звёздочка: добавляет поверхностный удар отдельным орудием", () => {
+    const entry = weapon(units, "starlet", "turret_MAIN");
+    expect(entry.fireDelay).toBeCloseTo(222.2222, 4);
+    expect(entry.tags).toEqual(expect.arrayContaining(["anti-air", "anti-ground", "splash"]));
+    expect(entry.tags).not.toContain("anti-orbital");
+  });
+
+  it("различает canOnlyAttackUnitsWithTags:ORB и WithoutTags:ORB", () => {
+    const orbital = weapon(units, "bulyotsp", "turret_44");
+    expect(orbital.tags).toContain("anti-orbital");
+    expect(orbital.tags).not.toContain("anti-sub");
+
+    const bombs = weapon(units, "wedge", "turret_bombs");
+    expect(bombs.tags).toContain("anti-ground");
+    expect(bombs.tags).not.toContain("anti-orbital");
+    expect(bombs.tags).not.toContain("anti-air");
+
+    const artillery = weapon(units, "sanatariada", "turret_2");
+    expect(artillery.tags).toContain("anti-ground");
+    expect(artillery.tags).not.toContain("anti-orbital");
+
+    const torpedoes = weapon(units, "crab", "turret_TT");
+    expect(torpedoes.tags).toEqual(expect.arrayContaining(["anti-ground", "anti-sub"]));
+    expect(torpedoes.tags).not.toContain("anti-orbital");
+  });
+
+  it("добавляет турели TurX из [attachment] как оружие", () => {
+    const bomber = weapon(units, "bomfzr", "Tur/turret_3");
+    expect(bomber.fireDelay).toBeCloseTo(0.5, 4);
+    expect(bomber.tags).toContain("anti-air");
+
+    const surface = weapon(units, "bulyotsp", "TurBu/turret_1");
+    expect(surface.count).toBe(2);
+    expect(surface.tags).toContain("anti-air");
+    expect(surface.tags).not.toContain("anti-orbital");
+
+    const orbital = weapon(units, "bulyotsp", "TurBu/turret_3");
+    expect(orbital.count).toBe(2);
+    expect(orbital.tags).toContain("anti-orbital");
+
+    const colibri = weapon(units, "colibri", "TurC/turret_1");
+    expect(colibri.count).toBe(4);
+    expect(colibri.tags).toContain("anti-air");
   });
 });

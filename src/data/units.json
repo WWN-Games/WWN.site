@@ -59,6 +59,7 @@
           "turret": "turret_1",
           "projectile": "projectile_1",
           "tags": [
+            "anti-air",
             "rocket"
           ],
           "ignoreMaxDps": false
@@ -80,6 +81,7 @@
           "projectile": "projectile_Nap",
           "armourIgnoreAmount": 10,
           "tags": [
+            "anti-sub",
             "splash",
             "stun"
           ],
@@ -104,7 +106,7 @@
       },
       "tags": [
         "T4",
-        "super-ship",
+        "ship",
         "WATER",
         "AORB",
         "radar15",
@@ -140,7 +142,7 @@
           "projectile": "projectile_Sub",
           "tags": [
             "anti-sub",
-            "anti-orbital",
+            "anti-ground",
             "splash",
             "long"
           ],
@@ -163,7 +165,7 @@
           "projectile": "projectile_artycanon1",
           "armourIgnoreAmount": 15,
           "tags": [
-            "anti-orbital",
+            "anti-ground",
             "splash",
             "long"
           ],
@@ -187,7 +189,6 @@
           "projectile": "projectile_flak",
           "tags": [
             "anti-air",
-            "anti-orbital",
             "splash",
             "long"
           ],
@@ -231,7 +232,7 @@
           "turret": "turret_at1",
           "projectile": "projectile_at1",
           "tags": [
-            "anti-orbital",
+            "anti-ground",
             "long"
           ]
         },
@@ -317,7 +318,10 @@
           "turret": "turret_1",
           "projectile": "projectile_1",
           "armourIgnoreAmount": 1,
-          "tags": [],
+          "tags": [
+            "anti-air",
+            "anti-ground"
+          ],
           "ignoreMaxDps": false
         }
       ],
@@ -341,7 +345,7 @@
       },
       "tags": [
         "T4",
-        "super-space-ship",
+        "space-ship",
         "AIR",
         "AORB",
         "radar15",
@@ -420,7 +424,8 @@
           "turret": "turret_4",
           "projectile": "projectile_2",
           "tags": [
-            "anti-orbital",
+            "anti-air",
+            "anti-ground",
             "splash",
             "long"
           ],
@@ -691,6 +696,7 @@
           "fireDelay": 0.3333,
           "warmup": 0.1667,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 250,
           "turret": "turret_2",
           "projectile": "projectile_1",
@@ -723,7 +729,8 @@
           ]
         }
       ],
-      "vision": 18
+      "vision": 18,
+      "image": "img/database/astohasp.avif"
     },
     {
       "id": "atlas",
@@ -738,7 +745,7 @@
       },
       "tags": [
         "T3",
-        "super-space-ship",
+        "space-ship",
         "AIR",
         "AORB",
         "transportableORB",
@@ -869,7 +876,7 @@
       },
       "faction": "proton",
       "desc": {
-        "ru": "Большой урон по наземным целям • Атакует под себя лазерным лучом • Может так же бомбить крупные космические корабли в атмосфере",
+        "ru": "Большой урон по наземным целям • Атакует под себя лазерным лучом • Может также бомбить крупные космические корабли в атмосфере",
         "en": "High damage against ground targets • Attacks directly below itself with a laser beam • Can also bomb large spacecraft in the atmosphere"
       },
       "tags": [
@@ -892,7 +899,8 @@
         "points": 5,
         "regen": 0.005
       },
-      "vision": 14
+      "vision": 14,
+      "image": "img/database/bombpe.avif"
     },
     {
       "id": "bomfzr",
@@ -902,7 +910,7 @@
       },
       "faction": "fenearth",
       "desc": {
-        "ru": "Большой урон по наземным целям • Атакует под себя • Может отстреливаться от самолетов • Может так же бомбить крупные космические корабли в атмосфере",
+        "ru": "Большой урон по наземным целям • Атакует под себя • Может отстреливаться от самолетов • Может также бомбить крупные космические корабли в атмосфере",
         "en": "High damage to ground targets • Attacks beneath itself • Can shoot back at aircraft • Can also bomb large spacecraft in the atmosphere"
       },
       "tags": [
@@ -915,7 +923,7 @@
       "energy": 0,
       "hp": 600,
       "speed": 1.8,
-      "range": 100,
+      "range": 300,
       "buildTime": 30,
       "selfRegen": 0.07,
       "turnSpeed": 2,
@@ -936,12 +944,30 @@
           "turret": "turret_1",
           "projectile": "projectile_bomb",
           "tags": [
-            "anti-air",
+            "anti-ground",
             "splash"
           ],
           "spread": 35,
           "splashRadius": 55,
           "ignoreMaxDps": false
+        },
+        {
+          "name": {
+            "ru": "ПВО",
+            "en": "AA"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 20,
+          "fireDelay": 0.5,
+          "mainDps": false,
+          "range": 300,
+          "turret": "Tur/turret_3",
+          "projectile": "Tur/projectile_1",
+          "tags": [
+            "anti-air"
+          ]
         }
       ],
       "image": "img/database/bomfzr.avif",
@@ -955,12 +981,12 @@
       },
       "faction": "fenearth",
       "desc": {
-        "ru": "Стреляет напалм-бомбами • Атакует под себя • Имеет флак-пушку для защиты от воздушных атак • Может так же бомбить крупные космические корабли в атмосфере • Может быть обслужен в некоторых юнитах как вертолёт",
+        "ru": "Стреляет напалм-бомбами • Атакует под себя • Имеет флак-пушку для защиты от воздушных атак • Может также бомбить крупные космические корабли в атмосфере • Может быть обслужен в некоторых юнитах как вертолёт",
         "en": "Fires napalm bombs • Attacks directly below itself • Has a flak gun for defense against air attacks • Can also bomb large spacecraft in the atmosphere • Can be serviced by certain units like a helicopter"
       },
       "tags": [
         "T3",
-        "super-plane",
+        "plane",
         "AIR",
         "RepairableAircraft"
       ],
@@ -968,7 +994,7 @@
       "energy": 0,
       "hp": 1400,
       "speed": 1.8,
-      "range": 120,
+      "range": 340,
       "buildTime": 45,
       "armor": 5,
       "selfRegen": 0.01,
@@ -990,12 +1016,34 @@
           "turret": "turret_1",
           "projectile": "projectile_bomb",
           "tags": [
-            "anti-air",
+            "anti-ground",
             "splash"
           ],
           "spread": 50,
           "splashRadius": 65,
           "ignoreMaxDps": false
+        },
+        {
+          "name": {
+            "ru": "Артиллерия",
+            "en": "Artillery"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 0,
+          "areaDamage": 80,
+          "fireDelay": 0.6667,
+          "mainDps": false,
+          "range": 340,
+          "turret": "TurFL/turret_51",
+          "projectile": "TurFL/projectile_flak",
+          "tags": [
+            "anti-air",
+            "splash"
+          ],
+          "spread": 150,
+          "splashRadius": 70
         }
       ],
       "image": "img/database/bomfzrt3.avif",
@@ -1046,7 +1094,10 @@
           "turret": "turret_1",
           "projectile": "projectile_1",
           "armourIgnoreAmount": 5,
-          "tags": [],
+          "tags": [
+            "anti-air",
+            "anti-ground"
+          ],
           "ignoreMaxDps": false
         }
       ],
@@ -1083,7 +1134,7 @@
       },
       "tags": [
         "T4",
-        "super-space-ship",
+        "space-ship",
         "AIR",
         "AORB",
         "transportableORB",
@@ -1097,7 +1148,7 @@
       "hp": 400,
       "shield": 100,
       "speed": 1,
-      "range": 360,
+      "range": 300,
       "buildTime": 18,
       "armor": 0,
       "shieldRegen": 0.2,
@@ -1129,7 +1180,30 @@
         }
       ],
       "image": "img/database/bug.avif",
-      "vision": 25
+      "vision": 25,
+      "weapons": [
+        {
+          "name": {
+            "ru": "ПВО",
+            "en": "AA"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 40,
+          "fireDelay": 0.5,
+          "mainDps": true,
+          "range": 300,
+          "turret": "TurST/turret_3",
+          "projectile": "TurST/projectile_1",
+          "armourIgnoreAmount": 0,
+          "tags": [
+            "anti-air",
+            "anti-ground",
+            "anti-orbital"
+          ]
+        }
+      ]
     },
     {
       "id": "buiair",
@@ -1202,7 +1276,7 @@
       },
       "faction": "fenearth",
       "desc": {
-        "ru": "Может строить здания и чинить в небольшом радиусе • Маневренный, легкобронированный • Есть защита от ракет • Для строительства на льду, лаве, насыпях, мостах и в тоннелях, юнит должен находиться над ними/в них • (Народное прозвище: Батончик)",
+        "ru": "Может строить здания и чинить в небольшом радиусе • Маневренный, легкобронированный • Есть защита от ракет • Для строительства на льду, лаве, насыпях, мостах и в тоннелях юнит должен находиться над ними/в них • (Народное прозвище: Батончик)",
         "en": "Can build buildings and repair in a small radius • Maneuverable, lightly armored • Has missile defense • To build on ice, lava, embankments, bridges and in tunnels, the unit must be above/in them • (Popular nickname: Candy Bar)"
       },
       "tags": [
@@ -1268,7 +1342,7 @@
       },
       "faction": "fenearth",
       "desc": {
-        "ru": "Может строить здания и чинить в среднем радиусе • Тяжелобронированный, медленный • Есть защита от ракет • Для строительства на льду, лаве, насыпях, мостах и в тоннелях, юнит должен находиться над ними/в них • (Народное прозвище: Батончик)",
+        "ru": "Может строить здания и чинить в среднем радиусе • Тяжелобронированный, медленный • Есть защита от ракет • Для строительства на льду, лаве, насыпях, мостах и в тоннелях юнит должен находиться над ними/в них • (Народное прозвище: Батончик)",
         "en": "Can build buildings and repair in a medium radius • Heavily armored, slow • Has missile defense • To build on ice, lava, embankments, bridges and in tunnels, the unit must be above/in them • (Popular nickname: Candy Bar)"
       },
       "tags": [
@@ -1333,7 +1407,7 @@
       },
       "faction": "proton",
       "desc": {
-        "ru": "Может строить здания и чинить в среднем радиусе • Средняя скорость и бронирование, может ходить по горам • Перевозит пехотные отряды и буксирует артиллерию • Имеет пушку для защиты • Для строительства на льду, лаве, насыпях, мостах и в тоннелях, юнит должен находиться над ними/в них",
+        "ru": "Может строить здания и чинить в среднем радиусе • Средняя скорость и бронирование, может ходить по горам • Перевозит пехотные отряды и буксирует артиллерию • Имеет пушку для защиты • Для строительства на льду, лаве, насыпях, мостах и в тоннелях юнит должен находиться над ними/в них",
         "en": "Can build buildings and repair over a medium radius • Medium speed and armor, can walk over mountains • Transports infantry squads and tows artillery • Has a cannon for defense • To build on ice, lava, embankments, bridges and in tunnels, the unit must be above them/inside them"
       },
       "tags": [
@@ -1371,6 +1445,8 @@
           "projectile": "projectile_1",
           "armourIgnoreAmount": 3,
           "tags": [
+            "anti-air",
+            "anti-ground",
             "laser"
           ],
           "ignoreMaxDps": false
@@ -1439,7 +1515,7 @@
       },
       "faction": "fenearth",
       "desc": {
-        "ru": "Может строить здания и чинить в большом радиусе • Прочный, медленный, есть защита от топерд • Для строительства на льду, насыпях, мостах и в каналах, юнит должен находиться рядом с ними/в них",
+        "ru": "Может строить здания и чинить в большом радиусе • Прочный, медленный, есть защита от торпед • Для строительства на льду, насыпях, мостах и в каналах юнит должен находиться рядом с ними/в них",
         "en": "Can build buildings and repair over a large radius • Durable, slow, has torpedo protection • To build on ice, embankments, bridges and canals, the unit must be next to or inside them"
       },
       "tags": [
@@ -1507,7 +1583,7 @@
       },
       "faction": "fenearth",
       "desc": {
-        "ru": "Может строить здания и чинить в большом радиусе • Вооружен торпедным аппаратом для защиты от подводных угроз • Есть защита от торпед и ракет • Для строительства на льду, насыпях, мостах и в каналах, юнит должен находиться рядом с ними/в них",
+        "ru": "Может строить здания и чинить в большом радиусе • Вооружен торпедным аппаратом для защиты от подводных угроз • Есть защита от торпед и ракет • Для строительства на льду, насыпях, мостах и в каналах юнит должен находиться рядом с ними/в них",
         "en": "Can build buildings and repair over a large radius • Armed with a torpedo tube for defense against underwater threats • Has protection against torpedoes and missiles • To build on ice, embankments, bridges and in canals, the unit must be next to or inside them"
       },
       "tags": [
@@ -1623,7 +1699,7 @@
       },
       "faction": "fenearth",
       "desc": {
-        "ru": "Может строить здания и чинить в небольшом радиусе • Может построить орбитальную верфь, медленный • Для строительства на льду, лаве, насыпях, мостах и в каналах, юнит должен находиться над ними",
+        "ru": "Может строить здания и чинить в небольшом радиусе • Может построить орбитальную верфь, медленный • Для строительства на льду, лаве, насыпях, мостах и в каналах юнит должен находиться над ними",
         "en": "Can build buildings and repair within a small radius • Can build an orbital shipyard, slow • To build on ice, lava, embankments, bridges and in canals, the unit must be above them"
       },
       "tags": [
@@ -1694,7 +1770,7 @@
       },
       "tags": [
         "T3",
-        "super-space-ship",
+        "space-ship",
         "AIR",
         "AORB",
         "transportableORB",
@@ -1723,13 +1799,13 @@
           "damage": 90,
           "fireDelay": 0.8333,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 350,
           "turret": "turret_1",
           "projectile": "projectile_1",
           "armourIgnoreAmount": 0,
           "tags": [
             "anti-air",
-            "anti-sub",
             "anti-orbital",
             "long"
           ]
@@ -1747,18 +1823,59 @@
           "fireDelay": 63,
           "warmup": 0.1667,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 650,
           "turret": "turret_44",
           "projectile": "projectile_bomb2",
           "armourIgnoreAmount": 0,
           "tags": [
             "anti-air",
-            "anti-sub",
             "anti-orbital",
             "splash",
             "long"
           ],
           "splashRadius": 110
+        },
+        {
+          "name": {
+            "ru": "ПВО",
+            "en": "AA"
+          },
+          "count": 2,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 20,
+          "fireDelay": 0.25,
+          "mainDps": false,
+          "ignoreMaxDps": false,
+          "range": 300,
+          "turret": "TurBu/turret_1",
+          "projectile": "TurBu/projectile_1",
+          "armourIgnoreAmount": 3,
+          "tags": [
+            "anti-air"
+          ]
+        },
+        {
+          "name": {
+            "ru": "ПВО",
+            "en": "AA"
+          },
+          "count": 2,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 20,
+          "fireDelay": 0.25,
+          "mainDps": false,
+          "ignoreMaxDps": false,
+          "range": 300,
+          "turret": "TurBu/turret_3",
+          "projectile": "TurBu/projectile_2",
+          "armourIgnoreAmount": 0,
+          "tags": [
+            "anti-air",
+            "anti-orbital"
+          ]
         }
       ],
       "atmosphere": {
@@ -1770,7 +1887,8 @@
         "cooldown": 20,
         "minDistance": 2000
       },
-      "vision": 20
+      "vision": 20,
+      "image": "img/database/bulyotsp.avif"
     },
     {
       "id": "carifzr",
@@ -1817,7 +1935,7 @@
           "turret": "turret_1",
           "projectile": "projectile_1",
           "tags": [
-            "anti-orbital"
+            "anti-ground"
           ]
         },
         {
@@ -1837,7 +1955,6 @@
           "projectile": "projectile_flak",
           "tags": [
             "anti-air",
-            "anti-orbital",
             "splash"
           ],
           "spread": 150,
@@ -1915,7 +2032,7 @@
       },
       "tags": [
         "T4",
-        "super-bot",
+        "bot",
         "OVER_CLIFF_WATER",
         "transportable",
         "radar15",
@@ -1952,7 +2069,8 @@
           "projectile": "projectile_1",
           "armourIgnoreAmount": 10,
           "tags": [
-            "anti-orbital",
+            "anti-air",
+            "anti-ground",
             "laser"
           ]
         },
@@ -1972,7 +2090,8 @@
           "projectile": "projectile_3",
           "armourIgnoreAmount": 30,
           "tags": [
-            "anti-orbital",
+            "anti-air",
+            "anti-ground",
             "laser"
           ]
         },
@@ -2044,7 +2163,7 @@
       },
       "tags": [
         "T3",
-        "super-plane",
+        "plane",
         "AIR",
         "AORB",
         "transportableORB",
@@ -2055,7 +2174,7 @@
       "hp": 750,
       "shield": 400,
       "speed": 1.3,
-      "range": 240,
+      "range": 300,
       "buildTime": 25,
       "armor": 0,
       "shieldRegen": 0.1,
@@ -2071,10 +2190,49 @@
           "projectileDelay": 0,
           "damage": 5,
           "fireDelay": 0.3333,
-          "mainDps": true,
+          "mainDps": false,
           "range": 240,
           "turret": "turret_1",
           "projectile": "projectile_1",
+          "armourIgnoreAmount": 0,
+          "tags": [
+            "anti-air",
+            "anti-orbital"
+          ]
+        },
+        {
+          "name": {
+            "ru": "ПВО",
+            "en": "AA"
+          },
+          "count": 4,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 21,
+          "fireDelay": 0.3333,
+          "mainDps": true,
+          "range": 270,
+          "turret": "TurC/turret_1",
+          "projectile": "TurC/projectile_1",
+          "armourIgnoreAmount": 5,
+          "tags": [
+            "anti-air"
+          ]
+        },
+        {
+          "name": {
+            "ru": "ПВО",
+            "en": "AA"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 40,
+          "fireDelay": 0.5833,
+          "mainDps": false,
+          "range": 300,
+          "turret": "TurL/turret_3",
+          "projectile": "TurL/projectile_1",
           "armourIgnoreAmount": 0,
           "tags": [
             "anti-air",
@@ -2102,12 +2260,12 @@
       },
       "faction": "fenearth",
       "desc": {
-        "ru": "Стелс под водой, маломанёвреннен • Имеет мощные торпеды и лазеры • Производит тактические и ядерные ракеты • Может стрелять по орбите • Хороший сонар • (Народное прозвище: Сигара, Краб)",
+        "ru": "Стелс под водой, маломанёвренный • Имеет мощные торпеды и лазеры • Производит тактические и ядерные ракеты • Может стрелять по орбите • Хороший сонар • (Народное прозвище: Сигара, Краб)",
         "en": "Stealth underwater, low manoeuvrability • Has powerful torpedoes and lasers • Produces tactical and nuclear missiles • Can fire at orbit • Good sonar • (Popular nickname: Cigar, Crab)"
       },
       "tags": [
         "T3",
-        "super-ship",
+        "ship",
         "WATER",
         "radar15",
         "radar30",
@@ -2140,7 +2298,8 @@
           "turret": "turret_TT",
           "projectile": "projectile_torpedo",
           "tags": [
-            "anti-orbital",
+            "anti-ground",
+            "anti-sub",
             "long"
           ]
         },
@@ -2159,7 +2318,8 @@
           "turret": "turret_11",
           "projectile": "projectile_1",
           "tags": [
-            "anti-orbital",
+            "anti-air",
+            "anti-ground",
             "laser",
             "long"
           ]
@@ -2240,7 +2400,7 @@
           "projectile": "projectile_artycanon1",
           "armourIgnoreAmount": 10,
           "tags": [
-            "anti-orbital",
+            "anti-ground",
             "splash",
             "long"
           ],
@@ -2262,7 +2422,7 @@
           "turret": "turret_1",
           "projectile": "projectile_1",
           "tags": [
-            "anti-orbital",
+            "anti-ground",
             "long"
           ]
         },
@@ -2282,7 +2442,6 @@
           "projectile": "projectile_2",
           "tags": [
             "anti-air",
-            "anti-orbital",
             "long"
           ]
         },
@@ -2385,7 +2544,9 @@
           "range": 240,
           "turret": "turret_1",
           "projectile": "projectile_1",
-          "tags": [],
+          "tags": [
+            "anti-ground"
+          ],
           "ignoreMaxDps": false
         },
         {
@@ -2424,7 +2585,7 @@
       },
       "tags": [
         "T3",
-        "super-ship",
+        "ship",
         "WATER",
         "sonar30",
         "RepairableShip"
@@ -2456,11 +2617,32 @@
           "projectile": "projectile_1",
           "armourIgnoreAmount": 10,
           "tags": [
+            "anti-ground",
             "splash",
             "long"
           ],
           "spread": 50,
           "splashRadius": 45
+        },
+        {
+          "name": {
+            "ru": "ПВО",
+            "en": "AA"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 40,
+          "fireDelay": 0.5833,
+          "mainDps": false,
+          "range": 300,
+          "turret": "TurL/turret_3",
+          "projectile": "TurL/projectile_1",
+          "armourIgnoreAmount": 0,
+          "tags": [
+            "anti-air",
+            "anti-orbital"
+          ]
         }
       ],
       "image": "img/database/cutfzr3.avif",
@@ -2504,6 +2686,7 @@
           "damage": 60,
           "fireDelay": 11,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 280,
           "turret": "turret_TT",
           "projectile": "projectile_torpedo",
@@ -2522,6 +2705,7 @@
           "damage": 60,
           "fireDelay": 4.1667,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 280,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -2534,7 +2718,8 @@
         "max": 1,
         "recharge": 10
       },
-      "vision": 16
+      "vision": 16,
+      "image": "img/database/cutpe.avif"
     },
     {
       "id": "dartrekon",
@@ -2549,7 +2734,7 @@
       },
       "tags": [
         "T3",
-        "super-bot",
+        "bot",
         "OVER_CLIFF_WATER",
         "transportable",
         "AORB",
@@ -2582,7 +2767,7 @@
           "turret": "turret_1",
           "projectile": "projectile_1",
           "tags": [
-            "anti-orbital",
+            "anti-ground",
             "laser"
           ],
           "ignoreMaxDps": false
@@ -2602,7 +2787,7 @@
           "turret": "turret_3",
           "projectile": "projectile_AA",
           "tags": [
-            "anti-orbital",
+            "anti-air",
             "rocket"
           ],
           "ignoreMaxDps": false
@@ -2670,6 +2855,7 @@
           "damage": 25,
           "fireDelay": 1.6667,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 170,
           "turret": "turret_zahvat",
           "projectile": "projectile_ZAHVAT",
@@ -2687,10 +2873,12 @@
           "damage": 10,
           "fireDelay": 0.8333,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 170,
           "turret": "turret_1",
           "projectile": "projectile_1",
           "tags": [
+            "anti-ground",
             "laser"
           ]
         },
@@ -2705,10 +2893,12 @@
           "damage": 65,
           "fireDelay": 3.3333,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 170,
           "turret": "turret_5",
           "projectile": "projectile_2",
           "tags": [
+            "anti-air",
             "rocket"
           ]
         }
@@ -2717,7 +2907,8 @@
         "time": 3.5,
         "radius": 270
       },
-      "vision": 12
+      "vision": 12,
+      "image": "img/database/deg.avif"
     },
     {
       "id": "drefzr",
@@ -2763,7 +2954,9 @@
           "range": 230,
           "turret": "turret_1",
           "projectile": "projectile_1",
-          "tags": [],
+          "tags": [
+            "anti-ground"
+          ],
           "ignoreMaxDps": false
         },
         {
@@ -2814,7 +3007,7 @@
       },
       "faction": "proton",
       "desc": {
-        "ru": "Дрон-разведчик, имеет радар, хороший обзор и манёвренность • Бомба-камикадзе, производит сильный стан-взрыв при атаке на врага • Показывает местность некоторе время после уничтожения",
+        "ru": "Дрон-разведчик, имеет радар, хороший обзор и манёвренность • Бомба-камикадзе, производит сильный стан-взрыв при атаке на врага • Показывает местность некоторое время после уничтожения",
         "en": "Scout drone with radar, good vision and manoeuvrability • Kamikaze bomb that produces a strong stun explosion when attacking an enemy • Reveals the terrain for some time after being destroyed"
       },
       "tags": [
@@ -2904,6 +3097,7 @@
           "areaDamage": 100,
           "fireDelay": 5,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 320,
           "turret": "turret_2",
           "projectile": "projectile_artycanon1",
@@ -2934,7 +3128,8 @@
           "ship",
           "space-ship",
           "building"
-        ]
+        ],
+        "buildings": []
       },
       "transports": [
         {
@@ -2953,7 +3148,8 @@
           ]
         }
       ],
-      "vision": 14
+      "vision": 14,
+      "image": "img/database/drooppe.avif"
     },
     {
       "id": "drot",
@@ -2990,12 +3186,13 @@
             "ru": "Орудие 1",
             "en": "Weapon 1"
           },
-          "count": 2,
+          "count": 1,
           "projectileCount": 1,
           "projectileDelay": 0,
           "damage": 18,
           "fireDelay": 0.1667,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 20,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -3007,7 +3204,8 @@
           "stunDuration": 0.1
         }
       ],
-      "vision": 20
+      "vision": 20,
+      "image": "img/database/drot.avif"
     },
     {
       "id": "drshfzr",
@@ -3053,7 +3251,27 @@
         }
       ],
       "image": "img/database/drshfzr.avif",
-      "vision": 18
+      "vision": 18,
+      "weapons": [
+        {
+          "name": {
+            "ru": "ПВО",
+            "en": "AA"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 20,
+          "fireDelay": 0.5,
+          "mainDps": true,
+          "range": 300,
+          "turret": "Tur/turret_3",
+          "projectile": "Tur/projectile_1",
+          "tags": [
+            "anti-air"
+          ]
+        }
+      ]
     },
     {
       "id": "engineerfzr",
@@ -3063,7 +3281,7 @@
       },
       "faction": "fenearth",
       "desc": {
-        "ru": "Могут строить здания и чинить юниты • Могут окапываться для снижения получаемого урона • Для строительства на льду, лаве, насыпях, мостах и в тоннелях, юнит должен находиться над ними/в них",
+        "ru": "Могут строить здания и чинить юниты • Могут окапываться для снижения получаемого урона • Для строительства на льду, лаве, насыпях, мостах и в тоннелях юнит должен находиться над ними/в них",
         "en": "Can build buildings and repair units • Can dig in to reduce damage taken • To build on ice, lava, embankments, bridges and in tunnels, the unit must be above/in them"
       },
       "tags": [
@@ -3121,7 +3339,7 @@
       },
       "faction": "proton",
       "desc": {
-        "ru": "Могут строить здания и чинить • Хорошо плавают • Для строительства на льду, лаве, насыпях, мостах и в тоннелях, юнит должен находиться над ними/в них",
+        "ru": "Могут строить здания и чинить • Хорошо плавают • Для строительства на льду, лаве, насыпях, мостах и в тоннелях юнит должен находиться над ними/в них",
         "en": "Can build and repair buildings • Good swimmers • To build on ice, lava, embankments, bridges and in tunnels, the unit must be above/in them"
       },
       "tags": [
@@ -3173,7 +3391,8 @@
           "mudb"
         ]
       },
-      "vision": 12
+      "vision": 12,
+      "image": "img/database/engineerprot.avif"
     },
     {
       "id": "esmfzr",
@@ -3217,7 +3436,10 @@
           "range": 260,
           "turret": "turret_TT",
           "projectile": "projectile_torpedo",
-          "tags": [],
+          "tags": [
+            "anti-ground",
+            "anti-sub"
+          ],
           "ignoreMaxDps": false
         },
         {
@@ -3234,7 +3456,9 @@
           "range": 260,
           "turret": "turret_1",
           "projectile": "projectile_1",
-          "tags": [],
+          "tags": [
+            "anti-ground"
+          ],
           "ignoreMaxDps": false
         },
         {
@@ -3277,7 +3501,7 @@
       },
       "tags": [
         "T3",
-        "super-space-ship",
+        "space-ship",
         "AIR",
         "radar15",
         "radar30",
@@ -3312,7 +3536,8 @@
           "projectile": "projectile_2",
           "armourIgnoreAmount": 0,
           "tags": [
-            "anti-orbital",
+            "anti-air",
+            "anti-ground",
             "stun"
           ],
           "stunDuration": 4,
@@ -3364,7 +3589,27 @@
           "projectile": "projectile_0",
           "armourIgnoreAmount": 10,
           "tags": [
+            "anti-ground",
             "rocket"
+          ]
+        },
+        {
+          "name": {
+            "ru": "ПВО",
+            "en": "AA"
+          },
+          "count": 2,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 25,
+          "fireDelay": 0.25,
+          "mainDps": false,
+          "range": 230,
+          "turret": "TurP/turret_1",
+          "projectile": "TurP/projectile_1",
+          "armourIgnoreAmount": 5,
+          "tags": [
+            "anti-air"
           ]
         }
       ],
@@ -3402,7 +3647,31 @@
         "points": 5,
         "regen": 0.004
       },
-      "vision": 14
+      "vision": 14,
+      "weapons": [
+        {
+          "name": {
+            "ru": "Лазер",
+            "en": "Laser"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 50,
+          "fireDelay": 0.3333,
+          "mainDps": true,
+          "ignoreMaxDps": false,
+          "range": 200,
+          "turret": "TurPEF/turret_2",
+          "projectile": "TurPEF/projectile_2",
+          "armourIgnoreAmount": 3,
+          "tags": [
+            "anti-air",
+            "laser"
+          ]
+        }
+      ],
+      "image": "img/database/figpe.avif"
     },
     {
       "id": "flibot",
@@ -3431,7 +3700,30 @@
       "selfRegen": 0.2,
       "turnSpeed": 2,
       "image": "img/database/flibot.avif",
-      "vision": 14
+      "vision": 14,
+      "weapons": [
+        {
+          "name": {
+            "ru": "Лазер",
+            "en": "Laser"
+          },
+          "count": 2,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 20,
+          "fireDelay": 0.4167,
+          "mainDps": true,
+          "range": 150,
+          "turret": "TurPEFB/turret_1",
+          "projectile": "TurPEFB/projectile_1",
+          "armourIgnoreAmount": 3,
+          "tags": [
+            "anti-air",
+            "anti-ground",
+            "laser"
+          ]
+        }
+      ]
     },
     {
       "id": "grap",
@@ -3475,6 +3767,7 @@
           "fireDelay": 0.5,
           "warmup": 0.1667,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 270,
           "turret": "turret_2",
           "projectile": "projectile_1",
@@ -3512,7 +3805,8 @@
           ]
         }
       ],
-      "vision": 20
+      "vision": 20,
+      "image": "img/database/grap.avif"
     },
     {
       "id": "guardian",
@@ -3522,7 +3816,7 @@
       },
       "faction": "fenearth",
       "desc": {
-        "ru": "Медленный, очень бронированный • Может стрелять по целям под водой, на земле, в воздухе и на орбите • Хорошая защита от ракет • Способен бостреливать космические корабли из под воды",
+        "ru": "Медленный, очень бронированный • Может стрелять по целям под водой, на земле, в воздухе и на орбите • Хорошая защита от ракет • Способен обстреливать космические корабли из-под воды",
         "en": "Slow, heavily armored • Can fire at targets underwater, on land, in the air and in orbit • Good missile defense • Can shell spacecraft from underwater"
       },
       "tags": [
@@ -3560,7 +3854,8 @@
           "projectile": "projectile_1",
           "armourIgnoreAmount": 4,
           "tags": [
-            "anti-orbital",
+            "anti-air",
+            "anti-ground",
             "laser"
           ],
           "ignoreMaxDps": false
@@ -3633,6 +3928,8 @@
           "projectile": "projectile_1",
           "armourIgnoreAmount": 3,
           "tags": [
+            "anti-air",
+            "anti-ground",
             "rocket"
           ]
         }
@@ -3761,7 +4058,7 @@
       },
       "tags": [
         "T4",
-        "super-tank",
+        "tank",
         "LAND",
         "transportable",
         "HeavyDrop",
@@ -3794,6 +4091,7 @@
           "turret": "turret_1",
           "projectile": "projectile_1",
           "tags": [
+            "anti-ground",
             "splash",
             "long"
           ],
@@ -3818,6 +4116,7 @@
           "projectile": "projectile_artycanon1",
           "armourIgnoreAmount": 10,
           "tags": [
+            "anti-ground",
             "splash",
             "long"
           ],
@@ -3842,7 +4141,7 @@
       },
       "tags": [
         "titan",
-        "super-ship",
+        "ship",
         "WATER",
         "radar15",
         "radar30",
@@ -3856,7 +4155,7 @@
       "hp": 21000,
       "speed": 0.5,
       "range": 700,
-      "buildTime": 650,
+      "buildTime": 550,
       "armor": 13,
       "selfRegen": 0.3,
       "turnSpeed": 0.4,
@@ -3879,14 +4178,15 @@
           "projectile": "projectile_SIP2",
           "tags": [
             "anti-air",
-            "anti-orbital",
+            "anti-ground",
             "laser",
             "splash",
             "stun",
             "long"
           ],
           "splashRadius": 60,
-          "stunDuration": 8
+          "stunDuration": 8,
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -3904,9 +4204,10 @@
           "projectile": "projectile_11",
           "tags": [
             "anti-air",
-            "anti-orbital",
+            "anti-ground",
             "long"
-          ]
+          ],
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -3924,12 +4225,13 @@
           "turret": "turret_0",
           "projectile": "projectile_artycanon1",
           "tags": [
-            "anti-orbital",
+            "anti-ground",
             "splash",
             "long"
           ],
           "spread": 40,
-          "splashRadius": 110
+          "splashRadius": 110,
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -3954,7 +4256,8 @@
             "stun",
             "long"
           ],
-          "stunDuration": 8
+          "stunDuration": 8,
+          "ignoreMaxDps": false
         }
       ],
       "missileDefense": {
@@ -4012,7 +4315,8 @@
           ]
         }
       ],
-      "vision": 40
+      "vision": 40,
+      "image": "img/database/kraken.avif"
     },
     {
       "id": "lasdef",
@@ -4096,7 +4400,7 @@
           "projectile": "projectile_Sub",
           "tags": [
             "anti-sub",
-            "anti-orbital",
+            "anti-ground",
             "splash",
             "long"
           ],
@@ -4117,7 +4421,7 @@
           "turret": "turret_1",
           "projectile": "projectile_1",
           "tags": [
-            "anti-orbital",
+            "anti-ground",
             "long"
           ]
         },
@@ -4137,7 +4441,6 @@
           "projectile": "projectile_2",
           "tags": [
             "anti-air",
-            "anti-orbital",
             "long"
           ]
         },
@@ -4187,7 +4490,7 @@
       },
       "tags": [
         "titan",
-        "super-tank",
+        "tank",
         "OVER_CLIFF_WATER",
         "transportable",
         "AORB",
@@ -4202,7 +4505,7 @@
       "shield": 7000,
       "speed": 0.4,
       "range": 700,
-      "buildTime": 450,
+      "buildTime": 400,
       "armor": 13,
       "shieldRegen": 0.4,
       "selfRegen": 0.55,
@@ -4226,7 +4529,7 @@
           "projectile": "projectile_SIP2",
           "tags": [
             "anti-air",
-            "anti-orbital",
+            "anti-ground",
             "laser",
             "splash",
             "stun",
@@ -4251,7 +4554,7 @@
           "projectile": "projectile_3",
           "armourIgnoreAmount": 10,
           "tags": [
-            "anti-orbital",
+            "anti-ground",
             "laser",
             "long"
           ]
@@ -4272,7 +4575,7 @@
           "projectile": "projectile_4",
           "armourIgnoreAmount": 7,
           "tags": [
-            "anti-orbital",
+            "anti-ground",
             "laser",
             "long"
           ]
@@ -4483,6 +4786,7 @@
           "damage": 25,
           "fireDelay": 1.6667,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 190,
           "turret": "turret_zahvat",
           "projectile": "projectile_ZAHVAT",
@@ -4500,6 +4804,7 @@
           "damage": 27,
           "fireDelay": 0.5833,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 190,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -4519,6 +4824,7 @@
           "areaDamage": 70,
           "fireDelay": 4.1667,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 190,
           "turret": "turret_7",
           "projectile": "projectile_2",
@@ -4536,7 +4842,8 @@
         "time": 3.5,
         "radius": 270
       },
-      "vision": 16
+      "vision": 16,
+      "image": "img/database/marschpe.avif"
     },
     {
       "id": "megalodon",
@@ -4551,7 +4858,7 @@
       },
       "tags": [
         "T4",
-        "super-ship",
+        "ship",
         "WATER",
         "radar15",
         "radar30",
@@ -4588,7 +4895,7 @@
           "projectile": "projectile_artycanon2",
           "armourIgnoreAmount": 15,
           "tags": [
-            "anti-orbital",
+            "anti-ground",
             "splash",
             "long"
           ],
@@ -4634,7 +4941,7 @@
           "projectile": "projectile_artycanon1",
           "armourIgnoreAmount": 15,
           "tags": [
-            "anti-orbital",
+            "anti-ground",
             "rocket",
             "long"
           ],
@@ -4656,7 +4963,7 @@
           "turret": "turret_1",
           "projectile": "projectile_1",
           "tags": [
-            "anti-orbital",
+            "anti-ground",
             "long"
           ]
         },
@@ -4790,6 +5097,7 @@
           "areaDamage": 100,
           "fireDelay": 8.3333,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 220,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -4806,9 +5114,11 @@
         "buildRange": 150,
         "repairSpeed": 0.2,
         "buildSpeed": 1,
-        "healTags": []
+        "healTags": [],
+        "buildings": []
       },
-      "vision": 15
+      "vision": 15,
+      "image": "img/database/miner.avif"
     },
     {
       "id": "minomprot",
@@ -4851,6 +5161,7 @@
           "areaDamage": 100,
           "fireDelay": 5.8333,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 160,
           "turret": "turret_7",
           "projectile": "projectile_2",
@@ -4862,7 +5173,8 @@
           "splashRadius": 20
         }
       ],
-      "vision": 14
+      "vision": 14,
+      "image": "img/database/minomprot.avif"
     },
     {
       "id": "mir",
@@ -4872,12 +5184,12 @@
       },
       "faction": "fenearth",
       "desc": {
-        "ru": "Перевозит большое количестко юнитов • Атакует наземные, воздушные и космические цели • Имеет тактический лазер",
+        "ru": "Перевозит большое количество юнитов • Атакует наземные, воздушные и космические цели • Имеет тактический лазер",
         "en": "Transports a large number of units • Attacks ground, air and space targets • Has a tactical laser"
       },
       "tags": [
         "titan",
-        "super-plane",
+        "plane",
         "AIR",
         "desant",
         "BIG",
@@ -4889,7 +5201,7 @@
       "hp": 18000,
       "speed": 1.4,
       "range": 600,
-      "buildTime": 450,
+      "buildTime": 400,
       "armor": 8,
       "selfRegen": 0.4,
       "turnSpeed": 0.6,
@@ -4936,7 +5248,7 @@
           "armourIgnoreAmount": 15,
           "tags": [
             "anti-air",
-            "anti-orbital",
+            "anti-ground",
             "splash",
             "long"
           ],
@@ -4994,12 +5306,12 @@
       },
       "faction": "fenearth",
       "desc": {
-        "ru": "Защищает от снарядов на земле и под водой • Может выдержать попадение тактической ракеты • Вооружен флак-зениткой для защиты от самолётов • Находясь под водой, дает возможность перемещаться по дну всем наземным юнитам • Для перемещения других юнитов под воду нужно подвести щит под вордой к берегу • При выходе за пределы щита, неплавающие юниты уничтожаются",
+        "ru": "Защищает от снарядов на земле и под водой • Может выдержать попадание тактической ракеты • Вооружен флак-зениткой для защиты от самолётов • Находясь под водой, дает возможность перемещаться по дну всем наземным юнитам • Для перемещения других юнитов под воду нужно подвести щит под водой к берегу • При выходе за пределы щита неплавающие юниты уничтожаются",
         "en": "Protects against projectiles on land and underwater • Can withstand a hit from a tactical missile • Armed with a flak cannon for defense against aircraft • While underwater, allows all ground units to move along the seabed • To move other units underwater, bring the shield underwater to the shore • Units that cannot swim are destroyed when leaving the shield's area"
       },
       "tags": [
         "T3",
-        "super-bot",
+        "bot",
         "OVER_CLIFF_WATER",
         "transportable",
         "waterDrop",
@@ -5093,6 +5405,7 @@
           "fireDelay": 0.8333,
           "warmup": 0.1667,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 200,
           "turret": "turret_2",
           "projectile": "projectile_1",
@@ -5129,7 +5442,8 @@
           ]
         }
       ],
-      "vision": 15
+      "vision": 15,
+      "image": "img/database/nahesansp.avif"
     },
     {
       "id": "pbuisp",
@@ -5139,7 +5453,7 @@
       },
       "faction": "proton",
       "desc": {
-        "ru": "Может строить здания и чинить в небольшом радиусе • Медленный, может построить орбитальные верфи и установки • Есть сверсветовой привод • Для строительства на льду, лаве, насыпях, мостах и в каналах, юнит должен находиться над ними • (Народное прозвище: Гробик)",
+        "ru": "Может строить здания и чинить в небольшом радиусе • Медленный, может построить орбитальные верфи и установки • Есть сверхсветовой привод • Для строительства на льду, лаве, насыпях, мостах и в каналах юнит должен находиться над ними • (Народное прозвище: Гробик)",
         "en": "Can build buildings and repair within a small radius • Slow, can build orbital shipyards and installations • Has a superluminal drive • To build on ice, lava, embankments, bridges and canals, the unit must be positioned above them • (Popular nickname: Little Coffin)"
       },
       "tags": [
@@ -5203,7 +5517,8 @@
           "sfacpe"
         ]
       },
-      "vision": 15
+      "vision": 15,
+      "image": "img/database/pbuisp.avif"
     },
     {
       "id": "plarm",
@@ -5246,6 +5561,7 @@
           "areaDamage": 200,
           "fireDelay": 7.5,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 440,
           "minRange": 200,
           "turret": "turret_1",
@@ -5260,7 +5576,8 @@
           "splashRadius": 55
         }
       ],
-      "vision": 14
+      "vision": 14,
+      "image": "img/database/plarm.avif"
     },
     {
       "id": "quarterer",
@@ -5275,7 +5592,7 @@
       },
       "tags": [
         "T3",
-        "super-bot",
+        "bot",
         "OVER_CLIFF_WATER",
         "transportable",
         "radar15",
@@ -5309,7 +5626,9 @@
           "turret": "turret_1",
           "projectile": "projectile_1",
           "armourIgnoreAmount": 11,
-          "tags": []
+          "tags": [
+            "anti-ground"
+          ]
         },
         {
           "name": {
@@ -5325,7 +5644,10 @@
           "range": 210,
           "turret": "turret_21",
           "projectile": "projectile_3",
-          "tags": []
+          "tags": [
+            "anti-air",
+            "anti-ground"
+          ]
         }
       ],
       "image": "img/database/quarterer.avif",
@@ -5372,7 +5694,7 @@
       },
       "faction": "proton",
       "desc": {
-        "ru": "Быстрый, манёвренный, дешёвый, легендарный • Атакует по земле и воздуху • Хорошо подходит для дерзких менёвров • (Народное прозвище: Тачанка)",
+        "ru": "Быстрый, манёвренный, дешёвый, легендарный • Атакует по земле и воздуху • Хорошо подходит для дерзких манёвров • (Народное прозвище: Тачанка)",
         "en": "Fast, manoeuvrable, cheap, legendary • Attacks ground and air • Great for daring manoeuvres • (Folk nickname: Tachanka)"
       },
       "tags": [
@@ -5407,6 +5729,8 @@
           "turret": "turret_1",
           "projectile": "projectile_1",
           "tags": [
+            "anti-air",
+            "anti-ground",
             "laser"
           ],
           "ignoreMaxDps": false
@@ -5525,7 +5849,7 @@
       },
       "tags": [
         "T3",
-        "super-tank",
+        "tank",
         "LAND",
         "transportable",
         "HeavyDrop",
@@ -5557,6 +5881,7 @@
           "projectile": "projectile_1",
           "armourIgnoreAmount": 10,
           "tags": [
+            "anti-ground",
             "long"
           ],
           "ignoreMaxDps": false
@@ -5578,6 +5903,7 @@
           "projectile": "projectile_2",
           "armourIgnoreAmount": 10,
           "tags": [
+            "anti-ground",
             "rocket",
             "splash",
             "long"
@@ -5679,7 +6005,7 @@
       },
       "tags": [
         "T4",
-        "super-bot",
+        "bot",
         "OVER_CLIFF_WATER",
         "transportable",
         "waterDrop",
@@ -5714,7 +6040,7 @@
           "projectile": "projectile_1",
           "armourIgnoreAmount": 10,
           "tags": [
-            "anti-orbital",
+            "anti-ground",
             "splash",
             "long"
           ],
@@ -5758,7 +6084,8 @@
           "projectile": "projectile_3",
           "armourIgnoreAmount": 4,
           "tags": [
-            "anti-orbital",
+            "anti-air",
+            "anti-ground",
             "long"
           ]
         }
@@ -5916,6 +6243,7 @@
           "damage": 35,
           "fireDelay": 1,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 150,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -5923,7 +6251,8 @@
           "tags": []
         }
       ],
-      "vision": 16
+      "vision": 16,
+      "image": "img/database/scoutspe.avif"
     },
     {
       "id": "scpe",
@@ -5933,7 +6262,7 @@
       },
       "faction": "proton",
       "desc": {
-        "ru": "Быстрый, не может атаковать • Имеет радар и хороший радиус обзора • Показывает местность некоторе время после уничтожения",
+        "ru": "Быстрый, не может атаковать • Имеет радар и хороший радиус обзора • Показывает местность некоторое время после уничтожения",
         "en": "Fast, cannot attack • Has radar and good vision radius • Reveals the terrain for a while after being destroyed"
       },
       "tags": [
@@ -5967,12 +6296,12 @@
       },
       "faction": "fenearth",
       "desc": {
-        "ru": "Снайперский Лазерный Ударный Корабль • Представляет из себя сверхдальнобойную мощную лазерную ускорительную установку • Может бить по земле и по тяжелобронированным космическим целям с большого расстояния • Есть пушки для самообороны • Испуользуйте корабль только вместе с прикрытием и с предварительной разведкой!",
+        "ru": "Снайперский Лазерный Ударный Корабль • Представляет из себя сверхдальнобойную мощную лазерную ускорительную установку • Может бить по земле и по тяжелобронированным космическим целям с большого расстояния • Есть пушки для самообороны • Используйте корабль только вместе с прикрытием и с предварительной разведкой!",
         "en": "Sniper Laser Strike Ship • Is an ultra-long-range powerful laser accelerator installation • Can strike ground and heavily armored space targets from long range • Has guns for self-defense • Use the ship only with cover and after prior reconnaissance!"
       },
       "tags": [
         "T4",
-        "super-space-ship",
+        "space-ship",
         "AIR",
         "AORB",
         "RepairableCapitalShip"
@@ -5982,7 +6311,7 @@
       "hp": 5500,
       "shield": 2500,
       "speed": 0.4,
-      "range": 400,
+      "range": 1500,
       "buildTime": 180,
       "armor": 0,
       "shieldRegen": 0.2,
@@ -6009,6 +6338,31 @@
             "anti-orbital",
             "long"
           ]
+        },
+        {
+          "name": {
+            "ru": "Лазер",
+            "en": "Laser"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 5000,
+          "areaDamage": 4000,
+          "fireDelay": 111.1111,
+          "mainDps": false,
+          "range": 1500,
+          "turret": "turret_4",
+          "projectile": "projectile_2",
+          "tags": [
+            "anti-air",
+            "anti-ground",
+            "laser",
+            "splash",
+            "long"
+          ],
+          "spread": 5,
+          "splashRadius": 250
         }
       ],
       "ftlJump": {
@@ -6063,12 +6417,13 @@
           "areaDamage": 80,
           "fireDelay": 0.75,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 300,
           "turret": "turret_1",
           "projectile": "projectile_artycanon1",
           "armourIgnoreAmount": 5,
           "tags": [
-            "anti-orbital",
+            "anti-ground",
             "splash"
           ],
           "spread": 15,
@@ -6085,6 +6440,7 @@
           "damage": 50,
           "fireDelay": 0.75,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 300,
           "turret": "turret_2",
           "projectile": "projectile_2",
@@ -6094,7 +6450,8 @@
           ]
         }
       ],
-      "vision": 22
+      "vision": 22,
+      "image": "img/database/shipampf.avif"
     },
     {
       "id": "skms",
@@ -6104,12 +6461,12 @@
       },
       "faction": "fenearth",
       "desc": {
-        "ru": "(Семь Километров Смерти/Силы) • Очень мощный корабль планетарного превосходства • Мощное оружие, сильная броня и щиты, медлителен • Может производить тактическое, ядерное и гипер оружие • Может строить и чинить аюсолютно все стандартные юниты в своих трюмах • Может совершать бомбардировки с орбиты • Автоматически производит персональную защиту от тактических и ядерных ракет • Штабной юнит в случае потери штаба • Испуользуйте корабль вместе с прикрытием",
+        "ru": "(Семь Километров Смерти/Силы) • Очень мощный корабль планетарного превосходства • Мощное оружие, сильная броня и щиты, медлителен • Может производить тактическое, ядерное и гипер оружие • Может строить и чинить абсолютно все стандартные юниты в своих трюмах • Может совершать бомбардировки с орбиты • Автоматически производит персональную защиту от тактических и ядерных ракет • Штабной юнит в случае потери штаба • Используйте корабль вместе с прикрытием",
         "en": "(Seven Kilometers of Supremacy) • A very powerful planetary-superiority ship • Powerful weapons, strong armor and shields, slow • Can produce tactical, nuclear and hyper weapons • Can build and repair absolutely all standard units in its holds • Can conduct bombardments from orbit • Automatically produces personal defense against tactical and nuclear missiles • HQ unit in case the HQ is lost • Use the ship together with an escort"
       },
       "tags": [
         "T4",
-        "super-space-ship",
+        "space-ship",
         "AIR",
         "AORB",
         "radar15",
@@ -6186,7 +6543,8 @@
           "turret": "turret_11",
           "projectile": "projectile_2",
           "tags": [
-            "anti-orbital",
+            "anti-air",
+            "anti-ground",
             "laser",
             "splash",
             "long"
@@ -6400,7 +6758,9 @@
           "range": 180,
           "turret": "turret_1",
           "projectile": "projectile_1",
-          "tags": []
+          "tags": [
+            "anti-ground"
+          ]
         },
         {
           "name": {
@@ -6419,6 +6779,8 @@
           "projectile": "projectile_2",
           "armourIgnoreAmount": 10,
           "tags": [
+            "anti-air",
+            "anti-ground",
             "rocket",
             "splash"
           ],
@@ -6476,6 +6838,7 @@
           "damage": 25,
           "fireDelay": 1.6667,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 170,
           "turret": "turret_zahvat",
           "projectile": "projectile_ZAHVAT",
@@ -6493,6 +6856,7 @@
           "damage": 16,
           "fireDelay": 0.6667,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 170,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -6512,6 +6876,7 @@
           "areaDamage": 65,
           "fireDelay": 4.1667,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 170,
           "turret": "turret_7",
           "projectile": "projectile_2",
@@ -6527,7 +6892,8 @@
         "time": 3.5,
         "radius": 270
       },
-      "vision": 12
+      "vision": 12,
+      "image": "img/database/solpe.avif"
     },
     {
       "id": "spplpe",
@@ -6579,7 +6945,8 @@
           ]
         }
       ],
-      "vision": 15
+      "vision": 15,
+      "image": "img/database/spplpe.avif"
     },
     {
       "id": "starlet",
@@ -6594,7 +6961,7 @@
       },
       "tags": [
         "titan",
-        "super-plane",
+        "plane",
         "AIR",
         "AORB",
         "radar15",
@@ -6625,7 +6992,6 @@
           "damage": 300,
           "fireDelay": 5,
           "mainDps": false,
-          "ignoreMaxDps": false,
           "range": 600,
           "turret": "turret_6",
           "projectile": "projectile_5",
@@ -6634,7 +7000,8 @@
             "anti-air",
             "anti-orbital",
             "long"
-          ]
+          ],
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -6642,13 +7009,12 @@
             "en": "Laser"
           },
           "count": 1,
-          "projectileCount": 1,
+          "projectileCount": 2,
           "projectileDelay": 1,
           "damage": 9000,
           "fireDelay": 222.2222,
           "warmup": 5,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 600,
           "turret": "turret_main2",
           "projectile": "projectile_0",
@@ -6658,7 +7024,32 @@
             "anti-orbital",
             "laser",
             "long"
-          ]
+          ],
+          "ignoreMaxDps": false
+        },
+        {
+          "name": {
+            "ru": "Лазер",
+            "en": "Laser"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 0,
+          "areaDamage": 12000,
+          "fireDelay": 222.2222,
+          "mainDps": false,
+          "range": 600,
+          "turret": "turret_MAIN",
+          "projectile": "projectile_MLas",
+          "tags": [
+            "anti-air",
+            "anti-ground",
+            "laser",
+            "splash",
+            "long"
+          ],
+          "splashRadius": 750
         }
       ],
       "builder": {
@@ -6750,7 +7141,7 @@
       },
       "faction": "fenearth",
       "desc": {
-        "ru": "Сильный корабль планетарного превосходства • Хорошое оружие, броня и щиты, медлителен • Может производить тактическое и ядерное оружие • Может совершать бомбардировки с орбиты, есть торпеды • Может строить и чинить аюсолютно все Т2 юниты в своих трюмах • Автоматически производит персональную защиту от тактических ракет • Испуользуйте корабль вместе с прикрытием • (Народное прозвище: Дирижабль)",
+        "ru": "Сильный корабль планетарного превосходства • Хорошее оружие, броня и щиты, медлителен • Может производить тактическое и ядерное оружие • Может совершать бомбардировки с орбиты, есть торпеды • Может строить и чинить абсолютно все Т2 юниты в своих трюмах • Автоматически производит персональную защиту от тактических ракет • Используйте корабль вместе с прикрытием • (Народное прозвище: Дирижабль)",
         "en": "Powerful planetary superiority ship • Good weapons, armor and shields, but slow • Can produce tactical and nuclear weapons • Can conduct bombardments from orbit, has torpedoes • Can build and repair absolutely all T2 units in its holds • Automatically produces personal defense against tactical missiles • Use the ship together with an escort • (Popular nickname: Airship)"
       },
       "tags": [
@@ -6810,7 +7201,8 @@
           "turret": "turret_11",
           "projectile": "projectile_2",
           "tags": [
-            "anti-orbital",
+            "anti-air",
+            "anti-ground",
             "laser",
             "splash",
             "long"
@@ -6855,7 +7247,9 @@
           "projectile": "projectile_3.1",
           "armourIgnoreAmount": 0,
           "tags": [
-            "anti-orbital",
+            "anti-air",
+            "anti-ground",
+            "anti-sub",
             "rocket",
             "long"
           ]
@@ -6995,7 +7389,7 @@
       },
       "tags": [
         "T4",
-        "super-plane",
+        "plane",
         "AIR",
         "radar15",
         "radar30",
@@ -7021,9 +7415,8 @@
           "projectileDelay": 0,
           "damage": 123,
           "areaDamage": 8000,
-          "fireDelay": 111.111,
+          "fireDelay": 111.1111,
           "mainDps": true,
-          "ignoreMaxDps": false,
           "range": 330,
           "turret": "turret_1",
           "projectile": "projectile_bomb",
@@ -7031,11 +7424,34 @@
             "anti-air",
             "splash"
           ],
-          "splashRadius": 350
+          "splashRadius": 350,
+          "ignoreMaxDps": false
+        },
+        {
+          "name": {
+            "ru": "ПВО",
+            "en": "AA"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 40,
+          "fireDelay": 0.5,
+          "mainDps": false,
+          "range": 300,
+          "turret": "TurST/turret_3",
+          "projectile": "TurST/projectile_1",
+          "armourIgnoreAmount": 0,
+          "tags": [
+            "anti-air",
+            "anti-ground",
+            "anti-orbital"
+          ],
+          "ignoreMaxDps": false
         }
       ],
       "vision": 20,
-      "image": ""
+      "image": "img/database/stealthfzr.avif"
     },
     {
       "id": "subfzr",
@@ -7115,7 +7531,7 @@
       "energy": 0,
       "hp": 1100,
       "speed": 2,
-      "range": 130,
+      "range": 340,
       "buildTime": 20,
       "selfRegen": 0.05,
       "turnSpeed": 1,
@@ -7200,7 +7616,31 @@
         }
       ],
       "image": "img/database/subuiair.avif",
-      "vision": 22
+      "vision": 22,
+      "weapons": [
+        {
+          "name": {
+            "ru": "Артиллерия",
+            "en": "Artillery"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 0,
+          "areaDamage": 80,
+          "fireDelay": 0.6667,
+          "mainDps": true,
+          "range": 340,
+          "turret": "TurFL/turret_51",
+          "projectile": "TurFL/projectile_flak",
+          "tags": [
+            "anti-air",
+            "splash"
+          ],
+          "spread": 150,
+          "splashRadius": 70
+        }
+      ]
     },
     {
       "id": "subuibotfzr",
@@ -7210,7 +7650,7 @@
       },
       "faction": "fenearth",
       "desc": {
-        "ru": "Может строить здания и чинить в небольшом радиусе • Маневренный, легкобронированный • Есть защита от ракет • Для строительства на льду, лаве, насыпях, мостах и в тоннелях, юнит должен находиться над ними/в них",
+        "ru": "Может строить здания и чинить в небольшом радиусе • Маневренный, легкобронированный • Есть защита от ракет • Для строительства на льду, лаве, насыпях, мостах и в тоннелях юнит должен находиться над ними/в них",
         "en": "Can build and repair buildings within a small radius • Maneuverable, lightly armored • Has missile protection • To build on ice, lava, embankments, bridges and in tunnels, the unit must be above/in them"
       },
       "tags": [
@@ -7306,7 +7746,7 @@
       },
       "faction": "fenearth",
       "desc": {
-        "ru": "Может строить здания и чинить в большом радиусе • Тяжелобронированный, медленный • Есть орудия для защиты от земли и воздуха и защита от ракет • Для строительства на льду, лаве, насыпях, мостах и в тоннелях, юнит должен находиться над ними/в них",
+        "ru": "Может строить здания и чинить в большом радиусе • Тяжелобронированный, медленный • Есть орудия для защиты от земли и воздуха и защита от ракет • Для строительства на льду, лаве, насыпях, мостах и в тоннелях юнит должен находиться над ними/в них",
         "en": "Can build buildings and repair over a large radius • Heavily armored, slow • Has guns for defense against ground and air and missile defense • To build on ice, lava, embankments, bridges and in tunnels, the unit must be above/in them"
       },
       "tags": [
@@ -7342,7 +7782,10 @@
           "range": 230,
           "turret": "turret_2",
           "projectile": "projectile_1",
-          "tags": [],
+          "tags": [
+            "anti-air",
+            "anti-ground"
+          ],
           "ignoreMaxDps": false
         }
       ],
@@ -7453,6 +7896,7 @@
           "damage": 2100,
           "fireDelay": 5,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 50,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -7467,7 +7911,8 @@
       "atmosphere": {
         "time": 3
       },
-      "vision": 10
+      "vision": 10,
+      "image": "img/database/taktring.avif"
     },
     {
       "id": "tankt1fzr",
@@ -7526,7 +7971,7 @@
       },
       "faction": "proton",
       "desc": {
-        "ru": "Быстрый, манёвренный, дешёвый, но хрупкий • Средний урон при хорошей дальности • Хорошо подходит для штурмов на равнинной местности и резких менёвров • (Народное прозвище: Лазерная указка)",
+        "ru": "Быстрый, манёвренный, дешёвый, но хрупкий • Средний урон при хорошей дальности • Хорошо подходит для штурмов на равнинной местности и резких манёвров • (Народное прозвище: Лазерная указка)",
         "en": "Fast, maneuverable, cheap, but fragile • Medium damage at good range • Well suited for assaults on flat terrain and sharp maneuvers • (Popular nickname: Laser pointer)"
       },
       "tags": [
@@ -7557,6 +8002,7 @@
           "damage": 11,
           "fireDelay": 0.5,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 200,
           "turret": "turret_2",
           "projectile": "projectile_2",
@@ -7566,7 +8012,8 @@
           ]
         }
       ],
-      "vision": 13
+      "vision": 13,
+      "image": "img/database/tankt1pe.avif"
     },
     {
       "id": "tankt2fzr",
@@ -7683,7 +8130,7 @@
       },
       "tags": [
         "T3",
-        "super-tank",
+        "tank",
         "LAND",
         "transportable",
         "radar15",
@@ -7715,6 +8162,8 @@
           "turret": "turret_1",
           "projectile": "projectile_1",
           "tags": [
+            "anti-ground",
+            "anti-sub",
             "laser"
           ],
           "ignoreMaxDps": false
@@ -7731,12 +8180,12 @@
       },
       "faction": "fenearth",
       "desc": {
-        "ru": "Давит ближайшие вражеские юниты • Имеет дальнобойную плазма-пушку • Большой урон вблизи из скорострельныз пушек • Есть торпелный аппарат",
+        "ru": "Давит ближайшие вражеские юниты • Имеет дальнобойную плазма-пушку • Большой урон вблизи из скорострельных пушек • Есть торпедный аппарат",
         "en": "Crushes nearby enemy units • Has a long-range plasma cannon • High damage at close range from rapid-fire guns • Has a torpedo launcher"
       },
       "tags": [
         "titan",
-        "super-bot",
+        "bot",
         "OVER_CLIFF_WATER",
         "transportable",
         "BIG",
@@ -7748,7 +8197,7 @@
       "hp": 18500,
       "speed": 0.6,
       "range": 750,
-      "buildTime": 400,
+      "buildTime": 350,
       "armor": 11,
       "selfRegen": 0.65,
       "turnSpeed": 1,
@@ -7770,6 +8219,7 @@
           "projectile": "projectile_Sub",
           "tags": [
             "anti-sub",
+            "anti-ground",
             "splash",
             "long"
           ],
@@ -7857,7 +8307,7 @@
       },
       "faction": "fenearth",
       "desc": {
-        "ru": "Большой урон по кораблям и подводным целям • Может отстреливаться от самолетов • Может так же бомбить крупные космические корабли в атмосфере",
+        "ru": "Большой урон по кораблям и подводным целям • Может отстреливаться от самолетов • Может также бомбить крупные космические корабли в атмосфере",
         "en": "High damage against ships and underwater targets • Can defend itself against aircraft • Can also bomb large spacecraft in the atmosphere"
       },
       "tags": [
@@ -7870,7 +8320,7 @@
       "energy": 0,
       "hp": 650,
       "speed": 1.8,
-      "range": 180,
+      "range": 300,
       "buildTime": 27,
       "selfRegen": 0.07,
       "turnSpeed": 2,
@@ -7891,9 +8341,29 @@
           "turret": "turret_TT",
           "projectile": "projectile_torpedo",
           "tags": [
-            "anti-air"
+            "anti-air",
+            "anti-ground",
+            "anti-sub"
           ],
           "ignoreMaxDps": false
+        },
+        {
+          "name": {
+            "ru": "ПВО",
+            "en": "AA"
+          },
+          "count": 1,
+          "projectileCount": 1,
+          "projectileDelay": 0,
+          "damage": 20,
+          "fireDelay": 0.5,
+          "mainDps": false,
+          "range": 300,
+          "turret": "Tur/turret_3",
+          "projectile": "Tur/projectile_1",
+          "tags": [
+            "anti-air"
+          ]
         }
       ],
       "torpedoDefense": {
@@ -8025,7 +8495,7 @@
       },
       "tags": [
         "T4",
-        "super-tank",
+        "tank",
         "OVER_CLIFF_WATER",
         "transportable",
         "AORB",
@@ -8060,7 +8530,7 @@
           "projectile": "projectile_2",
           "armourIgnoreAmount": 15,
           "tags": [
-            "anti-orbital",
+            "anti-ground",
             "long"
           ]
         },
@@ -8080,7 +8550,6 @@
           "projectile": "projectile_5",
           "tags": [
             "anti-air",
-            "anti-orbital",
             "long"
           ]
         },
@@ -8101,7 +8570,7 @@
           "projectile": "projectile_1",
           "armourIgnoreAmount": 10,
           "tags": [
-            "anti-orbital",
+            "anti-ground",
             "splash",
             "long"
           ],
@@ -8123,7 +8592,8 @@
           "turret": "turret_4",
           "projectile": "projectile_3",
           "tags": [
-            "anti-orbital",
+            "anti-air",
+            "anti-ground",
             "long"
           ]
         }
@@ -8201,7 +8671,8 @@
           "turret": "turret_4",
           "projectile": "projectile_2",
           "tags": [
-            "anti-orbital",
+            "anti-air",
+            "anti-ground",
             "laser",
             "splash",
             "long"
@@ -8348,27 +8819,6 @@
       "vision": 10
     },
     {
-      "id": "tur",
-      "name": {
-        "ru": "Оборонительная турель",
-        "en": "Defensive turret"
-      },
-      "faction": "fenearth",
-      "desc": {
-        "ru": "Высокий урон по не большому радиусу",
-        "en": "High damage over a small radius"
-      },
-      "tags": [
-        "T1"
-      ],
-      "cost": 400,
-      "energy": 0,
-      "hp": 800,
-      "range": 300,
-      "buildTime": 9,
-      "vision": 0
-    },
-    {
       "id": "turmeran",
       "name": {
         "ru": "Турмеран",
@@ -8381,7 +8831,7 @@
       },
       "tags": [
         "T4",
-        "super-tank",
+        "tank",
         "HOVER",
         "radar15",
         "radar30",
@@ -8418,7 +8868,7 @@
           "projectile": "projectile_Sub",
           "tags": [
             "anti-sub",
-            "anti-orbital",
+            "anti-ground",
             "splash",
             "long"
           ],
@@ -8482,7 +8932,8 @@
           "projectile": "projectile_1",
           "armourIgnoreAmount": 15,
           "tags": [
-            "anti-orbital",
+            "anti-ground",
+            "anti-sub",
             "long"
           ]
         }
@@ -8507,7 +8958,7 @@
       },
       "tags": [
         "T4",
-        "super-plane",
+        "plane",
         "AIR",
         "RepairableAircraft"
       ],
@@ -8534,11 +8985,14 @@
           "damage": 33,
           "fireDelay": 0.25,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 250,
           "turret": "turret_0",
           "projectile": "projectile_1",
           "armourIgnoreAmount": 7,
-          "tags": []
+          "tags": [
+            "anti-air"
+          ]
         },
         {
           "name": {
@@ -8553,11 +9007,13 @@
           "fireDelay": 5,
           "warmup": 1,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 250,
           "turret": "turret_3",
           "projectile": "projectile_2",
           "armourIgnoreAmount": 5,
           "tags": [
+            "anti-air",
             "laser",
             "splash",
             "stun"
@@ -8566,7 +9022,8 @@
           "stunDuration": 3
         }
       ],
-      "vision": 20
+      "vision": 20,
+      "image": "img/database/universal.avif"
     },
     {
       "id": "wbdpe",
@@ -8607,6 +9064,7 @@
           "areaDamage": 650,
           "fireDelay": 1,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 25,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -8617,7 +9075,8 @@
           "splashRadius": 85
         }
       ],
-      "vision": 13
+      "vision": 13,
+      "image": "img/database/wbdpe.avif"
     },
     {
       "id": "wedge",
@@ -8627,7 +9086,7 @@
       },
       "faction": "proton",
       "desc": {
-        "ru": "Сильный основной боевой корабль • Хорошое оружие и броня • Может производить, перевозить и выпускать боевые колечки • Не может совершать бомбардировки с орбиты • Есть хорошая защита от ракет • Может строить защиту от тактических ракет",
+        "ru": "Сильный основной боевой корабль • Хорошее оружие и броня • Может производить, перевозить и выпускать боевые колечки • Не может совершать бомбардировки с орбиты • Есть хорошая защита от ракет • Может строить защиту от тактических ракет",
         "en": "Powerful main combat ship • Good weapons and armor • Can produce, transport and deploy combat rings • Cannot perform orbital bombardments • Has good missile defense • Can build tactical missile defense"
       },
       "tags": [
@@ -8659,6 +9118,7 @@
           "damage": 400,
           "fireDelay": 10,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 430,
           "turret": "turret_2",
           "projectile": "projectile_1",
@@ -8681,12 +9141,12 @@
           "areaDamage": 550,
           "fireDelay": 64,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 150,
           "turret": "turret_bombs",
           "projectile": "projectile_bomb",
           "tags": [
-            "anti-air",
-            "anti-orbital",
+            "anti-ground",
             "splash",
             "long"
           ],
@@ -8735,7 +9195,8 @@
           ]
         }
       ],
-      "vision": 22
+      "vision": 22,
+      "image": "img/database/wedge.avif"
     },
     {
       "id": "zenith",
@@ -8750,7 +9211,7 @@
       },
       "tags": [
         "T3",
-        "super-tank",
+        "tank",
         "LAND",
         "transportable",
         "waterDrop",
@@ -8891,7 +9352,8 @@
           "turret": "turret_4",
           "projectile": "projectile_2",
           "tags": [
-            "anti-orbital",
+            "anti-air",
+            "anti-ground",
             "splash",
             "long"
           ],
@@ -9034,7 +9496,7 @@
       "speed": 0.4,
       "turnSpeed": 0.8,
       "buildTime": 15,
-      "image": "",
+      "image": "img/database/constrmech.avif",
       "vision": 12
     },
     {
@@ -9080,7 +9542,7 @@
           ]
         }
       ],
-      "image": "",
+      "image": "img/database/dreabo.avif",
       "vision": 15
     },
     {
@@ -9125,6 +9587,7 @@
           "damage": 25,
           "fireDelay": 1.6667,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 120,
           "turret": "turret_zahvat",
           "projectile": "projectile_ZAHVAT",
@@ -9140,9 +9603,10 @@
         "buildSpeed": 1,
         "healTags": [
           "infantry"
-        ]
+        ],
+        "buildings": []
       },
-      "image": "",
+      "image": "img/database/shamans.avif",
       "capture": {
         "time": 3.5,
         "radius": 270
@@ -9157,7 +9621,7 @@
       },
       "faction": "aborigines",
       "desc": {
-        "ru": "Дальнобойная пехота • Стреляют станящими кусочками энергокристаллов • Могут так же атаковать воздушные юниты",
+        "ru": "Дальнобойная пехота • Стреляют станящими кусочками энергокристаллов • Могут также атаковать воздушные юниты",
         "en": "Long-range infantry • Fire stunning energy crystal shards • Can also attack air units"
       },
       "tags": [
@@ -9188,6 +9652,7 @@
           "damage": 25,
           "fireDelay": 1.6667,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 200,
           "turret": "turret_zahvat",
           "projectile": "projectile_ZAHVAT",
@@ -9208,12 +9673,14 @@
           "areaDamage": 50,
           "fireDelay": 3.3333,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 200,
           "turret": "turret_1",
           "projectile": "projectile_1",
           "armourIgnoreAmount": 7,
           "tags": [
             "anti-air",
+            "anti-ground",
             "splash",
             "stun"
           ],
@@ -9222,7 +9689,7 @@
           "stunDuration": 1
         }
       ],
-      "image": "",
+      "image": "img/database/sling.avif",
       "capture": {
         "time": 3.5,
         "radius": 270
@@ -9237,7 +9704,7 @@
       },
       "faction": "aborigines",
       "desc": {
-        "ru": "Отряд ближнего боя • Оснащены станящими копьями из энергокристаллов • Могут так же атаковать копьями юниты под водой",
+        "ru": "Отряд ближнего боя • Оснащены станящими копьями из энергокристаллов • Могут также атаковать копьями юниты под водой",
         "en": "Melee squad • Equipped with stunning spears made of energy crystals • Can also attack underwater units with their spears"
       },
       "tags": [
@@ -9268,6 +9735,7 @@
           "damage": 25,
           "fireDelay": 1.6667,
           "mainDps": false,
+          "ignoreMaxDps": false,
           "range": 5,
           "turret": "turret_zahvat",
           "projectile": "projectile_ZAHVAT",
@@ -9288,6 +9756,7 @@
           "damage": 30,
           "fireDelay": 0.25,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 5,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -9300,7 +9769,7 @@
           "stunDuration": 1
         }
       ],
-      "image": "",
+      "image": "img/database/spear.avif",
       "capture": {
         "time": 3.5,
         "radius": 270
@@ -9448,7 +9917,8 @@
           "armourIgnoreAmount": 5,
           "tags": [
             "close"
-          ]
+          ],
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -9467,10 +9937,11 @@
           "armourIgnoreAmount": 5,
           "tags": [
             "close"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
-      "image": "",
+      "image": "img/database/gua.avif",
       "vision": 16
     },
     {
@@ -9481,7 +9952,7 @@
       },
       "faction": "bioforms",
       "desc": {
-        "ru": "Агрессивное морское живтоное • Может напасть на надводные и подводные юниты • Живучий, быстрый • Может совершить бросок к цели",
+        "ru": "Агрессивное морское животное • Может напасть на надводные и подводные юниты • Живучий, быстрый • Может совершить бросок к цели",
         "en": "Aggressive sea creature • Can attack surface and underwater units • Tough and fast • Can lunge at its target"
       },
       "tags": [
@@ -9518,7 +9989,8 @@
           "armourIgnoreAmount": 10,
           "tags": [
             "close"
-          ]
+          ],
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -9537,10 +10009,11 @@
           "armourIgnoreAmount": 10,
           "tags": [
             "close"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
-      "image": "",
+      "image": "img/database/mea.avif",
       "vision": 16
     },
     {
@@ -9551,7 +10024,7 @@
       },
       "faction": "bioforms",
       "desc": {
-        "ru": "Агрессивное морское живтоное • Может напасть на надводные и подводные юниты • Живучий, медленный, может притягивать юниты щупальцами",
+        "ru": "Агрессивное морское животное • Может напасть на надводные и подводные юниты • Живучий, медленный, может притягивать юниты щупальцами",
         "en": "Aggressive sea creature • Can attack surface and underwater units • Tough, slow, can pull units in with its tentacles"
       },
       "tags": [
@@ -9587,7 +10060,8 @@
           "turret": "turret_1",
           "projectile": "projectile_1",
           "armourIgnoreAmount": 10,
-          "tags": []
+          "tags": [],
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -9604,7 +10078,8 @@
           "turret": "turret_2",
           "projectile": "projectile_1",
           "armourIgnoreAmount": 10,
-          "tags": []
+          "tags": [],
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -9622,10 +10097,11 @@
           "projectile": "projectile_beam",
           "tags": [
             "laser"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
-      "image": "",
+      "image": "img/database/osm.avif",
       "vision": 20
     },
     {
@@ -9672,8 +10148,11 @@
           "projectile": "projectile_Jaws",
           "armourIgnoreAmount": 5,
           "tags": [
+            "anti-air",
+            "anti-ground",
             "close"
-          ]
+          ],
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -9691,11 +10170,14 @@
           "projectile": "projectile_Jaws",
           "armourIgnoreAmount": 5,
           "tags": [
+            "anti-air",
+            "anti-ground",
             "close"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
-      "image": "",
+      "image": "img/database/pig.avif",
       "vision": 17
     },
     {
@@ -9743,7 +10225,8 @@
           "armourIgnoreAmount": 10,
           "tags": [
             "close"
-          ]
+          ],
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -9762,10 +10245,11 @@
           "armourIgnoreAmount": 10,
           "tags": [
             "close"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
-      "image": "",
+      "image": "img/database/voy.avif",
       "vision": 20
     },
     {
@@ -9815,7 +10299,8 @@
           "armourIgnoreAmount": 10,
           "tags": [
             "close"
-          ]
+          ],
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -9834,10 +10319,11 @@
           "armourIgnoreAmount": 10,
           "tags": [
             "close"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
-      "image": "",
+      "image": "img/database/hanbula.avif",
       "vision": 17
     },
     {
@@ -9887,7 +10373,8 @@
           "armourIgnoreAmount": 10,
           "tags": [
             "close"
-          ]
+          ],
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -9906,10 +10393,11 @@
           "armourIgnoreAmount": 10,
           "tags": [
             "close"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
-      "image": "",
+      "image": "img/database/hanskal.avif",
       "vision": 17
     },
     {
@@ -9920,7 +10408,7 @@
       },
       "faction": "bioforms",
       "desc": {
-        "ru": "Опасный водоплавающий монстр • Чрезмерно агрессивен, нападает даже на технику • Электрезует местность вокруг себя • Пускает разряды и бьет молниями",
+        "ru": "Опасный водоплавающий монстр • Чрезмерно агрессивен, нападает даже на технику • Электризует местность вокруг себя • Пускает разряды и бьет молниями",
         "en": "Dangerous aquatic monster • Excessively aggressive, attacks even vehicles • Electrifies the terrain around it • Fires discharges and strikes with lightning"
       },
       "tags": [
@@ -9959,7 +10447,8 @@
           "armourIgnoreAmount": 10,
           "tags": [
             "close"
-          ]
+          ],
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -9978,10 +10467,11 @@
           "armourIgnoreAmount": 10,
           "tags": [
             "close"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
-      "image": "",
+      "image": "img/database/hanslet.avif",
       "vision": 17
     },
     {
@@ -10031,7 +10521,8 @@
           "armourIgnoreAmount": 10,
           "tags": [
             "close"
-          ]
+          ],
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -10050,10 +10541,11 @@
           "armourIgnoreAmount": 10,
           "tags": [
             "close"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
-      "image": "",
+      "image": "img/database/hantam.avif",
       "vision": 17
     },
     {
@@ -10103,7 +10595,8 @@
           "armourIgnoreAmount": 10,
           "tags": [
             "close"
-          ]
+          ],
+          "ignoreMaxDps": false
         },
         {
           "name": {
@@ -10122,10 +10615,11 @@
           "armourIgnoreAmount": 10,
           "tags": [
             "close"
-          ]
+          ],
+          "ignoreMaxDps": false
         }
       ],
-      "image": "",
+      "image": "img/database/hanuno.avif",
       "vision": 17
     },
     {
@@ -10365,7 +10859,7 @@
           "turret": "turret_1",
           "projectile": "projectile_1",
           "tags": [
-            "anti-orbital",
+            "anti-ground",
             "laser",
             "long"
           ],
@@ -10406,7 +10900,7 @@
       },
       "faction": "darkmarket",
       "desc": {
-        "ru": "Туннелепроходческая машина • Прокладывает тоннели с большой скоростью • Может минировать тоннели и устанавливать бронедвери • Может так же перевозить солдат, буксировать артиллерию",
+        "ru": "Туннелепроходческая машина • Прокладывает тоннели с большой скоростью • Может минировать тоннели и устанавливать бронедвери • Может также перевозить солдат, буксировать артиллерию",
         "en": "Tunnel boring machine • Digs tunnels at high speed • Can mine tunnels and install armored doors • Can also transport soldiers and tow artillery"
       },
       "tags": [
@@ -10514,6 +11008,7 @@
           "turret": "turret_1",
           "projectile": "projectile_1",
           "tags": [
+            "anti-ground",
             "laser"
           ]
         }
@@ -10636,6 +11131,7 @@
           "projectile": "projectile_1",
           "armourIgnoreAmount": 5,
           "tags": [
+            "anti-ground",
             "laser"
           ],
           "spread": 0,
@@ -10685,6 +11181,7 @@
           "damage": 250,
           "fireDelay": 5,
           "mainDps": true,
+          "ignoreMaxDps": false,
           "range": 40,
           "turret": "turret_1",
           "projectile": "projectile_1",
@@ -10694,7 +11191,7 @@
           ]
         }
       ],
-      "image": "",
+      "image": "img/database/miniring.avif",
       "vision": 10
     }
   ]

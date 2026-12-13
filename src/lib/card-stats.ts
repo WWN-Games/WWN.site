@@ -19,15 +19,7 @@ export interface WeaponLike {
   ignoreMaxDps?: boolean | undefined;
 }
 
-export const STAT_KEYS = [
-  "hp",
-  "shield",
-  "armor",
-  "vision",
-  "dps",
-  "speed",
-  "range",
-] as const;
+export const STAT_KEYS = ["hp", "shield", "armor", "vision", "dps", "speed", "range"] as const;
 export type StatKey = (typeof STAT_KEYS)[number];
 
 /** Минимум полей карточки, нужный для расчёта полос. */

@@ -56,26 +56,10 @@
       "group": "class"
     },
     {
-      "id": "super-ship",
-      "name": {
-        "ru": "Суперкорабль",
-        "en": "Super ship"
-      },
-      "group": "class"
-    },
-    {
       "id": "space-ship",
       "name": {
         "ru": "Космический корабль",
         "en": "Space ship"
-      },
-      "group": "class"
-    },
-    {
-      "id": "super-space-ship",
-      "name": {
-        "ru": "Космический суперкорабль",
-        "en": "Super space ship"
       },
       "group": "class"
     },
@@ -88,26 +72,10 @@
       "group": "class"
     },
     {
-      "id": "super-plane",
-      "name": {
-        "ru": "Суперсамолёт",
-        "en": "Super aircraft"
-      },
-      "group": "class"
-    },
-    {
       "id": "tank",
       "name": {
         "ru": "Танк",
         "en": "Tank"
-      },
-      "group": "class"
-    },
-    {
-      "id": "super-tank",
-      "name": {
-        "ru": "Супертанк",
-        "en": "Super tank"
       },
       "group": "class"
     },
@@ -120,14 +88,6 @@
       "group": "class"
     },
     {
-      "id": "super-bot",
-      "name": {
-        "ru": "Супербот",
-        "en": "Super bot"
-      },
-      "group": "class"
-    },
-    {
       "id": "infantry",
       "name": {
         "ru": "Пехота",
@@ -136,34 +96,10 @@
       "group": "class"
     },
     {
-      "id": "super-infantry",
-      "name": {
-        "ru": "Суперпехота",
-        "en": "Super infantry"
-      },
-      "group": "class"
-    },
-    {
       "id": "building",
       "name": {
         "ru": "Здание",
         "en": "Structure"
-      },
-      "group": "class"
-    },
-    {
-      "id": "super-building",
-      "name": {
-        "ru": "Суперздание",
-        "en": "Super structure"
-      },
-      "group": "class"
-    },
-    {
-      "id": "super-structure",
-      "name": {
-        "ru": "Суперструктура",
-        "en": "Superstructure"
       },
       "group": "class"
     },
@@ -476,14 +412,6 @@
       "name": {
         "ru": "subhq",
         "en": "subhq"
-      },
-      "group": "mod"
-    },
-    {
-      "id": "superORB",
-      "name": {
-        "ru": "superORB",
-        "en": "superORB"
       },
       "group": "mod"
     },
