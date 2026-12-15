@@ -2,6 +2,7 @@
   import { onMount } from "svelte";
   import { fullCost } from "../../../src/lib/card-stats";
   import { COLLECTION_META, isCardCollection } from "../../shared/collections";
+  import { supportsDragOrder } from "../../shared/order";
   import {
     type AskConfirm,
     type Bootstrap,
@@ -40,11 +41,15 @@
   let search = $state("");
   let factionFilter = $state("all");
   let statusFilter = $state("all");
+  let dragId = $state<string | null>(null);
+  let dragOverId = $state<string | null>(null);
+  let reordering = $state(false);
 
   const factionById = $derived(new Map(bootstrap.factions.map((faction) => [faction.id, faction])));
   const tagById = $derived(new Map(bootstrap.tags.map((tag) => [tag.id, tag])));
 
   const query = $derived(search.trim().toLowerCase().replace(/ё/g, "е"));
+  const canReorder = $derived(supportsDragOrder(name) && !query && !isReadOnly);
 
   function labelOf(item: CollectionItem): string {
     if ("name" in item) return item.name.ru || item.name.en || item.id;
@@ -172,6 +177,76 @@
     statusFilter = "all";
   }
 
+  function resetDrag(): void {
+    dragId = null;
+    dragOverId = null;
+  }
+
+  function onDragStart(event: DragEvent, item: CollectionItem): void {
+    if (!canReorder || reordering) {
+      event.preventDefault();
+      return;
+    }
+    dragId = item.id;
+    dragOverId = item.id;
+    if (event.dataTransfer) {
+      event.dataTransfer.effectAllowed = "move";
+      event.dataTransfer.setData("text/plain", item.id);
+    }
+  }
+
+  function onDragOver(event: DragEvent, item: CollectionItem): void {
+    if (!canReorder || !dragId || dragId === item.id) return;
+    event.preventDefault();
+    if (event.dataTransfer) event.dataTransfer.dropEffect = "move";
+    dragOverId = item.id;
+  }
+
+  function onDragLeave(item: CollectionItem): void {
+    if (dragOverId === item.id) dragOverId = null;
+  }
+
+  function onDrop(event: DragEvent, item: CollectionItem): void {
+    if (!canReorder || !dragId) {
+      resetDrag();
+      return;
+    }
+    event.preventDefault();
+    const sourceId = dragId;
+    resetDrag();
+    if (sourceId === item.id) return;
+    const ids = filtered.map((entry) => entry.id);
+    const from = ids.indexOf(sourceId);
+    const to = ids.indexOf(item.id);
+    if (from < 0 || to < 0) return;
+    const [moved] = ids.splice(from, 1);
+    if (!moved) return;
+    ids.splice(to, 0, moved);
+    void reorder(ids);
+  }
+
+  function onDragEnd(): void {
+    resetDrag();
+  }
+
+  async function reorder(ids: string[]): Promise<void> {
+    if (reordering) return;
+    reordering = true;
+    try {
+      const result = await api.post<{ items: CollectionItem[] }>(
+        `/api/collections/${name}/reorder`,
+        { ids },
+      );
+      items = result.items;
+      toast("Порядок сохранён");
+      refresh();
+    } catch (cause) {
+      toast(cause instanceof Error ? cause.message : String(cause), "error");
+    } finally {
+      reordering = false;
+    }
+  }
+
   onMount(() => {
     void load();
   });
@@ -238,6 +313,10 @@
       <Icon name="refresh" size={16} />
     </button>
   </div>
+
+  {#if canReorder}
+    <p class="reorder-hint">Перетаскивайте строки за <b>⋮⋮</b>, чтобы изменить порядок.</p>
+  {/if}
 
   {#if loading}
     <div class="loading" style="min-height: 240px"><span class="spinner"></span>Читаю данные…</div>
@@ -328,13 +407,27 @@
           {#each filtered as item (item.id)}
             {#if isFaction(item)}
             {@const faction = item}
-            <tr class="is-clickable" onclick={() => navigate(`/collections/factions/${faction.id}`)}>
+            <tr
+              class="is-clickable"
+              class:is-dragging={dragId === faction.id}
+              class:is-drag-over={dragOverId === faction.id && dragId !== faction.id}
+              draggable={canReorder}
+              ondragstart={(event) => onDragStart(event, faction)}
+              ondragover={(event) => onDragOver(event, faction)}
+              ondragleave={() => onDragLeave(faction)}
+              ondrop={(event) => onDrop(event, faction)}
+              ondragend={onDragEnd}
+              onclick={() => navigate(`/collections/factions/${faction.id}`)}
+            >
               <td>
-                {#if faction.emblem}
-                  <img class="table__thumb" src={assetUrl(faction.emblem)} alt="" loading="lazy" />
-                {:else}
-                  <span class="thumb-fallback">{(faction.name.ru || faction.id).slice(0, 2)}</span>
-                {/if}
+                <div class="drag-cell">
+                  {#if canReorder}<span class="drag-handle" title="Перетащите, чтобы изменить порядок">⋮⋮</span>{/if}
+                  {#if faction.emblem}
+                    <img class="table__thumb" src={assetUrl(faction.emblem)} alt="" loading="lazy" />
+                  {:else}
+                    <span class="thumb-fallback">{(faction.name.ru || faction.id).slice(0, 2)}</span>
+                  {/if}
+                </div>
               </td>
               <td>
                 <div class="table__title">
@@ -484,8 +577,22 @@
           {#each filtered as item (item.id)}
             {@const order = "order" in item ? item.order : 0}
             {@const isNewItem = "new" in item && item.new}
-            <tr class="is-clickable" onclick={() => navigate(`/collections/${name}/${item.id}`)}>
-              <td><b>{labelOf(item)}</b></td>
+            <tr
+              class="is-clickable"
+              class:is-dragging={dragId === item.id}
+              class:is-drag-over={dragOverId === item.id && dragId !== item.id}
+              draggable={canReorder}
+              ondragstart={(event) => onDragStart(event, item)}
+              ondragover={(event) => onDragOver(event, item)}
+              ondragleave={() => onDragLeave(item)}
+              ondrop={(event) => onDrop(event, item)}
+              ondragend={onDragEnd}
+              onclick={() => navigate(`/collections/${name}/${item.id}`)}
+            >
+              <td>
+                {#if canReorder}<span class="drag-handle" title="Перетащите, чтобы изменить порядок">⋮⋮</span>{/if}
+                <b>{labelOf(item)}</b>
+              </td>
               <td><code>{item.id}</code></td>
               <td>{order}</td>
               <td>
@@ -526,11 +633,25 @@
           {#each filtered as item (item.id)}
             {#if isSection(item)}
             {@const section = item}
-            <tr class="is-clickable" onclick={() => navigate(`/collections/sections/${section.id}`)}>
+            <tr
+              class="is-clickable"
+              class:is-dragging={dragId === section.id}
+              class:is-drag-over={dragOverId === section.id && dragId !== section.id}
+              draggable={canReorder}
+              ondragstart={(event) => onDragStart(event, section)}
+              ondragover={(event) => onDragOver(event, section)}
+              ondragleave={() => onDragLeave(section)}
+              ondrop={(event) => onDrop(event, section)}
+              ondragend={onDragEnd}
+              onclick={() => navigate(`/collections/sections/${section.id}`)}
+            >
               <td>
-                <div class="table__title">
-                  <b>{section.title.ru}</b>
-                  <small>{section.desc.ru}</small>
+                <div class="drag-cell">
+                  {#if canReorder}<span class="drag-handle" title="Перетащите, чтобы изменить порядок">⋮⋮</span>{/if}
+                  <div class="table__title">
+                    <b>{section.title.ru}</b>
+                    <small>{section.desc.ru}</small>
+                  </div>
                 </div>
               </td>
               <td><code>{section.id}</code></td>

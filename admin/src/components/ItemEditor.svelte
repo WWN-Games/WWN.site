@@ -118,6 +118,7 @@
         lang: "ru",
         title: { ru: "", en: "" },
         desc: { ru: "", en: "" },
+        date: todayIso(),
       };
     }
     if (name === "feats") {

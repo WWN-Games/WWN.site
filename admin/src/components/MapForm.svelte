@@ -28,15 +28,11 @@
 </script>
 
 <div class="form-section">
-  <div class="form-section__title">Карта <span>id и порядок</span></div>
-  <div class="form-grid form-grid--three">
+  <div class="form-section__title">Карта <span>id</span></div>
+  <div class="form-grid form-grid--two">
     <div class="field">
       <label for="map-id">ID</label>
       <input id="map-id" value={item.id} spellcheck="false" placeholder="space-battle" oninput={(event) => (item.id = event.currentTarget.value)} />
-    </div>
-    <div class="field">
-      <label for="map-order">Порядок</label>
-      <input id="map-order" type="number" min="0" value={item.order} oninput={(event) => (item.order = Math.max(0, Math.round(Number(event.currentTarget.value) || 0)))} />
     </div>
     <div class="field">
       <label for="map-players">Макс. игроков</label>

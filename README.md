@@ -30,6 +30,7 @@
 | `pnpm validate` | валидация контента и данных (паритет RU/EN, ссылки, схемы) |
 | `pnpm test` | unit-тесты (Vitest) |
 | `pnpm test:e2e` | сборка + e2e/a11y-тесты (Playwright) |
+| `pnpm sync:rating` | обновление `src/data/ratings.json` из Google Sheets (локально, без коммита) |
 | `pnpm admin` | локальная админка (см. ниже) |
 
 ## Админка
@@ -88,6 +89,11 @@ docs/               — документация для редакторов к�
 `/rating/` (таблица игроков), `/maps/` (карты), `/gallery/` (скриншоты),
 `/videos/` (видео YouTube с фильтром RU/EN) и `/feats/` (подвиги).
 EN-версии — под `/en/`. Данные редактируются в админке.
+
+Рейтинг игроков обновляется из Google Sheets workflow
+`.github/workflows/sync-rating.yml` по cron. Он коммитит изменения в `main`
+и запускает CI; обычная сборка использует только закоммиченный
+`src/data/ratings.json` и не обращается к таблице.
 
 ## Публичный API данных
 

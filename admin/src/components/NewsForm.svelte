@@ -32,7 +32,7 @@
 
 <div class="form-section">
   <div class="form-section__title">Новость</div>
-  <div class="form-grid form-grid--four">
+  <div class="form-grid form-grid--three">
     <div class="field">
       <label for="news-id">ID</label>
       <input id="news-id" value={item.id} spellcheck="false" placeholder="wiki-launch" oninput={(event) => (item.id = event.currentTarget.value)} />
@@ -48,10 +48,6 @@
           <option value={tag.value}>{tag.label} · {tag.value}</option>
         {/each}
       </select>
-    </div>
-    <div class="field">
-      <label for="news-order">Порядок</label>
-      <input id="news-order" type="number" min="0" value={item.order} oninput={(event) => (item.order = Math.max(0, Math.round(Number(event.currentTarget.value) || 0)))} />
     </div>
   </div>
 

@@ -4,6 +4,7 @@ import path from "node:path";
 import { parseArticleFrontMatter, serializeArticleFrontMatter } from "../../src/lib/frontmatter.ts";
 import { type WikiFrontMatter, wikiSchema } from "../../src/lib/schemas.ts";
 import { isRealDate, todayIso } from "../shared/date.ts";
+import { nextOrder } from "../shared/order.ts";
 import { isSlug } from "../shared/slug.ts";
 import type {
   Article,
@@ -203,13 +204,6 @@ export async function readArticle(slug: string): Promise<Article> {
   };
 }
 
-async function articleDefaults(section: string): Promise<{ order: number; section: string }> {
-  const articles = await listArticles();
-  const inSection = articles.filter((article) => article.section === section);
-  const max = inSection.reduce((value, article) => Math.max(value, article.order), 0);
-  return { order: max + 1, section };
-}
-
 export async function saveArticle(input: ArticleSaveInput): Promise<{
   article: Article;
   validation: ReturnType<typeof runValidation>;
@@ -229,9 +223,6 @@ export async function saveArticle(input: ArticleSaveInput): Promise<{
     if (originalParts.length !== 2 || !originalParts[0] || !isSlug(originalParts[1] ?? "")) {
       throw new HttpError(400, "Некорректный originalSlug");
     }
-  }
-  if (!Number.isInteger(input.order) || input.order <= 0) {
-    throw new HttpError(400, "Порядок должен быть целым числом больше нуля");
   }
   if (!isRealDate(input.updated)) throw new HttpError(400, "Дата должна быть в формате YYYY-MM-DD");
   if (typeof input.draft !== "boolean") throw new HttpError(400, "draft должен быть boolean");
@@ -254,16 +245,13 @@ export async function saveArticle(input: ArticleSaveInput): Promise<{
   }
 
   const all = await listArticles();
-  const duplicateOrder = all.find(
-    (article) =>
-      article.section === input.section &&
-      article.slug !== input.originalSlug &&
-      article.slug !== input.slug &&
-      article.order === input.order,
-  );
-  if (duplicateOrder) {
-    throw new HttpError(409, `Порядок ${input.order} уже занят статьёй «${duplicateOrder.slug}»`);
-  }
+  const original = input.originalSlug
+    ? all.find((article) => article.slug === input.originalSlug)
+    : undefined;
+  const order =
+    original && original.section === input.section
+      ? original.order
+      : nextOrder(all.filter((article) => article.section === input.section));
 
   const oldPaths = input.originalSlug
     ? LANGS.map((lang) => articlePath(lang, input.originalSlug as string))
@@ -299,7 +287,7 @@ export async function saveArticle(input: ArticleSaveInput): Promise<{
     const payload: ParsedFile = {
       title: input[lang].title.trim(),
       desc: input[lang].desc.trim(),
-      order: input.order,
+      order,
       updated: input.updated,
       draft: input.draft,
       new: input.new,
@@ -320,6 +308,48 @@ export async function saveArticle(input: ArticleSaveInput): Promise<{
 
   return {
     article: await readArticle(input.slug),
+    validation: runValidation(),
+  };
+}
+
+export async function reorderArticles(
+  section: string,
+  slugs: string[],
+): Promise<{
+  articles: ArticleSummary[];
+  validation: ReturnType<typeof runValidation>;
+}> {
+  const sections = await readSections();
+  if (!sections.some((entry) => entry.id === section)) {
+    throw new HttpError(400, `Неизвестный раздел «${section}»`);
+  }
+  const all = await listArticles();
+  const inSection = all.filter((article) => article.section === section);
+  if (inSection.some((article) => article.error)) {
+    throw new HttpError(409, "В разделе есть статьи с ошибками — сначала исправьте их");
+  }
+  const expected = new Set(inSection.map((article) => article.slug));
+  if (
+    slugs.length !== inSection.length ||
+    new Set(slugs).size !== slugs.length ||
+    slugs.some((slug) => !expected.has(slug))
+  ) {
+    throw new HttpError(400, "Список статей не совпадает с разделом");
+  }
+
+  for (const [index, slug] of slugs.entries()) {
+    const order = index + 1;
+    const current = inSection.find((article) => article.slug === slug);
+    if (!current || current.order === order) continue;
+    const files = await Promise.all(LANGS.map((lang) => readOne(lang, slug)));
+    for (const file of files) {
+      if (!file || file.order === order) continue;
+      await atomicWrite(path.join(SITE_ROOT, file.file), serializeArticle({ ...file, order }));
+    }
+  }
+
+  return {
+    articles: await listArticles(),
     validation: runValidation(),
   };
 }
@@ -351,11 +381,9 @@ export async function duplicateArticle(slug: string): Promise<{
     candidate = `${slug}-copy-${counter}`;
     counter += 1;
   }
-  const order = await articleDefaults(section);
   return saveArticle({
     section,
     slug: candidate,
-    order: order.order,
     updated: todayIso(),
     draft: true,
     new: false,

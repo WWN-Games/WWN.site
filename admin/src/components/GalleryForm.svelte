@@ -13,14 +13,10 @@
 
 <div class="form-section">
   <div class="form-section__title">Скриншот</div>
-  <div class="form-grid form-grid--three">
+  <div class="form-grid form-grid--two">
     <div class="field">
       <label for="gallery-id">ID</label>
       <input id="gallery-id" value={item.id} spellcheck="false" placeholder="space-battle" oninput={(event) => (item.id = event.currentTarget.value)} />
-    </div>
-    <div class="field">
-      <label for="gallery-order">Порядок</label>
-      <input id="gallery-order" type="number" min="0" value={item.order} oninput={(event) => (item.order = Math.max(0, Math.round(Number(event.currentTarget.value) || 0)))} />
     </div>
     <div class="field">
       <label class="tag-option" style="padding: 30px 0 0">

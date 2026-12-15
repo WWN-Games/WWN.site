@@ -13,7 +13,8 @@ import {
   normalizeArmourValue,
   normalizeWeaponName,
 } from "../../src/lib/weapon-fields.ts";
-import { isRealDate } from "../shared/date.ts";
+import { isRealDate, todayIso } from "../shared/date.ts";
+import { isOrderedCollection, nextOrder } from "../shared/order.ts";
 import { isSlug, isTagId } from "../shared/slug.ts";
 import type {
   Card,
@@ -28,11 +29,13 @@ import type {
   Tag,
   VideoItem,
 } from "../shared/types.ts";
+import { extractYouTubeId } from "../shared/youtube.ts";
 import { SITE_ROOT } from "./config.ts";
 import { collectionPath, readFactions, readItems, readSections, readTags } from "./data.ts";
 import { atomicWrite, fileExists, HttpError, isInside, readText } from "./http.ts";
 import { deleteJsonItem, updateJsonItem } from "./json-edit.ts";
 import { runValidation } from "./validation.ts";
+import { fetchYouTubeMetadata } from "./youtube.ts";
 
 const PUBLIC_ROOT = path.join(SITE_ROOT, "public");
 const SRC_ROOT = path.join(SITE_ROOT, "src");
@@ -414,12 +417,11 @@ async function validateFaction(item: Faction, originalId: string | undefined): P
     else delete item.subfaction;
   }
   if (!isSlug(item.id)) throw new HttpError(400, "id: только латиница, цифры и дефис");
-  if (!Number.isInteger(item.order) || item.order <= 0) {
-    throw new HttpError(400, "order: целое число больше нуля");
-  }
   if (!/^#[0-9a-f]{6}$/i.test(item.color)) throw new HttpError(400, "color: нужен формат #rrggbb");
 
   const factions = await readFactions();
+  const current = originalId ? factions.find((faction) => faction.id === originalId) : undefined;
+  item.order = current?.order ?? nextOrder(factions);
   if (factions.some((faction) => faction.id === item.id && faction.id !== originalId)) {
     throw new HttpError(409, `Фракция «${item.id}» уже существует`);
   }
@@ -442,13 +444,6 @@ async function validateFaction(item: Faction, originalId: string | undefined): P
       );
     }
   }
-  const duplicateOrder = factions.find(
-    (faction) =>
-      faction.order === item.order && faction.id !== originalId && faction.id !== item.id,
-  );
-  if (duplicateOrder)
-    throw new HttpError(409, `order ${item.order} уже занят фракцией «${duplicateOrder.id}»`);
-
   const emblemFile = path.resolve(SRC_ROOT, item.emblem);
   if (!isInside(path.join(SRC_ROOT, "assets/img/factions"), emblemFile)) {
     throw new HttpError(400, "emblem: путь должен вести в src/assets/img/factions");
@@ -511,21 +506,12 @@ async function validateTag(item: Tag, originalId: string | undefined): Promise<T
 async function validateSection(item: Section, originalId: string | undefined): Promise<Section> {
   item.id = item.id.trim();
   if (!isSlug(item.id)) throw new HttpError(400, "id: только латиница, цифры и дефис");
-  if (!Number.isInteger(item.order) || item.order <= 0) {
-    throw new HttpError(400, "order: целое число больше нуля");
-  }
+  const sections = await readSections();
+  const current = originalId ? sections.find((section) => section.id === originalId) : undefined;
+  item.order = current?.order ?? nextOrder(sections);
   const parsed = COLLECTION_SCHEMAS.sections.safeParse(sectionPayload(item));
   if (!parsed.success) {
     throw new HttpError(400, "Проверьте поля раздела", zodMessages("section", parsed.error));
-  }
-  const sections = await readSections();
-  if (
-    sections.some(
-      (section) =>
-        section.order === item.order && section.id !== originalId && section.id !== item.id,
-    )
-  ) {
-    throw new HttpError(409, `order ${item.order} уже занят разделом`);
   }
   if (sections.some((section) => section.id === item.id && section.id !== originalId)) {
     throw new HttpError(409, `Раздел «${item.id}» уже существует`);
@@ -556,8 +542,12 @@ async function validateMap(item: MapItem, originalId: string | undefined): Promi
   if (!isSlug(item.id)) throw new HttpError(400, "id: только латиница, цифры и дефис");
   item.image = item.image?.trim().replace(/^\/+/, "") || undefined;
   item.download = item.download?.trim() || undefined;
+  const maps = await readItems<MapItem>("maps");
+  const current = originalId ? maps.find((map) => map.id === originalId) : undefined;
+  item.order = current?.order ?? nextOrder(maps);
   const payload = {
     ...item,
+    order: item.order,
     name: cleanText(item.name),
     desc: cleanText(item.desc),
     size: cleanOptionalText(item.size),
@@ -577,7 +567,7 @@ async function validateMap(item: MapItem, originalId: string | undefined): Promi
   if (!parsed.success) {
     throw new HttpError(400, "Проверьте поля карты", zodMessages("map", parsed.error));
   }
-  ensureUniqueId(await readItems<MapItem>("maps"), item.id, originalId, "Карта");
+  ensureUniqueId(maps, item.id, originalId, "Карта");
   return parsed.data;
 }
 
@@ -591,6 +581,9 @@ async function validateGallery(
     .trim()
     .replace(/^\/+/, "")
     .replace(/^src\//, "");
+  const gallery = await readItems<GalleryItemData>("gallery");
+  const current = originalId ? gallery.find((entry) => entry.id === originalId) : undefined;
+  item.order = current?.order ?? nextOrder(gallery);
   const target = path.resolve(SRC_ROOT, item.image);
   if (!isInside(path.join(SRC_ROOT, "assets/img/gallery"), target)) {
     throw new HttpError(400, "image: путь должен вести в src/assets/img/gallery");
@@ -600,28 +593,65 @@ async function validateGallery(
   }
   const parsed = COLLECTION_SCHEMAS.gallery.safeParse({
     ...item,
+    order: item.order,
     caption: cleanText(item.caption),
   });
   if (!parsed.success) {
     throw new HttpError(400, "Проверьте поля галереи", zodMessages("gallery", parsed.error));
   }
-  ensureUniqueId(await readItems<GalleryItemData>("gallery"), item.id, originalId, "Скриншот");
+  ensureUniqueId(gallery, item.id, originalId, "Скриншот");
   return parsed.data;
 }
 
 async function validateVideo(item: VideoItem, originalId: string | undefined): Promise<VideoItem> {
   item.id = item.id.trim();
   if (!isSlug(item.id)) throw new HttpError(400, "id: только латиница, цифры и дефис");
-  item.youtubeId = (item.youtubeId ?? "").trim();
+  const youtubeId = extractYouTubeId(item.youtubeId ?? "");
+  if (!youtubeId) {
+    throw new HttpError(400, "youtubeId: укажите корректный YouTube ID или ссылку");
+  }
+  item.youtubeId = youtubeId;
+
+  const videos = await readItems<VideoItem>("videos");
+  const current = originalId ? videos.find((video) => video.id === originalId) : undefined;
+  item.order = current?.order ?? nextOrder(videos);
+
+  let title = cleanText(item.title);
+  let date = item.date?.trim() || undefined;
+  const youtubeChanged = current !== undefined && current.youtubeId !== youtubeId;
+  const titleUnchanged =
+    current !== undefined &&
+    title !== undefined &&
+    title.ru === current.title.ru &&
+    (title.en ?? title.ru) === (current.title.en ?? current.title.ru);
+  const dateUnchanged = current !== undefined && date === current.date;
+  const dateNeedsRefresh = youtubeChanged && dateUnchanged;
+
+  if (!title || !date || dateNeedsRefresh) {
+    try {
+      const metadata = await fetchYouTubeMetadata(youtubeId);
+      item.youtubeId = metadata.youtubeId;
+      if (!title || titleUnchanged) {
+        title = { ru: metadata.title, en: metadata.title };
+      }
+      if (!date || youtubeChanged) date = metadata.date;
+    } catch (error) {
+      if (!title) throw error;
+      if (!date || dateNeedsRefresh) date = todayIso();
+    }
+  }
+
   const parsed = COLLECTION_SCHEMAS.videos.safeParse({
     ...item,
-    title: cleanText(item.title),
+    order: item.order,
+    title,
     desc: cleanOptionalText(item.desc),
+    date,
   });
   if (!parsed.success) {
     throw new HttpError(400, "Проверьте поля видео", zodMessages("video", parsed.error));
   }
-  ensureUniqueId(await readItems<VideoItem>("videos"), item.id, originalId, "Видео");
+  ensureUniqueId(videos, item.id, originalId, "Видео");
   return parsed.data;
 }
 
@@ -653,8 +683,12 @@ async function validateFeat(item: FeatItem, originalId: string | undefined): Pro
       throw new HttpError(400, `commanderId: неизвестная запись рейтинга «${commanderId}»`);
     }
   }
+  const feats = await readItems<FeatItem>("feats");
+  const current = originalId ? feats.find((feat) => feat.id === originalId) : undefined;
+  item.order = current?.order ?? nextOrder(feats);
   const parsed = COLLECTION_SCHEMAS.feats.safeParse({
     ...item,
+    order: item.order,
     name: cleanText(item.name),
     desc: cleanText(item.desc),
     unitIds,
@@ -664,7 +698,7 @@ async function validateFeat(item: FeatItem, originalId: string | undefined): Pro
   if (!parsed.success) {
     throw new HttpError(400, "Проверьте поля подвига", zodMessages("feat", parsed.error));
   }
-  ensureUniqueId(await readItems<FeatItem>("feats"), item.id, originalId, "Подвиг");
+  ensureUniqueId(feats, item.id, originalId, "Подвиг");
   return parsed.data;
 }
 
@@ -678,19 +712,22 @@ async function validateNews(item: NewsItem, originalId: string | undefined): Pro
   item.id = item.id.trim();
   if (!isSlug(item.id)) throw new HttpError(400, "id: только латиница, цифры и дефис");
   if (!isRealDate(item.date)) throw new HttpError(400, "date: нужна дата YYYY-MM-DD");
+  const news = await readItems<NewsItem>("news");
+  const current = originalId ? news.find((entry) => entry.id === originalId) : undefined;
+  item.order = current?.order ?? nextOrder(news);
   const parsed = COLLECTION_SCHEMAS.news.safeParse({
     ...item,
+    order: item.order,
     title: cleanText(item.title),
     text: cleanText(item.text),
     link: cleanNewsLink(item.link),
     featured: Boolean(item.featured),
     draft: Boolean(item.draft),
-    order: Number.isInteger(item.order) ? item.order : 0,
   });
   if (!parsed.success) {
     throw new HttpError(400, "Проверьте поля новости", zodMessages("news", parsed.error));
   }
-  ensureUniqueId(await readItems<NewsItem>("news"), item.id, originalId, "Новость");
+  ensureUniqueId(news, item.id, originalId, "Новость");
   return parsed.data;
 }
 
@@ -951,6 +988,47 @@ export async function saveCollectionItem(
 
   return {
     item: payload as unknown as CollectionItem,
+    validation: runValidation(),
+  };
+}
+
+export async function reorderCollection(
+  name: CollectionName,
+  ids: string[],
+): Promise<{
+  items: CollectionItem[];
+  validation: ReturnType<typeof runValidation>;
+}> {
+  if (!isOrderedCollection(name)) {
+    throw new HttpError(400, "У этой коллекции нет автоматического порядка");
+  }
+  const items = await readItems<CollectionItem>(name);
+  const expected = new Set(items.map((item) => item.id));
+  if (
+    ids.length !== items.length ||
+    new Set(ids).size !== ids.length ||
+    ids.some((id) => !expected.has(id))
+  ) {
+    throw new HttpError(400, "Список id не совпадает с коллекцией");
+  }
+
+  const file = collectionPath(name);
+  const raw = await readText(file);
+  let nextRaw = raw;
+  for (const [index, id] of ids.entries()) {
+    const item = items.find((entry) => entry.id === id);
+    if (!item) continue;
+    const order = index + 1;
+    if ("order" in item && item.order === order) continue;
+    nextRaw = updateJsonItem(nextRaw, name, {
+      ...(item as unknown as Record<string, unknown>),
+      id: item.id,
+      order,
+    });
+  }
+  if (nextRaw !== raw) await atomicWrite(file, nextRaw);
+  return {
+    items: await readItems<CollectionItem>(name),
     validation: runValidation(),
   };
 }

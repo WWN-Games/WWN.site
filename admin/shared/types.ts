@@ -48,9 +48,6 @@ export type CollectionItem =
   | NewsItem
   | RatingEntry;
 
-/** Section из bootstrap дополняется вычисляемым nextOrder. */
-export type SectionView = Section & { nextOrder?: number };
-
 export function isCard(item: CollectionItem): item is Card {
   return "faction" in item && "tags" in item && "cost" in item;
 }
@@ -131,7 +128,7 @@ export interface GitStatus {
 }
 
 export interface Bootstrap {
-  sections: SectionView[];
+  sections: Section[];
   factions: Faction[];
   tags: Tag[];
   counts: {
@@ -161,7 +158,6 @@ export interface ArticleSaveInput {
   originalSlug?: string;
   section: string;
   slug: string;
-  order: number;
   updated: string;
   draft: boolean;
   new: boolean;

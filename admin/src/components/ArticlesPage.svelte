@@ -22,12 +22,16 @@
   let search = $state("");
   let section = $state("all");
   let status = $state("all");
+  let dragSlug = $state<string | null>(null);
+  let dragOverSlug = $state<string | null>(null);
+  let reordering = $state(false);
 
   const sectionOrder = $derived(new Map(bootstrap.sections.map((item) => [item.id, item.order])));
   const sectionTitle = $derived(new Map(bootstrap.sections.map((item) => [item.id, item.title.ru])));
   const newSection = $derived(section === "all" ? (bootstrap.sections[0]?.id ?? "misc") : section);
 
   const normalizedSearch = $derived(search.trim().toLowerCase().replace(/ё/g, "е"));
+  const canReorder = $derived(!normalizedSearch && status === "all");
 
   const filtered = $derived(
     articles
@@ -118,6 +122,82 @@
     return `${bootstrap.site.url}/${langPrefix}wiki/${article.slug}/`;
   }
 
+  function resetDrag(): void {
+    dragSlug = null;
+    dragOverSlug = null;
+  }
+
+  function onDragStart(event: DragEvent, article: ArticleSummary): void {
+    if (!canReorder || reordering) {
+      event.preventDefault();
+      return;
+    }
+    dragSlug = article.slug;
+    dragOverSlug = article.slug;
+    if (event.dataTransfer) {
+      event.dataTransfer.effectAllowed = "move";
+      event.dataTransfer.setData("text/plain", article.slug);
+    }
+  }
+
+  function onDragOver(event: DragEvent, article: ArticleSummary): void {
+    if (!canReorder || !dragSlug || dragSlug === article.slug) return;
+    const source = filtered.find((entry) => entry.slug === dragSlug);
+    if (!source || source.section !== article.section) return;
+    event.preventDefault();
+    if (event.dataTransfer) event.dataTransfer.dropEffect = "move";
+    dragOverSlug = article.slug;
+  }
+
+  function onDragLeave(article: ArticleSummary): void {
+    if (dragOverSlug === article.slug) dragOverSlug = null;
+  }
+
+  function onDrop(event: DragEvent, target: ArticleSummary): void {
+    if (!canReorder || !dragSlug) {
+      resetDrag();
+      return;
+    }
+    event.preventDefault();
+    const sourceSlug = dragSlug;
+    resetDrag();
+    if (sourceSlug === target.slug) return;
+    const source = filtered.find((entry) => entry.slug === sourceSlug);
+    if (!source || source.section !== target.section) return;
+    const slugs = filtered
+      .filter((entry) => entry.section === target.section)
+      .map((entry) => entry.slug);
+    const from = slugs.indexOf(sourceSlug);
+    const to = slugs.indexOf(target.slug);
+    if (from < 0 || to < 0) return;
+    const [moved] = slugs.splice(from, 1);
+    if (!moved) return;
+    slugs.splice(to, 0, moved);
+    void reorderSection(target.section, slugs);
+  }
+
+  function onDragEnd(): void {
+    resetDrag();
+  }
+
+  async function reorderSection(sectionId: string, slugs: string[]): Promise<void> {
+    if (reordering) return;
+    reordering = true;
+    try {
+      const result = await api.post<{ articles: ArticleSummary[] }>("/api/articles/reorder", {
+        section: sectionId,
+        slugs,
+      });
+      articles = result.articles;
+      toast("Порядок статей сохранён");
+      refresh();
+    } catch (cause) {
+      toast(cause instanceof Error ? cause.message : String(cause), "error");
+    } finally {
+      reordering = false;
+    }
+  }
+
   onMount(() => {
     void load();
   });
@@ -175,6 +255,12 @@
     </button>
   </div>
 
+  {#if canReorder}
+    <p class="reorder-hint">
+      Перетаскивайте статьи за <b>⋮⋮</b> внутри одного раздела, чтобы изменить порядок.
+    </p>
+  {/if}
+
   {#if loading}
     <div class="loading" style="min-height: 240px"><span class="spinner"></span>Читаю статьи…</div>
   {:else if filtered.length === 0}
@@ -205,11 +291,25 @@
         </thead>
         <tbody>
           {#each filtered as article (article.slug)}
-            <tr class="is-clickable" onclick={() => navigate(`/article/${article.slug}`)}>
+            <tr
+              class="is-clickable"
+              class:is-dragging={dragSlug === article.slug}
+              class:is-drag-over={dragOverSlug === article.slug && dragSlug !== article.slug}
+              draggable={canReorder}
+              ondragstart={(event) => onDragStart(event, article)}
+              ondragover={(event) => onDragOver(event, article)}
+              ondragleave={() => onDragLeave(article)}
+              ondrop={(event) => onDrop(event, article)}
+              ondragend={onDragEnd}
+              onclick={() => navigate(`/article/${article.slug}`)}
+            >
               <td>
-                <div class="table__title">
-                  <b>{article.title.ru || article.title.en || article.slug}</b>
-                  <small>{article.slug}</small>
+                <div class="drag-cell">
+                  {#if canReorder}<span class="drag-handle" title="Перетащите, чтобы изменить порядок">⋮⋮</span>{/if}
+                  <div class="table__title">
+                    <b>{article.title.ru || article.title.en || article.slug}</b>
+                    <small>{article.slug}</small>
+                  </div>
                 </div>
               </td>
               <td>{sectionTitle.get(article.section) ?? article.section}</td>

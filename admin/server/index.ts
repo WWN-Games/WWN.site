@@ -16,12 +16,14 @@ import {
   duplicateArticle,
   listArticles,
   readArticle,
+  reorderArticles,
   saveArticle,
 } from "./articles.ts";
 import {
   deleteCollectionItem,
   getCollectionItem,
   listCollection,
+  reorderCollection,
   saveCollectionItem,
 } from "./collections.ts";
 import {
@@ -39,6 +41,7 @@ import { applySecurityHeaders, HttpError, readJsonBody, sendJson, serveMedia } f
 import { saveUpload, type UploadKind } from "./images.ts";
 import { renderPreview } from "./preview.ts";
 import { runValidation } from "./validation.ts";
+import { fetchYouTubeMetadata } from "./youtube.ts";
 
 const COLLECTIONS = new Set<string>(COLLECTION_NAMES);
 
@@ -111,21 +114,13 @@ async function bootstrap(): Promise<Bootstrap> {
     siteRunning(),
   ]);
 
-  const enrichedSections = sections.map((section) => {
-    const inSection = articles.filter((article) => article.section === section.id);
-    return {
-      ...section,
-      nextOrder: inSection.reduce((max, article) => Math.max(max, article.order), 0) + 1,
-    };
-  });
-
   const warnings: string[] = [];
   if (!validation.ok) {
     warnings.push(`Валидация: ${validation.errors.length} ошибок.`);
   }
 
   return {
-    sections: enrichedSections,
+    sections,
     factions,
     tags,
     counts: {
@@ -221,6 +216,21 @@ const apiRoutes: ApiRoute[] = [
   },
   {
     method: "POST",
+    pattern: new URLPattern({ pathname: "/api/articles/reorder" }),
+    handle: async ({ req, res }) => {
+      const body = (await readJsonBody(req)) as { section?: unknown; slugs?: unknown };
+      if (typeof body.section !== "string" || body.section.trim() === "") {
+        throw new HttpError(400, "Не указан раздел");
+      }
+      const slugs = Array.isArray(body.slugs)
+        ? body.slugs.filter((slug): slug is string => typeof slug === "string" && slug !== "")
+        : [];
+      if (slugs.length === 0) throw new HttpError(400, "Пустой список статей");
+      sendJson(res, 200, await reorderArticles(body.section, slugs));
+    },
+  },
+  {
+    method: "POST",
     pattern: new URLPattern({ pathname: "/api/article/duplicate" }),
     handle: async ({ req, res }) => {
       const body = (await readJsonBody(req)) as { slug?: unknown };
@@ -283,6 +293,15 @@ const apiRoutes: ApiRoute[] = [
   },
   {
     method: "GET",
+    pattern: new URLPattern({ pathname: "/api/youtube" }),
+    handle: async ({ res, url }) => {
+      const input = url.searchParams.get("youtubeId") ?? url.searchParams.get("url");
+      if (!input) throw new HttpError(400, "Нет параметра youtubeId");
+      sendJson(res, 200, await fetchYouTubeMetadata(input));
+    },
+  },
+  {
+    method: "GET",
     pattern: new URLPattern({ pathname: "/api/collections/:name/:id" }),
     handle: async ({ res, params }) => {
       const id = decodeURIComponent(params.id ?? "");
@@ -295,6 +314,18 @@ const apiRoutes: ApiRoute[] = [
     pattern: new URLPattern({ pathname: "/api/collections/:name" }),
     handle: async ({ res, params }) => {
       sendJson(res, 200, { items: await listCollection(collectionName(params.name)) });
+    },
+  },
+  {
+    method: "POST",
+    pattern: new URLPattern({ pathname: "/api/collections/:name/reorder" }),
+    handle: async ({ req, res, params }) => {
+      const body = (await readJsonBody(req)) as { ids?: unknown };
+      const ids = Array.isArray(body.ids)
+        ? body.ids.filter((id): id is string => typeof id === "string" && id !== "")
+        : [];
+      if (ids.length === 0) throw new HttpError(400, "Пустой список записей");
+      sendJson(res, 200, await reorderCollection(collectionName(params.name), ids));
     },
   },
   {

@@ -5,13 +5,24 @@
   ],
   "videos": [
   {
-    "id": "teaser116",
+    "id": "teaser116en",
     "order": 1,
     "youtubeId": "DvPmClY3rGM",
     "lang": "en",
     "title": {
       "ru": "WWN v1.1.6 Teaser",
       "en": "WWN v1.1.6 Teaser"
+    },
+    "date": "2026-12-12"
+  },
+  {
+    "id": "teaser116ru",
+    "order": 2,
+    "youtubeId": "UH8qDt8DASg",
+    "lang": "ru",
+    "title": {
+      "ru": "WWN v1.1.6 Тизер",
+      "en": "WWN v1.1.6 Тизер"
     },
     "date": "2026-12-12"
   }

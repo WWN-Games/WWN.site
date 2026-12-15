@@ -199,12 +199,12 @@
 
 - `maps.json` — `id`, `name`, `desc`, `image` (по умолчанию `img/maps/<id>.avif`), `players`, `size`, `mode`, `author`, `download`, `order`, `new`, `newUntil`.
 - `gallery.json` — `id`, `order`, `image` (путь относительно `src/`, например `assets/img/gallery/screenshot-1.avif`), `caption`, `wide`.
-- `videos.json` — `id`, `order`, `youtubeId`, `lang` (`ru` / `en`), `title`, `desc`, `date`.
+- `videos.json` — `id`, `order`, `youtubeId`, `lang` (`ru` / `en`), `title`, `desc`, `date`. В админке `youtubeId` можно вставить ссылкой, название и дата публикации подтягиваются из YouTube автоматически.
 - `feats.json` — `id`, `order`, `name`, `desc`, `image` (по умолчанию `img/feats/<id>.avif`), `date`, `new`, `newUntil`, `type` (`unit` / `battle`), `commanderId` (id из `ratings.json`), `unitIds` (юниты из `units.json`), `cost` (ручная цена), `destroyedCost`, `destroyedCount`, `combatNumber`, а для битв — `heroLossCost`, `enemyLossCost`, `heroLossCount`, `enemyLossCount`. Если `cost` не задана, цена считается как сумма полной стоимости `unitIds`; окупаемость — `destroyedCost / cost`.
 - `news.json` — `id`, `date`, `tag` (`update` / `news`), `link` (строка или `{ ru, en }`), `title`, `text`, `featured`, `draft`, `order`. На главной закреплённые идут первыми, затем последние по дате; на `/news/` — все опубликованные.
-- `ratings.json` — `id`, `nickname`, `rating`, `wins`, `losses`, `games`, `winRate`, `lossesTotalCost`, `lossesTotalUnits`, `place`. Генерируется скриптом `scripts/sync-rating.ts` из Google Sheets; на `main` данные синхронизируются автоматически при сборке. Страница `/rating/` сортирует записи по `place`, затем по `rating`.
+- `ratings.json` — `id`, `nickname`, `rating`, `wins`, `losses`, `games`, `winRate`, `lossesTotalCost`, `lossesTotalUnits`, `place`. Генерируется скриптом `scripts/sync-rating.ts` из Google Sheets. Workflow `.github/workflows/sync-rating.yml` по расписанию обновляет файл, коммитит изменения в `main` и запускает сборку; сама сборка использует только закоммиченные данные. Если таблица недоступна или данные не прошли проверки, прежний файл не меняется. Страница `/rating/` сортирует записи по `place`, затем по `rating`.
 
-Коллекции редактируются в локальной админке, кроме `ratings.json` (он обновляется скриптом и доступен только для просмотра); картинки загружаются через форму.
+Коллекции редактируются в локальной админке, кроме `ratings.json` (он обновляется скриптом и доступен только для просмотра); картинки загружаются через форму. Поле `order` в формах вручную не вводится: новым записям (включая разделы, фракции и статьи вики) назначается следующий номер после максимального, а при редактировании сохраняется прежний порядок. В списках админки порядок можно менять перетаскиванием строк (для карт, галереи, видео, подвигов, фракций, разделов и статей вики).
 
 ## Цифры
 

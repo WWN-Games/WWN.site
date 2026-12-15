@@ -51,14 +51,10 @@
 
 <div class="form-section">
   <div class="form-section__title">Подвиг</div>
-  <div class="form-grid form-grid--four">
+  <div class="form-grid form-grid--three">
     <div class="field">
       <label for="feat-id">ID</label>
       <input id="feat-id" value={item.id} spellcheck="false" placeholder="first-victory" oninput={(event) => (item.id = event.currentTarget.value)} />
-    </div>
-    <div class="field">
-      <label for="feat-order">Порядок</label>
-      <input id="feat-order" type="number" min="0" value={item.order} oninput={(event) => (item.order = Math.max(0, Math.round(Number(event.currentTarget.value) || 0)))} />
     </div>
     <div class="field">
       <label for="feat-date">Дата</label>

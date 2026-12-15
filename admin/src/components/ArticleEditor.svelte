@@ -36,7 +36,6 @@
   let activeLang = $state<Lang>("ru");
   let section = $state("");
   let name = $state("");
-  let order = $state(1);
   let updated = $state(todayIso());
   let draft = $state(true);
   let isNewBadge = $state(false);
@@ -46,7 +45,6 @@
   let originalSlug = $state<string | undefined>(undefined);
   let initialSnapshot = $state("");
   let slugTouched = $state(false);
-  let orderTouched = $state(false);
 
   const fullSlug = $derived(name ? `${section}/${name}` : "");
   const current = $derived(activeLang === "ru" ? ru : en);
@@ -61,7 +59,6 @@
     return JSON.stringify({
       section,
       name,
-      order,
       updated,
       draft,
       isNewBadge,
@@ -91,7 +88,6 @@
   function applyArticle(article: Article): void {
     section = article.section;
     name = article.slug.split("/").slice(1).join("/");
-    order = article.order;
     updated = article.updated;
     draft = article.draft;
     isNewBadge = article.new;
@@ -100,15 +96,12 @@
     en = { ...article.en };
     originalSlug = article.slug;
     slugTouched = true;
-    orderTouched = true;
     initialSnapshot = snapshotValue();
   }
 
   function initNew(): void {
     const first = bootstrap.sections[0];
     section = newSection ?? first?.id ?? "misc";
-    const info = bootstrap.sections.find((item) => item.id === section);
-    order = info?.nextOrder ?? 1;
     updated = todayIso();
     draft = true;
     isNewBadge = false;
@@ -118,7 +111,6 @@
     en = emptyFile();
     originalSlug = undefined;
     slugTouched = false;
-    orderTouched = false;
     initialSnapshot = snapshotValue();
     loading = false;
   }
@@ -146,7 +138,6 @@
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)) {
       issues.push("Slug статьи: только строчная латиница, цифры и дефис");
     }
-    if (!Number.isInteger(order) || order <= 0) issues.push("Порядок должен быть целым числом больше нуля");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(updated)) issues.push("Дата должна быть в формате YYYY-MM-DD");
     if (isNewBadge && newUntil && !/^\d{4}-\d{2}-\d{2}$/.test(newUntil)) {
       issues.push("Дата окончания плашки должна быть в формате YYYY-MM-DD");
@@ -174,7 +165,6 @@
         originalSlug,
         section,
         slug: fullSlug,
-        order,
         updated,
         draft,
         new: isNewBadge,
@@ -266,10 +256,6 @@
 
   function onSectionChange(next: string): void {
     section = next;
-    if (isNew && !orderTouched) {
-      const info = bootstrap.sections.find((item) => item.id === next);
-      order = info?.nextOrder ?? 1;
-    }
   }
 
   function setTitle(value: string): void {
@@ -371,20 +357,6 @@
             </button>
           </div>
           <span class="slug-preview">/wiki/{fullSlug || "…"}/</span>
-        </div>
-
-        <div class="field">
-          <label for="article-order">Порядок</label>
-          <input
-            id="article-order"
-            type="number"
-            min="1"
-            value={order}
-            oninput={(event) => {
-              order = Number(event.currentTarget.value);
-              orderTouched = true;
-            }}
-          />
         </div>
 
         <div class="field">

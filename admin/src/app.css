@@ -1498,3 +1498,37 @@ input[type="color"] {
 .weapon-card__head .btn {
   margin-left: auto;
 }
+
+/* — перетаскивание порядка — */
+
+.drag-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.drag-handle {
+  flex: none;
+  color: var(--muted-2);
+  cursor: grab;
+  user-select: none;
+  letter-spacing: 0.04em;
+}
+.drag-handle:active {
+  cursor: grabbing;
+}
+tr.is-dragging {
+  opacity: 0.45;
+}
+tr.is-drag-over td {
+  background: rgba(var(--cyan-rgb), 0.08);
+  box-shadow: inset 0 2px 0 var(--cyan);
+}
+.reorder-hint {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+.reorder-hint b {
+  color: var(--muted-2);
+  font-weight: 600;
+}

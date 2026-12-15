@@ -24,7 +24,7 @@
 
 <div class="form-section">
   <div class="form-section__title">Раздел вики</div>
-  <div class="form-grid form-grid--three">
+  <div class="form-grid form-grid--two">
     <div class="field">
       <label for="section-id">ID</label>
       <input
@@ -35,16 +35,6 @@
         oninput={(event) => (item.id = event.currentTarget.value)}
       />
       <span class="field__hint">Имя папки в <code>src/content/wiki/&lt;lang&gt;/</code>.</span>
-    </div>
-    <div class="field">
-      <label for="section-order">Порядок</label>
-      <input
-        id="section-order"
-        type="number"
-        min="1"
-        value={item.order}
-        oninput={(event) => (item.order = Number(event.currentTarget.value))}
-      />
     </div>
     <div class="field">
       <label for="section-icon">Иконка</label>
