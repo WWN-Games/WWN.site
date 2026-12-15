@@ -388,7 +388,21 @@ export function validateContent(): string[] {
           errors.push(`src/data/${file}: ${card.id}: тег «${tag}» не обычный тег карточки`);
         }
       }
+      if (card.armor !== undefined && card.armor >= 9900 && card.armor <= 10100) {
+        errors.push(
+          `src/data/${file}: ${card.id}: armor содержит служебное значение ${card.armor}; должно быть нормализовано`,
+        );
+      }
       for (const [index, weapon] of (card.weapons ?? []).entries()) {
+        if (
+          weapon.armourIgnoreAmount !== undefined &&
+          weapon.armourIgnoreAmount >= 9900 &&
+          weapon.armourIgnoreAmount <= 10100
+        ) {
+          errors.push(
+            `src/data/${file}: ${card.id}: оружие ${index + 1}: armourIgnoreAmount содержит служебное значение ${weapon.armourIgnoreAmount}; должно быть нормализовано`,
+          );
+        }
         const expectedName = expectedWeaponEnglishName(weapon.name.ru);
         if (expectedName && weapon.name.en !== expectedName) {
           errors.push(

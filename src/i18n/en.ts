@@ -110,7 +110,7 @@ export const en = {
   "news.featured": "Pinned",
   "rating.kicker": "Leaderboard",
   "rating.title": "Player rating",
-  "rating.subtitle": "WWN members: rating, wins, losses and losses. Updated automatically.",
+  "rating.subtitle": "WWN players: rating, wins, losses and win rate. Updated automatically.",
   "rating.empty": "The rating is empty.",
   "rating.rank": "Rank",
   "rating.player": "Player",
@@ -145,10 +145,10 @@ export const en = {
     "All players in a lobby must run the same mod version. The host creates a game, others join as usual.",
   "faq.q5": "How do I track updates?",
   // biome-ignore format: двойные кавычки в HTML-разметке значения
-  "faq.a5": "All news about new versions and development progress appears in <a href=\"#\" data-link=\"discord\">Discord</a>.",
+  "faq.a5": "All news about new versions and development progress appears in <a href=\"{discord}\" target=\"_blank\" rel=\"noopener\">Discord</a>.",
   "faq.q6": "Where to discuss balance and find opponents?",
   // biome-ignore format: двойные кавычки в HTML-разметке значения
-  "faq.a6": "In <a href=\"#\" data-link=\"discord\">Discord</a> — that's where balance is discussed and opponents are found.",
+  "faq.a6": "In <a href=\"{discord}\" target=\"_blank\" rel=\"noopener\">Discord</a> — that's where balance is discussed and opponents are found.",
   "meta.desc":
     "Official site of the WWN mod for Rusted Warfare: space fleets, ground battles, two factions, its own universe and a living players' league. Download for free on Steam Workshop; full wiki with lore.",
   "wiki.title": "WWN Wiki",
@@ -267,7 +267,6 @@ export const en = {
   "database.weapon.armourIgnore": "Armour penetration",
   "database.weapon.dps": "DPS",
   "database.weapon.main": "Main",
-  "database.weapon.mainDps": "Main DPS",
   "database.weapon.maxDps": "Max DPS",
   "database.weapon.tags": "Tags",
   "database.weapon.spread": "Spread",

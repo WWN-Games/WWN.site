@@ -13,6 +13,10 @@ describe("search helpers", () => {
     expect(highlight("A &amp; B", "amp")).toBe("A &amp;<mark>amp</mark>; B");
   });
 
+  it("сохраняет позиции подсветки для турецкой İ", () => {
+    expect(highlight("İstanbul", "istan")).toBe("<mark>İstan</mark>bul");
+  });
+
   it("оставляет в excerpt только безопасные mark-теги", () => {
     expect(
       sanitizePagefindExcerpt('x &lt; y <mark class="x">Протон</mark><script>alert(1)</script>'),

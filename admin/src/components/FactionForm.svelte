@@ -72,7 +72,7 @@
         placeholder="fenearth"
         oninput={(event) => (item.id = event.currentTarget.value)}
       />
-      <span class="field__hint">Меняется вместе с именем SVG-эмблемы.</span>
+      <span class="field__hint">Используется в ссылках и имени файла SVG-эмблемы.</span>
     </div>
     <div class="field">
       <label for="faction-order">Порядок</label>

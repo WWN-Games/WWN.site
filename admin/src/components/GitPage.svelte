@@ -77,6 +77,7 @@
   async function showDiff(path: string): Promise<void> {
     diffLoading = true;
     diffFile = path;
+    output = "";
     try {
       const result = await api.get<{ diff: string }>(`/api/git/diff?file=${encodeURIComponent(path)}`);
       diff = result.diff;

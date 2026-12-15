@@ -4,7 +4,7 @@
    обработчики и observers отменяются, затем создаются новые.
    ============================================================================ */
 
-import { debounce, prefersReducedMotion } from "../lib/utils";
+import { prefersReducedMotion } from "../lib/utils";
 
 const REVEAL = { threshold: 0, rootMargin: "0px" };
 let revealObserver: IntersectionObserver | null = null;
@@ -82,30 +82,6 @@ function initScroll(signal: AbortSignal): void {
   const progress = document.querySelector<HTMLElement>("#scrollProgress");
   const toTop = document.querySelector<HTMLElement>("#toTop");
 
-  const spyTargets = [
-    ...document.querySelectorAll<HTMLAnchorElement>("#mainNav a[href^='#']"),
-  ].flatMap((link) => {
-    const id = link.getAttribute("href")?.slice(1);
-    const element = id ? document.getElementById(id) : null;
-    return element ? [{ link, element }] : [];
-  });
-
-  let spyOffsets: { link: HTMLAnchorElement; top: number }[] = [];
-  const measureSpy = () => {
-    spyOffsets = spyTargets.map((target) => ({ link: target.link, top: target.element.offsetTop }));
-  };
-  if (spyTargets.length) {
-    measureSpy();
-    const remeasure = debounce(measureSpy, 150);
-    window.addEventListener("resize", remeasure, { signal });
-    signal.addEventListener("abort", remeasure.cancel, { once: true });
-    document.fonts.ready
-      .then(() => {
-        if (!signal.aborted) measureSpy();
-      })
-      .catch(() => {});
-  }
-
   let maxScroll = 0;
   const measureScroll = () => {
     maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
@@ -123,14 +99,6 @@ function initScroll(signal: AbortSignal): void {
 
     if (progress) {
       progress.style.transform = `scaleX(${maxScroll > 0 ? Math.min(y / maxScroll, 1) : 0})`;
-    }
-
-    if (spyOffsets.length) {
-      const position = y + window.innerHeight * 0.32;
-      let current: { link: HTMLAnchorElement; top: number } | null = null;
-      for (const target of spyOffsets) if (target.top <= position) current = target;
-      for (const target of spyOffsets)
-        target.link.classList.toggle("is-active", target === current);
     }
 
     if (toTop) toTop.classList.toggle("is-visible", y > Math.min(700, maxScroll * 0.5));

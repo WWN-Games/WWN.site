@@ -15,6 +15,7 @@ describe("weapon fields", () => {
     expect(normalizeArmourIgnoreAmount(10000)).toBe(0);
     expect(normalizeArmourIgnoreAmount(100)).toBe(100);
     expect(normalizeArmourIgnoreAmount(100000)).toBe(100000);
+    expect(normalizeArmourIgnoreAmount(-5)).toBe(0);
   });
 
   it("нормализует служебную броню около 10000", () => {
@@ -24,6 +25,7 @@ describe("weapon fields", () => {
     expect(normalizeArmourValue(10010)).toBe(10);
     expect(normalizeArmourValue(20)).toBe(20);
     expect(normalizeArmourValue(20000)).toBe(20000);
+    expect(normalizeArmourValue(-10)).toBe(0);
   });
 
   it("согласует английские названия оружия с русскими", () => {

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
 
+  import { fullCost } from "../../../src/lib/card-stats";
   import { addMonthsIso, todayIso } from "../../shared/date";
   import type { Card, FeatItem, RatingEntry, ToastFn } from "../../shared/types";
   import { api } from "../lib/api";
@@ -39,7 +40,7 @@
     }),
   );
   const autoCost = $derived(
-    selectedUnits.reduce((sum, unit) => sum + unit.cost + Math.max(0, unit.energy) / 4, 0),
+    selectedUnits.reduce((sum, unit) => sum + fullCost(unit.cost, unit.energy), 0),
   );
 
   function toggleNew(checked: boolean): void {

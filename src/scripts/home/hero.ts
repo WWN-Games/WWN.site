@@ -33,6 +33,9 @@ function initHero(): void {
   let x = 0;
   let y = 0;
   let rafId = 0;
+  signal.addEventListener("abort", () => {
+    if (rafId) cancelAnimationFrame(rafId);
+  });
 
   const tick = (): void => {
     rafId = 0;

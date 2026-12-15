@@ -2,7 +2,14 @@
    WWN — импорт каталога карт из maps/*.tmx и *_map.png.
    ============================================================================ */
 
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  writeFileSync,
+} from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 
@@ -13,7 +20,7 @@ export interface MapItem {
   order: number;
   name: { ru: string; en: string };
   desc: { ru: string; en: string };
-  image: string;
+  image?: string;
   players: number;
   size: { ru: string; en: string };
   mode: { ru: string; en: string };
@@ -79,32 +86,33 @@ export async function buildMaps(writeImages: boolean): Promise<MapItem[]> {
     const width = header ? Number(header[1]) : 0;
     const height = header ? Number(header[2]) : 0;
     const players = PLAYERS[mode] ?? 2;
-    const label = modeLabel(mode);
+    const labelRu = modeLabel(mode);
     const imageName = `${path.basename(file, ".tmx")}_map.png`;
     const imageSource = path.join(dir, imageName);
+    const imageTarget = path.join(imagesDir, `${id}.avif`);
 
     if (writeImages && existsSync(imageSource)) {
-      const target = path.join(imagesDir, `${id}.avif`);
       conversions.push(
         sharp(imageSource)
           .resize({ width: 800, withoutEnlargement: true })
           .avif({ quality: 80, effort: 4 })
-          .toFile(target)
+          .toFile(imageTarget)
           .catch((error: unknown) => {
             console.warn(`не удалось сконвертировать ${imageName}:`, error);
           }),
       );
     }
 
+    const hasImage = existsSync(imageSource) || existsSync(imageTarget);
     items.push({
       id,
       order: index + 1,
       name,
       desc: {
-        ru: `Карта для ${label}`,
-        en: `A ${label} map`,
+        ru: `Карта для ${labelRu}`,
+        en: `A ${mode} map`,
       },
-      image: `img/maps/${id}.avif`,
+      ...(hasImage ? { image: `img/maps/${id}.avif` } : {}),
       players,
       size: { ru: `${width}×${height}`, en: `${width}×${height}` },
       mode: { ru: mode, en: mode },
@@ -115,8 +123,37 @@ export async function buildMaps(writeImages: boolean): Promise<MapItem[]> {
   return items;
 }
 
+const GENERATED_MAP_KEYS = new Set([
+  "id",
+  "order",
+  "name",
+  "desc",
+  "image",
+  "players",
+  "size",
+  "mode",
+]);
+
 export function writeMaps(items: MapItem[]): void {
   const file = path.join(SITE_ROOT, "src/data/maps.json");
   const current = JSON.parse(readFileSync(file, "utf8")) as Record<string, unknown>;
-  writeFileSync(file, `${JSON.stringify({ ...current, maps: items }, null, 2)}\n`, "utf8");
+  const previousMaps = Array.isArray(current.maps)
+    ? (current.maps as Array<Record<string, unknown>>)
+    : [];
+  const previousById = new Map(
+    previousMaps
+      .filter((entry) => typeof entry?.id === "string")
+      .map((entry) => [entry.id as string, entry]),
+  );
+  const maps = items.map((item) => {
+    const previous = previousById.get(item.id);
+    if (!previous) return item;
+    const preserved = Object.fromEntries(
+      Object.entries(previous).filter(([key]) => !GENERATED_MAP_KEYS.has(key)),
+    );
+    return { ...item, ...preserved };
+  });
+  const tmp = `${file}.${process.pid}.tmp`;
+  writeFileSync(tmp, `${JSON.stringify({ ...current, maps }, null, 2)}\n`, "utf8");
+  renameSync(tmp, file);
 }

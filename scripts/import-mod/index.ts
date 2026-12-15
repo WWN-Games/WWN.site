@@ -7,6 +7,7 @@
 
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { maxWeaponRange } from "../../src/lib/card-stats.ts";
 import { normalizeWeaponName } from "../../src/lib/weapon-fields.ts";
 import {
   type BuildContext,
@@ -14,7 +15,6 @@ import {
   type CardBuildResult,
   type CardPatch,
   extractTransport,
-  maxWeaponRange,
   type TransportData,
   type WeaponData,
 } from "./extract.ts";
@@ -346,7 +346,14 @@ function preserveWeaponMeta(
   next: WeaponData[],
   allowAdditions = false,
 ): WeaponData[] {
-  if (!existing?.length) return next;
+  if (!existing?.length) {
+    if (!next.length) return existing ?? [];
+    if (allowAdditions) return next;
+    return next.filter((weapon) => {
+      const ref = weaponRefKey(weapon);
+      return Boolean(ref?.includes("/"));
+    });
+  }
   const byRef = new Map<string, WeaponData>();
   for (const weapon of next) {
     const key = weaponRefKey(weapon);
@@ -359,10 +366,29 @@ function preserveWeaponMeta(
     return {
       ...source,
       ...(current.name ? { name: normalizeWeaponName(current.name) } : {}),
-      ...(Array.isArray(current.tags) ? { tags: [...current.tags] } : {}),
+      tags: Array.isArray(current.tags) ? [...current.tags] : [],
+      ...(current.mainDps !== undefined ? { mainDps: current.mainDps } : {}),
       ...(current.ignoreMaxDps !== undefined ? { ignoreMaxDps: current.ignoreMaxDps } : {}),
       ...(!source.turret && current.turret ? { turret: current.turret } : {}),
       ...(!source.projectile && current.projectile ? { projectile: current.projectile } : {}),
+      ...(source.areaDamage === undefined && current.areaDamage !== undefined
+        ? { areaDamage: current.areaDamage }
+        : {}),
+      ...(source.warmup === undefined && current.warmup !== undefined
+        ? { warmup: current.warmup }
+        : {}),
+      ...(source.armourIgnoreAmount === undefined && current.armourIgnoreAmount !== undefined
+        ? { armourIgnoreAmount: current.armourIgnoreAmount }
+        : {}),
+      ...(source.spread === undefined && current.spread !== undefined
+        ? { spread: current.spread }
+        : {}),
+      ...(source.splashRadius === undefined && current.splashRadius !== undefined
+        ? { splashRadius: current.splashRadius }
+        : {}),
+      ...(source.stunDuration === undefined && current.stunDuration !== undefined
+        ? { stunDuration: current.stunDuration }
+        : {}),
       ...(source.range === undefined && current.range !== undefined
         ? { range: current.range }
         : {}),
@@ -460,11 +486,13 @@ function mergeExisting(existing: Card, patch: CardPatch, isUnit: boolean): Card 
     }
   }
   if (patch.weapons && patch.weapons.length > 0) {
-    merged.weapons = preserveWeaponMeta(
+    const nextWeapons = preserveWeaponMeta(
       existing.weapons,
       patch.weapons,
       WEAPON_ADDITION_CARDS.has(existing.id),
     );
+    if (nextWeapons.length > 0 || existing.weapons !== undefined) merged.weapons = nextWeapons;
+    else delete merged.weapons;
   }
   const range =
     maxWeaponRange((merged.weapons as Card["weapons"]) ?? []) ??

@@ -88,6 +88,7 @@ const DASH_RE = /[-\u2010-\u2015]/g;
 
 export function foldSearch(text: string): string {
   return text
+    .replace(/\u0130/g, "i")
     .toLowerCase()
     .replace(/ё/g, "е")
     .replace(DASH_RE, " ")

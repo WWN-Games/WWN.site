@@ -69,7 +69,7 @@ const TAG_GROUP_ORDER: Record<ExplorerTag["group"], number> = {
 };
 const STORAGE_KEY = "wwn-db-compare:v1";
 
-const itemById = new Map(items.map((item) => [item.id, item]));
+const itemById = $derived(new Map(items.map((item) => [item.id, item])));
 
 let tab = $state<TabId>("factions");
 let searchInput = $state("");
@@ -321,6 +321,7 @@ const activeFilters = $derived.by(() => {
       id: "query",
       label: `«${searchInput.trim()}»`,
       remove: () => {
+        runSearch.cancel();
         searchInput = "";
         searchQuery = "";
       },
@@ -374,7 +375,7 @@ const tagModeLabels = $derived({
   apply: labels.tagApply,
 });
 
-const statLabels: Record<StatKey, string> = {
+const statLabels = $derived<Record<StatKey, string>>({
   hp: labels.detail.hp,
   shield: labels.detail.shield,
   armor: labels.detail.armor,
@@ -382,7 +383,7 @@ const statLabels: Record<StatKey, string> = {
   dps: labels.dps,
   speed: labels.detail.speed,
   range: labels.detail.range,
-};
+});
 
 /* Пересчёт всех полос на статических карточках по видимой выборке. */
 $effect(() => {
@@ -667,7 +668,7 @@ onMount(() => {
   const parsed = parseCompareParam(params.get("compare"), itemById);
   if (parsed) {
     activate(parsed.tab);
-    selectedByTab = { ...selectedByTab, [parsed.tab]: parsed.ids };
+    selectedByTab = { ...readStoredSelection(), [parsed.tab]: parsed.ids };
     compareOpen = parsed.ids.length >= 2;
   } else {
     selectedByTab = readStoredSelection();
@@ -730,11 +731,15 @@ function activate(next: TabId, focus = false): void {
       detailItem = null;
       detailOpen = false;
     }
-    const available = new Set(
-      items.filter((item) => item.tab === next).flatMap((item) => item.tags),
+    const tabEntries = items.filter((item) => item.tab === next);
+    const available = new Set(tabEntries.flatMap((item) => item.tags));
+    const availableWeaponTags = new Set(
+      tabEntries.flatMap((item) => item.weapons.flatMap((weapon) => weapon.tags)),
     );
     appliedTags = appliedTags.filter((id) => available.has(id));
     tagDraft = tagDraft.filter((id) => available.has(id));
+    weaponTags = weaponTags.filter((id) => availableWeaponTags.has(id));
+    weaponTagDraft = weaponTagDraft.filter((id) => availableWeaponTags.has(id));
     if (restored) syncUrl();
     else {
       try {

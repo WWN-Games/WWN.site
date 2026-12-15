@@ -8,9 +8,11 @@
 
   const { item = $bindable() }: Props = $props();
 
-  $effect(() => {
-    if (!item.desc) item.desc = { ru: "", en: "" };
-  });
+  function setDesc(lang: "ru" | "en", value: string): void {
+    const current = item.desc ?? { ru: "", en: "" };
+    const next = { ...current, [lang]: value };
+    item.desc = next.ru || next.en ? next : undefined;
+  }
 </script>
 
 <div class="form-section">
@@ -41,5 +43,24 @@
     </div>
   </div>
   <LocalizedInput label="Название" value={item.title} placeholder="Обзор WWN" />
-  <LocalizedInput label="Описание" value={item.desc ?? { ru: "", en: "" }} multiline rows={3} placeholder="Короткое описание" />
+  <div class="form-grid span-all">
+    <div class="field">
+      <span class="field__label">Описание · RU</span>
+      <textarea
+        rows={3}
+        placeholder="Короткое описание"
+        value={item.desc?.ru ?? ""}
+        oninput={(event) => setDesc("ru", event.currentTarget.value)}
+      ></textarea>
+    </div>
+    <div class="field">
+      <span class="field__label">Описание · EN</span>
+      <textarea
+        rows={3}
+        placeholder="Short description"
+        value={item.desc?.en ?? ""}
+        oninput={(event) => setDesc("en", event.currentTarget.value)}
+      ></textarea>
+    </div>
+  </div>
 </div>

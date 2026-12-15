@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
+  import { fullCost } from "../../../src/lib/card-stats";
   import { COLLECTION_META, isCardCollection } from "../../shared/collections";
   import {
     type AskConfirm,
@@ -31,6 +32,7 @@
 
   const info = $derived(COLLECTION_META[name as keyof typeof COLLECTION_META] ?? COLLECTION_META.units);
   const isCards = $derived(isCardCollection(name));
+  const isReadOnly = $derived(name === "ratings");
 
   let items = $state<CollectionItem[]>([]);
   let loading = $state(true);
@@ -180,13 +182,22 @@
     <div class="eyebrow">База данных</div>
     <h1>{info.title}</h1>
   </div>
-  <div class="page-head__actions">
-    <button class="btn btn--cyan btn--small" type="button" onclick={() => navigate(`/collections/${name}/new`)}>
-      <Icon name="plus" size={15} />
-      {info.newLabel}
-    </button>
-  </div>
+  {#if !isReadOnly}
+    <div class="page-head__actions">
+      <button class="btn btn--cyan btn--small" type="button" onclick={() => navigate(`/collections/${name}/new`)}>
+        <Icon name="plus" size={15} />
+        {info.newLabel}
+      </button>
+    </div>
+  {/if}
 </div>
+
+{#if isReadOnly}
+  <div class="warning" style="margin-bottom: 16px">
+    <Icon name="warning" size={15} />
+    <span>Рейтинг обновляется автоматически из Google Sheets; ручное редактирование отключено.</span>
+  </div>
+{/if}
 
 {#if error}
   <div class="error-box" style="margin-bottom: 16px">{error}</div>
@@ -235,9 +246,11 @@
       <div class="empty__icon"><Icon name={isCards ? "cube" : name === "factions" ? "shield" : name === "tags" ? "tag" : "layers"} size={24} /></div>
       <h2>{items.length === 0 ? "Здесь пока пусто" : "Ничего не найдено"}</h2>
       <p>{items.length === 0 ? `Создайте первый ${info.singular}.` : "Измените фильтры или поиск."}</p>
-      <button class="btn btn--cyan btn--small" type="button" onclick={() => navigate(`/collections/${name}/new`)}>
-        <Icon name="plus" size={15} /> {info.newLabel}
-      </button>
+      {#if !isReadOnly}
+        <button class="btn btn--cyan btn--small" type="button" onclick={() => navigate(`/collections/${name}/new`)}>
+          <Icon name="plus" size={15} /> {info.newLabel}
+        </button>
+      {/if}
     </div>
   {:else if isCards}
     <div class="table-wrap">
@@ -273,7 +286,7 @@
                 {#if card.tags.length > 3}<span class="badge">+{card.tags.length - 3}</span>{/if}
               </td>
               <td>
-                <span class="badge">полная {card.cost + card.energy / 4}</span>
+                <span class="badge">полная {fullCost(card.cost, card.energy)}</span>
                 <span class="badge">hp {card.hp}</span>
                 {#if card.weapons?.length}<span class="badge">оружие {card.weapons.length}</span>{/if}
               </td>
@@ -441,26 +454,15 @@
             <th>Ник</th>
             <th>ID</th>
             <th>Рейтинг</th>
-            <th></th>
           </tr>
         </thead>
         <tbody>
           {#each filtered as item (item.id)}
             {@const entry = item as RatingEntry}
-            <tr class="is-clickable" onclick={() => navigate(`/collections/ratings/${entry.id}`)}>
+            <tr>
               <td><b>{entry.nickname}</b></td>
               <td><code>{entry.id}</code></td>
               <td><span class="badge badge--cyan">{entry.rating}</span></td>
-              <td>
-                <div class="table__actions">
-                  <a class="icon-btn" href={`#/collections/ratings/${entry.id}`} title="Редактировать" onclick={(event) => event.stopPropagation()}>
-                    <Icon name="edit" size={15} />
-                  </a>
-                  <button class="icon-btn icon-btn--danger" type="button" title="Удалить" onclick={(event) => { event.stopPropagation(); remove(entry); }}>
-                    <Icon name="trash" size={15} />
-                  </button>
-                </div>
-              </td>
             </tr>
           {/each}
         </tbody>

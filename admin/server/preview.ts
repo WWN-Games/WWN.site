@@ -26,16 +26,15 @@ for (const plugin of REHYPE_PLUGINS) {
 }
 processor.use(rehypeStringify, { allowDangerousHtml: true });
 
-let cssPromise: Promise<string> | null = null;
-
-function previewCss(): Promise<string> {
-  cssPromise ??= (async () => {
-    try {
-      const [base, wiki] = await Promise.all([
-        fs.readFile(path.join(SITE_ROOT, "src/styles/style.css"), "utf8"),
-        fs.readFile(path.join(SITE_ROOT, "src/styles/wiki.css"), "utf8"),
-      ]);
-      return `${base}\n${wiki}\n
+async function previewCss(): Promise<string> {
+  const [tokens, ui, baseRaw, wiki] = await Promise.all([
+    fs.readFile(path.join(SITE_ROOT, "src/styles/tokens.css"), "utf8"),
+    fs.readFile(path.join(SITE_ROOT, "src/styles/ui.css"), "utf8"),
+    fs.readFile(path.join(SITE_ROOT, "src/styles/style.css"), "utf8"),
+    fs.readFile(path.join(SITE_ROOT, "src/styles/wiki.css"), "utf8"),
+  ]);
+  const base = baseRaw.replace(/^@import\s+"\.\/(?:tokens|ui)\.css";\s*$/gm, "");
+  return `${tokens}\n${ui}\n${base}\n${wiki}\n
 @font-face {
   font-family: "Onest";
   src: url("/media/assets/fonts/onest-wght.woff2") format("woff2");
@@ -72,12 +71,6 @@ body {
 .article__body > :first-child { margin-top: 0; }
 .preview-empty { color: var(--muted); font: 14px var(--font-body); }
     `;
-    } catch (error) {
-      cssPromise = null;
-      throw error;
-    }
-  })();
-  return cssPromise;
 }
 
 function rewriteHtml(html: string): string {

@@ -56,7 +56,6 @@
 - `.segmented` — переключатели;
 - `.data-table` — таблицы;
 - `.empty-state` — пустые состояния;
-- `.surface-panel` — панели;
 - `.chip`, `.badge`, `.btn` — общие элементы.
 
 ## Правила

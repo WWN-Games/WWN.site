@@ -56,7 +56,7 @@ const fmt = formatTemplate;
 const RECENT_MAX = 5;
 const RESULT_LIMIT = 12;
 const SEARCH_DELAY = 160;
-const recentKey = `wwn-wiki-search:${lang}`;
+const recentKey = $derived(`wwn-wiki-search:${lang}`);
 
 let panel = $state<HTMLDialogElement | null>(null);
 let panelInput = $state<HTMLInputElement | null>(null);
@@ -485,7 +485,7 @@ $effect(() => {
   outline-offset: 2px;
 }
 
-.search-panel__close svg {
+.search-panel__close :global(svg) {
   width: 16px;
   height: 16px;
 }

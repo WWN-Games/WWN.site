@@ -3,5 +3,17 @@
     "Видео с YouTube. id — строковый идентификатор, youtubeId — id ролика.",
     "lang — ru | en; title, desc — { ru, en }; date — дата публикации; order — порядок."
   ],
-  "videos": []
+  "videos": [
+  {
+    "id": "teaser116",
+    "order": 1,
+    "youtubeId": "DvPmClY3rGM",
+    "lang": "en",
+    "title": {
+      "ru": "WWN v1.1.6 Teaser",
+      "en": "WWN v1.1.6 Teaser"
+    },
+    "date": "2026-12-12"
+  }
+]
 }

@@ -15,7 +15,7 @@
       },
       "desc": {
         "ru": "Карта для 1 на 1",
-        "en": "A 1 на 1 map"
+        "en": "A 1v1 map"
       },
       "image": "img/maps/1v1-fionfe.avif",
       "players": 2,
@@ -37,7 +37,7 @@
       },
       "desc": {
         "ru": "Карта для 1 на 1",
-        "en": "A 1 на 1 map"
+        "en": "A 1v1 map"
       },
       "image": "img/maps/1v1-klasta-aspera.avif",
       "players": 2,
@@ -59,7 +59,7 @@
       },
       "desc": {
         "ru": "Карта для 1 на 1",
-        "en": "A 1 на 1 map"
+        "en": "A 1v1 map"
       },
       "image": "img/maps/1v1-oreza.avif",
       "players": 2,
@@ -81,7 +81,7 @@
       },
       "desc": {
         "ru": "Карта для 1 на 1",
-        "en": "A 1 на 1 map"
+        "en": "A 1v1 map"
       },
       "image": "img/maps/1v1-sartasta.avif",
       "players": 2,
@@ -103,7 +103,7 @@
       },
       "desc": {
         "ru": "Карта для 1 на 1 на 1",
-        "en": "A 1 на 1 на 1 map"
+        "en": "A 1v1v1 map"
       },
       "image": "img/maps/1v1v1-tartum.avif",
       "players": 3,
@@ -125,7 +125,7 @@
       },
       "desc": {
         "ru": "Карта для 2 на 2",
-        "en": "A 2 на 2 map"
+        "en": "A 2v2 map"
       },
       "image": "img/maps/2v2-klasta-goliath.avif",
       "players": 4,
@@ -147,7 +147,7 @@
       },
       "desc": {
         "ru": "Карта для 2 на 2",
-        "en": "A 2 на 2 map"
+        "en": "A 2v2 map"
       },
       "image": "img/maps/2v2-balata.avif",
       "players": 4,
@@ -169,7 +169,7 @@
       },
       "desc": {
         "ru": "Карта для 2 на 2",
-        "en": "A 2 на 2 map"
+        "en": "A 2v2 map"
       },
       "image": "img/maps/2v2-nutriousmstex.avif",
       "players": 4,
@@ -191,7 +191,7 @@
       },
       "desc": {
         "ru": "Карта для 2 на 2",
-        "en": "A 2 на 2 map"
+        "en": "A 2v2 map"
       },
       "image": "img/maps/2v2-protalina.avif",
       "players": 4,
@@ -213,7 +213,7 @@
       },
       "desc": {
         "ru": "Карта для 3 на 3",
-        "en": "A 3 на 3 map"
+        "en": "A 3v3 map"
       },
       "image": "img/maps/3v3-hor.avif",
       "players": 6,
@@ -235,7 +235,7 @@
       },
       "desc": {
         "ru": "Карта для 3 на 3",
-        "en": "A 3 на 3 map"
+        "en": "A 3v3 map"
       },
       "image": "img/maps/3v3-kerast.avif",
       "players": 6,
@@ -257,7 +257,7 @@
       },
       "desc": {
         "ru": "Карта для 3 на 3",
-        "en": "A 3 на 3 map"
+        "en": "A 3v3 map"
       },
       "image": "img/maps/3v3-lotra.avif",
       "players": 6,
@@ -279,7 +279,7 @@
       },
       "desc": {
         "ru": "Карта для 4 на 4",
-        "en": "A 4 на 4 map"
+        "en": "A 4v4 map"
       },
       "image": "img/maps/4v4-korganer.avif",
       "players": 8,
@@ -301,7 +301,7 @@
       },
       "desc": {
         "ru": "Карта для 5 на 5",
-        "en": "A 5 на 5 map"
+        "en": "A 5v5 map"
       },
       "image": "img/maps/5v5-iatarius.avif",
       "players": 10,

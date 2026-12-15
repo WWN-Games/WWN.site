@@ -38,6 +38,7 @@
   const info = $derived(COLLECTION_META[name as keyof typeof COLLECTION_META] ?? COLLECTION_META.units);
   const isCards = $derived(isCardCollection(name));
   const isNew = $derived(!id);
+  const isReadOnly = $derived(name === "ratings");
 
   let item = $state<CollectionItem | null>(null);
   let originalId = $state<string | undefined>(undefined);
@@ -182,7 +183,7 @@
   }
 
   async function save(): Promise<void> {
-    if (!item || saving) return;
+    if (!item || saving || isReadOnly) return;
     error = "";
     details = [];
     saving = true;
@@ -280,12 +281,21 @@
       <span class="badge" class:badge--warn={isDirty} class:badge--ok={!isDirty}>
         {isDirty ? "не сохранено" : "сохранено"}
       </span>
-      <button class="btn btn--cyan btn--small" type="button" disabled={saving} onclick={save}>
-        <Icon name="save" size={15} />
-        {saving ? "Сохраняю…" : "Сохранить"}
-      </button>
+      {#if !isReadOnly}
+        <button class="btn btn--cyan btn--small" type="button" disabled={saving} onclick={save}>
+          <Icon name="save" size={15} />
+          {saving ? "Сохраняю…" : "Сохранить"}
+        </button>
+      {/if}
     </div>
   </div>
+
+  {#if isReadOnly}
+    <div class="warning" style="margin-bottom: 14px">
+      <Icon name="warning" size={15} />
+      <span>Рейтинг обновляется автоматически из Google Sheets; запись доступна только для просмотра.</span>
+    </div>
+  {/if}
 
   {#if error}
     <div class="error-box" style="margin-bottom: 14px">
@@ -342,9 +352,11 @@
           <a class="btn btn--ghost btn--small" href={`#/collections/${name}`}>
             <Icon name="arrowLeft" size={14} /> К списку
           </a>
-          <button class="btn btn--danger btn--small" type="button" onclick={remove} disabled={!originalId}>
-            <Icon name="trash" size={14} /> Удалить
-          </button>
+          {#if !isReadOnly}
+            <button class="btn btn--danger btn--small" type="button" onclick={remove} disabled={!originalId}>
+              <Icon name="trash" size={14} /> Удалить
+            </button>
+          {/if}
         </div>
         {#if isDirty}
           <p class="aside-note" style="margin-top: 10px; color: var(--gold)">

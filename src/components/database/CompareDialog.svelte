@@ -171,12 +171,9 @@
   const metricRows = $derived.by(() => {
     if (items.length < 2) return [];
     return COMPARE_METRICS.flatMap((metric) => {
-      if (weaponFilterActive && metric.key === "dpsAll") return [];
+      if (metric.key === "dps" && !weaponFilterActive) return [];
       const values = items.map((item) => {
         if (metric.key === "dps") return dpsFor(item);
-        if (weaponFilterActive && metric.key === "dpsPerFullCost") {
-          return item.fullCost > 0 ? (dpsFor(item) / item.fullCost) * 100 : null;
-        }
         return metricValue(item, metric.key);
       });
       const present = values.filter((value): value is number => value !== null);
@@ -346,6 +343,7 @@
     {:else if noDiff}
       <div class="empty-block">{labels.noDiff}</div>
     {:else}
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
       <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: горизонтально прокручиваемая таблица должна быть доступна с клавиатуры -->
       <section class="compare-table-wrap" tabindex="0" aria-label={labels.dialogTitle}>
         <table class="compare-table" style={`--compare-items:${items.length}`}>

@@ -2,6 +2,7 @@
    WWN — импорт данных мода: извлечение статов, оружия и способностей.
    ============================================================================ */
 
+import { maxWeaponRange } from "../../src/lib/card-stats.ts";
 import { normalizeArmourIgnoreAmount, normalizeArmourValue } from "../../src/lib/weapon-fields.ts";
 import {
   type IniSection,
@@ -1435,14 +1436,17 @@ function extractAbilities(
   if (ctx.attachedFactories) {
     for (const sectionName of merged.sections.keys()) {
       if (!sectionName.startsWith("attachment")) continue;
-      for (const value of values(merged, sectionName, "oncreatespawnunitof")) {
-        const target = ctx.attachedFactories.get(normalizedSourceName(value.trim()));
-        if (!target || target.producedUnits.length === 0) continue;
-        factories.push({
-          name: target.name,
-          buildSpeed: target.buildSpeed,
-          producedUnits: [...new Set(target.producedUnits)],
-        });
+      for (const raw of values(merged, sectionName, "oncreatespawnunitof")) {
+        for (const token of splitList(resolveValue(merged, raw))) {
+          const name = token.trim().replace(/\(.*$/, "");
+          const target = ctx.attachedFactories.get(normalizedSourceName(name));
+          if (!target || target.producedUnits.length === 0) continue;
+          factories.push({
+            name: target.name,
+            buildSpeed: target.buildSpeed,
+            producedUnits: [...new Set(target.producedUnits)],
+          });
+        }
       }
     }
   }
@@ -1464,9 +1468,12 @@ function extractAbilities(
   if (ctx.attachedTransports) {
     for (const sectionName of merged.sections.keys()) {
       if (!sectionName.startsWith("attachment")) continue;
-      for (const value of values(merged, sectionName, "oncreatespawnunitof")) {
-        const target = ctx.attachedTransports.get(normalizedSourceName(value.trim()));
-        if (target) transports.push(target);
+      for (const raw of values(merged, sectionName, "oncreatespawnunitof")) {
+        for (const token of splitList(resolveValue(merged, raw))) {
+          const name = token.trim().replace(/\(.*$/, "");
+          const target = ctx.attachedTransports.get(normalizedSourceName(name));
+          if (target) transports.push(target);
+        }
       }
     }
   }
@@ -1507,19 +1514,6 @@ function turretRange(merged: MergedIni, rawTurret: string | undefined): number |
 
   const maxAttackRange = numberValue(merged, turretName, entries, "maxattackrange", "attack");
   return maxAttackRange !== undefined && maxAttackRange > 0 ? maxAttackRange : undefined;
-}
-
-/** Максимальная дальность среди орудий. */
-export function maxWeaponRange(
-  weapons: ReadonlyArray<{ range?: number }> | undefined,
-): number | undefined {
-  let result: number | undefined;
-  for (const weapon of weapons ?? []) {
-    const range = weapon.range;
-    if (!(range !== undefined && range > 0)) continue;
-    if (result === undefined || range > result) result = range;
-  }
-  return result;
 }
 
 export function buildCard(

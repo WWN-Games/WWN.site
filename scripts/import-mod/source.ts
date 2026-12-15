@@ -17,12 +17,7 @@ import {
 } from "./ini.ts";
 
 export type ImportFaction =
-  | "fenearth"
-  | "proton"
-  | "aborigines"
-  | "darkmarket"
-  | "bioforms"
-  | "neutrals";
+  "fenearth" | "proton" | "aborigines" | "darkmarket" | "bioforms" | "neutrals";
 
 export interface SourceCard {
   key: string;
@@ -202,35 +197,30 @@ export const manualSources: Array<{
   faction: ImportFaction;
   isBuilding: boolean;
   unitFile: string;
-  siteId?: string;
 }> = [
   {
     sourceName: "supPE2",
     faction: "proton",
     isBuilding: true,
     unitFile: path.join(MOD_ROOT, "PE/buildings/Supply/Supply_T2.ini"),
-    siteId: "suppe2",
   },
   {
     sourceName: "Proton",
     faction: "proton",
     isBuilding: true,
     unitFile: path.join(MOD_ROOT, "PE/buildings/hq/Proton_hq.ini"),
-    siteId: "protonhq",
   },
   {
     sourceName: "FZHQ",
     faction: "fenearth",
     isBuilding: true,
     unitFile: path.join(MOD_ROOT, "FER/buildings/hq/FZR_hq.ini"),
-    siteId: "fenearthq",
   },
   {
     sourceName: "Taktring",
     faction: "proton",
     isBuilding: false,
     unitFile: path.join(MOD_ROOT, "PE/Units/TaktRing/TaktRingSP.ini"),
-    siteId: "taktring",
   },
   {
     sourceName: "Elt",

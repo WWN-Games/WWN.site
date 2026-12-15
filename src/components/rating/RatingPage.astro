@@ -101,39 +101,56 @@ const jsonLd = collectionJsonLd({
   @media (min-width: 721px) {
     .rating-page__wrap {
       width: calc(100% - 40px);
-      max-width: 780px;
+      max-width: 860px;
     }
   }
   .rating-table-wrap {
-    max-width: 780px;
+    max-width: 860px;
     margin-inline: auto;
   }
   .rating-table {
-    min-width: 680px;
+    min-width: 720px;
     table-layout: fixed;
   }
   .rating-table th,
   .rating-table td {
-    padding-inline: clamp(6px, 0.8vw, 14px);
+    padding-inline: clamp(10px, 1.4vw, 18px);
   }
   .rating-table th {
-    white-space: normal;
+    white-space: nowrap;
+    vertical-align: bottom;
   }
   .rating-table th:nth-child(1),
   .rating-table td:nth-child(1) {
-    width: 56px;
+    width: 72px;
   }
   .rating-table th:nth-child(3),
   .rating-table td:nth-child(3) {
-    width: 84px;
+    width: 100px;
+    text-align: right;
   }
-  .rating-table th:nth-child(n + 4),
-  .rating-table td:nth-child(n + 4) {
-    width: 80px;
+  .rating-table th:nth-child(4),
+  .rating-table td:nth-child(4) {
+    width: 84px;
+    text-align: center;
+  }
+  .rating-table th:nth-child(5),
+  .rating-table td:nth-child(5) {
+    width: 116px;
+    text-align: center;
+  }
+  .rating-table th:nth-child(6),
+  .rating-table td:nth-child(6) {
+    width: 76px;
+    text-align: center;
+  }
+  .rating-table th:nth-child(7),
+  .rating-table td:nth-child(7) {
+    width: 100px;
     text-align: center;
   }
   .rating-table td:nth-child(2) {
-    min-width: 180px;
+    min-width: 0;
     overflow-wrap: anywhere;
   }
   .rating-table__top td {

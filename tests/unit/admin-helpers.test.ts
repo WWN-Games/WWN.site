@@ -80,4 +80,22 @@ describe("удаление тега из карточки", () => {
   it("не меняет карточку без этого тега", () => {
     expect(stripTagFromCard(card, "unknown")).toBeNull();
   });
+
+  it("не падает, если у оружия не указан массив tags", () => {
+    const cardWithoutWeaponTags = {
+      ...card,
+      weapons: [
+        {
+          name: { ru: "" },
+          count: 1,
+          damage: 1,
+          fireDelay: 1,
+          mainDps: false,
+        },
+      ],
+    } as unknown as Card;
+    const next = stripTagFromCard(cardWithoutWeaponTags, "splash");
+    expect(next?.tags).toEqual(["T1"]);
+    expect(next?.weapons?.[0]?.tags).toEqual([]);
+  });
 });

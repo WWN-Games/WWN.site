@@ -1,7 +1,6 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import { maxWeaponRange } from "../../src/lib/card-stats.ts";
 import { COLLECTION_SCHEMAS } from "../../src/lib/collections.ts";
 import type { CollectionName } from "../../src/lib/content-constants.ts";
 import {
@@ -106,7 +105,7 @@ function cardPayload(item: Card): Record<string, unknown> {
     desc: cleanText(item.desc),
     tags: [...new Set(stringArray(item.tags))],
     armor: normalizeArmourValue(item.armor),
-    range: maxWeaponRange(weapons) ?? item.range,
+    range: item.range,
     image: item.image?.replace(/^\/+/, ""),
     miniIcon: item.miniIcon === "" ? "" : item.miniIcon?.replace(/^\/+/, "") || undefined,
     role: cleanText(item.role),
@@ -235,7 +234,7 @@ async function validateCard(
   const tagMap = new Map(tags.map((tag) => [tag.id, tag]));
   const cardTagGroups = new Set<string>(CARD_TAG_GROUPS);
   const weaponTagGroups = new Set<string>(WEAPON_TAG_GROUPS);
-  for (const tag of item.tags) {
+  for (const tag of item.tags ?? []) {
     const entry = tagMap.get(tag);
     if (!entry) throw new HttpError(400, `Незарегистрированный тег «${tag}»`);
     if (!cardTagGroups.has(entry.group)) {
@@ -276,7 +275,7 @@ async function validateCard(
     ) {
       throw new HttpError(400, `weapons.${index}.minRange: число не меньше нуля`);
     }
-    for (const tag of weapon.tags) {
+    for (const tag of weapon.tags ?? []) {
       const entry = tagMap.get(tag);
       if (!entry) throw new HttpError(400, `Оружие ${index + 1}: неизвестный тег «${tag}»`);
       if (!weaponTagGroups.has(entry.group)) {
@@ -285,7 +284,7 @@ async function validateCard(
     }
   }
   if (item.builder) {
-    for (const tag of item.builder.healTags) {
+    for (const tag of item.builder.healTags ?? []) {
       const entry = tagMap.get(tag);
       if (!entry) throw new HttpError(400, `Строитель: неизвестный тег «${tag}»`);
       if (!cardTagGroups.has(entry.group)) {
@@ -299,7 +298,7 @@ async function validateCard(
     if (!(factory.buildSpeed > 0)) {
       throw new HttpError(400, `factories.${index}.buildSpeed: должно быть больше нуля`);
     }
-    for (const unitId of factory.producedUnits) {
+    for (const unitId of factory.producedUnits ?? []) {
       if (!unitIds.has(unitId)) {
         throw new HttpError(400, `Завод ${index + 1}: неизвестный юнит «${unitId}»`);
       }
@@ -309,7 +308,7 @@ async function validateCard(
     if (!Number.isInteger(transport.seats) || transport.seats < 0) {
       throw new HttpError(400, `transports.${index}.seats: целое число не меньше нуля`);
     }
-    for (const tag of transport.cargoTags) {
+    for (const tag of transport.cargoTags ?? []) {
       const entry = tagMap.get(tag);
       if (!entry) throw new HttpError(400, `Транспорт ${index + 1}: неизвестный тег «${tag}»`);
       if (!cardTagGroups.has(entry.group)) {
@@ -326,16 +325,24 @@ async function validateCard(
     }
   }
   const misc = await readItems<Card>("misc");
-  const other = [...units, ...buildings, ...misc].find(
-    (card) => card.id === item.id && card.id !== originalId,
-  );
+  const allCards = [...units, ...buildings, ...misc];
+  const allCardIds = new Set(allCards.map((card) => card.id));
+  for (const target of item.upgrade?.units ?? []) {
+    if (target === item.id) {
+      throw new HttpError(400, "Улучшение не может вести в саму карточку");
+    }
+    if (!allCardIds.has(target)) {
+      throw new HttpError(400, `Улучшение: неизвестная карточка «${target}»`);
+    }
+  }
+  const other = allCards.find((card) => card.id === item.id && card.id !== originalId);
   if (other) throw new HttpError(409, `id «${item.id}» уже используется`);
   if (originalId && originalId !== item.id) {
-    const refs = await checkUnitReferences(originalId);
+    const refs = await checkCardIdReferences(originalId);
     if (refs.length > 0) {
       throw new HttpError(
         409,
-        `Нельзя переименовать: юнит производится заводами ${refs.slice(0, 5).join(", ")}`,
+        `Нельзя переименовать: id используется в карточках ${refs.slice(0, 5).join(", ")}`,
       );
     }
   }
@@ -343,7 +350,13 @@ async function validateCard(
   let image = item.image;
   if (image === undefined) {
     const fallback = path.join(PUBLIC_ROOT, "img/database", `${item.id}.avif`);
-    if (!(await fileExists(fallback))) image = "";
+    const oldFallback =
+      originalId && originalId !== item.id
+        ? path.join(PUBLIC_ROOT, "img/database", `${originalId}.avif`)
+        : null;
+    if (!(await fileExists(fallback)) && !(oldFallback && (await fileExists(oldFallback)))) {
+      image = "";
+    }
   }
   if (image !== undefined && image !== "") {
     const target = path.resolve(PUBLIC_ROOT, image.replace(/^\/+/, ""));
@@ -681,23 +694,6 @@ async function validateNews(item: NewsItem, originalId: string | undefined): Pro
   return parsed.data;
 }
 
-async function validateRating(
-  item: RatingEntry,
-  originalId: string | undefined,
-): Promise<RatingEntry> {
-  item.id = item.id.trim();
-  item.nickname = item.nickname.trim();
-  if (!isSlug(item.id)) throw new HttpError(400, "id: только латиница, цифры и дефис");
-  if (!item.nickname) throw new HttpError(400, "nickname: укажите ник");
-  if (!Number.isFinite(item.rating)) throw new HttpError(400, "rating: должно быть числом");
-  const parsed = COLLECTION_SCHEMAS.ratings.safeParse(item);
-  if (!parsed.success) {
-    throw new HttpError(400, "Проверьте поля рейтинга", zodMessages("rating", parsed.error));
-  }
-  ensureUniqueId(await readItems<RatingEntry>("ratings"), item.id, originalId, "Запись рейтинга");
-  return parsed.data;
-}
-
 async function moveCardImage(oldId: string, newId: string, item: Card): Promise<void> {
   const oldDefault = path.join(PUBLIC_ROOT, "img/database", `${oldId}.avif`);
   const newDefault = path.join(PUBLIC_ROOT, "img/database", `${newId}.avif`);
@@ -738,18 +734,18 @@ export function stripTagFromCard(card: Card, tagId: string): Card | null {
     return ids.filter((id) => id !== tagId);
   };
 
-  const tags = withoutTag(card.tags);
+  const tags = withoutTag(card.tags ?? []);
   const weapons = card.weapons?.map((weapon) => {
-    const weaponTags = withoutTag(weapon.tags);
+    const weaponTags = withoutTag(weapon.tags ?? []);
     return weaponTags === weapon.tags ? weapon : { ...weapon, tags: weaponTags };
   });
   let builder = card.builder;
   if (builder) {
-    const healTags = withoutTag(builder.healTags);
+    const healTags = withoutTag(builder.healTags ?? []);
     if (healTags !== builder.healTags) builder = { ...builder, healTags };
   }
   const transports = card.transports?.map((transport) => {
-    const cargoTags = withoutTag(transport.cargoTags);
+    const cargoTags = withoutTag(transport.cargoTags ?? []);
     return cargoTags === transport.cargoTags ? transport : { ...transport, cargoTags };
   });
 
@@ -798,23 +794,28 @@ async function checkCardReferences(id: string, kind: "faction" | "tag"): Promise
     .filter((card) => {
       if (kind === "faction") return card.faction === id;
       return (
-        card.tags.includes(id) ||
-        (card.weapons ?? []).some((weapon) => weapon.tags.includes(id)) ||
+        (card.tags ?? []).includes(id) ||
+        (card.weapons ?? []).some((weapon) => (weapon.tags ?? []).includes(id)) ||
         (card.builder?.healTags ?? []).includes(id) ||
-        (card.transports ?? []).some((transport) => transport.cargoTags.includes(id))
+        (card.transports ?? []).some((transport) => (transport.cargoTags ?? []).includes(id))
       );
     })
     .map((card) => card.id);
 }
 
-async function checkUnitReferences(id: string): Promise<string[]> {
+async function checkCardIdReferences(id: string): Promise<string[]> {
   const cards = [
     ...(await readItems<Card>("units")),
     ...(await readItems<Card>("buildings")),
     ...(await readItems<Card>("misc")),
   ];
   return cards
-    .filter((card) => (card.factories ?? []).some((factory) => factory.producedUnits.includes(id)))
+    .filter(
+      (card) =>
+        (card.factories ?? []).some((factory) => (factory.producedUnits ?? []).includes(id)) ||
+        (card.builder?.buildings ?? []).includes(id) ||
+        (card.upgrade?.units ?? []).includes(id),
+    )
     .map((card) => card.id);
 }
 
@@ -847,6 +848,12 @@ export async function saveCollectionItem(
   item: CollectionItem,
   originalId?: string,
 ): Promise<{ item: CollectionItem; validation: ReturnType<typeof runValidation> }> {
+  if (name === "ratings") {
+    throw new HttpError(
+      403,
+      "Рейтинг обновляется автоматически из Google Sheets и не редактируется вручную",
+    );
+  }
   if (item === null || typeof item !== "object") throw new HttpError(400, "Нет данных записи");
   const items = await readItems<CollectionItem>(name);
   const index = originalId ? items.findIndex((entry) => entry.id === originalId) : -1;
@@ -910,12 +917,6 @@ export async function saveCollectionItem(
         unknown
       >;
       break;
-    case "ratings":
-      normalized = (await validateRating(item as RatingEntry, originalId)) as unknown as Record<
-        string,
-        unknown
-      >;
-      break;
     default:
       throw new HttpError(400, "Неизвестная коллекция");
   }
@@ -958,6 +959,12 @@ export async function deleteCollectionItem(
   name: CollectionName,
   id: string,
 ): Promise<ReturnType<typeof runValidation>> {
+  if (name === "ratings") {
+    throw new HttpError(
+      403,
+      "Рейтинг обновляется автоматически из Google Sheets и не редактируется вручную",
+    );
+  }
   const items = await readItems<CollectionItem>(name);
   const index = items.findIndex((entry) => entry.id === id);
   if (index === -1) throw new HttpError(404, `Запись «${id}» не найдена`);
@@ -982,12 +989,12 @@ export async function deleteCollectionItem(
     // Тег удаляется вместе со ссылками на него во всех карточках.
     await stripTagFromCards(id);
   }
-  if (name === "units") {
-    const refs = await checkUnitReferences(id);
+  if (name === "units" || name === "buildings" || name === "misc") {
+    const refs = await checkCardIdReferences(id);
     if (refs.length > 0) {
       throw new HttpError(
         409,
-        `Юнит производится заводами карточек: ${refs.slice(0, 5).join(", ")}`,
+        `Карточка используется в других карточках: ${refs.slice(0, 5).join(", ")}`,
       );
     }
   }

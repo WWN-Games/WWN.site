@@ -32,10 +32,9 @@ export function withDerivedCard<T extends CardLike>(
   item: T,
 ): T & { dps: number; mainDps: number; fullCost: number; range?: number } {
   const range = maxWeaponRange(item.weapons) ?? item.range;
+  const derived = withDerivedDps(item);
   return {
-    ...item,
-    dps: maxWeaponDps(item.weapons),
-    mainDps: mainWeaponDps(item.weapons),
+    ...derived,
     fullCost: fullCost(item.cost ?? 0, item.energy ?? 0),
     ...(range !== undefined ? { range } : {}),
   };

@@ -11,6 +11,8 @@
   import { filterWeapons, mainWeaponDps, maxWeaponDps } from "@/lib/card-stats";
   import type { DetailLabels, ExplorerItem, ExplorerTag } from "@/lib/database";
   import type { TagMatchMode } from "@/lib/database-constants";
+  import { FTL_JUMP_TAGS } from "@/lib/ftl";
+  import type { FtlJumpType } from "@/lib/schemas";
   import type { Lang } from "@/lib/site";
 
   interface Props {
@@ -66,18 +68,31 @@
     tele: detail.ftlTele,
   }));
 
-  function ftlTags(type: string): string[] {
-    if (type === "plasma") {
-      return [
-        detail.ftlInstant,
-        detail.ftlTagAtmosphere,
-        detail.ftlTagAlwaysVisible,
-        detail.ftlTagGasRecharge,
-      ];
-    }
-    if (type === "tele") return [detail.ftlInstant, detail.ftlTagStealth];
-    return [detail.ftlTagMove, detail.ftlTagBigVisible];
+  function ftlTags(type: FtlJumpType): string[] {
+    const labels: Partial<Record<string, string>> = {
+      "database.ability.ftl.instant": detail.ftlInstant,
+      "database.ability.ftl.tag.move": detail.ftlTagMove,
+      "database.ability.ftl.tag.bigVisible": detail.ftlTagBigVisible,
+      "database.ability.ftl.tag.atmosphere": detail.ftlTagAtmosphere,
+      "database.ability.ftl.tag.alwaysVisible": detail.ftlTagAlwaysVisible,
+      "database.ability.ftl.tag.gasRecharge": detail.ftlTagGasRecharge,
+      "database.ability.ftl.tag.stealth": detail.ftlTagStealth,
+    };
+    return FTL_JUMP_TAGS[type].map((key) => labels[key] ?? key);
   }
+
+  const simpleAbilities = $derived(
+    item
+      ? [
+          item.tacticalInstallation ? detail.abilityTacticalInstallation : "",
+          item.nuclearInstallation ? detail.abilityNuclearInstallation : "",
+          item.hyperInstallation ? detail.abilityHyperInstallation : "",
+          item.tacticalMissileDefense ? detail.abilityTacticalMissileDefense : "",
+          item.nuclearMissileDefense ? detail.abilityNuclearMissileDefense : "",
+          item.hyperMissileDefense ? detail.abilityHyperMissileDefense : "",
+        ].filter(Boolean)
+      : [],
+  );
   const locale = $derived(lang === "en" ? "en-US" : "ru-RU");
   const formatter = $derived(
     new Intl.NumberFormat(locale, { maximumFractionDigits: 2, minimumFractionDigits: 0 }),
@@ -281,7 +296,7 @@
           {/if}
         </section>
 
-        {#if item.missileDefense || item.torpedoDefense || item.laserDefense || item.domeShield || item.atmosphere || item.entrench || item.capture || item.upgrade || item.ftlJump}
+        {#if item.missileDefense || item.torpedoDefense || item.laserDefense || item.domeShield || item.atmosphere || item.entrench || item.capture || item.upgrade || item.ftlJump || simpleAbilities.length > 0}
           <section class="detail-section">
             <h3>{detail.abilities}</h3>
             <div class="detail-stats">
@@ -365,6 +380,9 @@
                   </div>
                 </div>
               {/if}
+              {#each simpleAbilities as ability (ability)}
+                <div><span>{ability}</span><b>✓</b></div>
+              {/each}
             </div>
           </section>
         {/if}

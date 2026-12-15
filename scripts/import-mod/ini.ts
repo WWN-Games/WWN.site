@@ -161,7 +161,7 @@ export function clearMergeCache(): void {
   mergeCache.clear();
 }
 
-export function section(merged: MergedIni, name: string): IniSection | undefined {
+function section(merged: MergedIni, name: string): IniSection | undefined {
   return merged.sections.get(name.toLowerCase());
 }
 
@@ -175,10 +175,6 @@ export function values(merged: MergedIni, sectionName: string, key: string): str
 export function last(merged: MergedIni, sectionName: string, key: string): string | undefined {
   const all = values(merged, sectionName, key);
   return all.length > 0 ? all[all.length - 1] : undefined;
-}
-
-export function has(merged: MergedIni, sectionName: string, key: string): boolean {
-  return values(merged, sectionName, key).length > 0;
 }
 
 function globalValue(merged: MergedIni, key: string): string | undefined {
@@ -207,19 +203,6 @@ export function resolveValue(merged: MergedIni, raw: string): string {
     value = next;
   }
   return value;
-}
-
-export function resolvedLast(
-  merged: MergedIni,
-  sectionName: string,
-  key: string,
-): string | undefined {
-  const value = last(merged, sectionName, key);
-  return value === undefined ? undefined : resolveValue(merged, value);
-}
-
-export function resolvedValues(merged: MergedIni, sectionName: string, key: string): string[] {
-  return values(merged, sectionName, key).map((value) => resolveValue(merged, value));
 }
 
 export function parseNumber(value: string | undefined): number | undefined {
@@ -267,8 +250,4 @@ export function splitList(value: string | undefined): string[] {
     .split(",")
     .map((part) => part.trim())
     .filter(Boolean);
-}
-
-export function sectionNames(merged: MergedIni): string[] {
-  return [...merged.sections.keys()];
 }

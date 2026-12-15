@@ -259,6 +259,7 @@ const apiRoutes: ApiRoute[] = [
       if (
         body.kind !== "article" &&
         body.kind !== "card" &&
+        body.kind !== "mini" &&
         body.kind !== "faction" &&
         body.kind !== "map" &&
         body.kind !== "gallery" &&

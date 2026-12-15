@@ -29,13 +29,7 @@ export type CompareMetric =
   | "totalHpPerFullCost";
 
 export type CompareGroup =
-  | "identity"
-  | "cost"
-  | "survival"
-  | "offense"
-  | "weapons"
-  | "mobility"
-  | "efficiency";
+  "identity" | "cost" | "survival" | "offense" | "weapons" | "mobility" | "efficiency";
 
 export type CompareDirection = "higher" | "lower";
 

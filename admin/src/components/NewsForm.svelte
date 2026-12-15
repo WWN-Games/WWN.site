@@ -13,9 +13,20 @@
     { value: "news", label: "Новости" },
   ];
 
-  function linkValue(): string {
-    if (typeof item.link === "string") return item.link;
-    return item.link?.ru ?? "";
+  const linkValues = $derived.by(() => {
+    if (typeof item.link === "string") return { ru: item.link, en: "" };
+    return { ru: item.link?.ru ?? "", en: item.link?.en ?? "" };
+  });
+
+  function setLink(lang: "ru" | "en", value: string): void {
+    const next = { ...linkValues, [lang]: value.trim() };
+    if (!next.ru && !next.en) {
+      item.link = undefined;
+    } else if (!next.en || next.en === next.ru) {
+      item.link = next.ru || next.en;
+    } else {
+      item.link = { ru: next.ru || next.en, en: next.en };
+    }
   }
 </script>
 
@@ -47,16 +58,27 @@
   <LocalizedInput label="Заголовок" value={item.title} placeholder="Обновление WWN" />
   <LocalizedInput label="Текст" value={item.text} multiline rows={4} placeholder="Короткая новость" />
 
-  <div class="field">
-    <label for="news-link">Ссылка</label>
-    <input
-      id="news-link"
-      value={linkValue()}
-      placeholder="https://… или wiki/"
-      oninput={(event) => (item.link = event.currentTarget.value.trim() || undefined)}
-    />
-    <span class="field__hint">Внешняя ссылка или путь от корня сайта. Одна для RU и EN.</span>
+  <div class="form-grid form-grid--two">
+    <div class="field">
+      <label for="news-link-ru">Ссылка · RU</label>
+      <input
+        id="news-link-ru"
+        value={linkValues.ru}
+        placeholder="https://… или wiki/"
+        oninput={(event) => setLink("ru", event.currentTarget.value)}
+      />
+    </div>
+    <div class="field">
+      <label for="news-link-en">Ссылка · EN</label>
+      <input
+        id="news-link-en"
+        value={linkValues.en}
+        placeholder="Пусто — как в RU"
+        oninput={(event) => setLink("en", event.currentTarget.value)}
+      />
+    </div>
   </div>
+  <span class="field__hint">Внешняя ссылка или путь от корня сайта; EN можно задать отдельно.</span>
 </div>
 
 <div class="form-section">

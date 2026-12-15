@@ -104,9 +104,36 @@
   onMount(() => {
     void load();
 
-    const onHash = (): void => {
+    let currentHash = window.location.hash;
+    const applyHash = (): void => {
       route = parseRoute(window.location.hash);
+      currentHash = window.location.hash;
       sidebarOpen = false;
+    };
+    const onHash = (): void => {
+      if (window.location.hash === currentHash) return;
+      const nextHash = window.location.hash;
+      if (!dirty.value) {
+        applyHash();
+        return;
+      }
+      void askConfirm({
+        title: "Есть несохранённые изменения",
+        message: "Перейти в другой раздел и потерять изменения?",
+        confirmLabel: "Перейти",
+        danger: true,
+      }).then((ok) => {
+        if (!ok) {
+          history.pushState(null, "", currentHash || "#/");
+          return;
+        }
+        dirty.value = false;
+        if (window.location.hash !== nextHash) {
+          window.location.hash = nextHash;
+          return;
+        }
+        applyHash();
+      });
     };
     const onBeforeUnload = (event: BeforeUnloadEvent): void => {
       if (!dirty.value) return;

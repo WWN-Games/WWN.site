@@ -6,7 +6,7 @@
    ============================================================================ */
 
 import { t } from "@/i18n";
-import { type DatabaseFaction, pick } from "@/lib/database";
+import { type DatabaseFaction, initialsOf, pick } from "@/lib/database";
 import type { Lang } from "@/lib/site";
 import { formatNumber } from "@/lib/utils";
 
@@ -31,7 +31,7 @@ const desc = pick(faction.desc, lang);
 const motto = pick(faction.motto, lang);
 const playstyle = pick(faction.playstyle, lang);
 const specialty = pick(faction.specialty, lang);
-const initials = name.slice(0, 2).toUpperCase();
+const initials = initialsOf(name);
 ---
 
 <article

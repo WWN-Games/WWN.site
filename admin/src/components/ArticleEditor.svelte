@@ -229,6 +229,15 @@
       toast("Сначала сохраните статью", "warn");
       return;
     }
+    if (isDirty) {
+      const ok = await askConfirm({
+        title: "Дублировать сохранённую версию?",
+        message: "Несохранённые изменения в текущей статье будут потеряны.",
+        confirmLabel: "Дублировать",
+        danger: true,
+      });
+      if (!ok) return;
+    }
     try {
       const result = await api.post<{ article: Article }>("/api/article/duplicate", {
         slug: originalSlug,

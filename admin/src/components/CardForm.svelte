@@ -84,23 +84,14 @@
     ];
   }
 
-  function syncRange(next: typeof weapons): void {
-    const range = maxWeaponRange(next);
-    if (range !== undefined) item.range = range;
-  }
-
   function removeWeapon(index: number): void {
-    const next = weapons.filter((_, position) => position !== index);
-    item.weapons = next;
-    syncRange(next);
+    item.weapons = weapons.filter((_, position) => position !== index);
   }
 
   function updateWeapon(index: number, patch: Partial<(typeof weapons)[number]>): void {
-    const next = weapons.map((weapon, position) =>
+    item.weapons = weapons.map((weapon, position) =>
       position === index ? { ...weapon, ...patch } : weapon,
     );
-    item.weapons = next;
-    syncRange(next);
   }
 
   function updateWeaponTags(index: number, tags: string[]): void {
@@ -297,9 +288,10 @@
   function toggleUnload(index: number, option: UnloadOption): void {
     const transport = transports[index];
     if (!transport) return;
-    const unload = transport.unload.includes(option)
-      ? transport.unload.filter((item) => item !== option)
-      : [...transport.unload, option];
+    const currentUnload = transport.unload ?? [];
+    const unload = currentUnload.includes(option)
+      ? currentUnload.filter((item) => item !== option)
+      : [...currentUnload, option];
     updateTransport(index, { unload });
   }
 </script>
@@ -348,8 +340,8 @@
     <p class="field__hint">Орудий нет — DPS карточки будет 0.</p>
   {/if}
   {#each weapons as weapon, index (index)}
-    {@const hasSplash = weapon.tags.includes("splash")}
-    {@const hasStun = weapon.tags.includes("stun")}
+    {@const hasSplash = (weapon.tags ?? []).includes("splash")}
+    {@const hasStun = (weapon.tags ?? []).includes("stun")}
     <div class="weapon-card">
       <div class="weapon-card__head">
         <b>Орудие {index + 1} · DPS {weaponDps(weapon).toFixed(2)}{weapon.mainDps ? " · основной" : ""}{weapon.ignoreMaxDps ? " · не в макс. ДПС" : ""}</b>
@@ -509,7 +501,7 @@
       <div class="field">
         <span class="field__label">Теги орудия</span>
         <TagPicker
-          selected={weapon.tags}
+          selected={weapon.tags ?? []}
           available={bootstrap.tags}
           groups={["weapon", "sector"] as const}
           onchange={(ids) => updateWeaponTags(index, ids)}
@@ -800,9 +792,9 @@
   </label>
   {#if item.upgrade}
     <div class="field">
-      <label>Улучшается в</label>
+      <span class="field__label">Улучшается в</span>
       <UnitPicker
-        selected={item.upgrade.units}
+        selected={item.upgrade.units ?? []}
         units={upgradeTargets}
         kind="card"
         onchange={(ids) => updateUpgrade({ units: ids })}
@@ -898,7 +890,7 @@
     <div class="field">
       <span class="field__label">Кого лечит</span>
       <TagPicker
-        selected={item.builder.healTags}
+        selected={item.builder.healTags ?? []}
         available={bootstrap.tags}
         onchange={updateBuilderHealTags}
       />
@@ -945,7 +937,7 @@
       <div class="field">
         <span class="field__label">Производимые юниты</span>
         <UnitPicker
-          selected={factory.producedUnits}
+          selected={factory.producedUnits ?? []}
           units={unitOptions}
           onchange={(ids) => updateFactory(index, { producedUnits: ids })}
         />
@@ -987,7 +979,7 @@
       <div class="field">
         <span class="field__label">Кого перевозит</span>
         <TagPicker
-          selected={transport.cargoTags}
+          selected={transport.cargoTags ?? []}
           available={bootstrap.tags}
           onchange={(ids) => updateTransport(index, { cargoTags: ids })}
         />
@@ -999,7 +991,7 @@
             <label class="tag-option">
               <input
                 type="checkbox"
-                checked={transport.unload.includes(option)}
+                checked={(transport.unload ?? []).includes(option)}
                 onchange={() => toggleUnload(index, option)}
               />
               <span>{unloadLabels[option]}</span>
@@ -1043,7 +1035,7 @@
 
 <div class="form-section">
   <div class="form-section__title">Теги</div>
-  <TagPicker selected={item.tags} available={bootstrap.tags} onchange={(ids) => (item.tags = ids)} />
+  <TagPicker selected={item.tags ?? []} available={bootstrap.tags} onchange={(ids) => (item.tags = ids)} />
 </div>
 
 <div class="form-section">

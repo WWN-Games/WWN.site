@@ -110,7 +110,7 @@ export const ru = {
   "rating.kicker": "Таблица",
   "rating.title": "Рейтинг игроков",
   "rating.subtitle":
-    "Рейтинг, победы, поражения и потери участников WWN. Обновляется автоматически.",
+    "Рейтинг, победы, поражения и винрейт участников WWN. Обновляется автоматически.",
   "rating.empty": "Рейтинг пока пуст.",
   "rating.rank": "Место",
   "rating.player": "Игрок",
@@ -118,7 +118,7 @@ export const ru = {
   "rating.wins": "Победы",
   "rating.losses": "Поражения",
   "rating.games": "Игры",
-  "rating.winRate": "Win-rate",
+  "rating.winRate": "Винрейт",
   "download.title": "Скачать WWN",
   "download.subtitle": "Установка за пару минут",
   "download.steam.title": "Steam Workshop",
@@ -145,10 +145,10 @@ export const ru = {
     "Все игроки в лобби должны иметь одинаковую версию мода. Хост создаёт игру, остальные подключаются как обычно.",
   "faq.q5": "Как следить за обновлениями?",
   // biome-ignore format: двойные кавычки в HTML-разметке значения
-  "faq.a5": "Вся информация о новых версиях и процессе разработки появляется в <a href=\"#\" data-link=\"discord\">Discord</a>.",
+  "faq.a5": "Вся информация о новых версиях и процессе разработки появляется в <a href=\"{discord}\" target=\"_blank\" rel=\"noopener\">Discord</a>.",
   "faq.q6": "Где обсуждать баланс и искать соперников?",
   // biome-ignore format: двойные кавычки в HTML-разметке значения
-  "faq.a6": "В <a href=\"#\" data-link=\"discord\">Discord</a> — там обсуждают баланс и находят соперников.",
+  "faq.a6": "В <a href=\"{discord}\" target=\"_blank\" rel=\"noopener\">Discord</a> — там обсуждают баланс и находят соперников.",
   "meta.desc":
     "Официальный сайт мода WWN для Rusted Warfare: космические флоты, наземные сражения, две фракции, собственная вселенная и живая лига игроков. Скачать бесплатно в Steam Workshop; полная вики с лором.",
   "wiki.title": "Вики WWN",
@@ -267,7 +267,6 @@ export const ru = {
   "database.weapon.armourIgnore": "Бронебойность",
   "database.weapon.dps": "DPS",
   "database.weapon.main": "Основной",
-  "database.weapon.mainDps": "Основной ДПС",
   "database.weapon.maxDps": "Макс. ДПС",
   "database.weapon.tags": "Теги",
   "database.weapon.spread": "Разброс",

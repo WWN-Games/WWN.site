@@ -7,6 +7,7 @@ const SENTINEL_10000_RADIUS = 100;
 
 function normalizeNear10000(value: number | undefined): number | undefined {
   if (value === undefined) return undefined;
+  if (value < 0) return 0;
   if (
     value >= SENTINEL_10000 - SENTINEL_10000_RADIUS &&
     value <= SENTINEL_10000 + SENTINEL_10000_RADIUS

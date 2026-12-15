@@ -24,5 +24,7 @@
       <input id="rating-value" type="number" step="any" value={item.rating} oninput={(event) => (item.rating = Number(event.currentTarget.value) || 0)} />
     </div>
   </div>
-  <p class="field__hint">На сайте записи автоматически сортируются по рейтингу по убыванию.</p>
+  <p class="field__hint">
+    Файл рейтинга синхронизируется из Google Sheets; на сайте записи сортируются по месту, затем по рейтингу.
+  </p>
 </div>

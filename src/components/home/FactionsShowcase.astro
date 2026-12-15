@@ -1,7 +1,7 @@
 ---
-import fer from "@/assets/img/factions/faction-fer.svg";
-import proton from "@/assets/img/factions/faction-proton.svg";
-import factionsData from "@/data/factions.json";
+import { getCollection } from "astro:content";
+import type { ImageMetadata } from "astro";
+
 import { type DictKey, t } from "@/i18n";
 import { type Lang, localeHref } from "@/lib/site";
 
@@ -11,24 +11,33 @@ interface Props {
 
 const { lang } = Astro.props;
 
-const EMBLEMS: Record<string, ImageMetadata> = { fenearth: fer, proton };
+const emblems = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/assets/img/factions/*.svg",
+  { eager: true },
+);
 const CHIPS: Record<string, DictKey[]> = {
   fenearth: ["factions.chip.industry", "factions.chip.fleet", "factions.chip.tech"],
   proton: ["factions.chip.mass", "factions.chip.repair", "factions.chip.vasst"],
 };
 
-const factions = factionsData.factions
-  .filter((faction) => faction.id in EMBLEMS)
-  .map((faction) => ({
-    id: faction.id,
-    color: faction.color,
-    emblem: EMBLEMS[faction.id]?.src ?? "",
-    name: faction.name[lang],
-    motto: faction.motto?.[lang] ?? "",
-    desc: faction.desc[lang],
-    chips: CHIPS[faction.id] ?? [],
-    href: localeHref(lang, `wiki/${faction.lore}/`),
-  }));
+const factions = (await getCollection("factions"))
+  .toSorted((a, b) => a.data.order - b.data.order)
+  .filter((faction) => faction.id in CHIPS)
+  .map((faction) => {
+    const data = faction.data;
+    const emblemFile = data.emblem.split("/").pop() ?? "";
+    const emblem = emblems[`/src/assets/img/factions/${emblemFile}`]?.default;
+    return {
+      id: faction.id,
+      color: data.color,
+      emblem: emblem?.src ?? "",
+      name: data.name[lang],
+      motto: data.motto?.[lang] ?? "",
+      desc: data.desc[lang],
+      chips: CHIPS[faction.id] ?? [],
+      href: localeHref(lang, `wiki/${data.lore}/`),
+    };
+  });
 ---
 
 <section class="section section--bordered section--alt" id="factions">

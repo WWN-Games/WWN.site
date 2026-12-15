@@ -209,6 +209,12 @@ export interface ExplorerItem {
   atmosphere?: Atmosphere | undefined;
   entrench?: Entrench | undefined;
   capture?: Capture | undefined;
+  tacticalInstallation: boolean;
+  nuclearInstallation: boolean;
+  hyperInstallation: boolean;
+  tacticalMissileDefense: boolean;
+  nuclearMissileDefense: boolean;
+  hyperMissileDefense: boolean;
   upgrade?: ExplorerUpgrade | undefined;
   ftlJump?: FtlJump | undefined;
   builder?: ExplorerBuilder | undefined;
@@ -285,6 +291,12 @@ const DETAIL_LABEL_KEYS = {
   abilityCapture: "database.ability.capture",
   captureTime: "database.ability.capture.time",
   captureRadius: "database.ability.capture.radius",
+  abilityTacticalInstallation: "database.ability.tacticalInstallation",
+  abilityNuclearInstallation: "database.ability.nuclearInstallation",
+  abilityHyperInstallation: "database.ability.hyperInstallation",
+  abilityTacticalMissileDefense: "database.ability.tacticalMissileDefense",
+  abilityNuclearMissileDefense: "database.ability.nuclearMissileDefense",
+  abilityHyperMissileDefense: "database.ability.hyperMissileDefense",
   abilityUpgrade: "database.ability.upgrade",
   upgradeUnits: "database.ability.upgrade.units",
   upgradeTime: "database.ability.upgrade.time",
@@ -617,6 +629,12 @@ export function cardSearchText(
     card.atmosphere ? t(lang, "database.ability.atmosphere") : "",
     card.entrench ? t(lang, "database.ability.entrench") : "",
     card.capture ? t(lang, "database.ability.capture") : "",
+    card.tacticalInstallation ? t(lang, "database.ability.tacticalInstallation") : "",
+    card.nuclearInstallation ? t(lang, "database.ability.nuclearInstallation") : "",
+    card.hyperInstallation ? t(lang, "database.ability.hyperInstallation") : "",
+    card.tacticalMissileDefense ? t(lang, "database.ability.tacticalMissileDefense") : "",
+    card.nuclearMissileDefense ? t(lang, "database.ability.nuclearMissileDefense") : "",
+    card.hyperMissileDefense ? t(lang, "database.ability.hyperMissileDefense") : "",
     card.upgrade ? `${t(lang, "database.ability.upgrade")} ${card.upgrade.units.join(" ")}` : "",
     jumpText,
   ]
@@ -806,6 +824,7 @@ export async function loadDatabase(lang: Lang): Promise<DatabaseData> {
     };
   });
 
+  const cardsById = new Map(cards.map((card) => [card.id, card]));
   const items: ExplorerItem[] = cards.map((card) => {
     const name = card.name[lang];
     return {
@@ -850,11 +869,17 @@ export async function loadDatabase(lang: Lang): Promise<DatabaseData> {
       atmosphere: card.atmosphere,
       entrench: card.entrench,
       capture: card.capture,
+      tacticalInstallation: card.tacticalInstallation,
+      nuclearInstallation: card.nuclearInstallation,
+      hyperInstallation: card.hyperInstallation,
+      tacticalMissileDefense: card.tacticalMissileDefense,
+      nuclearMissileDefense: card.nuclearMissileDefense,
+      hyperMissileDefense: card.hyperMissileDefense,
       upgrade: card.upgrade
         ? {
             units: card.upgrade.units.map((id) => ({
               id,
-              name: cards.find((entry) => entry.id === id)?.name[lang] ?? id,
+              name: cardsById.get(id)?.name[lang] ?? id,
             })),
             cost: card.upgrade.cost,
             energy: card.upgrade.energy,
@@ -870,7 +895,7 @@ export async function loadDatabase(lang: Lang): Promise<DatabaseData> {
             healTags: [...card.builder.healTags],
             buildings: card.builder.buildings.map((id) => ({
               id,
-              name: cards.find((entry) => entry.id === id)?.name[lang] ?? id,
+              name: cardsById.get(id)?.name[lang] ?? id,
             })),
           }
         : undefined,
@@ -879,7 +904,7 @@ export async function loadDatabase(lang: Lang): Promise<DatabaseData> {
         buildSpeed: factory.buildSpeed,
         producedUnits: factory.producedUnits.map((id) => ({
           id,
-          name: cards.find((entry) => entry.id === id)?.name[lang] ?? id,
+          name: cardsById.get(id)?.name[lang] ?? id,
         })),
       })),
       transports: card.transports.map((transport) => ({
