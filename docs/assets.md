@@ -23,6 +23,7 @@
 | `img/maps/` | скриншоты карт `<id>.avif` |
 | `img/feats/` | картинки подвигов `<id>.avif` |
 | `audio/` | mp3: гимны фракций, пример речи; подключаются в статьях через `<audio src="../assets/audio/...">` |
+| `video/` | mp4 с AV1: ролики для статей вики; подключаются через `<video src="../assets/video/...">` |
 | `robots.txt` | `Allow: /` и ссылка на `sitemap-index.xml` |
 | `site.webmanifest` | PWA-манифест: имя, `start_url`, иконки из `img/brand/` |
 
@@ -44,6 +45,12 @@ ffmpeg -i in.png -c:v libsvtav1 -crf 30 -preset 4 -pix_fmt yuv420p -svtav1-param
 
 # AVIF с альфой
 avifenc -q 58 --qalpha 80 -s 6 in.png out.avif
+
+# AVIF без потери качества (вход — PNG, WebP сначала декодировать через ffmpeg)
+avifenc --lossless -s 6 in.png out.avif
+
+# Видео: AV1 в MP4; для ролика без звука добавить -an
+ffmpeg -i in.mp4 -c:v libsvtav1 -preset 4 -crf 30 -pix_fmt yuv420p -svtav1-params tune=0 -c:a copy -movflags +faststart out.mp4
 
 # WebP — только для og-banner
 ffmpeg -i in.png -c:v libwebp -quality 78 -compression_level 6 out.webp

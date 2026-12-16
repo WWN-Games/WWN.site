@@ -819,11 +819,19 @@
   gap: 10px;
   justify-items: center;
 }
-.article__figure img {
+.article__figure img,
+.article__figure video {
+  width: auto;
+  height: auto;
   max-width: 100%;
   max-height: 620px;
-  height: auto;
-  object-fit: contain;
+}
+.article__figure video {
+  display: block;
+  background: #000;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
 }
 .article__figure figcaption {
   font-size: 13px;

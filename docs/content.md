@@ -67,6 +67,18 @@ pnpm dev        # локальный просмотр; черновики вид
 - Путь всегда начинается с `../assets/` (как будто статья лежит в `/wiki/`): rehype-плагин `rehypeAssetUrls` переписывает его в `/WWN.site/audio/...`.
 - Файлы — в `public/audio/`; `pnpm validate` проверяет, что файл существует.
 
+## Видео
+
+```html
+<figure class="article__figure article__video">
+<video controls preload="metadata" playsinline src="../assets/video/example.mp4"></video>
+<figcaption>Подпись к видео.</figcaption>
+</figure>
+```
+
+- Файлы — в `public/video/` в формате AV1 (MP4); путь, как и у аудио, начинается с `../assets/`.
+- `pnpm validate` проверяет, что файл существует; `rehypeAssetUrls` переписывает `src` в `/WWN.site/video/...`.
+
 ## Ссылки
 
 - `[текст](history.md)` и `[текст](../factions/proton.md)` — remark-плагин `remarkWikiLinks` сам превращает их в `/WWN.site/wiki/<slug>/` (EN — `/en/wiki/...`), якорь `#...` сохраняется.
