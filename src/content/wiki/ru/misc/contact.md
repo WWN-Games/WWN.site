@@ -9,8 +9,8 @@ updated: 2026-09-16
 
 ## Сообщество
 
-- **Discord** — [присоединиться к серверу WWN](https://discord.gg/sRwKDGrbDy): обсуждение мода, баланса и матчей.
-- **Telegram** — [присоединиться к сообществу WWN](https://t.me/+pKwLNc0Nc-U1Mzky): анонсы и обсуждение.
+- **Discord** — [присоединиться к серверу WWN](https://discord.gg/sRwKDGrbDy).
+- **Telegram** — [присоединиться к сообществу WWN](https://t.me/+pKwLNc0Nc-U1Mzky).
 - **Github** — [сообщить об ошибки](https://github.com/WWN-Games/WWN.issues/issues/new/choose).
 
 ## Как сообщить о проблеме
@@ -23,9 +23,9 @@ updated: 2026-09-16
 
 ## Официальные ссылки
 
-| Ресурс | Где |
+| Ресурс | Ссылка |
 | --- | --- |
 | Steam Workshop | [мод WWN](https://steamcommunity.com/sharedfiles/filedetails/?id=3247893564) |
-| Discord | [WWN community](https://discord.gg/sRwKDGrbDy) |
-| Telegram | [WWN community](https://t.me/+pKwLNc0Nc-U1Mzky) |
+| Discord | [Discord Сервер](https://discord.gg/sRwKDGrbDy) |
+| Telegram | [Сообщество Telegram](https://t.me/+pKwLNc0Nc-U1Mzky) |
 | Github | [Ошибки / предложения](https://github.com/WWN-Games/WWN.issues/issues/new/choose) |

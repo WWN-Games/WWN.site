@@ -9,8 +9,8 @@ We always try to stay in touch with players. We are happy to help you and will d
 
 ## Community
 
-- **Discord** — [join the WWN server](https://discord.gg/sRwKDGrbDy): mod talk, balance and matches.
-- **Telegram** — [join the WWN community](https://t.me/+pKwLNc0Nc-U1Mzky): announcements and discussion.
+- **Discord** — [join the WWN server](https://discord.gg/sRwKDGrbDy).
+- **Telegram** — [join the WWN community](https://t.me/+pKwLNc0Nc-U1Mzky).
 - **GitHub** — [report a bug](https://github.com/WWN-Games/WWN.issues/issues/new/choose).
 
 ## How to report a problem
@@ -23,9 +23,9 @@ Found a bug? You can easily report it on our [GitHub](https://github.com/WWN-Gam
 
 ## Official links
 
-| Resource | Where |
+| Resource | Link |
 | --- | --- |
 | Steam Workshop | [WWN mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3247893564) |
-| Discord | [WWN community](https://discord.gg/sRwKDGrbDy) |
-| Telegram | [WWN community](https://t.me/+pKwLNc0Nc-U1Mzky) |
+| Discord | [Discord Server](https://discord.gg/sRwKDGrbDy) |
+| Telegram | [Telegram Community](https://t.me/+pKwLNc0Nc-U1Mzky) |
 | GitHub | [Bugs / suggestions](https://github.com/WWN-Games/WWN.issues/issues/new/choose) |
