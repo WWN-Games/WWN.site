@@ -11,7 +11,6 @@ export const en = {
   "nav.wiki": "Wiki",
   "nav.tutorials": "Tutorials",
   "nav.download": "Download",
-  "nav.faq": "FAQ",
   "nav.maps": "Maps",
   "nav.videos": "Videos",
   "nav.feats": "Feats",
@@ -25,7 +24,7 @@ export const en = {
   siteTagline:
     "WWN — a mod for Rusted Warfare featuring space fleets and large-scale ground battles.",
   "footer.nav": "Navigation",
-  "footer.community": "Community",
+  "footer.community": "Socials",
   "footer.download": "Download",
   "footer.disclaimer":
     "Official website of the WWN mod for Rusted Warfare. Rusted Warfare © Corroding Games. All mod materials belong to the WWN team.",
@@ -142,19 +141,6 @@ export const en = {
     "Steam enables it automatically. For rwmod, move it to the Rusted Warfare mods/units directory.",
   "download.step3.title": "Play",
   "download.step3.desc": "Launch Rusted Warfare, enable the mod in the mods menu and host a game.",
-  "faq.title": "FAQ",
-  "faq.q1": "What is WWN?",
-  "faq.a1":
-    "WWN is a major Rusted Warfare mod: space combat, new units and maps, two factions and its own fully-fleshed universe.",
-  "faq.q3": "How do I play online?",
-  "faq.a3":
-    "All players in a lobby must run the same mod version. The host creates a game, others join as usual.",
-  "faq.q5": "How do I track updates?",
-  // biome-ignore format: двойные кавычки в HTML-разметке значения
-  "faq.a5": "All news about new versions and development progress appears in <a href=\"{discord}\" target=\"_blank\" rel=\"noopener\">Discord</a> and <a href=\"{telegram}\" target=\"_blank\" rel=\"noopener\">Telegram</a>.",
-  "faq.q6": "Where to discuss balance and find opponents?",
-  // biome-ignore format: двойные кавычки в HTML-разметке значения
-  "faq.a6": "Discuss balance and find opponents in <a href=\"{discord}\" target=\"_blank\" rel=\"noopener\">Discord</a> and <a href=\"{telegram}\" target=\"_blank\" rel=\"noopener\">Telegram</a>.",
   "meta.desc":
     "Official site of the WWN mod for Rusted Warfare: space fleets, ground battles, two factions, its own universe and a living players' league. Download for free on Steam Workshop; full wiki with lore.",
   "wiki.title": "WWN Wiki",

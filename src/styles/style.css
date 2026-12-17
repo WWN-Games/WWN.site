@@ -1060,7 +1060,7 @@ body:has(.mobile-nav:popover-open) {
 }
 
 /* contain: меньше работы при скролле */
-:is(.card, .news__card, .dl-card, .step, .faq__item, .fac) {
+:is(.card, .news__card, .dl-card, .step, .fac) {
   contain: content;
 }
 
@@ -1543,71 +1543,6 @@ body:has(.mobile-nav:popover-open) {
 }
 .download-steps-head .section__title {
   font-size: clamp(21px, 2.6vw, 30px);
-}
-
-.faq {
-  display: grid;
-  gap: var(--space-3);
-  max-width: 880px;
-  margin-inline: auto;
-}
-.faq__item {
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: rgba(9, 19, 34, 0.55);
-  overflow: hidden;
-  transition:
-    border-color 0.28s,
-    background 0.28s,
-    box-shadow 0.28s;
-}
-.faq__item.is-open {
-  border-color: var(--line-strong);
-  background: rgba(14, 30, 52, 0.72);
-  box-shadow: var(--shadow-sm);
-}
-.faq__q {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--grid-gap);
-  width: 100%;
-  padding: 20px 24px;
-  text-align: left;
-  font-family: var(--font-display);
-  font-size: 15px;
-  color: var(--text);
-}
-.faq__q i {
-  position: relative;
-  flex: none;
-  width: 16px;
-  height: 16px;
-}
-.faq__q i::before,
-.faq__q i::after {
-  content: "";
-  position: absolute;
-  inset: 50% 0 auto 0;
-  height: 2px;
-  background: var(--cyan);
-  transition: transform 0.28s;
-}
-.faq__q i::after {
-  transform: rotate(90deg);
-}
-.faq__item.is-open .faq__q i::after {
-  transform: rotate(0);
-}
-.faq__a {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.38s ease;
-}
-.faq__a p {
-  padding: 0 24px 22px;
-  color: var(--muted);
-  font-size: 14.5px;
 }
 
 .footer {

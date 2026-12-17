@@ -6,7 +6,7 @@ test.describe("Главная", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "ru");
     await expect(page).toHaveTitle(/WWN/);
     await expect(page.locator("#mainNav")).toBeVisible();
-    for (const id of ["features", "factions", "gallery", "download", "faq"]) {
+    for (const id of ["features", "factions", "gallery", "download"]) {
       await expect(page.locator(`#${id}`)).toBeVisible();
     }
     await expect(page.locator("#newsGrid .news__card")).toHaveCount(2);
@@ -96,14 +96,6 @@ test.describe("Главная", () => {
     await expect(page.locator("#wikiNav")).toBeVisible();
     await page.locator("#wikiNav a").first().click();
     await expect(page.locator("article.article h1")).toBeVisible();
-  });
-
-  test("FAQ раскрывается", async ({ page }) => {
-    await page.goto("./");
-    const question = page.locator(".faq__q").first();
-    await question.click();
-    await expect(question).toHaveAttribute("aria-expanded", "true");
-    await expect(page.locator(".faq__item").first()).toHaveClass(/is-open/);
   });
 
   test("кнопка «Подробнее в вики» ведёт на страницу фракции", async ({ page }) => {

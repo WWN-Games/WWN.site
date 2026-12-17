@@ -5,7 +5,6 @@ import { canonical, type Lang, localeHref, SITE } from "@/lib/site";
 
 import Download from "./Download.astro";
 import FactionsShowcase from "./FactionsShowcase.astro";
-import Faq from "./Faq.astro";
 import Features from "./Features.astro";
 import Gallery from "./Gallery.astro";
 import Hero from "./Hero.astro";
@@ -55,5 +54,4 @@ const jsonLd: Record<string, unknown> = {
   <Gallery lang={lang} />
   <News lang={lang} />
   <Download lang={lang} />
-  <Faq lang={lang} />
 </BaseLayout>

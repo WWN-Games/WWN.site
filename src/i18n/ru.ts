@@ -9,7 +9,6 @@ export const ru = {
   "nav.wiki": "Вики",
   "nav.tutorials": "Туториалы",
   "nav.download": "Скачать",
-  "nav.faq": "FAQ",
   "nav.maps": "Карты",
   "nav.videos": "Видео",
   "nav.feats": "Подвиги",
@@ -23,7 +22,7 @@ export const ru = {
   siteTagline:
     "WWN — мод для Rusted Warfare с космическими флотами и масштабными наземными сражениями.",
   "footer.nav": "Навигация",
-  "footer.community": "Сообщество",
+  "footer.community": "Соцсети",
   "footer.download": "Скачать",
   "footer.disclaimer":
     "Официальный сайт мода WWN для Rusted Warfare. Rusted Warfare © Corroding Games. Все материалы мода принадлежат команде WWN.",
@@ -142,19 +141,6 @@ export const ru = {
     "В Steam мод включится сам. Для rwmod перенеси его в директорию mods/units Rusted Warfare.",
   "download.step3.title": "Играй",
   "download.step3.desc": "Запусти Rusted Warfare, включи мод в меню модов и создай игру.",
-  "faq.title": "Частые вопросы",
-  "faq.q1": "Что такое WWN?",
-  "faq.a1":
-    "WWN — крупный мод для Rusted Warfare: космические сражения, новые юниты и карты, две фракции и собственная вселенная с полным лором.",
-  "faq.q3": "Как играть по сети?",
-  "faq.a3":
-    "Все игроки в лобби должны иметь одинаковую версию мода. Хост создаёт игру, остальные подключаются как обычно.",
-  "faq.q5": "Как следить за обновлениями?",
-  // biome-ignore format: двойные кавычки в HTML-разметке значения
-  "faq.a5": "Вся информация о новых версиях и процессе разработки появляется в <a href=\"{discord}\" target=\"_blank\" rel=\"noopener\">Discord</a> и <a href=\"{telegram}\" target=\"_blank\" rel=\"noopener\">Telegram</a>.",
-  "faq.q6": "Где обсуждать баланс и искать соперников?",
-  // biome-ignore format: двойные кавычки в HTML-разметке значения
-  "faq.a6": "Баланс обсуждают и соперников находят в <a href=\"{discord}\" target=\"_blank\" rel=\"noopener\">Discord</a> и <a href=\"{telegram}\" target=\"_blank\" rel=\"noopener\">Telegram</a>.",
   "meta.desc":
     "Официальный сайт мода WWN для Rusted Warfare: космические флоты, наземные сражения, две фракции, собственная вселенная и живая лига игроков. Скачать бесплатно в Steam Workshop; полная вики с лором.",
   "wiki.title": "Вики WWN",
