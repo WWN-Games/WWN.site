@@ -48,6 +48,9 @@
   let originalSlug = $state<string | undefined>(undefined);
   let initialSnapshot = $state("");
   let slugTouched = $state(false);
+  let dateTouched = $state(false);
+  let contentBaseline = $state("");
+  let loadedUpdated = $state("");
 
   const fullSlug = $derived(kind === "tutorials" ? name : name ? `${section}/${name}` : "");
   const current = $derived(activeLang === "ru" ? ru : en);
@@ -57,6 +60,18 @@
       ? `${bootstrap.site.url}/${activeLang === "en" ? "en/" : ""}${kind === "tutorials" ? "tutorials" : "wiki"}/${kind === "tutorials" ? name : fullSlug}/`
       : bootstrap.site.url,
   );
+
+  function contentValue(): string {
+    return JSON.stringify({
+      section,
+      name,
+      draft,
+      isNewBadge,
+      newUntil,
+      ru: { title: ru.title, desc: ru.desc, body: ru.body },
+      en: { title: en.title, desc: en.desc, body: en.body },
+    });
+  }
 
   function snapshotValue(): string {
     return JSON.stringify({
@@ -72,6 +87,13 @@
   }
 
   const isDirty = $derived(snapshotValue() !== initialSnapshot);
+
+  /* Дата обновления следует за изменениями статьи, пока её не поправили вручную. */
+  $effect(() => {
+    if (loading || dateTouched) return;
+    const next = contentValue() === contentBaseline ? loadedUpdated : todayIso();
+    if (next && updated !== next) updated = next;
+  });
 
   $effect(() => {
     dirtyStore.value = isDirty;
@@ -92,6 +114,8 @@
     section = kind === "wiki" ? article.section : "";
     name = kind === "tutorials" ? article.slug : article.slug.split("/").slice(1).join("/");
     updated = article.updated;
+    loadedUpdated = article.updated;
+    dateTouched = false;
     draft = article.draft;
     isNewBadge = article.new;
     newUntil = article.newUntil;
@@ -100,12 +124,15 @@
     originalSlug = article.slug;
     slugTouched = true;
     initialSnapshot = snapshotValue();
+    contentBaseline = contentValue();
   }
 
   function initNew(): void {
     const first = bootstrap.sections[0];
     section = kind === "tutorials" ? "" : (newSection ?? first?.id ?? "misc");
     updated = todayIso();
+    loadedUpdated = updated;
+    dateTouched = false;
     draft = true;
     isNewBadge = false;
     newUntil = undefined;
@@ -115,6 +142,7 @@
     originalSlug = undefined;
     slugTouched = false;
     initialSnapshot = snapshotValue();
+    contentBaseline = contentValue();
     loading = false;
   }
 
@@ -378,7 +406,10 @@
             id="article-updated"
             type="date"
             value={updated}
-            oninput={(event) => (updated = event.currentTarget.value)}
+            oninput={(event) => {
+              updated = event.currentTarget.value;
+              dateTouched = true;
+            }}
           />
         </div>
 

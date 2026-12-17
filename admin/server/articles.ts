@@ -311,6 +311,25 @@ export async function saveArticle(input: ArticleSaveInput): Promise<{
   const oldFiles = input.originalSlug
     ? await Promise.all(LANGS.map((lang) => readOne(kind, lang, input.originalSlug as string)))
     : [null, null];
+  const previousUpdated = oldFiles.find((file): file is ParsedFile => file !== null)?.updated;
+  const contentChanged = LANGS.some((lang, index) => {
+    const old = oldFiles[index];
+    if (!old) return true;
+    const next = input[lang];
+    return (
+      old.title !== next.title.trim() ||
+      old.desc !== next.desc.trim() ||
+      old.body.trimEnd() !== next.body.trimEnd() ||
+      old.order !== order ||
+      old.draft !== input.draft ||
+      (old.new ?? false) !== input.new ||
+      old.newUntil !== input.newUntil
+    );
+  });
+  const updated =
+    previousUpdated && contentChanged && input.updated === previousUpdated
+      ? todayIso()
+      : input.updated;
 
   for (const [index, lang] of LANGS.entries()) {
     const old = oldFiles[index];
@@ -318,7 +337,7 @@ export async function saveArticle(input: ArticleSaveInput): Promise<{
       title: input[lang].title.trim(),
       desc: input[lang].desc.trim(),
       order,
-      updated: input.updated,
+      updated,
       draft: input.draft,
       new: input.new,
       ...(input.newUntil ? { newUntil: input.newUntil } : {}),
