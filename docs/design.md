@@ -7,12 +7,12 @@
 | Файл | Назначение |
 | --- | --- |
 | `tokens.css` | только CSS-переменные: цвет, отступы, типографика, радиусы, тени, движение |
-| `ui.css` | общие примитивы: page-intro, catalog-card, toolbar, table, empty-state |
-| `style.css` | сброс, базовая типографика, каркас сайта и главная |
+| `ui.css` | общая база (reset, типографика, ссылки), кнопки, icon-btn и UI-примитивы: page-intro, catalog-card, toolbar, table, empty-state |
+| `style.css` | фон и каркас сайта, шапка, главная |
 | `database.css` | только страница базы |
 | `wiki.css` | только вики |
 | `tutorials.css` | хаб и карточки туториалов |
-| `admin/src/app.css` | только админка, использует те же токены |
+| `admin/src/app.css` | только админка, использует те же `tokens.css` и `ui.css` |
 
 ## Отступы
 
@@ -57,7 +57,8 @@
 - `.segmented` — переключатели;
 - `.data-table` — таблицы;
 - `.empty-state` — пустые состояния;
-- `.chip`, `.badge`, `.btn` — общие элементы.
+- `.chip`, `.badge`, `.btn` — общие элементы;
+- `.btn` — единый стеклянный стандарт, цвета `.btn--cyan` / `.btn--red` / `.btn--ghost`, размеры `.btn--xs` / `.btn--sm` / `.btn--lg`.
 
 ## Правила
 

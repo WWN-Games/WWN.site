@@ -2,7 +2,7 @@
   import { onDestroy } from "svelte";
 
   import type { ArticleKind, Lang, PreviewResult, ToastFn, UploadResult } from "../../shared/types";
-  import { api } from "../lib/api";
+  import { api, errorMessage } from "../lib/api";
   import Icon from "./Icon.svelte";
 
   interface Props {
@@ -80,7 +80,7 @@
           previewError = "";
         } catch (cause) {
           if (currentSeq !== seq) return;
-          previewError = cause instanceof Error ? cause.message : String(cause);
+          previewError = errorMessage(cause);
         } finally {
           if (currentSeq === seq) previewLoading = false;
         }
@@ -208,7 +208,7 @@
       insert(`\n${result.markdown ?? ""}\n`);
       toast("Изображение загружено и вставлено");
     } catch (cause) {
-      toast(cause instanceof Error ? cause.message : String(cause), "error");
+      toast(errorMessage(cause), "error");
     } finally {
       uploading = false;
       if (fileInput) fileInput.value = "";

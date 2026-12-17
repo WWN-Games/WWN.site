@@ -81,7 +81,7 @@
   <div class="form-section__title">Изображение</div>
   <ImagePicker kind="map" id={item.id} path={item.image} label="Скриншот карты" {toast} onchange={(path) => (item.image = path)} />
   <div class="field" style="margin-top: 12px">
-    <label class="tag-option" style="padding: 6px 0">
+    <label class="tag-option tag-option--check">
       <input type="checkbox" checked={item.new ?? false} onchange={(event) => toggleNew(event.currentTarget.checked)} />
       <span>Новинка! — золотая плашка</span>
     </label>

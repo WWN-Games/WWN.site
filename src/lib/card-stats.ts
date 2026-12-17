@@ -5,6 +5,7 @@
    ============================================================================ */
 
 import type { TagMatchMode } from "./database-constants";
+import type { Lang } from "./site";
 
 export interface WeaponLike {
   count?: number | undefined;
@@ -153,6 +154,28 @@ export function hasMatchingWeapon(
   if (tags.length === 0) return true;
   if (!weapons?.length) return false;
   return weapons.some((weapon) => weaponMatchesTags(weapon, tags, mode));
+}
+
+/** Доступные для фильтра теги оружия и секторов: сначала оружие, затем секторы. */
+export function availableWeaponTags(
+  tags: readonly { id: string; group: string; name: Record<Lang, string> }[],
+  weapons: readonly { tags?: readonly string[] | undefined }[],
+  lang: Lang,
+): { id: string; label: string }[] {
+  const ids = new Set(weapons.flatMap((weapon) => weapon.tags ?? []));
+  return tags
+    .filter((tag) => (tag.group === "weapon" || tag.group === "sector") && ids.has(tag.id))
+    .toSorted(
+      (a, b) =>
+        (a.group === "weapon" ? 0 : 1) - (b.group === "weapon" ? 0 : 1) ||
+        a.name[lang].localeCompare(b.name[lang], lang),
+    )
+    .map((tag) => ({ id: tag.id, label: tag.name[lang] }));
+}
+
+/** Переключить тег в списке выбранных. */
+export function toggleTag(ids: readonly string[], id: string): string[] {
+  return ids.includes(id) ? ids.filter((tag) => tag !== id) : [...ids, id];
 }
 
 function medianOf(values: readonly number[]): number {

@@ -1,10 +1,6 @@
 import { getCollection } from "astro:content";
 import type { APIRoute } from "astro";
 
-import { byId, jsonResponse } from "./_shared";
+import { jsonCollection } from "./_shared";
 
-export const GET: APIRoute = async () => {
-  const entries = await getCollection("tags");
-  const items = entries.map((entry) => entry.data).toSorted(byId);
-  return jsonResponse(items);
-};
+export const GET: APIRoute = async () => jsonCollection(await getCollection("tags"));

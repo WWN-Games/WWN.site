@@ -82,6 +82,17 @@ const jsonLd = {
   path="database/"
   jsonLd={jsonLd}
 >
+  <script is:inline>
+    (() => {
+      const tabs = ["factions", "units", "buildings", "misc"];
+      const hash = location.hash.slice(1);
+      const params = new URLSearchParams(location.search);
+      const deep = params.get("compare") ?? params.get("card") ?? "";
+      const paramTab = deep.split(":", 1)[0];
+      const active = tabs.includes(hash) ? hash : tabs.includes(paramTab) ? paramTab : "factions";
+      document.documentElement.dataset.dbTab = active;
+    })();
+  </script>
   <section class="database-page">
     <div class="wrap">
       <PageIntro
@@ -126,7 +137,7 @@ const jsonLd = {
         {database.factions.map((faction) => <FactionCard faction={faction} lang={lang} />)}
       </DatabaseGrid>
 
-      <DatabaseGrid tab="units" hidden emptyText={emptyText} resetLabel={resetLabel}>
+      <DatabaseGrid tab="units" emptyText={emptyText} resetLabel={resetLabel}>
         {
           unitCards.map((card) => (
             <UnitCard
@@ -140,7 +151,7 @@ const jsonLd = {
         }
       </DatabaseGrid>
 
-      <DatabaseGrid tab="buildings" hidden emptyText={emptyText} resetLabel={resetLabel}>
+      <DatabaseGrid tab="buildings" emptyText={emptyText} resetLabel={resetLabel}>
         {
           buildingCards.map((card) => (
             <UnitCard
@@ -154,7 +165,7 @@ const jsonLd = {
         }
       </DatabaseGrid>
 
-      <DatabaseGrid tab="misc" hidden emptyText={emptyText} resetLabel={resetLabel}>
+      <DatabaseGrid tab="misc" emptyText={emptyText} resetLabel={resetLabel}>
         {
           miscCards.map((card) => (
             <UnitCard

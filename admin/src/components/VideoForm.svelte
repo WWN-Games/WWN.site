@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { VideoItem } from "../../shared/types";
   import { extractYouTubeId } from "../../shared/youtube";
-  import { api } from "../lib/api";
+  import { api, errorMessage } from "../lib/api";
   import LocalizedInput from "./LocalizedInput.svelte";
 
   interface Props {
@@ -53,7 +53,7 @@
       metadataStatus = "Название и дата загружены с YouTube";
     } catch (cause) {
       if (requestId !== requestCounter) return;
-      metadataError = cause instanceof Error ? cause.message : String(cause);
+      metadataError = errorMessage(cause);
     } finally {
       if (requestId === requestCounter) metadataLoading = false;
     }
@@ -107,7 +107,7 @@
   <div class="field">
     <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
       <button
-        class="btn btn--ghost btn--small"
+        class="btn btn--ghost btn--xs"
         type="button"
         disabled={metadataLoading || !resolvedYoutubeId}
         onclick={() => void loadMetadata(item.youtubeId, true)}

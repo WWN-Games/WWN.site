@@ -11,7 +11,7 @@
     ToastFn,
     ValidationState,
   } from "../../shared/types";
-  import { ApiError, api } from "../lib/api";
+  import { ApiError, api, errorMessage } from "../lib/api";
   import { dirty as dirtyStore } from "../lib/dirty.svelte";
   import { formatDate, slugify } from "../lib/format";
   import { articleEditPath, articleListPath } from "../lib/routes";
@@ -131,7 +131,7 @@
       applyArticle(article);
       error = "";
     } catch (cause) {
-      error = cause instanceof Error ? cause.message : String(cause);
+      error = errorMessage(cause);
     } finally {
       loading = false;
     }
@@ -194,7 +194,7 @@
         error = cause.message;
         details = cause.details;
       } else {
-        error = cause instanceof Error ? cause.message : String(cause);
+        error = errorMessage(cause);
       }
       toast(error, "error");
     } finally {
@@ -218,7 +218,7 @@
       refresh();
       navigate(articleListPath(kind));
     } catch (cause) {
-      toast(cause instanceof Error ? cause.message : String(cause), "error");
+      toast(errorMessage(cause), "error");
     }
   }
 
@@ -246,7 +246,7 @@
       refresh();
       navigate(articleEditPath(kind, result.article.slug));
     } catch (cause) {
-      toast(cause instanceof Error ? cause.message : String(cause), "error");
+      toast(errorMessage(cause), "error");
     }
   }
 
@@ -310,7 +310,7 @@
       <span class="badge" class:badge--warn={isDirty} class:badge--ok={!isDirty}>
         {isDirty ? "не сохранено" : "сохранено"}
       </span>
-      <button class="btn btn--cyan btn--small" type="button" disabled={saving} onclick={save}>
+      <button class="btn btn--cyan btn--xs" type="button" disabled={saving} onclick={save}>
         <Icon name="save" size={15} />
         {saving ? "Сохраняю…" : "Сохранить"}
       </button>
@@ -436,7 +436,7 @@
           </button>
         </div>
         <span class="toolbar__spacer"></span>
-        <button class="btn btn--ghost btn--small" type="button" onclick={copyRuToEn}>
+        <button class="btn btn--ghost btn--xs" type="button" onclick={copyRuToEn}>
           Скопировать RU → EN
         </button>
       </div>
@@ -503,13 +503,13 @@
       <section class="panel aside-card">
         <h3>Действия</h3>
         <div class="aside-actions">
-          <a class="btn btn--ghost btn--small" href={siteUrl} target="_blank" rel="noopener">
+          <a class="btn btn--ghost btn--xs" href={siteUrl} target="_blank" rel="noopener">
             <Icon name="external" size={14} /> Открыть на сайте
           </a>
-          <button class="btn btn--ghost btn--small" type="button" onclick={duplicate}>
+          <button class="btn btn--ghost btn--xs" type="button" onclick={duplicate}>
             <Icon name="copy" size={14} /> Дублировать
           </button>
-          <button class="btn btn--danger btn--small" type="button" onclick={remove} disabled={!originalSlug}>
+          <button class="btn btn--red btn--xs" type="button" onclick={remove} disabled={!originalSlug}>
             <Icon name="trash" size={14} /> Удалить
           </button>
         </div>

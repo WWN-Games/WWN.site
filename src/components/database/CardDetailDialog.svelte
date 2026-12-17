@@ -8,12 +8,19 @@
   import { Close } from "@icon-park/svg";
 
   import { iconSvg } from "@/components/ui/icon";
-  import { filterWeapons, mainWeaponDps, maxWeaponDps } from "@/lib/card-stats";
+  import {
+    availableWeaponTags,
+    filterWeapons,
+    mainWeaponDps,
+    maxWeaponDps,
+    toggleTag,
+  } from "@/lib/card-stats";
   import type { DetailLabels, ExplorerItem, ExplorerTag } from "@/lib/database";
   import type { TagMatchMode } from "@/lib/database-constants";
   import { FTL_JUMP_TAGS } from "@/lib/ftl";
   import type { FtlJumpType } from "@/lib/schemas";
   import type { Lang } from "@/lib/site";
+  import { collator, formatNumber } from "@/lib/utils";
 
   interface Props {
     open: boolean;
@@ -93,39 +100,22 @@
         ].filter(Boolean)
       : [],
   );
-  const locale = $derived(lang === "en" ? "en-US" : "ru-RU");
-  const formatter = $derived(
-    new Intl.NumberFormat(locale, { maximumFractionDigits: 2, minimumFractionDigits: 0 }),
-  );
+  const formatDecimal = (value: number): string =>
+    formatNumber(value, lang, { maximumFractionDigits: 2, minimumFractionDigits: 0 });
 
   function tagName(id: string): string {
     return tagMap.get(id) ?? id;
   }
 
   function number(value: number | undefined): string {
-    return value === undefined ? "—" : formatter.format(value);
+    return value === undefined ? "—" : formatDecimal(value);
   }
 
   function weaponTagText(tags: string[]): string {
     return tags.length ? tags.map(tagName).join(", ") : "—";
   }
 
-  const weaponTagIds = $derived(
-    new Set((item?.weapons ?? []).flatMap((weapon) => weapon.tags)),
-  );
-  const weaponTagOptions = $derived.by(() =>
-    tags
-      .filter(
-        (tag) =>
-          (tag.group === "weapon" || tag.group === "sector") && weaponTagIds.has(tag.id),
-      )
-      .toSorted(
-        (a, b) =>
-          (a.group === "weapon" ? 0 : 1) - (b.group === "weapon" ? 0 : 1) ||
-          a.name[lang].localeCompare(b.name[lang], lang),
-      )
-      .map((tag) => ({ id: tag.id, label: tag.name[lang] })),
-  );
+  const weaponTagOptions = $derived(availableWeaponTags(tags, item?.weapons ?? [], lang));
   const filteredWeapons = $derived(
     filterWeapons(item?.weapons ?? [], selectedWeaponTags, weaponTagMode),
   );
@@ -133,14 +123,12 @@
   const filteredMaxDps = $derived(maxWeaponDps(filteredWeapons));
 
   function toggleWeaponTag(id: string): void {
-    selectedWeaponTags = selectedWeaponTags.includes(id)
-      ? selectedWeaponTags.filter((tag) => tag !== id)
-      : [...selectedWeaponTags, id];
+    selectedWeaponTags = toggleTag(selectedWeaponTags, id);
   }
 
   const weapons = $derived.by(() => {
     const list = [...filteredWeapons];
-    const collate = new Intl.Collator(locale);
+    const collate = collator(lang);
     const sign = sortDirection === "asc" ? 1 : -1;
     const compare = (a: (typeof list)[number], b: (typeof list)[number]): number => {
       let diff = 0;
@@ -285,8 +273,8 @@
             <div><span>{detail.range}</span><b>{number(item.range)}</b></div>
             <div><span>{detail.dpsMain}</span><b>{number(filteredMainDps)}</b></div>
             <div><span>{detail.dpsAll}</span><b>{number(filteredMaxDps)}</b></div>
-            <div><span>{detail.dpsPerFullCost}</span><b>{item.fullCost > 0 ? formatter.format((filteredMaxDps / item.fullCost) * 100) : "—"}</b></div>
-            <div><span>{detail.totalHpPerFullCost}</span><b>{item.fullCost > 0 ? formatter.format(((item.hp + item.shield) / item.fullCost) * 100) : "—"}</b></div>
+            <div><span>{detail.dpsPerFullCost}</span><b>{item.fullCost > 0 ? formatDecimal((filteredMaxDps / item.fullCost) * 100) : "—"}</b></div>
+            <div><span>{detail.totalHpPerFullCost}</span><b>{item.fullCost > 0 ? formatDecimal(((item.hp + item.shield) / item.fullCost) * 100) : "—"}</b></div>
           </div>
           {#if item.strongVs.length > 0 || item.weakVs.length > 0}
             <div class="detail-vs">
@@ -303,40 +291,40 @@
               {#if item.missileDefense}
                 <div>
                   <span>{detail.abilityMissile}</span>
-                  <b>{item.missileDefense.max} {detail.charges} · {formatter.format(item.missileDefense.recharge)}{detail.seconds}</b>
+                  <b>{item.missileDefense.max} {detail.charges} · {formatDecimal(item.missileDefense.recharge)}{detail.seconds}</b>
                 </div>
               {/if}
               {#if item.torpedoDefense}
                 <div>
                   <span>{detail.abilityTorpedo}</span>
-                  <b>{item.torpedoDefense.max} {detail.charges} · {formatter.format(item.torpedoDefense.recharge)}{detail.seconds}</b>
+                  <b>{item.torpedoDefense.max} {detail.charges} · {formatDecimal(item.torpedoDefense.recharge)}{detail.seconds}</b>
                 </div>
               {/if}
               {#if item.laserDefense}
                 <div>
                   <span>{detail.abilityLaser}</span>
-                  <b>{formatter.format(item.laserDefense.radius)} · {formatter.format(item.laserDefense.points)} · {formatter.format(item.laserDefense.regen)}/{detail.secondsShort}</b>
+                  <b>{formatDecimal(item.laserDefense.radius)} · {formatDecimal(item.laserDefense.points)} · {formatDecimal(item.laserDefense.regen)}/{detail.secondsShort}</b>
                 </div>
               {/if}
               {#if item.domeShield}
                 <div>
                   <span>{detail.abilityDome}</span>
-                  <b>{formatter.format(item.domeShield.radius)} · {formatter.format(item.domeShield.points)} · {formatter.format(item.domeShield.regen)}/{detail.secondsShort}</b>
+                  <b>{formatDecimal(item.domeShield.radius)} · {formatDecimal(item.domeShield.points)} · {formatDecimal(item.domeShield.regen)}/{detail.secondsShort}</b>
                 </div>
               {/if}
               {#if item.atmosphere}
-                <div><span>{detail.abilityAtmosphere}</span><b>{formatter.format(item.atmosphere.time)}{detail.seconds}</b></div>
+                <div><span>{detail.abilityAtmosphere}</span><b>{formatDecimal(item.atmosphere.time)}{detail.seconds}</b></div>
               {/if}
               {#if item.entrench}
                 <div class="detail-stats__wide">
                   <span>{detail.abilityEntrench}</span>
-                  <b>{detail.entrenchDigIn}: {formatter.format(item.entrench.digIn)}{detail.seconds} · {detail.entrenchDigOut}: {formatter.format(item.entrench.digOut)}{detail.seconds}</b>
+                  <b>{detail.entrenchDigIn}: {formatDecimal(item.entrench.digIn)}{detail.seconds} · {detail.entrenchDigOut}: {formatDecimal(item.entrench.digOut)}{detail.seconds}</b>
                 </div>
               {/if}
               {#if item.capture}
                 <div>
                   <span>{detail.abilityCapture}</span>
-                  <b>{detail.captureTime}: {formatter.format(item.capture.time)}{detail.seconds} · {detail.captureRadius}: {formatter.format(item.capture.radius)}</b>
+                  <b>{detail.captureTime}: {formatDecimal(item.capture.time)}{detail.seconds} · {detail.captureRadius}: {formatDecimal(item.capture.radius)}</b>
                 </div>
               {/if}
               {#if item.upgrade}
@@ -352,9 +340,9 @@
                     {#if item.upgrade.units.length === 0}—{/if}
                   </div>
                   <b>
-                    {#if item.upgrade.cost > 0}{detail.cost}: {formatter.format(item.upgrade.cost)}{/if}
-                    {#if item.upgrade.energy > 0}{#if item.upgrade.cost > 0} · {/if}{detail.energy}: {formatter.format(item.upgrade.energy)}{/if}
-                    {#if item.upgrade.time > 0}{#if item.upgrade.cost > 0 || item.upgrade.energy > 0} · {/if}{detail.upgradeTime}: {formatter.format(item.upgrade.time)}{detail.seconds}{/if}
+                    {#if item.upgrade.cost > 0}{detail.cost}: {formatDecimal(item.upgrade.cost)}{/if}
+                    {#if item.upgrade.energy > 0}{#if item.upgrade.cost > 0} · {/if}{detail.energy}: {formatDecimal(item.upgrade.energy)}{/if}
+                    {#if item.upgrade.time > 0}{#if item.upgrade.cost > 0 || item.upgrade.energy > 0} · {/if}{detail.upgradeTime}: {formatDecimal(item.upgrade.time)}{detail.seconds}{/if}
                   </b>
                 </div>
               {/if}
@@ -363,14 +351,14 @@
                   <span>{detail.abilityFtl}</span>
                   <b>
                     {ftlLabels[item.ftlJump.type] ?? item.ftlJump.type}
-                    · {detail.ftlCharge}: {formatter.format(item.ftlJump.chargeTime)}{detail.seconds}
-                    · {detail.ftlCooldown}: {formatter.format(item.ftlJump.cooldown)}{detail.seconds}
-                    · {detail.ftlMinDistance}: {formatter.format(item.ftlJump.minDistance)}
+                    · {detail.ftlCharge}: {formatDecimal(item.ftlJump.chargeTime)}{detail.seconds}
+                    · {detail.ftlCooldown}: {formatDecimal(item.ftlJump.cooldown)}{detail.seconds}
+                    · {detail.ftlMinDistance}: {formatDecimal(item.ftlJump.minDistance)}
                     {#if item.ftlJump.type === "siv" && item.ftlJump.jumpSpeed !== undefined}
-                      · {detail.ftlSpeed}: {formatter.format(item.ftlJump.jumpSpeed)}
+                      · {detail.ftlSpeed}: {formatDecimal(item.ftlJump.jumpSpeed)}
                     {/if}
                     {#if item.ftlJump.type === "plasma" && item.ftlJump.energyCost !== undefined}
-                      · {detail.ftlEnergyCost}: {formatter.format(item.ftlJump.energyCost)}
+                      · {detail.ftlEnergyCost}: {formatDecimal(item.ftlJump.energyCost)}
                     {/if}
                   </b>
                   <div class="weapon-table__tags">
@@ -471,15 +459,15 @@
                       <td class="weapon-table__name">{weapon.name}</td>
                       <td>{weapon.count}</td>
                       <td>{weapon.projectileCount ?? 1}</td>
-                      <td>{formatter.format(weapon.projectileDelay ?? 0)}{detail.seconds}</td>
-                      <td>{formatter.format(weapon.damage)}</td>
-                      <td>{weapon.areaDamage !== undefined ? formatter.format(weapon.areaDamage) : "—"}</td>
-                      <td>{formatter.format(weapon.fireDelay)}{detail.seconds}</td>
-                      <td>{weapon.warmup !== undefined ? `${formatter.format(weapon.warmup)}${detail.seconds}` : "—"}</td>
-                      <td>{weapon.range !== undefined ? formatter.format(weapon.range) : "—"}</td>
-                      <td>{weapon.minRange !== undefined ? formatter.format(weapon.minRange) : "—"}</td>
-                      <td>{weapon.armourIgnoreAmount !== undefined ? formatter.format(weapon.armourIgnoreAmount) : "—"}</td>
-                      <td class="weapon-table__dps">{formatter.format(weapon.dps)}</td>
+                      <td>{formatDecimal(weapon.projectileDelay ?? 0)}{detail.seconds}</td>
+                      <td>{formatDecimal(weapon.damage)}</td>
+                      <td>{weapon.areaDamage !== undefined ? formatDecimal(weapon.areaDamage) : "—"}</td>
+                      <td>{formatDecimal(weapon.fireDelay)}{detail.seconds}</td>
+                      <td>{weapon.warmup !== undefined ? `${formatDecimal(weapon.warmup)}${detail.seconds}` : "—"}</td>
+                      <td>{weapon.range !== undefined ? formatDecimal(weapon.range) : "—"}</td>
+                      <td>{weapon.minRange !== undefined ? formatDecimal(weapon.minRange) : "—"}</td>
+                      <td>{weapon.armourIgnoreAmount !== undefined ? formatDecimal(weapon.armourIgnoreAmount) : "—"}</td>
+                      <td class="weapon-table__dps">{formatDecimal(weapon.dps)}</td>
                       <td>
                         <div class="weapon-table__tags">
                           {#each weapon.tags as id (id)}
@@ -488,9 +476,9 @@
                           {#if weapon.tags.length === 0}—{/if}
                         </div>
                       </td>
-                      <td>{weapon.spread !== undefined ? formatter.format(weapon.spread) : "—"}</td>
-                      <td>{weapon.splashRadius !== undefined ? formatter.format(weapon.splashRadius) : "—"}</td>
-                      <td>{weapon.stunDuration !== undefined ? `${formatter.format(weapon.stunDuration)}${detail.seconds}` : "—"}</td>
+                      <td>{weapon.spread !== undefined ? formatDecimal(weapon.spread) : "—"}</td>
+                      <td>{weapon.splashRadius !== undefined ? formatDecimal(weapon.splashRadius) : "—"}</td>
+                      <td>{weapon.stunDuration !== undefined ? `${formatDecimal(weapon.stunDuration)}${detail.seconds}` : "—"}</td>
                     </tr>
                   {/each}
                 </tbody>
@@ -529,7 +517,7 @@
                 <article class="detail-card">
                   <div class="detail-card__head">
                     <b>{factory.name}</b>
-                    <span class="badge">{detail.factorySpeed}: ×{formatter.format(factory.buildSpeed)}</span>
+                    <span class="badge">{detail.factorySpeed}: ×{formatDecimal(factory.buildSpeed)}</span>
                   </div>
                   <div class="detail-card__label">{detail.factoryUnits}</div>
                   <div class="detail-links">

@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { barPercent, computeStatScale, type StatValueSource } from "../../src/lib/card-stats";
+import {
+  availableWeaponTags,
+  barPercent,
+  computeStatScale,
+  type StatValueSource,
+  toggleTag,
+} from "../../src/lib/card-stats";
 
 function source(overrides: Partial<StatValueSource> = {}): StatValueSource {
   return {
@@ -65,5 +71,33 @@ describe("stat bars", () => {
     expect(barPercent(1, 3)).toBe(33.33);
     expect(barPercent(0, 100)).toBe(0);
     expect(barPercent(50, 0)).toBe(0);
+  });
+});
+
+describe("weapon tags", () => {
+  const tags = [
+    { id: "long", group: "weapon", name: { ru: "Дальнее", en: "Long" } },
+    { id: "front", group: "sector", name: { ru: "Перед", en: "Front" } },
+    { id: "tank", group: "class", name: { ru: "Танк", en: "Tank" } },
+    { id: "splash", group: "weapon", name: { ru: "Сплеш", en: "Splash" } },
+  ];
+
+  it("оставляет только используемые теги оружия и секторов", () => {
+    const options = availableWeaponTags(
+      tags,
+      [{ tags: ["front", "splash"] }, { tags: ["tank"] }],
+      "ru",
+    );
+    expect(options).toEqual([
+      { id: "splash", label: "Сплеш" },
+      { id: "front", label: "Перед" },
+    ]);
+  });
+
+  it("переключает тег, не меняя исходный массив", () => {
+    const source = ["front"];
+    expect(toggleTag(source, "splash")).toEqual(["front", "splash"]);
+    expect(toggleTag(["front", "splash"], "front")).toEqual(["splash"]);
+    expect(source).toEqual(["front"]);
   });
 });

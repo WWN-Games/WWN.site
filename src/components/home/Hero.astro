@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 
-import banner from "@/assets/img/bg/banner-1440.avif";
+import banner from "@/assets/img/bg/banner-1900.avif";
 import { t } from "@/i18n";
 import { LINKS, WWN_VERSION } from "@/lib/config";
 import { type Lang, localeHref } from "@/lib/site";
@@ -25,7 +25,7 @@ const external = { target: "_blank", rel: "noopener" } as const;
       alt=""
       class="hero__bg-img"
       layout="full-width"
-      widths={[960, 1440]}
+      widths={[960, 1440, 1900]}
       priority
     />
   </div>
@@ -48,7 +48,7 @@ const external = { target: "_blank", rel: "noopener" } as const;
     <p class="hero__desc">{t(lang, "hero.desc")}</p>
 
     <div class="hero__cta">
-      <a class="btn btn--lg" href={LINKS.steam} {...external}>
+      <a class="btn btn--cyan btn--lg" href={LINKS.steam} {...external}>
         <Icon name="simple-icons:steam" />
         <span>{t(lang, "hero.downloadSteam")}</span>
       </a>
@@ -59,6 +59,10 @@ const external = { target: "_blank", rel: "noopener" } as const;
       <a class="btn btn--lg" href={localeHref(lang, "wiki/")}>
         <Icon name="icon-park-outline:book-open" />
         <span>{t(lang, "hero.openWiki")}</span>
+      </a>
+      <a class="btn btn--lg" href={LINKS.discord} {...external}>
+        <Icon name="simple-icons:discord" />
+        <span>Discord</span>
       </a>
     </div>
   </div>
@@ -76,16 +80,6 @@ const external = { target: "_blank", rel: "noopener" } as const;
       ><b class="stat__num" data-target={stats.maps}>{formatNumber(stats.maps, lang)}</b
       ><span class="stat__label">{t(lang, "stats.maps")}</span></span
     >
-  </div>
-
-  <div class="hero__dock">
-    <a href={localeHref(lang, "wiki/")}>{t(lang, "nav.wiki")}</a>
-    <span class="sep"></span>
-    <a href={localeHref(lang, "database/")}>{t(lang, "database.title")}</a>
-    <span class="sep"></span>
-    <a href={LINKS.discord} {...external}>Discord</a>
-    <span class="sep"></span>
-    <a href={LINKS.steam} {...external}>Steam Workshop</a>
   </div>
 </section>
 

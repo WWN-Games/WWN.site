@@ -40,6 +40,11 @@ function initStats(): void {
 
   const counters = [...container.querySelectorAll<HTMLElement>(".stat__num[data-target]")];
   if (!counters.length) return;
+
+  /* При смене языка числа уже пришли с сервера в нужной локали — не запускаем
+     анимацию заново, чтобы переход не выглядел как перезагрузка. */
+  if (document.documentElement.dataset.langSwitch === "true") return;
+
   const lang = currentLang();
 
   if (prefersReducedMotion()) {

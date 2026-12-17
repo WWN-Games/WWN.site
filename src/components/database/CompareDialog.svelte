@@ -8,7 +8,12 @@
   import { onDestroy } from "svelte";
 
   import { iconSvg } from "@/components/ui/icon";
-  import { filteredWeaponDps, filterWeapons } from "@/lib/card-stats";
+  import {
+    availableWeaponTags,
+    filteredWeaponDps,
+    filterWeapons,
+    toggleTag,
+  } from "@/lib/card-stats";
   import {
     bestIndexes,
     COMPARE_GROUPS,
@@ -20,7 +25,7 @@
   import type { DetailLabels, ExplorerItem, ExplorerLabels, ExplorerTag } from "@/lib/database";
   import type { TagMatchMode } from "@/lib/database-constants";
   import type { Lang } from "@/lib/site";
-  import { formatTemplate } from "@/lib/utils";
+  import { collator, formatNumber, formatTemplate } from "@/lib/utils";
 
   interface Props {
     open: boolean;
@@ -48,25 +53,14 @@
   let weaponSortDirection = $state<"asc" | "desc">("desc");
 
   const tagMap = $derived(new Map(tags.map((tag) => [tag.id, tag.name[lang]])));
-  const locale = $derived(lang === "en" ? "en-US" : "ru-RU");
-  const formatter = $derived(
-    new Intl.NumberFormat(locale, { maximumFractionDigits: 2, minimumFractionDigits: 0 }),
-  );
-  const weaponTagIds = $derived(
-    new Set(items.flatMap((item) => item.weapons.flatMap((weapon) => weapon.tags))),
-  );
-  const weaponTagOptions = $derived.by(() =>
-    tags
-      .filter(
-        (tag) =>
-          (tag.group === "weapon" || tag.group === "sector") && weaponTagIds.has(tag.id),
-      )
-      .toSorted(
-        (a, b) =>
-          (a.group === "weapon" ? 0 : 1) - (b.group === "weapon" ? 0 : 1) ||
-          a.name[lang].localeCompare(b.name[lang], lang),
-      )
-      .map((tag) => ({ id: tag.id, group: tag.group, label: tag.name[lang] })),
+  const formatDecimal = (value: number): string =>
+    formatNumber(value, lang, { maximumFractionDigits: 2, minimumFractionDigits: 0 });
+  const weaponTagOptions = $derived(
+    availableWeaponTags(
+      tags,
+      items.flatMap((item) => item.weapons),
+      lang,
+    ),
   );
   const weaponFilterActive = $derived(selectedWeaponTags.length > 0);
 
@@ -77,7 +71,7 @@
   function weaponsFor(item: ExplorerItem) {
     const list = filterWeapons(item.weapons, selectedWeaponTags, weaponTagMode);
     if (weaponSort === "order") return list;
-    const collate = new Intl.Collator(locale);
+    const collate = collator(lang);
     const sign = weaponSortDirection === "asc" ? 1 : -1;
     return list.toSorted((a, b) => {
       const diff =
@@ -96,9 +90,7 @@
   }
 
   function toggleWeaponTag(id: string): void {
-    selectedWeaponTags = selectedWeaponTags.includes(id)
-      ? selectedWeaponTags.filter((tag) => tag !== id)
-      : [...selectedWeaponTags, id];
+    selectedWeaponTags = toggleTag(selectedWeaponTags, id);
   }
 
   $effect(() => {
@@ -123,7 +115,7 @@
   function formatMetric(value: number | null, key: CompareMetric): string {
     if (value === null || !Number.isFinite(value)) return "—";
     if (key === "buildTime" && value <= 0) return "—";
-    return formatter.format(value);
+    return formatDecimal(value);
   }
 
   function tagText(item: ExplorerItem): string {
@@ -228,19 +220,19 @@
         const volley = projectileCount > 1 ? ` ×${projectileCount}` : "";
         const armour =
           weapon.armourIgnoreAmount !== undefined
-            ? ` · ${detail.weaponArmourIgnore}: ${formatter.format(weapon.armourIgnoreAmount)}`
+            ? ` · ${detail.weaponArmourIgnore}: ${formatDecimal(weapon.armourIgnoreAmount)}`
             : "";
         const main = weapon.mainDps ? ` · ${detail.weaponMain}` : "";
         const ignored = weapon.ignoreMaxDps ? ` · ${detail.weaponMaxDps}: —` : "";
         const minRange = weapon.minRange
-          ? ` · ${detail.weaponMinRange}: ${formatter.format(weapon.minRange)}`
+          ? ` · ${detail.weaponMinRange}: ${formatDecimal(weapon.minRange)}`
           : "";
         const area = weapon.areaDamage
-          ? ` + ${formatter.format(weapon.areaDamage)}`
+          ? ` + ${formatDecimal(weapon.areaDamage)}`
           : "";
         return {
           display: `${weapon.name}${count}${volley}`,
-          sub: `${formatter.format(weapon.damage)}${area} / ${formatter.format(weapon.fireDelay)} = ${formatter.format(weapon.dps)} DPS${main}${ignored}${minRange}${armour} · ${weapon.tags.map(tagName).join(", ") || "—"}`,
+          sub: `${formatDecimal(weapon.damage)}${area} / ${formatDecimal(weapon.fireDelay)} = ${formatDecimal(weapon.dps)} DPS${main}${ignored}${minRange}${armour} · ${weapon.tags.map(tagName).join(", ") || "—"}`,
           best: false,
         };
       });

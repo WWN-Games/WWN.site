@@ -23,15 +23,15 @@
     <h1>Обзор</h1>
   </div>
   <div class="page-head__actions">
-    <button class="btn btn--cyan btn--small" type="button" onclick={() => navigate(articleNewPath("wiki", firstSection))}>
+    <button class="btn btn--cyan btn--xs" type="button" onclick={() => navigate(articleNewPath("wiki", firstSection))}>
       <Icon name="plus" size={15} />
       Новая статья
     </button>
-    <button class="btn btn--ghost btn--small" type="button" onclick={() => navigate(articleNewPath("tutorials"))}>
+    <button class="btn btn--ghost btn--xs" type="button" onclick={() => navigate(articleNewPath("tutorials"))}>
       <Icon name="plus" size={15} />
       Новый туториал
     </button>
-    <button class="btn btn--ghost btn--small" type="button" onclick={() => navigate("/collections/units/new")}>
+    <button class="btn btn--ghost btn--xs" type="button" onclick={() => navigate("/collections/units/new")}>
       <Icon name="cube" size={15} />
       Новый юнит
     </button>
@@ -84,7 +84,7 @@
       <div class="panel__head">
         <h2>Последние статьи</h2>
         <span>по времени изменения</span>
-        <a class="btn btn--ghost btn--small" href="#/articles" style="margin-left: auto">Все статьи</a>
+        <a class="btn btn--ghost btn--xs ml-auto" href="#/articles">Все статьи</a>
       </div>
       {#if bootstrap.recentArticles.length === 0}
         <div class="empty">
@@ -140,22 +140,22 @@
         <h2>Быстрые действия</h2>
       </div>
       <div class="panel__body quick-actions">
-        <button class="btn btn--cyan btn--small" type="button" onclick={() => navigate(articleNewPath("wiki", firstSection))}>
+        <button class="btn btn--cyan btn--xs" type="button" onclick={() => navigate(articleNewPath("wiki", firstSection))}>
           <Icon name="article" size={15} /> Новая статья
         </button>
-        <button class="btn btn--ghost btn--small" type="button" onclick={() => navigate(articleNewPath("tutorials"))}>
+        <button class="btn btn--ghost btn--xs" type="button" onclick={() => navigate(articleNewPath("tutorials"))}>
           <Icon name="article" size={15} /> Новый туториал
         </button>
-        <button class="btn btn--ghost btn--small" type="button" onclick={() => navigate("/collections/units/new")}>
+        <button class="btn btn--ghost btn--xs" type="button" onclick={() => navigate("/collections/units/new")}>
           <Icon name="cube" size={15} /> Новый юнит
         </button>
-        <button class="btn btn--ghost btn--small" type="button" onclick={() => navigate("/collections/buildings/new")}>
+        <button class="btn btn--ghost btn--xs" type="button" onclick={() => navigate("/collections/buildings/new")}>
           <Icon name="building" size={15} /> Новое строение
         </button>
-        <button class="btn btn--ghost btn--small" type="button" onclick={() => navigate("/collections/factions/new")}>
+        <button class="btn btn--ghost btn--xs" type="button" onclick={() => navigate("/collections/factions/new")}>
           <Icon name="shield" size={15} /> Новая фракция
         </button>
-        <button class="btn btn--ghost btn--small" type="button" onclick={() => navigate("/collections/tags/new")}>
+        <button class="btn btn--ghost btn--xs" type="button" onclick={() => navigate("/collections/tags/new")}>
           <Icon name="tag" size={15} /> Новый тег
         </button>
       </div>
@@ -185,7 +185,7 @@
             <p class="aside-note">И ещё {bootstrap.validation.errors.length - 4}…</p>
           {/if}
         {/if}
-        <a class="btn btn--ghost btn--small" href="#/validation">Открыть проверку</a>
+        <a class="btn btn--ghost btn--xs" href="#/validation">Открыть проверку</a>
       </div>
     </section>
 
@@ -215,7 +215,7 @@
         {#if !bootstrap.site.running}
           <p class="aside-note"><code>pnpm dev</code> для предпросмотра.</p>
         {/if}
-        <a class="btn btn--ghost btn--small" href="#/git">Открыть Git</a>
+        <a class="btn btn--ghost btn--xs" href="#/git">Открыть Git</a>
       </div>
     </section>
   </div>

@@ -2,7 +2,7 @@
   import { onMount } from "svelte";
 
   import type { AskConfirm, GitStatus, ToastFn } from "../../shared/types";
-  import { api } from "../lib/api";
+  import { api, errorMessage } from "../lib/api";
   import Icon from "./Icon.svelte";
 
   interface Props {
@@ -58,7 +58,7 @@
       }
       error = "";
     } catch (cause) {
-      error = cause instanceof Error ? cause.message : String(cause);
+      error = errorMessage(cause);
     } finally {
       loading = false;
     }
@@ -82,7 +82,7 @@
       const result = await api.get<{ diff: string }>(`/api/git/diff?file=${encodeURIComponent(path)}`);
       diff = result.diff;
     } catch (cause) {
-      diff = cause instanceof Error ? cause.message : String(cause);
+      diff = errorMessage(cause);
     } finally {
       diffLoading = false;
     }
@@ -113,7 +113,7 @@
       toast("Коммит создан");
       refresh();
     } catch (cause) {
-      error = cause instanceof Error ? cause.message : String(cause);
+      error = errorMessage(cause);
       toast(error, "error");
     } finally {
       committing = false;
@@ -140,7 +140,7 @@
       toast("Изменения отправлены");
       refresh();
     } catch (cause) {
-      error = cause instanceof Error ? cause.message : String(cause);
+      error = errorMessage(cause);
       toast(error, "error");
     } finally {
       pushing = false;
@@ -158,10 +158,10 @@
     <h1>Git</h1>
   </div>
   <div class="page-head__actions">
-    <button class="btn btn--ghost btn--small" type="button" disabled={loading} onclick={load}>
+    <button class="btn btn--ghost btn--xs" type="button" disabled={loading} onclick={load}>
       <Icon name="refresh" size={15} /> Обновить
     </button>
-    <button class="btn btn--cyan btn--small" type="button" disabled={pushing} onclick={push}>
+    <button class="btn btn--cyan btn--xs" type="button" disabled={pushing} onclick={push}>
       <Icon name="git" size={15} /> {pushing ? "Пушу…" : "Push"}
     </button>
   </div>
@@ -178,7 +178,7 @@
       <h2>Изменённые файлы</h2>
       <span>{status.files.length}</span>
       {#if status.files.length > 0}
-        <button class="btn btn--ghost btn--small" type="button" style="margin-left:auto" onclick={toggleAll}>
+        <button class="btn btn--ghost btn--xs ml-auto" type="button" onclick={toggleAll}>
           {selected.length === status.files.length ? "Снять всё" : "Выбрать всё"}
         </button>
       {/if}
@@ -219,7 +219,7 @@
                   {#if file.staged}<span class="badge badge--ok">в индексе</span>{/if}
                 </td>
                 <td>
-                  <button class="btn btn--ghost btn--small" type="button" onclick={(event) => { event.stopPropagation(); showDiff(file.path); }}>
+                  <button class="btn btn--ghost btn--xs" type="button" onclick={(event) => { event.stopPropagation(); showDiff(file.path); }}>
                     diff
                   </button>
                 </td>
@@ -241,7 +241,7 @@
         </div>
         <div class="aside-row">
           <span class="aside-note">Выбрано файлов: {selected.length}</span>
-          <button class="btn btn--cyan btn--small" type="button" disabled={committing || selected.length === 0} onclick={commit}>
+          <button class="btn btn--cyan btn--xs" type="button" disabled={committing || selected.length === 0} onclick={commit}>
             <Icon name="save" size={14} /> {committing ? "Коммичу…" : "Commit"}
           </button>
         </div>

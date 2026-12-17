@@ -35,11 +35,25 @@ test.describe("Главная", () => {
     await expect(page.locator("#features")).toBeVisible();
   });
 
-  test("переключатель языка ведёт на локализованный URL", async ({ page }) => {
+  test("переключатель языка ведёт на локализованный URL без перезагрузки страницы", async ({
+    page,
+  }) => {
     await page.goto("wiki/lore/history/");
+    await page.evaluate(() => {
+      const marker = window as Window & { __softNavMarker?: string };
+      marker.__softNavMarker = "alive";
+      window.scrollTo(0, 200);
+    });
+    await page.locator(".header .lang__trigger").click();
     await page.locator('.header .lang a[data-lang="en"]').click();
     await expect(page).toHaveURL(/\/en\/wiki\/lore\/history\/$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect
+      .poll(() =>
+        page.evaluate(() => (window as Window & { __softNavMarker?: string }).__softNavMarker),
+      )
+      .toBe("alive");
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
   });
 
   test("preload только двух шрифтовых файлов", async ({ page }) => {

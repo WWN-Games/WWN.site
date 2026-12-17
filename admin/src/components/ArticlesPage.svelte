@@ -1,8 +1,9 @@
 <script lang="ts">
   import { onMount } from "svelte";
 
+  import { foldSearch } from "../../../src/lib/utils";
   import type { ArticleKind, ArticleSummary, AskConfirm, Bootstrap, ToastFn } from "../../shared/types";
-  import { api } from "../lib/api";
+  import { api, errorMessage } from "../lib/api";
   import { formatDate } from "../lib/format";
   import { articleEditPath, articleNewPath } from "../lib/routes";
   import Icon from "./Icon.svelte";
@@ -32,7 +33,7 @@
   const sectionTitle = $derived(new Map(bootstrap.sections.map((item) => [item.id, item.title.ru])));
   const newSection = $derived(section === "all" ? (bootstrap.sections[0]?.id ?? "misc") : section);
 
-  const normalizedSearch = $derived(search.trim().toLowerCase().replace(/ё/g, "е"));
+  const normalizedSearch = $derived(foldSearch(search.trim()));
   const canReorder = $derived(!normalizedSearch && status === "all");
 
   const filtered = $derived(
@@ -43,17 +44,16 @@
         if (status === "published" && article.draft) return false;
         if (status === "issues" && !article.error && article.hasRu && article.hasEn && !article.orderMismatch && !article.draftMismatch) return false;
         if (!normalizedSearch) return true;
-        const haystack = [
-          article.slug,
-          article.title.ru,
-          article.title.en,
-          article.desc.ru,
-          article.desc.en,
-          kind === "wiki" ? (sectionTitle.get(article.section) ?? "") : "",
-        ]
-          .join(" ")
-          .toLowerCase()
-          .replace(/ё/g, "е");
+        const haystack = foldSearch(
+          [
+            article.slug,
+            article.title.ru,
+            article.title.en,
+            article.desc.ru,
+            article.desc.en,
+            kind === "wiki" ? (sectionTitle.get(article.section) ?? "") : "",
+          ].join(" "),
+        );
         return haystack.includes(normalizedSearch);
       })
       .toSorted((a, b) => {
@@ -88,7 +88,7 @@
       articles = response.items;
       error = "";
     } catch (cause) {
-      error = cause instanceof Error ? cause.message : String(cause);
+      error = errorMessage(cause);
     } finally {
       loading = false;
     }
@@ -105,7 +105,7 @@
       refresh();
       navigate(articleEditPath(kind, result.article.slug));
     } catch (cause) {
-      toast(cause instanceof Error ? cause.message : String(cause), "error");
+      toast(errorMessage(cause), "error");
     }
   }
 
@@ -123,7 +123,7 @@
       await load();
       refresh();
     } catch (cause) {
-      toast(cause instanceof Error ? cause.message : String(cause), "error");
+      toast(errorMessage(cause), "error");
     }
   }
 
@@ -203,7 +203,7 @@
       toast("Порядок статей сохранён");
       refresh();
     } catch (cause) {
-      toast(cause instanceof Error ? cause.message : String(cause), "error");
+      toast(errorMessage(cause), "error");
     } finally {
       reordering = false;
     }
@@ -230,7 +230,7 @@
     </p>
   </div>
   <div class="page-head__actions">
-    <button class="btn btn--cyan btn--small" type="button" onclick={() => navigate(articleNewPath(kind, newSection))}>
+    <button class="btn btn--cyan btn--xs" type="button" onclick={() => navigate(articleNewPath(kind, newSection))}>
       <Icon name="plus" size={15} />
       {kind === "tutorials" ? "Новый туториал" : "Новая статья"}
     </button>
@@ -289,7 +289,7 @@
           ? (kind === "tutorials" ? "Туториалов пока нет." : "Статей пока нет.")
           : "Измените запрос или сбросьте фильтры."}
       </p>
-      <button class="btn btn--cyan btn--small" type="button" onclick={() => navigate(articleNewPath(kind, newSection))}>
+      <button class="btn btn--cyan btn--xs" type="button" onclick={() => navigate(articleNewPath(kind, newSection))}>
         <Icon name="plus" size={15} /> {kind === "tutorials" ? "Новый туториал" : "Новая статья"}
       </button>
     </div>

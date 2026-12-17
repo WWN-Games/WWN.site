@@ -4,7 +4,9 @@
    обработчики и observers отменяются, затем создаются новые.
    ============================================================================ */
 
-import { prefersReducedMotion } from "../lib/utils";
+import { navigate, type TransitionBeforeSwapEvent } from "astro:transitions/client";
+
+import { nextFocusIndex, prefersReducedMotion } from "../lib/utils";
 
 const REVEAL = { threshold: 0, rootMargin: "0px" };
 let revealObserver: IntersectionObserver | null = null;
@@ -83,6 +85,154 @@ function initNavGroups(signal: AbortSignal): void {
   );
 }
 
+const LANG_STORAGE_KEY = "wwn-lang";
+
+/* Статический HTML не знает runtime query/hash: переносим их на ссылки
+   переключателя, чтобы сравнение и якорь статьи не терялись при смене языка. */
+function syncLanguageLinks(): void {
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(".lang a[data-lang]")) {
+    const url = new URL(link.href, location.origin);
+    url.search = location.search;
+    url.hash = location.hash;
+    link.href = url.href;
+  }
+}
+
+function initLangSwitcher(signal: AbortSignal): void {
+  syncLanguageLinks();
+
+  const roots = [...document.querySelectorAll<HTMLElement>(".lang")];
+  if (!roots.length) return;
+
+  const menuLinks = (root: HTMLElement): HTMLAnchorElement[] => [
+    ...root.querySelectorAll<HTMLAnchorElement>(".lang__menu a[data-lang]"),
+  ];
+  const setMenuOpen = (root: HTMLElement, open: boolean): void => {
+    root.classList.toggle("is-open", open);
+    root
+      .querySelector<HTMLButtonElement>(".lang__trigger")
+      ?.setAttribute("aria-expanded", String(open));
+  };
+  const closeMenus = (except?: HTMLElement): void => {
+    for (const root of roots) {
+      if (root !== except) setMenuOpen(root, false);
+    }
+  };
+
+  for (const root of roots) {
+    const trigger = root.querySelector<HTMLButtonElement>(".lang__trigger");
+    const menu = root.querySelector<HTMLElement>(".lang__menu");
+    if (!trigger || !menu) continue;
+
+    trigger.addEventListener(
+      "click",
+      (event) => {
+        event.stopPropagation();
+        const open = !root.classList.contains("is-open");
+        closeMenus(root);
+        setMenuOpen(root, open);
+      },
+      { signal },
+    );
+
+    trigger.addEventListener(
+      "keydown",
+      (event) => {
+        if (event.key !== "ArrowDown") return;
+        event.preventDefault();
+        closeMenus(root);
+        setMenuOpen(root, true);
+        menuLinks(root)[0]?.focus();
+      },
+      { signal },
+    );
+
+    menu.addEventListener(
+      "keydown",
+      (event) => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          setMenuOpen(root, false);
+          trigger.focus();
+          return;
+        }
+        const links = menuLinks(root);
+        const next = nextFocusIndex(links, event);
+        if (next === -1) return;
+        event.preventDefault();
+        links[next]?.focus();
+      },
+      { signal },
+    );
+
+    root.addEventListener(
+      "focusout",
+      (event) => {
+        const next = event.relatedTarget;
+        if (!(next instanceof Node) || !root.contains(next)) setMenuOpen(root, false);
+      },
+      { signal },
+    );
+  }
+
+  document.addEventListener(
+    "click",
+    (event) => {
+      if (!(event instanceof MouseEvent)) return;
+      if (
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey ||
+        event.defaultPrevented
+      ) {
+        return;
+      }
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const link = target.closest<HTMLAnchorElement>(".lang a[data-lang]");
+      if (!link) return;
+
+      const url = new URL(link.href, location.origin);
+      url.search = location.search;
+      url.hash = location.hash;
+      link.href = url.href;
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, link.dataset.lang ?? "");
+      } catch {
+        // приватный режим — выбор не сохранится
+      }
+      const root = link.closest<HTMLElement>(".lang");
+      if (root) setMenuOpen(root, false);
+      event.preventDefault();
+      void navigate(url.href, {
+        sourceElement: link,
+        info: { langSwitch: true },
+      });
+    },
+    { capture: true, signal },
+  );
+
+  document.addEventListener(
+    "click",
+    (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (!target.closest(".lang")) closeMenus();
+    },
+    { signal },
+  );
+
+  document.addEventListener(
+    "keydown",
+    (event) => {
+      if (event.key === "Escape") closeMenus();
+    },
+    { signal },
+  );
+}
+
 function initMobileNav(signal: AbortSignal): void {
   const burger = document.querySelector<HTMLElement>("#burger");
   const mobileNav = document.querySelector<HTMLElement>("#mobileNav");
@@ -118,7 +268,7 @@ function initReveal(): void {
   );
   if (!elements.length) return;
 
-  if (prefersReducedMotion()) {
+  if (document.documentElement.dataset.langSwitch === "true" || prefersReducedMotion()) {
     for (const element of elements) element.classList.add("is-in");
     return;
   }
@@ -192,6 +342,7 @@ function boot(): void {
   initYear();
   initNewBadges();
   initNavGroups(signal);
+  initLangSwitcher(signal);
   initMobileNav(signal);
   initScroll(signal);
   initReveal();
@@ -203,9 +354,44 @@ function boot(): void {
   };
 }
 
-document.addEventListener("astro:before-swap", () => {
+function isLangSwitchSource(event: TransitionBeforeSwapEvent): boolean {
+  const source = event.sourceElement;
+  return source instanceof Element && source.matches(".lang a[data-lang]");
+}
+
+function syncDatabaseTab(doc: Document, url: URL): void {
+  const buttons = [...doc.querySelectorAll<HTMLButtonElement>("#databaseTabs .tab[data-tab]")];
+  if (!buttons.length) return;
+  const ids = buttons.map((button) => button.dataset.tab).filter((id): id is string => Boolean(id));
+  const hash = url.hash.slice(1);
+  const params = new URLSearchParams(url.search);
+  const deep = params.get("compare") ?? params.get("card") ?? "";
+  const paramTab = deep.split(":", 1)[0];
+  const active = ids.includes(hash) ? hash : paramTab && ids.includes(paramTab) ? paramTab : ids[0];
+  if (active) doc.documentElement.dataset.dbTab = active;
+}
+
+document.addEventListener("astro:before-swap", (event) => {
   cleanup?.();
   cleanup = null;
+
+  const swapEvent = event as TransitionBeforeSwapEvent;
+  syncDatabaseTab(swapEvent.newDocument, swapEvent.to);
+  if (isLangSwitchSource(swapEvent)) {
+    const root = swapEvent.newDocument.documentElement;
+    root.dataset.langSwitch = "true";
+    root.dataset.langScroll = String(Math.round(window.scrollY));
+  }
 });
+
+document.addEventListener("astro:after-swap", () => {
+  const root = document.documentElement;
+  if (root.dataset.langSwitch !== "true") return;
+  const scrollY = Number(root.dataset.langScroll);
+  if (Number.isFinite(scrollY) && scrollY > 0) {
+    window.scrollTo({ top: scrollY, left: 0, behavior: "instant" });
+  }
+});
+
 document.addEventListener("astro:page-load", boot);
 boot();

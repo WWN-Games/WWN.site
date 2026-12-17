@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { foldSearch } from "../../../src/lib/utils";
   import type { Card } from "../../shared/types";
   import Icon from "./Icon.svelte";
 
@@ -20,11 +21,11 @@
   );
 
   let search = $state("");
-  const query = $derived(search.trim().toLowerCase());
+  const query = $derived(foldSearch(search.trim()));
   const filtered = $derived(
     query
       ? units.filter((unit) =>
-          `${unit.id} ${unit.name.ru} ${unit.name.en}`.toLowerCase().includes(query),
+          foldSearch(`${unit.id} ${unit.name.ru} ${unit.name.en}`).includes(query),
         )
       : units,
   );
@@ -62,7 +63,7 @@
           onchange={() => toggle(unit.id)}
         />
         <span>{unit.name.ru}</span>
-        <span class="badge" style="margin-left: auto">{unit.id}</span>
+        <span class="badge ml-auto">{unit.id}</span>
       </label>
     {/each}
     {#if filtered.length === 0}

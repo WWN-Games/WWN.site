@@ -1,4 +1,5 @@
-import "../../src/styles/style.css";
+import "../../src/styles/tokens.css";
+import "../../src/styles/ui.css";
 import "./app.css";
 import { mount } from "svelte";
 

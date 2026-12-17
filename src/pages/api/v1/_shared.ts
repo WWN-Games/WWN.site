@@ -44,3 +44,14 @@ export function jsonResponse<T>(items: T[]): Response {
   };
   return Response.json(payload, { headers: API_HEADERS });
 }
+
+/** Общий ответ для коллекции Astro: сортировка по id и необязательное преобразование. */
+export function jsonCollection<T extends { id: string }, R extends { id: string } = T>(
+  entries: ReadonlyArray<{ data: T }>,
+  derive?: (data: T) => R,
+): Response {
+  const items = entries
+    .map((entry) => (derive ? derive(entry.data) : (entry.data as unknown as R)))
+    .toSorted(byId);
+  return jsonResponse(items);
+}

@@ -6,60 +6,56 @@ interface Props {
   lang: Lang;
   /** Путь без base и языка; "404/" — для страницы ошибки. */
   path?: string;
+  /** id меню: на странице два переключателя (шапка и мобильное меню). */
+  menuId?: string;
 }
 
-const { lang, path = "" } = Astro.props;
+const LANGUAGE_NAMES: Record<Lang, string> = {
+  ru: "Русский",
+  en: "English",
+};
+
+const { lang, path = "", menuId = "lang-menu" } = Astro.props;
 const options = LOCALES.map((code) => ({
   code,
   label: code.toUpperCase(),
+  name: LANGUAGE_NAMES[code],
   active: code === lang,
   href: path === "404/" ? localeHref(code, "") : switchLangPath(Astro.url.pathname, code),
 }));
+const current = options.find((option) => option.active) ?? options[0];
+const label = t(lang, "a11y.language");
 ---
 
-<script>
-  /* Статический HTML не знает runtime query/hash: переносим их на ссылки
-     переключателя, чтобы сравнение и якорь статьи не терялись при смене языка. */
-  function syncLanguageLinks(): void {
-    for (const link of document.querySelectorAll<HTMLAnchorElement>(".lang a[data-lang]")) {
-      const url = new URL(link.href, location.origin);
-      url.search = location.search;
-      url.hash = location.hash;
-      link.href = url.href;
-    }
-  }
+<div class="lang">
+  <button
+    type="button"
+    class="lang__trigger"
+    aria-expanded="false"
+    aria-haspopup="menu"
+    aria-controls={menuId}
+    aria-label={`${label}: ${current?.name ?? ""}`}
+  >
+    <span class="lang__current">{current?.label}</span>
+    <span class="lang__caret" aria-hidden="true"></span>
+  </button>
 
-  syncLanguageLinks();
-  document.addEventListener("astro:page-load", syncLanguageLinks);
-  document.addEventListener("click", (event) => {
-    const target = event.target;
-    if (!(target instanceof Element)) return;
-    const link = target.closest<HTMLAnchorElement>(".lang a[data-lang]");
-    if (!link) return;
-    const url = new URL(link.href, location.origin);
-    url.search = location.search;
-    url.hash = location.hash;
-    link.href = url.href;
-    try {
-      localStorage.setItem("wwn-lang", link.dataset.lang ?? "");
-    } catch {
-      // приватный режим — выбор не сохранится
+  <div class="lang__menu" id={menuId} role="menu" aria-label={label}>
+    {
+      options.map((option) => (
+        <a
+          href={option.href}
+          data-lang={option.code}
+          role="menuitemradio"
+          aria-checked={option.active ? "true" : "false"}
+          aria-current={option.active ? "page" : undefined}
+          class:list={["lang__option", { "is-active": option.active }]}
+          hreflang={option.code}
+          lang={option.code}
+        >
+          {option.name}
+        </a>
+      ))
     }
-  });
-</script>
-
-<!-- biome-ignore lint/a11y/useSemanticElements: role="group" is the right ARIA pattern for a language switcher; fieldset requires a legend and CSS resets -->
-<div class="lang" role="group" aria-label={t(lang, "a11y.language")}>
-  {
-    options.map((option) => (
-      <a
-        href={option.href}
-        data-lang={option.code}
-        aria-current={option.active ? "page" : undefined}
-        class={option.active ? "is-active" : undefined}
-      >
-        {option.label}
-      </a>
-    ))
-  }
+  </div>
 </div>

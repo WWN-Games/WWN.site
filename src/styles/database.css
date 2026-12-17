@@ -306,17 +306,55 @@
   color: var(--cyan-hi);
   border-color: rgba(var(--cyan-rgb), 0.35);
 }
+
+/* До гидратации показываем вкладку из URL, чтобы не мелькали фракции. */
+html[data-db-tab]:not([data-db-enhanced]) .tab.is-active {
+  color: var(--muted);
+  background: var(--surface-1);
+  border-color: var(--border-1);
+}
+html[data-db-tab]:not([data-db-enhanced]) .tab.is-active .tab__count {
+  color: var(--muted);
+  border-color: var(--border-1);
+}
+html[data-db-tab]:not([data-db-enhanced])[data-db-tab="factions"] .tab[data-tab="factions"],
+html[data-db-tab]:not([data-db-enhanced])[data-db-tab="units"] .tab[data-tab="units"],
+html[data-db-tab]:not([data-db-enhanced])[data-db-tab="buildings"] .tab[data-tab="buildings"],
+html[data-db-tab]:not([data-db-enhanced])[data-db-tab="misc"] .tab[data-tab="misc"] {
+  color: #fff;
+  background: var(--surface-on);
+  border-color: rgba(var(--cyan-rgb), 0.45);
+}
+html[data-db-tab]:not([data-db-enhanced])[data-db-tab="factions"]
+  .tab[data-tab="factions"]
+  .tab__count,
+html[data-db-tab]:not([data-db-enhanced])[data-db-tab="units"] .tab[data-tab="units"] .tab__count,
+html[data-db-tab]:not([data-db-enhanced])[data-db-tab="buildings"]
+  .tab[data-tab="buildings"]
+  .tab__count,
+html[data-db-tab]:not([data-db-enhanced])[data-db-tab="misc"] .tab[data-tab="misc"] .tab__count {
+  color: var(--cyan-hi);
+  border-color: rgba(var(--cyan-rgb), 0.35);
+}
+
 .database-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--grid-gap);
   min-height: 72vh;
 }
-.database-grid[data-grid="factions"] {
-  grid-template-columns: repeat(2, 1fr);
+html[data-db-tab]:not([data-db-enhanced]) .database-grid {
+  display: none;
 }
-
-/* рамка, фон, полоса и свечение карточек — общий стандарт из style.css */
+html[data-db-tab]:not([data-db-enhanced])[data-db-tab="factions"]
+  .database-grid[data-grid="factions"],
+html[data-db-tab]:not([data-db-enhanced])[data-db-tab="units"] .database-grid[data-grid="units"],
+html[data-db-tab]:not([data-db-enhanced])[data-db-tab="buildings"]
+  .database-grid[data-grid="buildings"],
+html[data-db-tab]:not([data-db-enhanced])[data-db-tab="misc"] .database-grid[data-grid="misc"] {
+  display: grid !important;
+}
+/* рамка, фон, полоса и свечение карточек — единый стиль базы */
 .unit-card,
 .faction-card {
   position: relative;
@@ -1318,8 +1356,7 @@ body.has-compare-tray .database-page {
 }
 
 @media (max-width: 1240px) {
-  .database-grid,
-  .database-grid[data-grid="factions"] {
+  .database-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -1359,8 +1396,7 @@ body.has-compare-tray .database-page {
     height: 38px;
     flex: 0 0 40px;
   }
-  .database-grid,
-  .database-grid[data-grid="factions"] {
+  .database-grid {
     grid-template-columns: 1fr;
   }
   .database-grid .unit-card {
@@ -2130,9 +2166,6 @@ body.has-compare-tray .database-page {
 }
 
 /* Фракции используют ту же карточку, что юниты и строения. */
-.database-grid[data-grid="factions"] {
-  grid-template-columns: repeat(3, 1fr);
-}
 .database-grid[data-grid="factions"] .faction-card {
   display: grid;
   align-content: start;
@@ -2175,20 +2208,6 @@ body.has-compare-tray .database-page {
   font-size: 12px;
   line-height: 1.45;
 }
-@media (max-width: 1240px) {
-  .database-grid[data-grid="factions"] {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-@media (max-width: 720px) {
-  .database-grid[data-grid="factions"] {
-    grid-template-columns: 1fr;
-  }
-  .faction-card__blocks {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* — сравнение: более крупные карточки, окраска колонок по фракции — */
 .compare-dialog {
   width: min(1240px, calc(100vw - 28px));

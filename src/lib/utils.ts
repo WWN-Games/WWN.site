@@ -44,12 +44,18 @@ export function formatDate(iso: string, lang: Lang): string {
 
 const numberFormatters = new Map<string, Intl.NumberFormat>();
 
-export function formatNumber(value: number, lang: Lang): string {
+export function formatNumber(
+  value: number,
+  lang: Lang,
+  options?: Intl.NumberFormatOptions,
+): string {
   const locale = lang === "en" ? "en-US" : "ru-RU";
-  let formatter = numberFormatters.get(locale);
+  const key =
+    options && Object.keys(options).length ? `${locale}:${JSON.stringify(options)}` : locale;
+  let formatter = numberFormatters.get(key);
   if (!formatter) {
-    formatter = new Intl.NumberFormat(locale);
-    numberFormatters.set(locale, formatter);
+    formatter = new Intl.NumberFormat(locale, options);
+    numberFormatters.set(key, formatter);
   }
   return formatter.format(value);
 }

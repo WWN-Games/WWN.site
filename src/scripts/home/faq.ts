@@ -55,7 +55,9 @@ function initFaq(): void {
   }
 
   const sync = (): void => syncHeights(faq);
-  window.addEventListener("resize", debounce(sync, 150), { signal });
+  const onResize = debounce(sync, 150);
+  window.addEventListener("resize", onResize, { signal });
+  signal.addEventListener("abort", () => onResize.cancel(), { once: true });
   document.fonts.ready
     .then(() => {
       if (!signal.aborted) sync();

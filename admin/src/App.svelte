@@ -12,7 +12,7 @@
   import Toasts from "./components/Toasts.svelte";
   import Topbar from "./components/Topbar.svelte";
   import ValidationPage from "./components/ValidationPage.svelte";
-  import { api } from "./lib/api";
+  import { api, errorMessage } from "./lib/api";
   import { dirty } from "./lib/dirty.svelte";
   import { parseRoute, type Route, routeKey } from "./lib/routes";
 
@@ -39,7 +39,7 @@
       bootstrap = await api.get<Bootstrap>("/api/bootstrap");
       loadError = "";
     } catch (error) {
-      loadError = error instanceof Error ? error.message : String(error);
+      loadError = errorMessage(error);
     } finally {
       loading = false;
     }
@@ -283,12 +283,12 @@
       <h2 id="confirm-title">{confirmState.title}</h2>
       <p>{confirmState.message}</p>
       <div class="modal__actions">
-        <button class="btn btn--ghost btn--small" type="button" onclick={() => resolveConfirm(false)}>
+        <button class="btn btn--ghost btn--xs" type="button" onclick={() => resolveConfirm(false)}>
           Отмена
         </button>
         <button
-          class="btn btn--small"
-          class:btn--danger={confirmState.danger}
+          class="btn btn--xs"
+          class:btn--red={confirmState.danger}
           class:btn--cyan={!confirmState.danger}
           type="button"
           onclick={() => resolveConfirm(true)}

@@ -233,6 +233,7 @@ test.describe("База данных", () => {
     await page.goto("database/#units");
     await page.locator('[data-compare-id="ahaosa"]').click();
     await page.locator('[data-compare-id="akula"]').click();
+    await page.locator(".header .lang__trigger").click();
     await page.locator('.header .lang a[data-lang="en"]').click();
     await expect(page).toHaveURL(/\/en\/database\/\?compare=units%3Aahaosa%2Cakula#units/);
     await expect(page.locator(".compare-dialog")).toBeVisible();

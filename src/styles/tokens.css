@@ -31,15 +31,10 @@
   --muted-2: #6c86a8;
 
   /* семантические поверхности */
-  --color-surface-1: rgba(148, 163, 184, 0.12);
-  --color-surface-2: rgba(148, 163, 184, 0.2);
-  --color-surface-3: rgba(148, 163, 184, 0.28);
-  --color-surface-on: rgba(var(--cyan-rgb), 0.18);
-
-  --surface-1: var(--color-surface-1);
-  --surface-2: var(--color-surface-2);
-  --surface-3: var(--color-surface-3);
-  --surface-on: var(--color-surface-on);
+  --surface-1: rgba(148, 163, 184, 0.12);
+  --surface-2: rgba(148, 163, 184, 0.2);
+  --surface-3: rgba(148, 163, 184, 0.28);
+  --surface-on: rgba(var(--cyan-rgb), 0.18);
   --border-1: rgba(148, 163, 184, 0.26);
   --border-2: rgba(203, 213, 225, 0.45);
   --surface-input: rgba(3, 9, 18, 0.66);

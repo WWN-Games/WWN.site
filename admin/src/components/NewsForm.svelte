@@ -79,11 +79,11 @@
 
 <div class="form-section">
   <div class="form-section__title">Показ</div>
-  <label class="tag-option" style="padding: 6px 0">
+  <label class="tag-option tag-option--check">
     <input type="checkbox" checked={item.featured} onchange={(event) => (item.featured = event.currentTarget.checked)} />
     <span>Закрепить на главной</span>
   </label>
-  <label class="tag-option" style="padding: 6px 0">
+  <label class="tag-option tag-option--check">
     <input type="checkbox" checked={item.draft} onchange={(event) => (item.draft = event.currentTarget.checked)} />
     <span>Черновик — скрыть с сайта</span>
   </label>

@@ -657,7 +657,6 @@ onMount(() => {
   document.addEventListener("click", onDocumentClick, true);
 
   /* Прогрессивное улучшение: без JS карточки остаются статическими. */
-  document.documentElement.dataset.dbEnhanced = "true";
   for (const element of document.querySelectorAll<HTMLElement>(
     "[data-compare-id], [data-detail-id], [data-desc-toggle], [data-reset-filters]",
   )) {
@@ -690,6 +689,12 @@ onMount(() => {
   syncCompareDom();
   kickDomSync();
 
+  /* Оставляем предгидратационную видимость вкладки до первого кадра:
+     так между гидратацией и эффектами не мелькают все сетки сразу. */
+  const enhancedFrame = requestAnimationFrame(() => {
+    document.documentElement.dataset.dbEnhanced = "true";
+  });
+
   /* После клиентской навигации URL может обновиться уже после mount. */
   const urlTimer = parsed || parsedCard
     ? undefined
@@ -703,6 +708,7 @@ onMount(() => {
   return () => {
     if (urlTimer) clearTimeout(urlTimer);
     if (domSyncFrame !== undefined) cancelAnimationFrame(domSyncFrame);
+    cancelAnimationFrame(enhancedFrame);
     tablist?.removeEventListener("click", onClick);
     tablist?.removeEventListener("keydown", onKeydown);
     window.removeEventListener("hashchange", onHashChange);

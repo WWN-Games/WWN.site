@@ -82,7 +82,7 @@ const navEntries = NAV_MENU.map((entry) => {
     </nav>
 
     <div class="header__side">
-      <LangSwitch lang={lang} {path} />
+      <LangSwitch lang={lang} {path} menuId="langMenuHeader" />
       <button
         class="icon-btn burger"
         id="burger"
@@ -125,5 +125,5 @@ const navEntries = NAV_MENU.map((entry) => {
       ),
     )
   }
-  <LangSwitch lang={lang} {path} />
+  <LangSwitch lang={lang} {path} menuId="langMenuMobile" />
 </div>

@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { ToastFn, ValidationState } from "../../shared/types";
-  import { api } from "../lib/api";
+  import { api, errorMessage } from "../lib/api";
   import Icon from "./Icon.svelte";
 
   interface Props {
@@ -39,7 +39,7 @@
       toast(state.ok ? "Валидация пройдена" : `Найдено ошибок: ${state.errors.length}`, state.ok ? "ok" : "warn");
       refresh();
     } catch (cause) {
-      toast(cause instanceof Error ? cause.message : String(cause), "error");
+      toast(errorMessage(cause), "error");
     } finally {
       running = false;
     }
@@ -60,7 +60,7 @@
     <span class="badge" class:badge--ok={state.ok} class:badge--bad={!state.ok}>
       {state.ok ? "всё чисто" : `${state.errors.length} ошибок`}
     </span>
-    <button class="btn btn--cyan btn--small" type="button" disabled={running} onclick={run}>
+    <button class="btn btn--cyan btn--xs" type="button" disabled={running} onclick={run}>
       <Icon name="refresh" size={15} />
       {running ? "Проверяю…" : "Проверить снова"}
     </button>
@@ -102,7 +102,7 @@
           <span style="opacity: .55; min-width: 24px">{index + 1}.</span>
           <span style="flex: 1; overflow-wrap: anywhere">{error}</span>
           {#if route}
-            <button class="btn btn--ghost btn--small" type="button" onclick={() => navigate(route)}>
+            <button class="btn btn--ghost btn--xs" type="button" onclick={() => navigate(route)}>
               Открыть
             </button>
           {/if}

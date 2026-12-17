@@ -439,47 +439,6 @@ kbd {
 
 /* — кнопки/поля — */
 
-.btn {
-  cursor: pointer;
-}
-.btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-  transform: none;
-}
-.btn--ghost {
-  --btn-color: 148, 163, 184;
-  --btn-fg: var(--text-soft);
-}
-.btn--danger {
-  --btn-color: 255, 65, 87;
-  --btn-fg: #ffdbe1;
-}
-.btn--small {
-  min-height: var(--control-h-xs);
-  padding: 0 var(--space-3);
-  font-size: var(--text-xs);
-  border-radius: var(--control-radius-sm);
-}
-.icon-btn {
-  display: inline-grid;
-  place-items: center;
-  width: var(--control-h-xs);
-  height: var(--control-h-xs);
-  color: var(--muted);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-2);
-  background: var(--surface-1);
-  transition:
-    color var(--dur-fast),
-    background var(--dur-fast),
-    border-color var(--dur-fast);
-}
-.icon-btn:hover {
-  color: #fff;
-  background: var(--surface-2);
-  border-color: var(--border-2);
-}
 .icon-btn--danger:hover {
   color: #fff;
   background: rgba(var(--red-rgb), 0.2);
@@ -1249,6 +1208,12 @@ input[type="color"] {
 }
 .tag-option:hover {
   background: var(--surface-1);
+}
+.tag-option--check {
+  padding: 6px 0;
+}
+.ml-auto {
+  margin-left: auto;
 }
 
 /* — пустые состояния/загрузка — */

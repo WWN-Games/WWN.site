@@ -1,7 +1,251 @@
 /* ============================================================================
-   WWN — общие UI-примитивы. Подключаются до страничных стилей.
-   Классы рассчитаны и на сайт, и на админку.
+   WWN — общие UI-примитивы и база. Подключаются до страничных стилей.
+   Один слой для сайта и админки.
    ============================================================================ */
+
+/* — база — */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+* {
+  margin: 0;
+  padding: 0;
+}
+[hidden] {
+  display: none !important;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+html {
+  background: var(--bg-0);
+  -webkit-text-size-adjust: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: #1a6595 #03060d;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: var(--line-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--cyan-hi);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+a:hover {
+  color: #fff;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+svg {
+  flex: none;
+}
+
+::selection {
+  background: rgba(var(--cyan-rgb), 0.32);
+  color: #fff;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--text-3xl);
+}
+h2 {
+  font-size: var(--text-section);
+}
+h3 {
+  font-size: var(--text-xl);
+}
+p {
+  text-wrap: pretty;
+}
+
+/* — кнопки — */
+/* Кнопки — один стеклянный стандарт, цвет задаётся --btn-color.
+   Цвета: .btn--cyan, .btn--red, .btn--ghost. Размеры: .btn--xs / .btn--sm / .btn--lg. */
+.btn {
+  --btn-color: 148, 163, 184;
+  --btn-fg: var(--text);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--control-h);
+  padding: 0 var(--space-6);
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: var(--control-font);
+  letter-spacing: var(--control-tracking);
+  text-transform: uppercase;
+  color: var(--btn-fg);
+  background:
+    linear-gradient(180deg, rgba(var(--btn-color), 0.18), rgba(var(--btn-color), 0.06)),
+    rgba(4, 10, 20, 0.36);
+  border: 1px solid rgba(var(--btn-color), 0.58);
+  border-radius: var(--radius-3);
+  overflow: hidden;
+  isolation: isolate;
+  white-space: nowrap;
+  backdrop-filter: blur(12px) saturate(125%);
+  transition:
+    transform 0.22s var(--ease-out),
+    box-shadow 0.28s ease,
+    border-color 0.28s ease,
+    color 0.2s ease;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.16),
+    0 6px 18px rgba(0, 0, 0, 0.12);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(130% 150% at 50% 0%, rgba(var(--btn-color), 0.32), transparent 72%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 46%);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+.btn:hover {
+  --btn-fg: #fff;
+  transform: translateY(-1px);
+  border-color: rgba(var(--btn-color), 0.85);
+  box-shadow:
+    0 10px 26px rgba(var(--btn-color), 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.btn:hover::before {
+  opacity: 1;
+}
+.btn:active {
+  transform: translateY(0);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+.btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.btn--cyan {
+  --btn-color: 44, 182, 255;
+  --btn-fg: #d7f1ff;
+}
+.btn--red {
+  --btn-color: 255, 65, 87;
+  --btn-fg: #ffdbe1;
+}
+.btn--ghost {
+  --btn-color: 148, 163, 184;
+  --btn-fg: var(--text-soft);
+}
+
+.btn--xs {
+  min-height: var(--control-h-xs);
+  padding: 0 var(--space-3);
+  font-size: var(--text-xs);
+}
+.btn--sm {
+  min-height: var(--control-h-sm);
+  padding: 0 var(--space-4);
+  font-size: var(--control-font-sm);
+}
+.btn--lg {
+  min-height: var(--control-h-lg);
+  padding: 0 var(--space-7);
+  font-size: var(--text-md);
+}
+.btn--lg svg {
+  width: 24px;
+  height: 24px;
+}
+.btn:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--cyan-hi);
+  outline-offset: 3px;
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  border: 1px solid var(--border-1);
+  border-radius: var(--control-radius);
+  color: var(--text-soft);
+  background: var(--surface-1);
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+.icon-btn svg {
+  width: 21px;
+  height: 21px;
+}
+.icon-btn:hover {
+  color: #fff;
+  background: var(--surface-2);
+  border-color: var(--border-2);
+}
+.icon-btn:focus {
+  outline: none;
+}
+.icon-btn:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--bg-0),
+    0 0 0 4px var(--cyan-hi);
+}
 
 /* — заголовок страницы — */
 

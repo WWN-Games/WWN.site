@@ -39,11 +39,7 @@ const ratingHref = (id: string) => `${localeHref(lang, "rating/")}#${id}`;
 const cardHref = (id: string) => `${localeHref(lang, "database/")}?card=units:${id}#units`;
 const number = (value: number | null) => (value === null ? "—" : formatNumber(value, lang));
 const ratio = (value: number | null) =>
-  value === null
-    ? "—"
-    : new Intl.NumberFormat(lang === "en" ? "en-US" : "ru-RU", {
-        maximumFractionDigits: 2,
-      }).format(value);
+  value === null ? "—" : formatNumber(value, lang, { maximumFractionDigits: 2 });
 
 const cards = featEntries
   .toSorted(

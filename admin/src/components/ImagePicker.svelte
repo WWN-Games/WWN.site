@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { ToastFn, UploadResult } from "../../shared/types";
-  import { api } from "../lib/api";
+  import { api, errorMessage } from "../lib/api";
   import { assetUrl } from "../lib/format";
   import Icon from "./Icon.svelte";
 
@@ -80,7 +80,7 @@
       onchange(result.path);
       toast(kind === "faction" ? "Эмблема обновлена" : "Изображение загружено");
     } catch (cause) {
-      toast(cause instanceof Error ? cause.message : String(cause), "error");
+      toast(errorMessage(cause), "error");
     } finally {
       uploading = false;
       if (input) input.value = "";
@@ -152,17 +152,17 @@
     {/if}
   </div>
   <div class="image-picker__actions">
-    <button class="btn btn--ghost btn--small" type="button" disabled={uploading} onclick={() => input?.click()}>
+    <button class="btn btn--ghost btn--xs" type="button" disabled={uploading} onclick={() => input?.click()}>
       <Icon name="image" size={14} />
       {uploading ? "Загрузка…" : path ? "Заменить" : "Загрузить"}
     </button>
     {#if kind === "card" && path !== ""}
-      <button class="btn btn--ghost btn--small" type="button" onclick={() => onchange("")}>
+      <button class="btn btn--ghost btn--xs" type="button" onclick={() => onchange("")}>
         Без картинки
       </button>
     {/if}
     {#if kind === "mini" && path !== ""}
-      <button class="btn btn--ghost btn--small" type="button" onclick={() => onchange("")}>
+      <button class="btn btn--ghost btn--xs" type="button" onclick={() => onchange("")}>
         Убрать иконку
       </button>
     {/if}

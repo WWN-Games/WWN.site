@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { fullCost } from "../../../src/lib/card-stats";
+  import { foldSearch } from "../../../src/lib/utils";
   import { COLLECTION_META, isCardCollection } from "../../shared/collections";
   import { supportsDragOrder } from "../../shared/order";
   import {
@@ -15,7 +16,7 @@
     type RatingEntry,
     type ToastFn,
   } from "../../shared/types";
-  import { api } from "../lib/api";
+  import { api, errorMessage } from "../lib/api";
   import { assetUrl, formatCount } from "../lib/format";
   import CardThumb from "./CardThumb.svelte";
   import Icon from "./Icon.svelte";
@@ -48,7 +49,7 @@
   const factionById = $derived(new Map(bootstrap.factions.map((faction) => [faction.id, faction])));
   const tagById = $derived(new Map(bootstrap.tags.map((tag) => [tag.id, tag])));
 
-  const query = $derived(search.trim().toLowerCase().replace(/ё/g, "е"));
+  const query = $derived(foldSearch(search.trim()));
   const canReorder = $derived(supportsDragOrder(name) && !query && !isReadOnly);
 
   function labelOf(item: CollectionItem): string {
@@ -69,18 +70,17 @@
         if (statusFilter === "new" && !card.new) return false;
         if (statusFilter === "published" && card.draft) return false;
         if (query) {
-          const haystack = [
-            card.id,
-            card.name.ru,
-            card.name.en,
-            card.desc.ru,
-            card.desc.en,
-            factionById.get(card.faction)?.name.ru ?? "",
-            ...card.tags.map((id) => tagById.get(id)?.name.ru ?? id),
-          ]
-            .join(" ")
-            .toLowerCase()
-            .replace(/ё/g, "е");
+          const haystack = foldSearch(
+            [
+              card.id,
+              card.name.ru,
+              card.name.en,
+              card.desc.ru,
+              card.desc.en,
+              factionById.get(card.faction)?.name.ru ?? "",
+              ...card.tags.map((id) => tagById.get(id)?.name.ru ?? id),
+            ].join(" "),
+          );
           if (!haystack.includes(query)) return false;
         }
         return true;
@@ -93,14 +93,14 @@
         name === "news" ||
         name === "ratings"
       ) {
-        if (query && !JSON.stringify(item).toLowerCase().replace(/ё/g, "е").includes(query)) {
+        if (query && !foldSearch(JSON.stringify(item)).includes(query)) {
           return false;
         }
         return true;
       }
       if (name === "tags") {
         if (!isTag(item)) return false;
-        if (query && !`${item.id} ${item.name.ru} ${item.name.en}`.toLowerCase().includes(query)) return false;
+        if (query && !foldSearch(`${item.id} ${item.name.ru} ${item.name.en}`).includes(query)) return false;
         return true;
       }
       if (name === "factions") {
@@ -144,7 +144,7 @@
       items = response.items;
       error = "";
     } catch (cause) {
-      error = cause instanceof Error ? cause.message : String(cause);
+      error = errorMessage(cause);
     } finally {
       loading = false;
     }
@@ -167,7 +167,7 @@
       await load();
       refresh();
     } catch (cause) {
-      toast(cause instanceof Error ? cause.message : String(cause), "error");
+      toast(errorMessage(cause), "error");
     }
   }
 
@@ -241,7 +241,7 @@
       toast("Порядок сохранён");
       refresh();
     } catch (cause) {
-      toast(cause instanceof Error ? cause.message : String(cause), "error");
+      toast(errorMessage(cause), "error");
     } finally {
       reordering = false;
     }
@@ -259,7 +259,7 @@
   </div>
   {#if !isReadOnly}
     <div class="page-head__actions">
-      <button class="btn btn--cyan btn--small" type="button" onclick={() => navigate(`/collections/${name}/new`)}>
+      <button class="btn btn--cyan btn--xs" type="button" onclick={() => navigate(`/collections/${name}/new`)}>
         <Icon name="plus" size={15} />
         {info.newLabel}
       </button>
@@ -307,7 +307,7 @@
     <span class="toolbar__spacer"></span>
     <span class="badge">{formatCount(filtered.length)} из {formatCount(items.length)}</span>
     {#if search || factionFilter !== "all" || statusFilter !== "all"}
-      <button class="btn btn--ghost btn--small" type="button" onclick={resetFilters}>Сбросить</button>
+      <button class="btn btn--ghost btn--xs" type="button" onclick={resetFilters}>Сбросить</button>
     {/if}
     <button class="icon-btn" type="button" title="Обновить" onclick={load}>
       <Icon name="refresh" size={16} />
@@ -326,7 +326,7 @@
       <h2>{items.length === 0 ? "Здесь пока пусто" : "Ничего не найдено"}</h2>
       <p>{items.length === 0 ? `Создайте первый ${info.singular}.` : "Измените фильтры или поиск."}</p>
       {#if !isReadOnly}
-        <button class="btn btn--cyan btn--small" type="button" onclick={() => navigate(`/collections/${name}/new`)}>
+        <button class="btn btn--cyan btn--xs" type="button" onclick={() => navigate(`/collections/${name}/new`)}>
           <Icon name="plus" size={15} /> {info.newLabel}
         </button>
       {/if}

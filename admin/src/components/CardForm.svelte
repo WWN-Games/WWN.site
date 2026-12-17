@@ -345,7 +345,7 @@
     <div class="weapon-card">
       <div class="weapon-card__head">
         <b>Орудие {index + 1} · DPS {weaponDps(weapon).toFixed(2)}{weapon.mainDps ? " · основной" : ""}{weapon.ignoreMaxDps ? " · не в макс. ДПС" : ""}</b>
-        <button class="btn btn--ghost btn--small" type="button" onclick={() => removeWeapon(index)}>
+        <button class="btn btn--ghost btn--xs" type="button" onclick={() => removeWeapon(index)}>
           Удалить
         </button>
       </div>
@@ -374,7 +374,7 @@
           <span class="field__hint">Имя секции снаряда в файле юнита.</span>
         </div>
       </div>
-      <label class="tag-option" style="padding: 6px 0">
+      <label class="tag-option tag-option--check">
         <input
           type="checkbox"
           checked={weapon.mainDps ?? false}
@@ -567,7 +567,7 @@
     </div>
   {/each}
   <div>
-    <button class="btn btn--ghost btn--small" type="button" onclick={addWeapon}>
+    <button class="btn btn--ghost btn--xs" type="button" onclick={addWeapon}>
       Добавить орудие
     </button>
   </div>
@@ -649,7 +649,7 @@
   <div class="form-section__title">Способности <span>необязательно</span></div>
   <div class="form-grid form-grid--two">
     <div class="field">
-      <label class="tag-option" style="padding: 6px 0">
+      <label class="tag-option tag-option--check">
         <input type="checkbox" checked={!!item.missileDefense} onchange={(event) => toggleMissileDefense(event.currentTarget.checked)} />
         <span>Защита от ракет</span>
       </label>
@@ -667,7 +667,7 @@
       {/if}
     </div>
     <div class="field">
-      <label class="tag-option" style="padding: 6px 0">
+      <label class="tag-option tag-option--check">
         <input type="checkbox" checked={!!item.torpedoDefense} onchange={(event) => toggleTorpedoDefense(event.currentTarget.checked)} />
         <span>Защита от торпед</span>
       </label>
@@ -688,7 +688,7 @@
 
   <div class="form-grid form-grid--three">
     {#each simpleAbilities as ability (ability.key)}
-      <label class="tag-option" style="padding: 6px 0">
+      <label class="tag-option tag-option--check">
         <input
           type="checkbox"
           checked={!!item[ability.key]}
@@ -699,7 +699,7 @@
     {/each}
   </div>
 
-  <label class="tag-option" style="padding: 6px 0">
+  <label class="tag-option tag-option--check">
     <input type="checkbox" checked={!!item.laserDefense} onchange={(event) => toggleLaserDefense(event.currentTarget.checked)} />
     <span>Лазерная защита</span>
   </label>
@@ -720,7 +720,7 @@
     </div>
   {/if}
 
-  <label class="tag-option" style="padding: 6px 0">
+  <label class="tag-option tag-option--check">
     <input type="checkbox" checked={!!item.domeShield} onchange={(event) => toggleDomeShield(event.currentTarget.checked)} />
     <span>Купольный щит</span>
   </label>
@@ -741,7 +741,7 @@
     </div>
   {/if}
 
-  <label class="tag-option" style="padding: 6px 0">
+  <label class="tag-option tag-option--check">
     <input type="checkbox" checked={!!item.atmosphere} onchange={(event) => toggleAtmosphere(event.currentTarget.checked)} />
     <span>Способен входить в атмосферу</span>
   </label>
@@ -752,7 +752,7 @@
     </div>
   {/if}
 
-  <label class="tag-option" style="padding: 6px 0">
+  <label class="tag-option tag-option--check">
     <input type="checkbox" checked={!!item.entrench} onchange={(event) => toggleEntrench(event.currentTarget.checked)} />
     <span>Окапывание</span>
   </label>
@@ -769,7 +769,7 @@
     </div>
   {/if}
 
-  <label class="tag-option" style="padding: 6px 0">
+  <label class="tag-option tag-option--check">
     <input type="checkbox" checked={!!item.capture} onchange={(event) => toggleCapture(event.currentTarget.checked)} />
     <span>Захват зданий</span>
   </label>
@@ -786,7 +786,7 @@
     </div>
   {/if}
 
-  <label class="tag-option" style="padding: 6px 0">
+  <label class="tag-option tag-option--check">
     <input type="checkbox" checked={!!item.upgrade} onchange={(event) => toggleUpgrade(event.currentTarget.checked)} />
     <span>Улучшение</span>
   </label>
@@ -816,7 +816,7 @@
     </div>
   {/if}
 
-  <label class="tag-option" style="padding: 6px 0">
+  <label class="tag-option tag-option--check">
     <input type="checkbox" checked={!!item.ftlJump} onchange={(event) => toggleFtlJump(event.currentTarget.checked)} />
     <span>Сверхсветовой прыжок</span>
   </label>
@@ -868,7 +868,7 @@
 
 <div class="form-section">
   <div class="form-section__title">Строитель <span>для юнитов и строений</span></div>
-  <label class="tag-option" style="padding: 6px 0">
+  <label class="tag-option tag-option--check">
     <input type="checkbox" checked={!!item.builder} onchange={(event) => toggleBuilder(event.currentTarget.checked)} />
     <span>Карточка умеет строить и/или лечить</span>
   </label>
@@ -917,7 +917,7 @@
     <div class="weapon-card">
       <div class="weapon-card__head">
         <b>Завод {index + 1}</b>
-        <button class="btn btn--ghost btn--small" type="button" onclick={() => removeFactory(index)}>
+        <button class="btn btn--ghost btn--xs" type="button" onclick={() => removeFactory(index)}>
           Удалить
         </button>
       </div>
@@ -945,7 +945,7 @@
     </div>
   {/each}
   <div>
-    <button class="btn btn--ghost btn--small" type="button" onclick={addFactory}>
+    <button class="btn btn--ghost btn--xs" type="button" onclick={addFactory}>
       Добавить завод
     </button>
   </div>
@@ -960,7 +960,7 @@
     <div class="weapon-card">
       <div class="weapon-card__head">
         <b>Отделение {index + 1}</b>
-        <button class="btn btn--ghost btn--small" type="button" onclick={() => removeTransport(index)}>
+        <button class="btn btn--ghost btn--xs" type="button" onclick={() => removeTransport(index)}>
           Удалить
         </button>
       </div>
@@ -995,7 +995,7 @@
                 onchange={() => toggleUnload(index, option)}
               />
               <span>{unloadLabels[option]}</span>
-              <span class="badge" style="margin-left: auto">{option}</span>
+              <span class="badge ml-auto">{option}</span>
             </label>
           {/each}
         </div>
@@ -1003,7 +1003,7 @@
     </div>
   {/each}
   <div>
-    <button class="btn btn--ghost btn--small" type="button" onclick={addTransport}>
+    <button class="btn btn--ghost btn--xs" type="button" onclick={addTransport}>
       Добавить транспортное отделение
     </button>
   </div>
@@ -1061,11 +1061,11 @@
     </div>
     <div class="field">
       <span class="field__label">Флаги</span>
-      <label class="tag-option" style="padding: 6px 0">
+      <label class="tag-option tag-option--check">
         <input type="checkbox" checked={item.draft ?? false} onchange={(event) => (item.draft = event.currentTarget.checked)} />
         <span>Черновик — показать бейдж «Черновик»</span>
       </label>
-      <label class="tag-option" style="padding: 6px 0">
+      <label class="tag-option tag-option--check">
         <input type="checkbox" checked={item.new ?? false} onchange={(event) => toggleNew(event.currentTarget.checked)} />
         <span>Новинка! — золотая плашка</span>
       </label>

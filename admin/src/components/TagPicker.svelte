@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { foldSearch } from "../../../src/lib/utils";
   import type { Tag } from "../../shared/types";
   import Icon from "./Icon.svelte";
 
@@ -28,11 +29,11 @@
   ] as const;
 
   const byId = $derived(new Map(available.map((tag) => [tag.id, tag])));
-  const query = $derived(search.trim().toLowerCase());
+  const query = $derived(foldSearch(search.trim()));
   const filtered = $derived(
     query
       ? available.filter((tag) =>
-          `${tag.id} ${tag.name.ru} ${tag.name.en}`.toLowerCase().includes(query),
+          foldSearch(`${tag.id} ${tag.name.ru} ${tag.name.en}`).includes(query),
         )
       : available,
   );
@@ -74,7 +75,7 @@
                 onchange={() => toggle(tag.id)}
               />
               <span>{tag.name.ru}</span>
-              <span class="badge" style="margin-left: auto">{tag.id}</span>
+              <span class="badge ml-auto">{tag.id}</span>
             </label>
           {/each}
         </div>

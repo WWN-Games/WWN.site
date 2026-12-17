@@ -1,19 +1,18 @@
 ---
 /* ============================================================================
-   WWN — сетка карточек одного таба. Все три сетки рендерятся статически,
-   неактивные скрыты атрибутом hidden (остров переключает его по hash).
+   WWN — сетка карточек одного таба. Все четыре сетки рендерятся статически;
+   до гидратации видимость задаёт html[data-db-tab], затем — атрибут hidden.
    ============================================================================ */
 
 import type { TabId } from "@/lib/database";
 
 interface Props {
   tab: TabId;
-  hidden?: boolean;
   emptyText: string;
   resetLabel: string;
 }
 
-const { tab, hidden = false, emptyText, resetLabel } = Astro.props;
+const { tab, emptyText, resetLabel } = Astro.props;
 ---
 
 <div
@@ -22,7 +21,6 @@ const { tab, hidden = false, emptyText, resetLabel } = Astro.props;
   data-grid={tab}
   role="tabpanel"
   aria-labelledby={`tab-${tab}`}
-  hidden={hidden}
 >
   <div class="empty-block" data-empty={tab} hidden>
     <span>{emptyText}</span>

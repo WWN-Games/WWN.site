@@ -9,7 +9,7 @@
     ToastFn,
     ValidationState,
   } from "../../shared/types";
-  import { ApiError, api } from "../lib/api";
+  import { ApiError, api, errorMessage } from "../lib/api";
   import { dirty as dirtyStore } from "../lib/dirty.svelte";
   import CardForm from "./CardForm.svelte";
   import FactionForm from "./FactionForm.svelte";
@@ -177,7 +177,7 @@
       initialSnapshot = JSON.stringify(item);
       error = "";
     } catch (cause) {
-      error = cause instanceof Error ? cause.message : String(cause);
+      error = errorMessage(cause);
     } finally {
       loading = false;
     }
@@ -209,7 +209,7 @@
         error = cause.message;
         details = cause.details;
       } else {
-        error = cause instanceof Error ? cause.message : String(cause);
+        error = errorMessage(cause);
       }
       toast(error, "error");
     } finally {
@@ -236,7 +236,7 @@
       refresh();
       navigate(`/collections/${name}`);
     } catch (cause) {
-      toast(cause instanceof Error ? cause.message : String(cause), "error");
+      toast(errorMessage(cause), "error");
     }
   }
 
@@ -260,7 +260,7 @@
     <div class="empty__icon"><Icon name="warning" size={24} /></div>
     <h2>Не удалось открыть запись</h2>
     <p>{error}</p>
-    <button class="btn btn--ghost btn--small" type="button" onclick={() => navigate(`/collections/${name}`)}>
+    <button class="btn btn--ghost btn--xs" type="button" onclick={() => navigate(`/collections/${name}`)}>
       Назад
     </button>
   </div>
@@ -283,7 +283,7 @@
         {isDirty ? "не сохранено" : "сохранено"}
       </span>
       {#if !isReadOnly}
-        <button class="btn btn--cyan btn--small" type="button" disabled={saving} onclick={save}>
+        <button class="btn btn--cyan btn--xs" type="button" disabled={saving} onclick={save}>
           <Icon name="save" size={15} />
           {saving ? "Сохраняю…" : "Сохранить"}
         </button>
@@ -350,11 +350,11 @@
       <section class="panel aside-card">
         <h3>Действия</h3>
         <div class="aside-actions">
-          <a class="btn btn--ghost btn--small" href={`#/collections/${name}`}>
+          <a class="btn btn--ghost btn--xs" href={`#/collections/${name}`}>
             <Icon name="arrowLeft" size={14} /> К списку
           </a>
           {#if !isReadOnly}
-            <button class="btn btn--danger btn--small" type="button" onclick={remove} disabled={!originalId}>
+            <button class="btn btn--red btn--xs" type="button" onclick={remove} disabled={!originalId}>
               <Icon name="trash" size={14} /> Удалить
             </button>
           {/if}

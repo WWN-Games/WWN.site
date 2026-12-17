@@ -51,7 +51,7 @@
   </div>
   <LocalizedInput label="Название" value={item.title} placeholder="Лор" />
   <LocalizedInput label="Описание" value={item.desc} multiline rows={3} placeholder="Короткое описание раздела" />
-  <label class="tag-option" style="padding: 6px 0">
+  <label class="tag-option tag-option--check">
     <input
       type="checkbox"
       checked={item.showEmpty ?? false}
