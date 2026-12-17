@@ -151,10 +151,10 @@ export const en = {
     "All players in a lobby must run the same mod version. The host creates a game, others join as usual.",
   "faq.q5": "How do I track updates?",
   // biome-ignore format: двойные кавычки в HTML-разметке значения
-  "faq.a5": "All news about new versions and development progress appears in <a href=\"{discord}\" target=\"_blank\" rel=\"noopener\">Discord</a>.",
+  "faq.a5": "All news about new versions and development progress appears in <a href=\"{discord}\" target=\"_blank\" rel=\"noopener\">Discord</a> and <a href=\"{telegram}\" target=\"_blank\" rel=\"noopener\">Telegram</a>.",
   "faq.q6": "Where to discuss balance and find opponents?",
   // biome-ignore format: двойные кавычки в HTML-разметке значения
-  "faq.a6": "In <a href=\"{discord}\" target=\"_blank\" rel=\"noopener\">Discord</a> — that's where balance is discussed and opponents are found.",
+  "faq.a6": "Discuss balance and find opponents in <a href=\"{discord}\" target=\"_blank\" rel=\"noopener\">Discord</a> and <a href=\"{telegram}\" target=\"_blank\" rel=\"noopener\">Telegram</a>.",
   "meta.desc":
     "Official site of the WWN mod for Rusted Warfare: space fleets, ground battles, two factions, its own universe and a living players' league. Download for free on Steam Workshop; full wiki with lore.",
   "wiki.title": "WWN Wiki",

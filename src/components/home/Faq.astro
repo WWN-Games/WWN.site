@@ -28,7 +28,10 @@ const faqAnswers = new Map(
   items.map((item) => [
     item.id,
     item.html
-      ? formatTemplate(t(lang, item.answer), { discord: LINKS.discord })
+      ? formatTemplate(t(lang, item.answer), {
+          discord: LINKS.discord,
+          telegram: LINKS.telegram,
+        })
       : t(lang, item.answer),
   ]),
 );

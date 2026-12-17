@@ -60,10 +60,16 @@ const external = { target: "_blank", rel: "noopener" } as const;
         <Icon name="icon-park-outline:book-open" />
         <span>{t(lang, "hero.openWiki")}</span>
       </a>
-      <a class="btn btn--lg" href={LINKS.discord} {...external}>
-        <Icon name="simple-icons:discord" />
-        <span>Discord</span>
-      </a>
+      <div class="hero__social">
+        <a class="btn btn--lg" href={LINKS.discord} aria-label="Discord" {...external}>
+          <Icon name="simple-icons:discord" />
+          <span>Discord</span>
+        </a>
+        <a class="btn btn--lg" href={LINKS.telegram} aria-label="Telegram" {...external}>
+          <Icon name="simple-icons:telegram" />
+          <span>Telegram</span>
+        </a>
+      </div>
     </div>
   </div>
 

@@ -26,7 +26,8 @@ updated: 2026-09-16
 ## Где искать обновления
 
 - **Steam** — мод обновляется автоматически.
-- **Discord** — анонсы и обсуждение.
+- **Discord** — [анонсы и обсуждение](https://discord.gg/sRwKDGrbDy).
+- **Telegram** — [анонсы и обсуждение](https://t.me/+pKwLNc0Nc-U1Mzky).
 
 ## Частые проблемы
 
@@ -37,4 +38,4 @@ updated: 2026-09-16
 
 ## Нашли баг?
 
-Сообщите о нём на нашем [GitHub](https://github.com/WWN-Games/WWN.issues/issues/new/choose), заполнив простую форму, или напишите нам в [Discord](https://discord.gg/sRwKDGrbDy).
+Сообщите о нём на нашем [GitHub](https://github.com/WWN-Games/WWN.issues/issues/new/choose), заполнив простую форму, или напишите нам в [Discord](https://discord.gg/sRwKDGrbDy) или [Telegram](https://t.me/+pKwLNc0Nc-U1Mzky).

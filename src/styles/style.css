@@ -929,6 +929,22 @@ body:has(.mobile-nav:popover-open) {
   width: min(100%, 620px);
   margin-top: 4px;
 }
+.hero__social {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.hero__social .btn {
+  min-width: 0;
+  padding-inline: 12px;
+  gap: 6px;
+  font-size: var(--control-font-sm);
+  letter-spacing: 0.05em;
+}
+.hero__social .btn svg {
+  width: 18px;
+  height: 18px;
+}
 
 .section {
   position: relative;
@@ -1870,6 +1886,12 @@ body:has(.mobile-nav:popover-open) {
   .hero__cta .btn svg {
     width: 17px;
     height: 17px;
+  }
+  .hero__social {
+    gap: 6px;
+  }
+  .hero__social .btn span {
+    display: none;
   }
   .hero__stats {
     width: calc(100% - 32px);

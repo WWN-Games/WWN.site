@@ -26,7 +26,8 @@ Installing WWN takes a couple of minutes. Below are all the ways: through Steam 
 ## Where to track updates
 
 - **Steam** — the mod updates automatically.
-- **Discord** — announcements and discussion.
+- **Discord** — [announcements and discussion](https://discord.gg/sRwKDGrbDy).
+- **Telegram** — [announcements and discussion](https://t.me/+pKwLNc0Nc-U1Mzky).
 
 ## Common problems
 
@@ -37,4 +38,4 @@ Installing WWN takes a couple of minutes. Below are all the ways: through Steam 
 
 ## Found a bug?
 
-Report it on our [GitHub](https://github.com/WWN-Games/WWN.issues/issues/new/choose) by filling in a simple form, or message us on [Discord](https://discord.gg/sRwKDGrbDy).
+Report it on our [GitHub](https://github.com/WWN-Games/WWN.issues/issues/new/choose) by filling in a simple form, or message us on [Discord](https://discord.gg/sRwKDGrbDy) or [Telegram](https://t.me/+pKwLNc0Nc-U1Mzky).

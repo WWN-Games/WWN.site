@@ -32,6 +32,10 @@ const external = { target: "_blank", rel: "noopener" } as const;
             <span class="visually-hidden">Discord</span>
             <Icon name="simple-icons:discord" />
           </a>
+          <a class="icon-btn" href={LINKS.telegram} {...external}>
+            <span class="visually-hidden">Telegram</span>
+            <Icon name="simple-icons:telegram" />
+          </a>
           <a class="icon-btn" href={LINKS.steam} {...external}>
             <span class="visually-hidden">Steam</span>
             <Icon name="simple-icons:steam" />
@@ -60,6 +64,7 @@ const external = { target: "_blank", rel: "noopener" } as const;
         <h3>{t(lang, "footer.community")}</h3>
         <ul>
           <li><a href={LINKS.discord} {...external}>Discord</a></li>
+          <li><a href={LINKS.telegram} {...external}>Telegram</a></li>
           <li><a href={LINKS.youtubeEn} {...external}>YouTube EN</a></li>
           <li><a href={LINKS.youtubeRu} {...external}>YouTube RU</a></li>
         </ul>

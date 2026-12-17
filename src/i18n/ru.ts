@@ -151,10 +151,10 @@ export const ru = {
     "Все игроки в лобби должны иметь одинаковую версию мода. Хост создаёт игру, остальные подключаются как обычно.",
   "faq.q5": "Как следить за обновлениями?",
   // biome-ignore format: двойные кавычки в HTML-разметке значения
-  "faq.a5": "Вся информация о новых версиях и процессе разработки появляется в <a href=\"{discord}\" target=\"_blank\" rel=\"noopener\">Discord</a>.",
+  "faq.a5": "Вся информация о новых версиях и процессе разработки появляется в <a href=\"{discord}\" target=\"_blank\" rel=\"noopener\">Discord</a> и <a href=\"{telegram}\" target=\"_blank\" rel=\"noopener\">Telegram</a>.",
   "faq.q6": "Где обсуждать баланс и искать соперников?",
   // biome-ignore format: двойные кавычки в HTML-разметке значения
-  "faq.a6": "В <a href=\"{discord}\" target=\"_blank\" rel=\"noopener\">Discord</a> — там обсуждают баланс и находят соперников.",
+  "faq.a6": "Баланс обсуждают и соперников находят в <a href=\"{discord}\" target=\"_blank\" rel=\"noopener\">Discord</a> и <a href=\"{telegram}\" target=\"_blank\" rel=\"noopener\">Telegram</a>.",
   "meta.desc":
     "Официальный сайт мода WWN для Rusted Warfare: космические флоты, наземные сражения, две фракции, собственная вселенная и живая лига игроков. Скачать бесплатно в Steam Workshop; полная вики с лором.",
   "wiki.title": "Вики WWN",

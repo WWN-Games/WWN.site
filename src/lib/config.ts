@@ -11,6 +11,7 @@ export const LINKS = {
   steam: "https://steamcommunity.com/sharedfiles/filedetails/?id=3247893564",
   drive: "https://drive.google.com/file/d/1a3r6f3GG2pORNaqzCVBrsTKvrXs_ctYg/view?usp=sharing",
   discord: "https://discord.gg/sRwKDGrbDy",
+  telegram: "https://t.me/+pKwLNc0Nc-U1Mzky",
   youtubeEn: YOUTUBE_EN,
   youtubeRu: YOUTUBE_RU,
 } as const;
