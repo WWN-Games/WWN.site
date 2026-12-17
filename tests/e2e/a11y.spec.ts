@@ -5,6 +5,8 @@ const pages = [
   { name: "главная", path: "./" },
   { name: "статья вики", path: "wiki/lore/history/" },
   { name: "хаб вики", path: "wiki/" },
+  { name: "хаб туториалов", path: "tutorials/" },
+  { name: "статья туториала", path: "tutorials/death-star-complex/" },
   { name: "база данных", path: "database/" },
 ];
 

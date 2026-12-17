@@ -1,12 +1,14 @@
 <script lang="ts">
   import { onMount } from "svelte";
 
-  import type { ArticleSummary, AskConfirm, Bootstrap, ToastFn } from "../../shared/types";
+  import type { ArticleKind, ArticleSummary, AskConfirm, Bootstrap, ToastFn } from "../../shared/types";
   import { api } from "../lib/api";
   import { formatDate } from "../lib/format";
+  import { articleEditPath, articleNewPath } from "../lib/routes";
   import Icon from "./Icon.svelte";
 
   interface Props {
+    kind: ArticleKind;
     bootstrap: Bootstrap;
     navigate: (path: string) => void;
     toast: ToastFn;
@@ -14,7 +16,7 @@
     refresh: () => void;
   }
 
-  const { bootstrap, navigate, toast, askConfirm, refresh }: Props = $props();
+  const { kind, bootstrap, navigate, toast, askConfirm, refresh }: Props = $props();
 
   let articles = $state<ArticleSummary[]>([]);
   let loading = $state(true);
@@ -36,7 +38,7 @@
   const filtered = $derived(
     articles
       .filter((article) => {
-        if (section !== "all" && article.section !== section) return false;
+        if (kind === "wiki" && section !== "all" && article.section !== section) return false;
         if (status === "draft" && !article.draft) return false;
         if (status === "published" && article.draft) return false;
         if (status === "issues" && !article.error && article.hasRu && article.hasEn && !article.orderMismatch && !article.draftMismatch) return false;
@@ -47,7 +49,7 @@
           article.title.en,
           article.desc.ru,
           article.desc.en,
-          sectionTitle.get(article.section) ?? "",
+          kind === "wiki" ? (sectionTitle.get(article.section) ?? "") : "",
         ]
           .join(" ")
           .toLowerCase()
@@ -55,9 +57,16 @@
         return haystack.includes(normalizedSearch);
       })
       .toSorted((a, b) => {
-        const sectionA = sectionOrder.get(a.section) ?? 999;
-        const sectionB = sectionOrder.get(b.section) ?? 999;
-        return sectionA - sectionB || a.order - b.order || a.title.ru.localeCompare(b.title.ru, "ru");
+        if (kind === "wiki") {
+          const sectionA = sectionOrder.get(a.section) ?? 999;
+          const sectionB = sectionOrder.get(b.section) ?? 999;
+          const diff =
+            sectionA - sectionB ||
+            a.order - b.order ||
+            a.title.ru.localeCompare(b.title.ru, "ru");
+          if (diff !== 0) return diff;
+        }
+        return a.order - b.order || a.title.ru.localeCompare(b.title.ru, "ru");
       }),
   );
 
@@ -75,7 +84,7 @@
   async function load(): Promise<void> {
     loading = true;
     try {
-      const response = await api.get<{ items: ArticleSummary[] }>("/api/articles");
+      const response = await api.get<{ items: ArticleSummary[] }>(`/api/articles?kind=${kind}`);
       articles = response.items;
       error = "";
     } catch (cause) {
@@ -88,12 +97,13 @@
   async function duplicate(article: ArticleSummary): Promise<void> {
     try {
       const result = await api.post<{ article: { slug: string } }>("/api/article/duplicate", {
+        kind,
         slug: article.slug,
       });
       toast(`Создана копия: ${result.article.slug}`);
       await load();
       refresh();
-      navigate(`/article/${result.article.slug}`);
+      navigate(articleEditPath(kind, result.article.slug));
     } catch (cause) {
       toast(cause instanceof Error ? cause.message : String(cause), "error");
     }
@@ -108,7 +118,7 @@
     });
     if (!ok) return;
     try {
-      await api.delete(`/api/article?slug=${encodeURIComponent(article.slug)}`);
+      await api.delete(`/api/article?kind=${kind}&slug=${encodeURIComponent(article.slug)}`);
       toast(`Статья «${article.slug}» удалена`);
       await load();
       refresh();
@@ -119,7 +129,7 @@
 
   function siteUrl(article: ArticleSummary): string {
     const langPrefix = article.hasRu ? "" : "en/";
-    return `${bootstrap.site.url}/${langPrefix}wiki/${article.slug}/`;
+    return `${bootstrap.site.url}/${langPrefix}${kind === "tutorials" ? "tutorials" : "wiki"}/${article.slug}/`;
   }
 
   function resetDrag(): void {
@@ -173,7 +183,7 @@
     const [moved] = slugs.splice(from, 1);
     if (!moved) return;
     slugs.splice(to, 0, moved);
-    void reorderSection(target.section, slugs);
+    void reorderSection(kind === "wiki" ? target.section : "", slugs);
   }
 
   function onDragEnd(): void {
@@ -185,6 +195,7 @@
     reordering = true;
     try {
       const result = await api.post<{ articles: ArticleSummary[] }>("/api/articles/reorder", {
+        kind,
         section: sectionId,
         slugs,
       });
@@ -205,19 +216,23 @@
 
 <div class="page-head">
   <div>
-    <div class="eyebrow">Вики</div>
-    <h1>Статьи</h1>
+    <div class="eyebrow">{kind === "tutorials" ? "Туториалы" : "Вики"}</div>
+    <h1>{kind === "tutorials" ? "Туториалы" : "Статьи"}</h1>
     <p>
-      {articles.length} статей в {bootstrap.sections.length} разделах.
+      {#if kind === "tutorials"}
+        {articles.length} туториалов.
+      {:else}
+        {articles.length} статей в {bootstrap.sections.length} разделах.
+      {/if}
       {#if issueCount > 0}
         <span class="badge badge--warn">{issueCount} требуют внимания</span>
       {/if}
     </p>
   </div>
   <div class="page-head__actions">
-    <button class="btn btn--cyan btn--small" type="button" onclick={() => navigate(`/articles/new?section=${newSection}`)}>
+    <button class="btn btn--cyan btn--small" type="button" onclick={() => navigate(articleNewPath(kind, newSection))}>
       <Icon name="plus" size={15} />
-      Новая статья
+      {kind === "tutorials" ? "Новый туториал" : "Новая статья"}
     </button>
   </div>
 </div>
@@ -232,14 +247,16 @@
       <Icon name="search" size={15} />
       <input bind:value={search} type="search" placeholder="Поиск по заголовку, slug, описанию…" />
     </div>
-    <div class="field">
-      <select bind:value={section} aria-label="Раздел">
-        <option value="all">Все разделы</option>
-        {#each bootstrap.sections as item}
-          <option value={item.id}>{item.title.ru}</option>
-        {/each}
-      </select>
-    </div>
+    {#if kind === "wiki"}
+      <div class="field">
+        <select bind:value={section} aria-label="Раздел">
+          <option value="all">Все разделы</option>
+          {#each bootstrap.sections as item}
+            <option value={item.id}>{item.title.ru}</option>
+          {/each}
+        </select>
+      </div>
+    {/if}
     <div class="field">
       <select bind:value={status} aria-label="Статус">
         <option value="all">Любой статус</option>
@@ -257,7 +274,7 @@
 
   {#if canReorder}
     <p class="reorder-hint">
-      Перетаскивайте статьи за <b>⋮⋮</b> внутри одного раздела, чтобы изменить порядок.
+      Перетаскивайте {kind === "tutorials" ? "туториалы" : "статьи"} за <b>⋮⋮</b>, чтобы изменить порядок.
     </p>
   {/if}
 
@@ -266,14 +283,14 @@
   {:else if filtered.length === 0}
     <div class="empty">
       <div class="empty__icon"><Icon name="article" size={24} /></div>
-      <h2>{articles.length === 0 ? "Статей пока нет" : "Ничего не найдено"}</h2>
+      <h2>{articles.length === 0 ? (kind === "tutorials" ? "Туториалов пока нет" : "Статей пока нет") : "Ничего не найдено"}</h2>
       <p>
         {articles.length === 0
-          ? "Статей пока нет."
+          ? (kind === "tutorials" ? "Туториалов пока нет." : "Статей пока нет.")
           : "Измените запрос или сбросьте фильтры."}
       </p>
-      <button class="btn btn--cyan btn--small" type="button" onclick={() => navigate(`/articles/new?section=${newSection}`)}>
-        <Icon name="plus" size={15} /> Новая статья
+      <button class="btn btn--cyan btn--small" type="button" onclick={() => navigate(articleNewPath(kind, newSection))}>
+        <Icon name="plus" size={15} /> {kind === "tutorials" ? "Новый туториал" : "Новая статья"}
       </button>
     </div>
   {:else}
@@ -281,8 +298,8 @@
       <table class="table">
         <thead>
           <tr>
-            <th>Статья</th>
-            <th>Раздел</th>
+            <th>{kind === "tutorials" ? "Туториал" : "Статья"}</th>
+            <th>{kind === "tutorials" ? "Тип" : "Раздел"}</th>
             <th>Порядок</th>
             <th>Обновлено</th>
             <th>Статус</th>
@@ -301,7 +318,7 @@
               ondragleave={() => onDragLeave(article)}
               ondrop={(event) => onDrop(event, article)}
               ondragend={onDragEnd}
-              onclick={() => navigate(`/article/${article.slug}`)}
+              onclick={() => navigate(articleEditPath(kind, article.slug))}
             >
               <td>
                 <div class="drag-cell">
@@ -312,7 +329,7 @@
                   </div>
                 </div>
               </td>
-              <td>{sectionTitle.get(article.section) ?? article.section}</td>
+              <td>{kind === "tutorials" ? "Туториал" : (sectionTitle.get(article.section) ?? article.section)}</td>
               <td>{article.order}</td>
               <td>{formatDate(article.updated)}</td>
               <td>
@@ -338,7 +355,7 @@
               </td>
               <td>
                 <div class="table__actions">
-                  <a class="icon-btn" href={`#/article/${article.slug}`} title="Редактировать" onclick={(event) => event.stopPropagation()}>
+                  <a class="icon-btn" href={`#${articleEditPath(kind, article.slug)}`} title="Редактировать" onclick={(event) => event.stopPropagation()}>
                     <Icon name="edit" size={15} />
                   </a>
                   <a class="icon-btn" href={siteUrl(article)} target="_blank" rel="noopener" title="Открыть на сайте" onclick={(event) => event.stopPropagation()}>

@@ -1,11 +1,26 @@
+import type { ArticleKind } from "../../shared/types";
+
 export type Route =
   | { view: "dashboard" }
-  | { view: "articles"; section?: string | undefined }
-  | { view: "article"; slug?: string | undefined; section?: string | undefined }
+  | { view: "articles"; kind: ArticleKind; section?: string | undefined }
+  | { view: "article"; kind: ArticleKind; slug?: string | undefined; section?: string | undefined }
   | { view: "collections"; name: string }
   | { view: "item"; name: string; id?: string | undefined }
   | { view: "validation" }
   | { view: "git" };
+
+export function articleListPath(kind: ArticleKind): string {
+  return kind === "tutorials" ? "/tutorials" : "/articles";
+}
+
+export function articleNewPath(kind: ArticleKind, section?: string): string {
+  if (kind === "tutorials") return "/tutorials/new";
+  return `/articles/new?section=${section ?? ""}`;
+}
+
+export function articleEditPath(kind: ArticleKind, slug: string): string {
+  return kind === "tutorials" ? `/tutorial/${slug}` : `/article/${slug}`;
+}
 
 export function parseRoute(hash: string): Route {
   const raw = hash.replace(/^#\/?/, "");
@@ -14,16 +29,24 @@ export function parseRoute(hash: string): Route {
   const query = new URLSearchParams(queryPart);
 
   if (parts.length === 0) return { view: "dashboard" };
+  if (parts[0] === "tutorials") {
+    if (parts[1] === "new") return { view: "article", kind: "tutorials" };
+    return { view: "articles", kind: "tutorials" };
+  }
+  if (parts[0] === "tutorial") {
+    const slug = parts.slice(1).join("/");
+    return { view: "article", kind: "tutorials", slug: slug || undefined };
+  }
   if (parts[0] === "articles") {
     if (parts[1] === "new") {
-      return { view: "article", section: query.get("section") ?? undefined };
+      return { view: "article", kind: "wiki", section: query.get("section") ?? undefined };
     }
     const slug = parts.slice(1).join("/");
-    return { view: "articles", section: slug || undefined };
+    return { view: "articles", kind: "wiki", section: slug || undefined };
   }
   if (parts[0] === "article") {
     const slug = parts.slice(1).join("/");
-    return { view: "article", slug: slug || undefined };
+    return { view: "article", kind: "wiki", slug: slug || undefined };
   }
   if (parts[0] === "collections") {
     const name = parts[1] ?? "units";
@@ -42,9 +65,9 @@ export function routeKey(route: Route): string {
     case "dashboard":
       return "dashboard";
     case "articles":
-      return `articles:${route.section ?? ""}`;
+      return `articles:${route.kind}:${route.section ?? ""}`;
     case "article":
-      return `article:${route.slug ?? `new:${route.section ?? ""}`}`;
+      return `article:${route.kind}:${route.slug ?? `new:${route.section ?? ""}`}`;
     case "collections":
       return `collections:${route.name}`;
     case "item":

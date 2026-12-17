@@ -2,7 +2,7 @@ import { todayIso } from "../shared/date.ts";
 import { extractYouTubeId, parseYouTubeDate } from "../shared/youtube.ts";
 import { HttpError } from "./http.ts";
 
-export interface YouTubeMetadata {
+interface YouTubeMetadata {
   youtubeId: string;
   title: string;
   date: string;

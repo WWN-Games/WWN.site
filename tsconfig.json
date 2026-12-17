@@ -3,10 +3,8 @@
   "include": [".astro/types.d.ts", "**/*"],
   "exclude": ["dist", "admin"],
   "compilerOptions": {
-    "ignoreDeprecations": "6.0",
     "paths": {
-      "@/*": ["./src/*"],
-      "@astrojs/svelte": ["./src/types/astrojs-svelte.d.ts"]
+      "@/*": ["./src/*"]
     }
   },
   "contentMappers": [

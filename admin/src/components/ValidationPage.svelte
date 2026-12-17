@@ -20,6 +20,8 @@
   });
 
   function routeFor(error: string): string | null {
+    const tutorial = /src\/content\/tutorials\/(?:ru|en)\/(.+?)\.md/.exec(error);
+    if (tutorial) return `/tutorial/${tutorial[1]}`;
     const article = /src\/content\/wiki\/(?:ru|en)\/([^/]+)\/(.+?)\.md/.exec(error);
     if (article) return `/article/${article[1]}/${article[2]}`;
     const data =

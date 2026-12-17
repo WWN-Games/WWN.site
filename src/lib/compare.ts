@@ -31,9 +31,9 @@ export type CompareMetric =
 export type CompareGroup =
   "identity" | "cost" | "survival" | "offense" | "weapons" | "mobility" | "efficiency";
 
-export type CompareDirection = "higher" | "lower";
+type CompareDirection = "higher" | "lower";
 
-export interface CompareMetricDef {
+interface CompareMetricDef {
   key: CompareMetric;
   group: CompareGroup;
   direction: CompareDirection;
@@ -100,12 +100,12 @@ export function bestIndexes(values: (number | null)[], direction: CompareDirecti
   return values.flatMap((value, index) => (value === best ? [index] : []));
 }
 
-export interface CompareSelection {
+interface CompareSelection {
   tab: CardTab;
   ids: string[];
 }
 
-export interface CardSelection {
+interface CardSelection {
   tab: CardTab;
   id: string;
 }

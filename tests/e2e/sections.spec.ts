@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("Новые разделы", () => {
-  for (const path of ["news/", "rating/", "gallery/", "maps/", "videos/", "feats/"]) {
+  for (const path of ["news/", "rating/", "gallery/", "maps/", "videos/", "feats/", "tutorials/"]) {
     test(`${path} открывается`, async ({ page }) => {
       await page.goto(path);
       await expect(page.locator("h1")).toBeVisible();

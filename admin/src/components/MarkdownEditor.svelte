@@ -1,13 +1,14 @@
 <script lang="ts">
   import { onDestroy } from "svelte";
 
-  import type { Lang, PreviewResult, ToastFn, UploadResult } from "../../shared/types";
+  import type { ArticleKind, Lang, PreviewResult, ToastFn, UploadResult } from "../../shared/types";
   import { api } from "../lib/api";
   import Icon from "./Icon.svelte";
 
   interface Props {
     value: string;
     lang: Lang;
+    kind: ArticleKind;
     section: string;
     slug: string;
     toast: ToastFn;
@@ -17,6 +18,7 @@
   let {
     value = $bindable(""),
     lang,
+    kind,
     section,
     slug,
     toast,
@@ -54,6 +56,7 @@
   $effect(() => {
     const body = value;
     const currentLang = lang;
+    const currentKind = kind;
     const currentSection = section;
     const currentSlug = slug;
     if (!showPreview) return;
@@ -65,6 +68,7 @@
       void (async () => {
         try {
           const result = await api.post<PreviewResult>("/api/preview", {
+            kind: currentKind,
             lang: currentLang,
             section: currentSection,
             slug: currentSlug,
@@ -180,8 +184,8 @@
       toast("Файл больше 20 МБ", "error");
       return;
     }
-    if (!slug.includes("/")) {
-      toast("Сначала заполните заголовок и slug статьи", "warn");
+    if (!slug.trim()) {
+      toast(kind === "tutorials" ? "Сначала заполните заголовок и slug туториала" : "Сначала заполните заголовок и slug статьи", "warn");
       return;
     }
     uploading = true;
@@ -193,6 +197,7 @@
         "/api/upload",
         {
           kind: "article",
+          articleKind: kind,
           filename: file.name,
           dataUrl,
           slug,

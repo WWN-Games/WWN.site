@@ -23,6 +23,7 @@ export type UploadKind = "article" | "card" | "mini" | "faction" | "map" | "gall
 
 interface UploadInput {
   kind: UploadKind;
+  articleKind?: "wiki" | "tutorials" | undefined;
   filename: string;
   dataUrl: string;
   slug?: string | undefined;
@@ -118,10 +119,11 @@ export async function saveUpload(input: UploadInput): Promise<UploadResult> {
     const meta = await saveRaster(buffer, target, 1920);
     const relative = `assets/img/lore/${name}.avif`;
     const alt = (input.alt ?? "").replace(/[\r\n]+/g, " ").trim() || "Иллюстрация";
+    const prefix = input.articleKind === "tutorials" ? "../../../" : "../../../../";
     return {
       path: relative,
       url: `/media/assets/img/lore/${name}.avif`,
-      markdown: `![${alt}](../../../../${relative})`,
+      markdown: `![${alt}](${prefix}${relative})`,
       ...meta,
     };
   }

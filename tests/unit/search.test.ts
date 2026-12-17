@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { highlight, sanitizePagefindExcerpt } from "../../src/lib/search";
+import { highlight, isScopeUrl, sanitizePagefindExcerpt } from "../../src/lib/search";
 import { formatTemplate } from "../../src/lib/utils";
 
 describe("search helpers", () => {
@@ -15,6 +15,15 @@ describe("search helpers", () => {
 
   it("сохраняет позиции подсветки для турецкой İ", () => {
     expect(highlight("İstanbul", "istan")).toBe("<mark>İstan</mark>bul");
+  });
+
+  it("разделяет области поиска вики и туториалов", () => {
+    expect(isScopeUrl("/wiki/lore/history/", "ru", "wiki")).toBe(true);
+    expect(isScopeUrl("/tutorials/bug/", "ru", "wiki")).toBe(false);
+    expect(isScopeUrl("/tutorials/bug/", "ru", "tutorials")).toBe(true);
+    expect(isScopeUrl("/en/wiki/lore/history/", "en", "wiki")).toBe(true);
+    expect(isScopeUrl("/en/tutorials/bug/", "en", "tutorials")).toBe(true);
+    expect(isScopeUrl("/tutorials/bug/", "en", "tutorials")).toBe(false);
   });
 
   it("оставляет в excerpt только безопасные mark-теги", () => {

@@ -8,7 +8,7 @@ draft: false
 
 **The Bug** is a highly advanced, specialized T4 reconnaissance ship of the Fenearth Republic, designed for long- and short-range operations. One of the most sophisticated vessels of its class, it is built to conduct reconnaissance and special operations deep behind enemy lines.
 
-![Bug icon in the game interface](../../../../assets/img/lore/bug-icon.avif)
+![Bug icon in the game interface](../../../assets/img/lore/bug-icon.avif)
 
 ## At a Glance
 
@@ -42,13 +42,13 @@ draft: false
 
 **Magnetic clamps** allow the Bug to attach to enemy capital ships, naval super-ships, titans and orbital shipyards. Right-click the rear or upper section of the target unit to attach.
 
-![Bug attached to an enemy capital ship](../../../../assets/img/lore/bug-clamp-1.avif)
+![Bug attached to an enemy capital ship](../../../assets/img/lore/bug-clamp-1.avif)
 
-![Bug attached near the stern of an enemy ship](../../../../assets/img/lore/bug-clamp-2.avif)
+![Bug attached near the stern of an enemy ship](../../../assets/img/lore/bug-clamp-2.avif)
 
 Examples of the Bug attached to different units:
 
-![Example of the Bug attached to a first unit type](../../../../assets/img/lore/bug-example-1.avif) ![Example of the Bug attached to a second unit type](../../../../assets/img/lore/bug-example-2.avif) ![Example of the Bug attached to a third unit type](../../../../assets/img/lore/bug-example-3.avif) ![Example of the Bug attached to a fourth unit type](../../../../assets/img/lore/bug-example-4.avif)
+![Example of the Bug attached to a first unit type](../../../assets/img/lore/bug-example-1.avif) ![Example of the Bug attached to a second unit type](../../../assets/img/lore/bug-example-2.avif) ![Example of the Bug attached to a third unit type](../../../assets/img/lore/bug-example-3.avif) ![Example of the Bug attached to a fourth unit type](../../../assets/img/lore/bug-example-4.avif)
 
 ## Armament
 

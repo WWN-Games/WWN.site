@@ -192,7 +192,7 @@ export function discoverCards(): SourceCard[] {
   return cards;
 }
 
-export const manualSources: Array<{
+const manualSources: Array<{
   sourceName: string;
   faction: ImportFaction;
   isBuilding: boolean;
@@ -364,7 +364,7 @@ export function discoverManualCards(): SourceCard[] {
   return cards;
 }
 
-export interface InternalUnitSource {
+interface InternalUnitSource {
   merged: MergedIni;
   file: string;
   name: string;

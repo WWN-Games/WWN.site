@@ -1,6 +1,7 @@
 /* ============================================================================
    WWN — коллекции контента Astro (Content Layer + Zod).
-   wiki  — Markdown-статьи: src/content/wiki/{ru,en}/<раздел>/<статья>.md
+   wiki      — Markdown-статьи: src/content/wiki/{ru,en}/<раздел>/<статья>.md
+   tutorials — Markdown-туториалы: src/content/tutorials/{ru,en}/<slug>.md
    units / buildings / factions / tags / sections и т.д. — JSON-данные.
    ============================================================================ */
 
@@ -33,8 +34,14 @@ const wiki = defineCollection({
   schema: wikiSchema,
 });
 
+const tutorials = defineCollection({
+  loader: glob({ base: "./src/content/tutorials", pattern: "**/*.md" }),
+  schema: wikiSchema,
+});
+
 export const collections = {
   wiki,
+  tutorials,
   units: jsonCollection("units", COLLECTION_SCHEMAS.units),
   buildings: jsonCollection("buildings", COLLECTION_SCHEMAS.buildings),
   misc: jsonCollection("misc", COLLECTION_SCHEMAS.misc),

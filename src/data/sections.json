@@ -77,17 +77,6 @@
       }
     },
     {
-      "id": "tutorials",
-      "icon": "school",
-      "order": 8,
-      "showEmpty": true,
-      "title": { "ru": "Туториалы", "en": "Tutorials" },
-      "desc": {
-        "ru": "Пошаговые обучающие материалы по моду.",
-        "en": "Step-by-step tutorials for the mod."
-      }
-    },
-    {
       "id": "releases",
       "icon": "clock",
       "order": 9,

@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Bootstrap } from "../../shared/types";
   import { formatCount, formatDate } from "../lib/format";
+  import { articleEditPath, articleNewPath } from "../lib/routes";
   import Icon from "./Icon.svelte";
 
   interface Props {
@@ -22,9 +23,13 @@
     <h1>Обзор</h1>
   </div>
   <div class="page-head__actions">
-    <button class="btn btn--cyan btn--small" type="button" onclick={() => navigate(`/articles/new?section=${firstSection}`)}>
+    <button class="btn btn--cyan btn--small" type="button" onclick={() => navigate(articleNewPath("wiki", firstSection))}>
       <Icon name="plus" size={15} />
       Новая статья
+    </button>
+    <button class="btn btn--ghost btn--small" type="button" onclick={() => navigate(articleNewPath("tutorials"))}>
+      <Icon name="plus" size={15} />
+      Новый туториал
     </button>
     <button class="btn btn--ghost btn--small" type="button" onclick={() => navigate("/collections/units/new")}>
       <Icon name="cube" size={15} />
@@ -38,7 +43,7 @@
     <div class="stat__label">Статьи</div>
     <div class="stat__value">{formatCount(bootstrap.counts.articles)}</div>
     <div class="stat__hint">
-      {formatCount(bootstrap.counts.drafts)} черновиков · {formatCount(bootstrap.counts.sections)} разделов
+      {formatCount(bootstrap.counts.drafts)} черновиков · {formatCount(bootstrap.counts.tutorials)} туториалов
     </div>
   </div>
   <div class="stat">
@@ -100,14 +105,14 @@
             </thead>
             <tbody>
               {#each bootstrap.recentArticles as article}
-                <tr class="is-clickable" onclick={() => navigate(`/article/${article.slug}`)}>
+                <tr class="is-clickable" onclick={() => navigate(articleEditPath(article.kind, article.slug))}>
                   <td>
                     <div class="table__title">
                       <b>{article.title.ru || article.title.en || article.slug}</b>
                       <small>{article.slug}</small>
                     </div>
                   </td>
-                  <td>{article.section}</td>
+                  <td>{article.kind === "tutorials" ? "Туториал" : article.section}</td>
                   <td>{article.order}</td>
                   <td>{formatDate(article.updated)}</td>
                   <td>
@@ -135,8 +140,11 @@
         <h2>Быстрые действия</h2>
       </div>
       <div class="panel__body quick-actions">
-        <button class="btn btn--cyan btn--small" type="button" onclick={() => navigate(`/articles/new?section=${firstSection}`)}>
+        <button class="btn btn--cyan btn--small" type="button" onclick={() => navigate(articleNewPath("wiki", firstSection))}>
           <Icon name="article" size={15} /> Новая статья
+        </button>
+        <button class="btn btn--ghost btn--small" type="button" onclick={() => navigate(articleNewPath("tutorials"))}>
+          <Icon name="article" size={15} /> Новый туториал
         </button>
         <button class="btn btn--ghost btn--small" type="button" onclick={() => navigate("/collections/units/new")}>
           <Icon name="cube" size={15} /> Новый юнит

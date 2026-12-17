@@ -76,14 +76,17 @@ body {
 function rewriteHtml(html: string): string {
   return html
     .replaceAll('src="../../../../assets/', 'src="/media/assets/')
+    .replaceAll('src="../../../assets/', 'src="/media/assets/')
     .replaceAll('src="../assets/', 'src="/media/public/')
     .replaceAll(`src="${SITE_BASE}/`, 'src="/media/public/')
     .replaceAll(`href="${SITE_BASE}/`, `href="${SITE_DEV_URL}/`)
     .replaceAll('href="../../../../assets/', 'href="/media/assets/')
+    .replaceAll('href="../../../assets/', 'href="/media/assets/')
     .replaceAll('href="../assets/', 'href="/media/public/');
 }
 
 export async function renderPreview(input: {
+  kind?: "wiki" | "tutorials" | undefined;
   lang: Lang;
   section: string;
   slug: string;
@@ -92,8 +95,9 @@ export async function renderPreview(input: {
   if (input.lang !== "ru" && input.lang !== "en") throw new HttpError(400, "Неизвестный язык");
   if (typeof input.body !== "string") throw new HttpError(400, "Нет текста статьи");
 
-  const slug = input.slug || `${input.section}/preview`;
-  const filePath = path.join(SITE_ROOT, "src/content/wiki", input.lang, `${slug}.md`);
+  const kind = input.kind === "tutorials" ? "tutorials" : "wiki";
+  const slug = input.slug || (kind === "tutorials" ? "preview" : `${input.section}/preview`);
+  const filePath = path.join(SITE_ROOT, "src/content", kind, input.lang, `${slug}.md`);
 
   let html: string;
   try {

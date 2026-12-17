@@ -9,7 +9,7 @@ import {
   maxWeaponRange,
   weaponDps,
 } from "../../src/lib/card-stats";
-import { isBadgeNew } from "../../src/lib/cards";
+import { isBadgeNew, withDerivedDps } from "../../src/lib/cards";
 import {
   bestIndexes,
   MAX_COMPARE,
@@ -26,7 +26,6 @@ import {
   searchTokens,
   sortItems,
 } from "../../src/lib/database-view";
-import { withDerivedDps } from "../../src/pages/api/v1/_shared";
 
 function item(overrides: Partial<SearchableExplorerItem> = {}): SearchableExplorerItem {
   return {

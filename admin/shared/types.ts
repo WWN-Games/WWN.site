@@ -35,6 +35,7 @@ export type {
   VideoItem,
 };
 export type LocalizedText = Text;
+export type ArticleKind = "wiki" | "tutorials";
 export type Card = Unit | Building | Misc;
 export type CollectionItem =
   | Card
@@ -74,6 +75,7 @@ export interface ArticleFile {
 }
 
 export interface Article {
+  kind: ArticleKind;
   slug: string;
   section: string;
   order: number;
@@ -88,6 +90,7 @@ export interface Article {
 }
 
 export interface ArticleSummary {
+  kind: ArticleKind;
   slug: string;
   section: string;
   title: LocalizedText;
@@ -133,6 +136,7 @@ export interface Bootstrap {
   tags: Tag[];
   counts: {
     articles: number;
+    tutorials: number;
     drafts: number;
     units: number;
     buildings: number;
@@ -155,6 +159,7 @@ export interface Bootstrap {
 }
 
 export interface ArticleSaveInput {
+  kind?: ArticleKind | undefined;
   originalSlug?: string;
   section: string;
   slug: string;

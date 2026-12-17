@@ -2,7 +2,7 @@
 
 import type { CollectionName } from "../../src/lib/content-constants.ts";
 
-export interface CollectionMeta {
+interface CollectionMeta {
   title: string;
   singular: string;
   newLabel: string;
@@ -23,7 +23,7 @@ export const COLLECTION_META = {
   ratings: { title: "Рейтинг", singular: "запись рейтинга", newLabel: "Новая запись" },
 } as const satisfies Record<CollectionName, CollectionMeta>;
 
-export type CardCollection = "units" | "buildings" | "misc";
+type CardCollection = "units" | "buildings" | "misc";
 
 export function isCardCollection(name: string): name is CardCollection {
   return name === "units" || name === "buildings" || name === "misc";

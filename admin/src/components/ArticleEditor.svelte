@@ -4,6 +4,7 @@
   import type {
     Article,
     ArticleFile,
+    ArticleKind,
     AskConfirm,
     Bootstrap,
     Lang,
@@ -13,10 +14,12 @@
   import { ApiError, api } from "../lib/api";
   import { dirty as dirtyStore } from "../lib/dirty.svelte";
   import { formatDate, slugify } from "../lib/format";
+  import { articleEditPath, articleListPath } from "../lib/routes";
   import Icon from "./Icon.svelte";
   import MarkdownEditor from "./MarkdownEditor.svelte";
 
   interface Props {
+    kind: ArticleKind;
     slug?: string;
     newSection?: string;
     bootstrap: Bootstrap;
@@ -26,7 +29,7 @@
     askConfirm: AskConfirm;
   }
 
-  const { slug, newSection, bootstrap, navigate, refresh, toast, askConfirm }: Props = $props();
+  const { kind, slug, newSection, bootstrap, navigate, refresh, toast, askConfirm }: Props = $props();
 
   const isNew = $derived(!slug);
   let loading = $state(true);
@@ -46,12 +49,12 @@
   let initialSnapshot = $state("");
   let slugTouched = $state(false);
 
-  const fullSlug = $derived(name ? `${section}/${name}` : "");
+  const fullSlug = $derived(kind === "tutorials" ? name : name ? `${section}/${name}` : "");
   const current = $derived(activeLang === "ru" ? ru : en);
   const sectionInfo = $derived(bootstrap.sections.find((item) => item.id === section));
   const siteUrl = $derived(
-    fullSlug
-      ? `${bootstrap.site.url}/${activeLang === "en" ? "en/wiki" : "wiki"}/${fullSlug}/`
+    name
+      ? `${bootstrap.site.url}/${activeLang === "en" ? "en/" : ""}${kind === "tutorials" ? "tutorials" : "wiki"}/${kind === "tutorials" ? name : fullSlug}/`
       : bootstrap.site.url,
   );
 
@@ -86,8 +89,8 @@
   }
 
   function applyArticle(article: Article): void {
-    section = article.section;
-    name = article.slug.split("/").slice(1).join("/");
+    section = kind === "wiki" ? article.section : "";
+    name = kind === "tutorials" ? article.slug : article.slug.split("/").slice(1).join("/");
     updated = article.updated;
     draft = article.draft;
     isNewBadge = article.new;
@@ -101,7 +104,7 @@
 
   function initNew(): void {
     const first = bootstrap.sections[0];
-    section = newSection ?? first?.id ?? "misc";
+    section = kind === "tutorials" ? "" : (newSection ?? first?.id ?? "misc");
     updated = todayIso();
     draft = true;
     isNewBadge = false;
@@ -122,7 +125,9 @@
     }
     loading = true;
     try {
-      const article = await api.get<Article>(`/api/article?slug=${encodeURIComponent(slug)}`);
+      const article = await api.get<Article>(
+        `/api/article?kind=${kind}&slug=${encodeURIComponent(slug)}`,
+      );
       applyArticle(article);
       error = "";
     } catch (cause) {
@@ -134,7 +139,9 @@
 
   function validate(): string[] {
     const issues: string[] = [];
-    if (!bootstrap.sections.some((item) => item.id === section)) issues.push("Выберите раздел");
+    if (kind === "wiki" && !bootstrap.sections.some((item) => item.id === section)) {
+      issues.push("Выберите раздел");
+    }
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)) {
       issues.push("Slug статьи: только строчная латиница, цифры и дефис");
     }
@@ -162,8 +169,9 @@
     saving = true;
     try {
       const result = await api.post<{ article: Article; validation: ValidationState }>("/api/article", {
+        kind,
         originalSlug,
-        section,
+        section: kind === "wiki" ? section : "",
         slug: fullSlug,
         updated,
         draft,
@@ -180,7 +188,7 @@
         toast(`Сохранено, но валидация нашла ${result.validation.errors.length} ошибок`, "warn");
       }
       refresh();
-      if (changedPath) navigate(`/article/${result.article.slug}`);
+      if (changedPath) navigate(articleEditPath(kind, result.article.slug));
     } catch (cause) {
       if (cause instanceof ApiError) {
         error = cause.message;
@@ -204,11 +212,11 @@
     });
     if (!ok) return;
     try {
-      await api.delete(`/api/article?slug=${encodeURIComponent(originalSlug)}`);
+      await api.delete(`/api/article?kind=${kind}&slug=${encodeURIComponent(originalSlug)}`);
       dirtyStore.value = false;
-      toast("Статья удалена");
+      toast(kind === "tutorials" ? "Туториал удалён" : "Статья удалена");
       refresh();
-      navigate("/articles");
+      navigate(articleListPath(kind));
     } catch (cause) {
       toast(cause instanceof Error ? cause.message : String(cause), "error");
     }
@@ -230,12 +238,13 @@
     }
     try {
       const result = await api.post<{ article: Article }>("/api/article/duplicate", {
+        kind,
         slug: originalSlug,
       });
       dirtyStore.value = false;
       toast(`Создана копия: ${result.article.slug}`);
       refresh();
-      navigate(`/article/${result.article.slug}`);
+      navigate(articleEditPath(kind, result.article.slug));
     } catch (cause) {
       toast(cause instanceof Error ? cause.message : String(cause), "error");
     }
@@ -285,11 +294,11 @@
   <div class="loading"><span class="spinner"></span>Читаю статью…</div>
 {:else}
   <div class="editor-head">
-    <button class="icon-btn" type="button" title="К списку статей" onclick={() => navigate("/articles")}>
+    <button class="icon-btn" type="button" title={kind === "tutorials" ? "К списку туториалов" : "К списку статей"} onclick={() => navigate(articleListPath(kind))}>
       <Icon name="arrowLeft" size={17} />
     </button>
     <div class="editor-title">
-      <div class="eyebrow">{isNew ? "Новая статья" : "Редактирование"}</div>
+      <div class="eyebrow">{kind === "tutorials" ? (isNew ? "Новый туториал" : "Редактирование туториала") : (isNew ? "Новая статья" : "Редактирование")}</div>
       <input
         class="input"
         value={activeLang === "ru" ? ru.title : en.title}
@@ -324,24 +333,28 @@
   <div class="editor-layout">
     <section class="panel" style="min-width: 0">
       <div class="article-meta">
-        <div class="field">
-          <label for="article-section">Раздел</label>
-          <select
-            id="article-section"
-            value={section}
-            onchange={(event) => onSectionChange(event.currentTarget.value)}
-          >
-            {#each bootstrap.sections as item}
-              <option value={item.id}>{item.title.ru} · {item.id}</option>
-            {/each}
-          </select>
-          <span class="field__hint">Смена раздела переносит файлы статьи и меняет URL.</span>
-        </div>
+        {#if kind === "wiki"}
+          <div class="field">
+            <label for="article-section">Раздел</label>
+            <select
+              id="article-section"
+              value={section}
+              onchange={(event) => onSectionChange(event.currentTarget.value)}
+            >
+              {#each bootstrap.sections as item}
+                <option value={item.id}>{item.title.ru} · {item.id}</option>
+              {/each}
+            </select>
+            <span class="field__hint">Смена раздела переносит файлы статьи и меняет URL.</span>
+          </div>
+        {/if}
 
         <div class="field">
           <label for="article-slug">Slug</label>
           <div class="slug-row">
-            <span class="slug-prefix">{section}/</span>
+            {#if kind === "wiki"}
+              <span class="slug-prefix">{section}/</span>
+            {/if}
             <input
               id="article-slug"
               class="input"
@@ -356,7 +369,7 @@
               <Icon name="refresh" size={14} />
             </button>
           </div>
-          <span class="slug-preview">/wiki/{fullSlug || "…"}/</span>
+          <span class="slug-preview">{kind === "tutorials" ? `/tutorials/${name || "…"}/` : `/wiki/${fullSlug || "…"}/`}</span>
         </div>
 
         <div class="field">
@@ -450,9 +463,9 @@
         </div>
 
         {#if activeLang === "ru"}
-          <MarkdownEditor bind:value={ru.body} lang="ru" {section} slug={fullSlug} {toast} />
+          <MarkdownEditor bind:value={ru.body} lang="ru" {kind} section={kind === "wiki" ? section : ""} slug={fullSlug} {toast} />
         {:else}
-          <MarkdownEditor bind:value={en.body} lang="en" {section} slug={fullSlug} {toast} />
+          <MarkdownEditor bind:value={en.body} lang="en" {kind} section={kind === "wiki" ? section : ""} slug={fullSlug} {toast} />
         {/if}
       </div>
     </section>
@@ -470,8 +483,8 @@
             <b>{en.exists ? "на месте" : "будет создан"}</b>
           </div>
           <div class="aside-row">
-            <span>Раздел</span>
-            <b>{sectionInfo?.title.ru ?? section}</b>
+            <span>{kind === "tutorials" ? "Тип" : "Раздел"}</span>
+            <b>{kind === "tutorials" ? "Туториал" : (sectionInfo?.title.ru ?? section)}</b>
           </div>
           <div class="aside-row">
             <span>Дата</span>

@@ -26,7 +26,7 @@ draft: false
 - **Construction Requirements:** requires at least two T4 factories.
 - **Installation Configuration:** full operation requires one Vent and four Stabilizers placed directly adjacent to it on all four sides, according to the placement indicators displayed on the ground. The complex cannot function without correctly positioned Stabilizers.
 
-![Placement schematic: the Vent in the center and four Stabilizers on each side](../../../../assets/img/lore/death-star-complex.avif)
+![Placement schematic: the Vent in the center and four Stabilizers on each side](../../../assets/img/lore/death-star-complex.avif)
 
 <div class="callout">
 <strong>Tip.</strong> Properly placed Stabilizers not only activate the complex, but also reduce its recharge time from 5 minutes to 2–3 minutes.

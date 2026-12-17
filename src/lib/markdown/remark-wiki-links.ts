@@ -1,8 +1,9 @@
 /* ============================================================================
-   remark-плагин: внутренние .md-ссылки → реальные URL вики.
+   remark-плагин: внутренние .md-ссылки → реальные URL вики и туториалов.
    «../lore/history.md» → /WWN.site/wiki/lore/history/
-   «proton.md»          → /WWN.site/wiki/factions/proton/ (внутри раздела)
-   EN-контент ведёт на /en/wiki/....
+   «stun.md» (из туториала) → /WWN.site/tutorials/stun/
+   «../tutorials/bug.md» (из вики) → /WWN.site/tutorials/bug/
+   EN-контент ведёт на /en/wiki/... или /en/tutorials/....
    ============================================================================ */
 
 import type { Root } from "mdast";
@@ -16,12 +17,23 @@ const MD_LINK = /^(.+?)\.md(#.*)?$/i;
 export function remarkWikiLinks() {
   return (tree: Root, file: VFile) => {
     const filePath = (file.path ?? "").split("\\").join("/");
-    const relative = filePath.split("/wiki/")[1];
-    // Markdown вне вики (например, будущие страницы документации) не трогаем.
+    let relative: string | undefined;
+    let isTutorial = false;
+    if (filePath.includes("/content/wiki/")) {
+      relative = filePath.split("/content/wiki/")[1];
+    } else if (filePath.includes("/content/tutorials/")) {
+      relative = filePath.split("/content/tutorials/")[1];
+      isTutorial = true;
+    }
+    // Markdown вне контента (например, страницы документации) не трогаем.
     if (!relative) return;
     const [lang, ...rest] = relative.split("/");
     if (lang !== "ru" && lang !== "en") return;
-    const dir = rest.slice(0, -1).join("/");
+    // Туториалы лежат плоско, но логически живут в виртуальной папке tutorials,
+    // поэтому ссылки «../factions/fenearth.md» и «stun.md» работают одинаково.
+    const dir = isTutorial
+      ? ["tutorials", ...rest.slice(0, -1)].join("/")
+      : rest.slice(0, -1).join("/");
 
     visit(tree, "link", (node) => {
       if (
@@ -35,7 +47,8 @@ export function remarkWikiLinks() {
       if (!match) return;
       const target = new URL(match[1] ?? "", `https://wwn.local/content/${lang}/${dir}/article.md`);
       const slug = target.pathname.replace(`/content/${lang}/`, "");
-      node.url = href(`${lang === "en" ? "en/" : ""}wiki/${slug}/${match[2] ?? ""}`);
+      const route = slug.startsWith("tutorials/") ? slug : `wiki/${slug}`;
+      node.url = href(`${lang === "en" ? "en/" : ""}${route}/${match[2] ?? ""}`);
     });
   };
 }

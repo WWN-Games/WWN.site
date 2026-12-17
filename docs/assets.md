@@ -7,7 +7,7 @@
 | Папка | Что внутри |
 | --- | --- |
 | `fonts/` | woff2: Onest (вариативный 100–900, полный набор — латиница и кириллица), Geist Mono (сабсеты latin/cyrillic), Science Gothic (сабсеты latin/cyrillic), рядом лицензии `OFL-*.txt`. Подключаются через Fonts API в `astro.config.ts` (`cssVariable`: `--font-body`, `--font-mono`, `--font-display`), `<Font>` в `src/layouts/BaseLayout.astro` подключает их (display и body — с preload) |
-| `img/lore/` | картинки статей вики (карты эпох, портреты, территории). Astro оптимизирует их в AVIF |
+| `img/lore/` | картинки статей вики и туториалов (карты эпох, портреты, территории, обложки и иллюстрации). Astro оптимизирует их в AVIF |
 | `img/gallery/` | скриншоты галереи; список и подписи — `src/data/gallery.json` |
 | `img/bg/` | `banner-1440.avif` — фон первого экрана: `Hero.astro` импортирует его и через `<Image widths={[960, 1440]}>` получает оба размера |
 | `img/factions/` | SVG-эмблемы фракций; `FactionCard` подключает их через `import.meta.glob`, имя файла указано в `factions.json` |
@@ -23,7 +23,7 @@
 | `img/maps/` | скриншоты карт `<id>.avif` |
 | `img/feats/` | картинки подвигов `<id>.avif` |
 | `audio/` | mp3: гимны фракций, пример речи; подключаются в статьях через `<audio src="../assets/audio/...">` |
-| `video/` | mp4 с AV1: ролики для статей вики; подключаются через `<video src="../assets/video/...">` |
+| `video/` | mp4 с AV1: ролики для статей вики и туториалов; подключаются через `<video src="../assets/video/...">` |
 | `robots.txt` | `Allow: /` и ссылка на `sitemap-index.xml` |
 | `site.webmanifest` | PWA-манифест: имя, `start_url`, иконки из `img/brand/` |
 
@@ -61,7 +61,8 @@ ffmpeg -i in.png -c:v libwebp -quality 78 -compression_level 6 out.webp
 - `src/styles/tokens.css` — дизайн-токены, общие для сайта и админки.
 - `src/styles/ui.css` — общие UI-примитивы (page-intro, карточки, таблицы, тулбары).
 - `src/styles/style.css` — базовая типографика, каркас сайта и главная.
-- `src/styles/wiki.css` — только страницы вики.
+- `src/styles/wiki.css` — только страницы вики и общие стили статей.
+- `src/styles/tutorials.css` — хаб и карточки туториалов.
 - `src/styles/database.css` — только страница базы данных.
 - `admin/src/app.css` — только локальная админка.
 - Трансформер — Lightning CSS (`vite.css.transformer: "lightningcss"` в `astro.config.ts`).

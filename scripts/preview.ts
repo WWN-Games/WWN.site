@@ -10,9 +10,9 @@ import { createServer } from "node:http";
 import path from "node:path";
 
 import { MIME_TYPES } from "../src/lib/mime.ts";
+import { BASE } from "../src/lib/site.ts";
 
 const DIST = path.resolve(import.meta.dirname, "..", "dist");
-const BASE = "/WWN.site";
 const PORT = Number(process.env.PORT ?? 4321);
 
 async function fileFor(pathname: string): Promise<string | null> {

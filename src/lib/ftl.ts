@@ -38,8 +38,3 @@ const FTL_LIST_HIDDEN_TAGS: ReadonlySet<DictKey> = new Set([
 export function ftlListTagKeys(type: FtlJumpType): readonly DictKey[] {
   return FTL_JUMP_TAGS[type].filter((key) => !FTL_LIST_HIDDEN_TAGS.has(key));
 }
-
-/** Мгновенный прыжок — вместо скорости. */
-export function isInstantJump(type: FtlJumpType): boolean {
-  return type !== "siv";
-}

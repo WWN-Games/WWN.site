@@ -1,6 +1,6 @@
 ---
 import { t } from "@/i18n";
-import { NAV_ITEMS } from "@/lib/nav";
+import { NAV_MENU } from "@/lib/nav";
 import { href, type Lang, localeHref } from "@/lib/site";
 import LangSwitch from "./LangSwitch.astro";
 
@@ -12,9 +12,27 @@ interface Props {
 
 const { lang, path } = Astro.props;
 const home = localeHref(lang, "");
-const navItems = NAV_ITEMS.map((item) => ({ ...item, href: localeHref(lang, item.path) }));
-
 const isActive = (section: string) => path.startsWith(section);
+const navEntries = NAV_MENU.map((entry) => {
+  if ("items" in entry) {
+    return {
+      kind: "group" as const,
+      key: entry.key,
+      active: entry.items.some((item) => isActive(item.section)),
+      items: entry.items.map((item) => ({
+        ...item,
+        href: localeHref(lang, item.path),
+        active: isActive(item.section),
+      })),
+    };
+  }
+  return {
+    kind: "link" as const,
+    ...entry,
+    href: localeHref(lang, entry.path),
+    active: isActive(entry.section),
+  };
+});
 ---
 
 <header class="header" id="header">
@@ -26,14 +44,40 @@ const isActive = (section: string) => path.startsWith(section);
 
     <nav class="nav" id="mainNav" aria-label={t(lang, "a11y.nav")}>
       {
-        navItems.map((item) => {
-          const active = isActive(item.section);
-          return (
-            <a href={item.href} class={active ? "is-active" : undefined} aria-current={active ? "page" : undefined}>
-              {t(lang, item.key)}
+        navEntries.map((entry, index) =>
+          entry.kind === "group" ? (
+            <div class="nav-group">
+              <button
+                type="button"
+                class={`nav-group__trigger${entry.active ? " is-active" : ""}`}
+                aria-expanded="false"
+                aria-controls={`nav-menu-${index}`}
+              >
+                <span>{t(lang, entry.key)}</span>
+                <span class="nav-group__caret" aria-hidden="true" />
+              </button>
+              <div class="nav-group__menu" id={`nav-menu-${index}`}>
+                {entry.items.map((item) => (
+                  <a
+                    href={item.href}
+                    class={item.active ? "is-active" : undefined}
+                    aria-current={item.active ? "page" : undefined}
+                  >
+                    {t(lang, item.key)}
+                  </a>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <a
+              href={entry.href}
+              class={entry.active ? "is-active" : undefined}
+              aria-current={entry.active ? "page" : undefined}
+            >
+              {t(lang, entry.key)}
             </a>
-          );
-        })
+          ),
+        )
       }
     </nav>
 
@@ -56,14 +100,30 @@ const isActive = (section: string) => path.startsWith(section);
 
 <div class="mobile-nav" id="mobileNav" popover="auto">
   {
-    navItems.map((item) => {
-      const active = isActive(item.section);
-      return (
-        <a href={item.href} aria-current={active ? "page" : undefined}>
-          {t(lang, item.key)}
+    navEntries.map((entry) =>
+      entry.kind === "group" ? (
+        <div class="mobile-nav__group">
+          <span class="mobile-nav__label">{t(lang, entry.key)}</span>
+          {entry.items.map((item) => (
+            <a
+              href={item.href}
+              class={item.active ? "is-active" : undefined}
+              aria-current={item.active ? "page" : undefined}
+            >
+              {t(lang, item.key)}
+            </a>
+          ))}
+        </div>
+      ) : (
+        <a
+          href={entry.href}
+          class={entry.active ? "is-active" : undefined}
+          aria-current={entry.active ? "page" : undefined}
+        >
+          {t(lang, entry.key)}
         </a>
-      );
-    })
+      ),
+    )
   }
   <LangSwitch lang={lang} {path} />
 </div>

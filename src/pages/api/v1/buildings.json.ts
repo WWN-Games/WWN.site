@@ -1,9 +1,9 @@
 import { getCollection } from "astro:content";
 import type { APIRoute } from "astro";
 
-import { byId, jsonResponse, withDerivedCard } from "./_shared";
+import { withDerivedCard } from "@/lib/cards";
 
-export const prerender = true;
+import { byId, jsonResponse } from "./_shared";
 
 export const GET: APIRoute = async () => {
   const entries = await getCollection("buildings");

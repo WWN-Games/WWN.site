@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { lang, headings } = Astro.props;
-/* В оглавление попадают только h2/h3 — как в legacy wiki.js. */
+/* В оглавление попадают только h2/h3. */
 const items = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 ---
 

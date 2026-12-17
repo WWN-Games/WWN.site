@@ -14,7 +14,12 @@
 
   const { route, counts, validation, git, open, onclose }: Props = $props();
 
-  const isArticles = $derived(route.view === "articles" || route.view === "article");
+  const isWikiArticles = $derived(
+    (route.view === "articles" || route.view === "article") && route.kind === "wiki",
+  );
+  const isTutorials = $derived(
+    (route.view === "articles" || route.view === "article") && route.kind === "tutorials",
+  );
   const activeCollection = $derived(
     route.view === "collections" || route.view === "item" ? route.name : "",
   );
@@ -22,7 +27,8 @@
 
   const items = $derived([
     { key: "dashboard", label: "Обзор", icon: "dashboard", href: "#/", count: null, active: route.view === "dashboard" },
-    { key: "articles", label: "Статьи", icon: "article", href: "#/articles", count: counts.articles, active: isArticles },
+    { key: "articles", label: "Статьи вики", icon: "article", href: "#/articles", count: counts.articles, active: isWikiArticles },
+    { key: "tutorials", label: "Туториалы", icon: "layers", href: "#/tutorials", count: counts.tutorials, active: isTutorials },
     { key: "news", label: "Новости", icon: "article", href: "#/collections/news", count: counts.news, active: activeCollection === "news" },
     { key: "ratings", label: "Рейтинг", icon: "shield", href: "#/collections/ratings", count: counts.ratings, active: activeCollection === "ratings" },
     { key: "units", label: "Юниты", icon: "cube", href: "#/collections/units", count: counts.units, active: activeCollection === "units" },

@@ -75,7 +75,9 @@ test.describe("Главная", () => {
 
   test("навигация между страницами переживает View Transitions", async ({ page }) => {
     await page.goto("./");
-    await page.locator('#mainNav a[href$="/wiki/"]').click();
+    const wikiGroup = page.locator('#mainNav .nav-group:has(a[href$="/wiki/"])');
+    await wikiGroup.locator(".nav-group__trigger").click();
+    await wikiGroup.locator('a[href$="/wiki/"]').click();
     await expect(page).toHaveURL(/\/wiki\/$/);
     await expect(page.locator("#wikiNav")).toBeVisible();
     await page.locator("#wikiNav a").first().click();

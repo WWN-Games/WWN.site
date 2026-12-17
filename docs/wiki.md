@@ -13,6 +13,10 @@
 
 `getStaticPaths()` берёт статьи из коллекции (`getEntries(lang)`), поэтому каждая статья — статическая страница. RU живёт в корне, EN — с префиксом `/en/` (i18n в `astro.config.ts`), base сайта — `/WWN.site`.
 
+## Туториалы
+
+Туториалы — отдельная коллекция `tutorials` (`src/content/tutorials/{ru,en}/<slug>.md`), а не раздел вики. Они не попадают в сайдбар, хаб, статистику, related и пейджер вики. Маршруты — `/tutorials/` и `/tutorials/<slug>/` (EN — `/en/...`), компоненты — `src/components/tutorials/`, данные — `src/lib/tutorials.ts`, стили хаба — `src/styles/tutorials.css`. У туториалов собственный сайдбар, пейджер и поиск с областью `/tutorials/`; поиск вики ограничен `/wiki/`. Подробности по контенту — `docs/content.md`.
+
 ## Навигация и блоки — из коллекций
 
 Всё считает `src/lib/wiki.ts` на сборке:
@@ -34,8 +38,8 @@
 ## Поиск
 
 - Pagefind (`astro-pagefind` в `astro.config.ts`) индексирует HTML на `pnpm build` и кладёт бандл в `dist/pagefind/`.
-- Индексируются только статьи: у `<article>` стоит `data-pagefind-body`, раздел — фильтр `data-pagefind-filter="section:<id>"`, заголовок — `data-pagefind-meta="title"`. Служебные блоки помечены `data-pagefind-ignore`.
-- UI — `src/components/search/WikiSearch.svelte` (в сайдбаре, Ctrl/Cmd+K): поиск, фильтры по разделам, недавние запросы. Загрузка бандла и хелперы URL — в `src/lib/search.ts`.
+- Индексируются только статьи вики и туториалов: у `<article>` стоит `data-pagefind-body`, раздел — фильтр `data-pagefind-filter="section:<id>"`, заголовок — `data-pagefind-meta="title"`. Служебные блоки помечены `data-pagefind-ignore`.
+- UI — `src/components/search/WikiSearch.svelte` (в сайдбаре, Ctrl/Cmd+K): поиск, фильтры по разделам, недавние запросы. Компонент принимает `searchScope: "wiki" | "tutorials"` и фильтрует выдачу по префиксу URL; у каждого скоупа свой ключ недавних запросов. Загрузка бандла и хелперы URL — в `src/lib/search.ts`.
 - В `pnpm dev` сервер отдаёт `/pagefind/` из `dist/`: если `pnpm build` ещё не запускался, поиск не заработает — соберите сайт или смотрите через `pnpm preview`.
 
 ## Локально
@@ -47,4 +51,4 @@ pnpm preview  # предпросмотр собранного сайта
 ```
 
 - Статьи — `docs/content.md`, данные базы — `docs/data.md`, ассеты — `docs/assets.md`.
-- В каждой статье есть ссылки «Редактировать» и «Сообщить» на GitHub: файл статьи — `src/content/wiki/<язык>/<slug>.md`.
+- В каждой статье есть ссылки «Редактировать» и «Сообщить» на GitHub: файл статьи — `src/content/wiki/<язык>/<slug>.md`, файл туториала — `src/content/tutorials/<язык>/<slug>.md`.

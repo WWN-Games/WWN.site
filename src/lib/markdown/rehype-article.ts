@@ -1,5 +1,5 @@
 /* ============================================================================
-   rehype-плагин: фичи оформления статей, потерянные при миграции.
+   rehype-плагин: оформление статей.
    1. Внешние ссылки — новая вкладка + класс .wiki-link--external (стрелка ↗).
    2. Одиночные картинки → <figure class="article__figure"> с подписью из alt;
       группы картинок в абзаце → .article__gallery.
@@ -29,9 +29,8 @@ const SOURCE_TITLES = new Set([
 
 function langOf(file: VFile): Lang {
   const normalized = (file.path ?? "").split("\\").join("/");
-  const relative = normalized.split("/wiki/")[1];
-  if (!relative) return "ru";
-  return relative.startsWith("en/") ? "en" : "ru";
+  const match = normalized.match(/(?:^|\/)content\/(?:wiki|tutorials)\/(ru|en)\//);
+  return match?.[1] === "en" ? "en" : "ru";
 }
 
 function textOf(node: Element): string {

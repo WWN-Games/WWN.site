@@ -21,7 +21,7 @@ const title = t(lang, "meta.title.home");
 const description = t(lang, "meta.desc");
 const url = `${SITE}${localeHref(lang, "")}`;
 
-/* JSON-LD из legacy index.html: WebSite + VideoGame, язык — по странице. */
+/* JSON-LD главной: WebSite + VideoGame, язык — по странице. */
 const jsonLd: Record<string, unknown> = {
   "@context": "https://schema.org",
   "@graph": [

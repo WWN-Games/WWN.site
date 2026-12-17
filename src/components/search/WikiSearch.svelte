@@ -5,10 +5,9 @@ import { iconSvg } from "@/components/ui/icon";
 import type { Lang } from "@/i18n";
 import {
   highlight,
-  isLangUrl,
+  isScopeUrl,
   loadPagefind,
   type PagefindResultData,
-  type PagefindResultRef,
   resetPagefind,
   sanitizePagefindExcerpt,
   sectionCounts,
@@ -40,6 +39,7 @@ interface Props {
   lang: Lang;
   sections: Section[];
   labels: Labels;
+  searchScope?: "wiki" | "tutorials";
 }
 
 interface FoundItem {
@@ -49,14 +49,14 @@ interface FoundItem {
   excerpt: string;
 }
 
-let { lang, sections, labels }: Props = $props();
+let { lang, sections, labels, searchScope = "wiki" }: Props = $props();
 
 const fmt = formatTemplate;
 
 const RECENT_MAX = 5;
 const RESULT_LIMIT = 12;
 const SEARCH_DELAY = 160;
-const recentKey = $derived(`wwn-wiki-search:${lang}`);
+const recentKey = $derived(`wwn-${searchScope}-search:${lang}`);
 
 let panel = $state<HTMLDialogElement | null>(null);
 let panelInput = $state<HTMLInputElement | null>(null);
@@ -70,8 +70,6 @@ let activeSection = $state("");
 let expanded = $state(false);
 let loading = $state(false);
 let failed = $state(false);
-let refs = $state<PagefindResultRef[]>([]);
-let loadedCount = $state(0);
 
 /* Гонки: ответ устаревшего запроса отбрасывается по номеру. */
 let searchSeq = 0;
@@ -79,9 +77,9 @@ let destroyed = false;
 
 const shortQuery = $derived(query.trim().length < 2);
 const foundCount = $derived(items.length);
-const hiddenCount = $derived(Math.max(0, refs.length - loadedCount));
+const hiddenCount = $derived(Math.max(0, items.length - RESULT_LIMIT));
 const visible = $derived(expanded ? items : items.slice(0, RESULT_LIMIT));
-/* Как в legacy: в чипах только разделы с совпадениями, с числом результатов. */
+/* В чипах только разделы с совпадениями, с числом результатов. */
 const filterSections = $derived(sections.filter((section) => (counts[section.id] ?? 0) > 0));
 const hintText = $derived(
   shortQuery
@@ -138,8 +136,6 @@ async function runSearch(): Promise<void> {
   if (term.length < 2) {
     items = [];
     counts = {};
-    refs = [];
-    loadedCount = 0;
     failed = false;
     loading = false;
     return;
@@ -158,13 +154,10 @@ async function runSearch(): Promise<void> {
     );
     if (seq !== searchSeq) return;
 
-    refs = response.results;
-    const batch = refs.slice(0, RESULT_LIMIT);
-    const data = await Promise.allSettled(batch.map((result) => result.data()));
+    const data = await Promise.allSettled(response.results.map((result) => result.data()));
     if (seq !== searchSeq) return;
 
-    loadedCount = batch.length;
-    const found = fulfilledData(data).filter((entry) => isLangUrl(entry.url, lang));
+    const found = fulfilledData(data).filter((entry) => isScopeUrl(entry.url, lang, searchScope));
     counts = sectionCounts(response);
     items = found.map((entry) => toFound(entry, term));
     loading = false;
@@ -172,29 +165,14 @@ async function runSearch(): Promise<void> {
     if (seq !== searchSeq) return;
     items = [];
     counts = {};
-    refs = [];
-    loadedCount = 0;
     failed = true;
     loading = false;
     void resetPagefind();
   }
 }
 
-/** Догружает оставшиеся результаты: изначально запрашиваются только первые 12. */
-async function expand(): Promise<void> {
-  if (expanded) return;
+function expand(): void {
   expanded = true;
-  const batch = refs.slice(loadedCount);
-  if (!batch.length) return;
-
-  const seq = searchSeq;
-  const term = query.trim();
-  const data = await Promise.allSettled(batch.map((result) => result.data()));
-  if (seq !== searchSeq) return;
-
-  loadedCount = refs.length;
-  const found = fulfilledData(data).filter((entry) => isLangUrl(entry.url, lang));
-  items = [...items, ...found.map((entry) => toFound(entry, term))];
 }
 
 const debouncedSearch = debounce(() => {
@@ -202,7 +180,7 @@ const debouncedSearch = debounce(() => {
 }, SEARCH_DELAY);
 
 function openDialog(seed = ""): void {
-  // как в legacy: панель всегда открывается с запросом-сидом (обычно пустым)
+  // Панель всегда открывается с запросом-сидом (обычно пустым).
   if (seed || query) query = seed;
   if (panelInput) panelInput.value = query;
   activeSection = "";
@@ -265,7 +243,9 @@ function onResultsKeydown(event: KeyboardEvent): void {
 
 /** Ссылка на раздел хаба из «ничего не найдено»: от текущей страницы к ./#wiki-cat-id. */
 function hubHref(sectionId: string): string {
-  const fallback = `${import.meta.env.BASE_URL}${lang === "en" ? "en/" : ""}wiki/`;
+  const prefix = `${import.meta.env.BASE_URL}${lang === "en" ? "en/" : ""}`;
+  if (searchScope === "tutorials") return `${prefix}tutorials/`;
+  const fallback = `${prefix}wiki/`;
   if (typeof window === "undefined") return `${fallback}#wiki-cat-${sectionId}`;
   const segments = stripBase(window.location.pathname)
     .replace(/\/+$/, "")
@@ -355,7 +335,7 @@ $effect(() => {
       >
     </search>
 
-    {#if !shortQuery && !failed}
+    {#if !shortQuery && !failed && sections.length > 0}
       <fieldset class="search-filters" id="searchFilters">
         <legend class="visually-hidden">{labels.title}</legend>
         <button
@@ -430,7 +410,7 @@ $effect(() => {
           </a>
         {/each}
         {#if !expanded && hiddenCount > 0}
-          <button type="button" class="search-more" onclick={() => void expand()}>
+          <button type="button" class="search-more" onclick={expand}>
             {fmt(labels.more, { n: hiddenCount })}
           </button>
         {/if}

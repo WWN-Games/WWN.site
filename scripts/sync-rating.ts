@@ -253,7 +253,7 @@ export function buildRatings(
   return ratings;
 }
 
-export interface RatingValidationOptions {
+interface RatingValidationOptions {
   existingRatings?: ReadonlyArray<Record<string, unknown>>;
   protectedIds?: Iterable<string>;
   minRetainedRatio?: number;

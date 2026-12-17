@@ -152,7 +152,7 @@ export function nextFocusIndex(
   return -1;
 }
 
-export type Debounced<Args extends unknown[]> = ((...args: Args) => void) & {
+type Debounced<Args extends unknown[]> = ((...args: Args) => void) & {
   cancel: () => void;
 };
 

@@ -1,0 +1,17 @@
+---
+import TutorialsArticlePage from "@/components/tutorials/TutorialsArticlePage.astro";
+import { getTutorialEntries, type TutorialEntry, tutorialSlug } from "@/lib/tutorials";
+
+export async function getStaticPaths() {
+  const entries = await getTutorialEntries("en");
+  return entries.map((entry) => ({ params: { slug: tutorialSlug(entry) }, props: { entry } }));
+}
+
+interface Props {
+  entry: TutorialEntry;
+}
+
+const { entry } = Astro.props;
+---
+
+<TutorialsArticlePage {entry} />

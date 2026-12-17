@@ -24,6 +24,19 @@ export default defineConfig({
   output: "static",
   trailingSlash: "always",
 
+  redirects: {
+    "/wiki/tutorials/death-star-complex/": `${BASE}/tutorials/death-star-complex/`,
+    "/wiki/tutorials/bug/": `${BASE}/tutorials/bug/`,
+    "/wiki/tutorials/veterancy/": `${BASE}/tutorials/veterancy/`,
+    "/wiki/tutorials/stun/": `${BASE}/tutorials/stun/`,
+    "/wiki/tutorials/spatial-rift/": `${BASE}/tutorials/spatial-rift/`,
+    "/en/wiki/tutorials/death-star-complex/": `${BASE}/en/tutorials/death-star-complex/`,
+    "/en/wiki/tutorials/bug/": `${BASE}/en/tutorials/bug/`,
+    "/en/wiki/tutorials/veterancy/": `${BASE}/en/tutorials/veterancy/`,
+    "/en/wiki/tutorials/stun/": `${BASE}/en/tutorials/stun/`,
+    "/en/wiki/tutorials/spatial-rift/": `${BASE}/en/tutorials/spatial-rift/`,
+  },
+
   i18n: {
     locales: ["ru", "en"],
     defaultLocale: "ru",

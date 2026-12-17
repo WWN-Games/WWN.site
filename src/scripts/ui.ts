@@ -24,6 +24,65 @@ function initNewBadges(): void {
   }
 }
 
+function initNavGroups(signal: AbortSignal): void {
+  const groups = [...document.querySelectorAll<HTMLElement>(".nav-group")];
+  if (!groups.length) return;
+
+  const setOpen = (group: HTMLElement, open: boolean): void => {
+    group.classList.toggle("is-open", open);
+    group
+      .querySelector<HTMLButtonElement>(".nav-group__trigger")
+      ?.setAttribute("aria-expanded", String(open));
+  };
+  const closeAll = (except?: HTMLElement): void => {
+    for (const group of groups) {
+      if (group !== except) setOpen(group, false);
+    }
+  };
+
+  for (const group of groups) {
+    const trigger = group.querySelector<HTMLButtonElement>(".nav-group__trigger");
+    if (!trigger) continue;
+    trigger.addEventListener(
+      "click",
+      () => {
+        const next = !group.classList.contains("is-open");
+        closeAll(group);
+        setOpen(group, next);
+      },
+      { signal },
+    );
+    group.addEventListener(
+      "focusout",
+      (event) => {
+        const next = event.relatedTarget;
+        if (!(next instanceof Node) || !group.contains(next)) setOpen(group, false);
+      },
+      { signal },
+    );
+  }
+
+  document.addEventListener(
+    "click",
+    (event) => {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      for (const group of groups) {
+        if (!group.contains(target)) setOpen(group, false);
+      }
+    },
+    { signal },
+  );
+
+  document.addEventListener(
+    "keydown",
+    (event) => {
+      if (event.key === "Escape") closeAll();
+    },
+    { signal },
+  );
+}
+
 function initMobileNav(signal: AbortSignal): void {
   const burger = document.querySelector<HTMLElement>("#burger");
   const mobileNav = document.querySelector<HTMLElement>("#mobileNav");
@@ -132,6 +191,7 @@ function boot(): void {
 
   initYear();
   initNewBadges();
+  initNavGroups(signal);
   initMobileNav(signal);
   initScroll(signal);
   initReveal();

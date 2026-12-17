@@ -164,7 +164,7 @@ const upgradeSchema = z.object({
 
 export type Upgrade = z.infer<typeof upgradeSchema>;
 
-export const FTL_JUMP_TYPES = ["siv", "plasma", "tele"] as const;
+const FTL_JUMP_TYPES = ["siv", "plasma", "tele"] as const;
 export type FtlJumpType = (typeof FTL_JUMP_TYPES)[number];
 
 const ftlJumpSchema = z.object({
@@ -363,8 +363,7 @@ export const videoSchema = z.object({
 
 export type VideoItem = z.infer<typeof videoSchema>;
 
-export const FEAT_TYPES = ["unit", "battle"] as const;
-export type FeatType = (typeof FEAT_TYPES)[number];
+const FEAT_TYPES = ["unit", "battle"] as const;
 
 export const featSchema = z.object({
   id: z.string().min(1),

@@ -23,9 +23,6 @@
   --gold: #ffc266;
   --gold-rgb: 255, 194, 102;
 
-  --green: #46d39a;
-  --green-rgb: 70, 211, 154;
-
   --ink: #03101d;
 
   --text: #eef5ff;
@@ -33,23 +30,11 @@
   --muted: #8ba6c9;
   --muted-2: #6c86a8;
 
-  /* семантические псевдонимы */
-  --color-bg: var(--bg-0);
+  /* семантические поверхности */
   --color-surface-1: rgba(148, 163, 184, 0.12);
   --color-surface-2: rgba(148, 163, 184, 0.2);
   --color-surface-3: rgba(148, 163, 184, 0.28);
   --color-surface-on: rgba(var(--cyan-rgb), 0.18);
-  --color-border: var(--line);
-  --color-border-strong: var(--line-strong);
-  --color-text: var(--text);
-  --color-text-soft: var(--text-soft);
-  --color-muted: var(--muted);
-  --color-muted-2: var(--muted-2);
-  --color-accent: var(--cyan);
-  --color-accent-hi: var(--cyan-hi);
-  --color-danger: var(--red);
-  --color-warning: var(--gold);
-  --color-success: var(--green);
 
   --surface-1: var(--color-surface-1);
   --surface-2: var(--color-surface-2);
@@ -62,7 +47,6 @@
   --surface-panel: linear-gradient(180deg, rgba(12, 25, 44, 0.72), rgba(6, 14, 27, 0.72));
 
   /* — отступы — */
-  --space-0: 0;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -73,9 +57,7 @@
   --space-8: 40px;
   --space-9: 48px;
   --space-10: 64px;
-  --space-11: 80px;
   --space-12: 96px;
-  --space-13: 120px;
 
   --page-pad: clamp(16px, 4vw, 32px);
   --section-space: clamp(64px, 8vw, 104px);
@@ -97,11 +79,9 @@
   --text-2xl: clamp(22px, 3vw, 30px);
   --text-section: clamp(25px, 3.4vw, 40px);
   --text-3xl: clamp(28px, 4vw, 44px);
-  --text-hero: clamp(34px, 5vw, 60px);
 
   --line-tight: 1.14;
   --line-normal: 1.6;
-  --line-relaxed: 1.75;
 
   --tracking-tight: 0.02em;
   --tracking-normal: 0.06em;
@@ -163,8 +143,6 @@
   --admin-surface: rgba(8, 17, 31, 0.82);
   --admin-surface-2: rgba(12, 25, 44, 0.9);
   --admin-panel-radius: var(--radius-4);
-  --admin-gap: var(--space-4);
-  --admin-panel-pad: var(--space-5);
 
   /* параметры появления блоков [data-reveal] */
   --reveal-duration: 0.5s;

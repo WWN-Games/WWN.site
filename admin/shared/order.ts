@@ -1,4 +1,4 @@
-export const ORDERED_COLLECTIONS = [
+const ORDERED_COLLECTIONS = [
   "factions",
   "sections",
   "maps",
@@ -8,14 +8,14 @@ export const ORDERED_COLLECTIONS = [
   "news",
 ] as const;
 
-export type OrderedCollection = (typeof ORDERED_COLLECTIONS)[number];
+type OrderedCollection = (typeof ORDERED_COLLECTIONS)[number];
 
 export function isOrderedCollection(value: string): value is OrderedCollection {
   return (ORDERED_COLLECTIONS as readonly string[]).includes(value);
 }
 
 /** Коллекции, где в списке админки порядок меняется перетаскиванием строк. */
-export const DRAG_ORDER_COLLECTIONS = [
+const DRAG_ORDER_COLLECTIONS = [
   "factions",
   "sections",
   "maps",

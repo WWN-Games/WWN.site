@@ -372,7 +372,7 @@ const DETAIL_LABEL_KEYS = {
 
 export type DetailLabels = { [K in keyof typeof DETAIL_LABEL_KEYS]: string };
 
-export function detailLabels(lang: Lang): DetailLabels {
+function detailLabels(lang: Lang): DetailLabels {
   return Object.fromEntries(
     Object.entries(DETAIL_LABEL_KEYS).map(([key, dictKey]) => [key, t(lang, dictKey)]),
   ) as DetailLabels;
@@ -465,7 +465,7 @@ export function pick(text: Text | undefined, lang: Lang): string {
   return text ? text[lang] : "";
 }
 
-/** Legacy-поле может быть массивом строк или локализованным текстом. */
+/** Поле может быть массивом строк или локализованным текстом. */
 export function pickList(value: string[] | Text | undefined, lang: Lang): string[] {
   if (value === undefined) return [];
   if (Array.isArray(value)) return value;
@@ -501,7 +501,7 @@ export function resolveImage(image: string | undefined, id: string): string | nu
  * Мини-иконка: явный путь, иначе стандартный img/database/mini/<id>.avif,
  * если файл уже лежит в public. Пустая строка скрывает иконку.
  */
-export function resolveMiniIcon(image: string | undefined, id: string): string | null {
+function resolveMiniIcon(image: string | undefined, id: string): string | null {
   if (image === "") return null;
   if (image) return href(image.replace(/^assets\//, ""));
   const fallback = `img/database/mini/${id}.avif`;

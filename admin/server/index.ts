@@ -15,6 +15,7 @@ import {
   deleteArticle,
   duplicateArticle,
   listArticles,
+  parseArticleKind,
   readArticle,
   reorderArticles,
   saveArticle,
@@ -83,6 +84,7 @@ async function bootstrap(): Promise<Bootstrap> {
     factions,
     tags,
     articles,
+    tutorials,
     units,
     buildings,
     misc,
@@ -99,7 +101,8 @@ async function bootstrap(): Promise<Bootstrap> {
     readSections(),
     readFactions(),
     readTags(),
-    listArticles(),
+    listArticles("wiki"),
+    listArticles("tutorials"),
     readItems<{ id: string }>("units"),
     readItems<{ id: string }>("buildings"),
     readItems<{ id: string }>("misc"),
@@ -125,7 +128,8 @@ async function bootstrap(): Promise<Bootstrap> {
     tags,
     counts: {
       articles: articles.length,
-      drafts: articles.filter((article) => article.draft).length,
+      tutorials: tutorials.length,
+      drafts: [...articles, ...tutorials].filter((article) => article.draft).length,
       units: units.length,
       buildings: buildings.length,
       misc: misc.length,
@@ -142,7 +146,7 @@ async function bootstrap(): Promise<Bootstrap> {
     validation,
     git,
     site: { running, url: SITE_DEV_URL },
-    recentArticles: articles.toSorted((a, b) => b.mtime - a.mtime).slice(0, 8),
+    recentArticles: [...articles, ...tutorials].toSorted((a, b) => b.mtime - a.mtime).slice(0, 8),
     warnings,
   };
 }
@@ -186,7 +190,10 @@ const apiRoutes: ApiRoute[] = [
   {
     method: "GET",
     pattern: new URLPattern({ pathname: "/api/articles" }),
-    handle: async ({ res }) => sendJson(res, 200, { items: await listArticles() }),
+    handle: async ({ res, url }) =>
+      sendJson(res, 200, {
+        items: await listArticles(parseArticleKind(url.searchParams.get("kind"))),
+      }),
   },
   {
     method: "GET",
@@ -194,7 +201,7 @@ const apiRoutes: ApiRoute[] = [
     handle: async ({ res, url }) => {
       const slug = url.searchParams.get("slug");
       if (!slug) throw new HttpError(400, "Нет параметра slug");
-      sendJson(res, 200, await readArticle(slug));
+      sendJson(res, 200, await readArticle(parseArticleKind(url.searchParams.get("kind")), slug));
     },
   },
   {
@@ -211,30 +218,42 @@ const apiRoutes: ApiRoute[] = [
     handle: async ({ res, url }) => {
       const slug = url.searchParams.get("slug");
       if (!slug) throw new HttpError(400, "Нет параметра slug");
-      sendJson(res, 200, { validation: await deleteArticle(slug) });
+      sendJson(res, 200, {
+        validation: await deleteArticle(parseArticleKind(url.searchParams.get("kind")), slug),
+      });
     },
   },
   {
     method: "POST",
     pattern: new URLPattern({ pathname: "/api/articles/reorder" }),
     handle: async ({ req, res }) => {
-      const body = (await readJsonBody(req)) as { section?: unknown; slugs?: unknown };
-      if (typeof body.section !== "string" || body.section.trim() === "") {
+      const body = (await readJsonBody(req)) as {
+        kind?: unknown;
+        section?: unknown;
+        slugs?: unknown;
+      };
+      const kind = parseArticleKind(body.kind);
+      const section = typeof body.section === "string" ? body.section : "";
+      if (kind === "wiki" && section.trim() === "") {
         throw new HttpError(400, "Не указан раздел");
       }
       const slugs = Array.isArray(body.slugs)
         ? body.slugs.filter((slug): slug is string => typeof slug === "string" && slug !== "")
         : [];
       if (slugs.length === 0) throw new HttpError(400, "Пустой список статей");
-      sendJson(res, 200, await reorderArticles(body.section, slugs));
+      sendJson(res, 200, await reorderArticles(kind, section, slugs));
     },
   },
   {
     method: "POST",
     pattern: new URLPattern({ pathname: "/api/article/duplicate" }),
     handle: async ({ req, res }) => {
-      const body = (await readJsonBody(req)) as { slug?: unknown };
-      sendJson(res, 200, await duplicateArticle(requireString(body.slug, "slug")));
+      const body = (await readJsonBody(req)) as { kind?: unknown; slug?: unknown };
+      sendJson(
+        res,
+        200,
+        await duplicateArticle(parseArticleKind(body.kind), requireString(body.slug, "slug")),
+      );
     },
   },
   {
@@ -242,16 +261,23 @@ const apiRoutes: ApiRoute[] = [
     pattern: new URLPattern({ pathname: "/api/preview" }),
     handle: async ({ req, res }) => {
       const body = (await readJsonBody(req)) as {
+        kind?: unknown;
         lang?: Lang;
         section?: unknown;
         slug?: unknown;
         body?: unknown;
       };
+      const kind = parseArticleKind(body.kind);
       const lang = body.lang === "en" ? "en" : "ru";
       const section = typeof body.section === "string" ? body.section : "misc";
-      const slug = typeof body.slug === "string" ? body.slug : `${section}/preview`;
+      const slug =
+        typeof body.slug === "string" && body.slug.trim() !== ""
+          ? body.slug
+          : kind === "tutorials"
+            ? "preview"
+            : `${section}/preview`;
       const text = typeof body.body === "string" ? body.body : "";
-      sendJson(res, 200, await renderPreview({ lang, section, slug, body: text }));
+      sendJson(res, 200, await renderPreview({ kind, lang, section, slug, body: text }));
     },
   },
   {
@@ -260,6 +286,7 @@ const apiRoutes: ApiRoute[] = [
     handle: async ({ req, res }) => {
       const body = (await readJsonBody(req)) as {
         kind?: UploadKind;
+        articleKind?: unknown;
         filename?: unknown;
         dataUrl?: unknown;
         slug?: unknown;
@@ -282,6 +309,7 @@ const apiRoutes: ApiRoute[] = [
         200,
         await saveUpload({
           kind: body.kind,
+          articleKind: parseArticleKind(body.articleKind),
           filename: typeof body.filename === "string" ? body.filename : "image",
           dataUrl: requireString(body.dataUrl, "dataUrl"),
           slug: typeof body.slug === "string" ? body.slug : undefined,

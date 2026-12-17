@@ -19,7 +19,7 @@
 | `news.json` | `news` | новости главной и страницы `/news/` |
 | `ratings.json` | `ratings` | рейтинг: ник и числовой рейтинг |
 
-- В JSON допустимы ключи-комментарии `_schema`/`_comment`: загрузчик читает только массив (`units`, `buildings`, `factions`, `tags`, `sections`).
+- В JSON допустимы ключи-комментарии `_schema`/`_comment`: загрузчик читает только массив соответствующей коллекции.
 - Все подписи — `{ "ru": "...", "en": "..." }`. Если `en` не писать, он станет равен `ru` (нормализация на границе данных). **Русский — источник истины.**
 
 ## Карточки: units.json, buildings.json и misc.json
@@ -193,7 +193,7 @@
 
 ## Разделы вики: sections.json
 
-`id` = папка в `src/content/wiki/<язык>/` и якорь `#wiki-cat-<id>` на хабе; `icon` — одна из `book | shield | cube | gear | compass | users | clock | rocket | chat | school`; `order` уникален; `title`, `desc` — `{ ru, en }`; `showEmpty` — показывать раздел на хабе без статей (сейчас у `tutorials`). Статьи внутри раздела не перечисляются: они берутся из front matter самих статей (см. `docs/content.md`).
+`id` = папка в `src/content/wiki/<язык>/` и якорь `#wiki-cat-<id>` на хабе; `icon` — одна из `book | shield | cube | gear | compass | users | clock | rocket | chat | school`; `order` уникален; `title`, `desc` — `{ ru, en }`; `showEmpty` — показывать раздел на хабе без статей. Статьи внутри раздела не перечисляются: они берутся из front matter самих статей (см. `docs/content.md`). Туториалы в `sections.json` не входят — это отдельная коллекция `src/content/tutorials/`.
 
 ## Карты, галерея, видео, подвиги
 

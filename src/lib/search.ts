@@ -20,7 +20,7 @@ export interface PagefindResultData {
 }
 
 /** Ссылка на результат до загрузки данных. */
-export interface PagefindResultRef {
+interface PagefindResultRef {
   id: string;
   score: number;
   data: () => Promise<PagefindResultData>;
@@ -124,10 +124,18 @@ export function withBase(url: string, base: string = BASE_URL): string {
 }
 
 /** EN-страницы живут под /en/, остальные — RU (язык по умолчанию без префикса). */
-export function isLangUrl(url: string, lang: Lang): boolean {
+function isLangUrl(url: string, lang: Lang): boolean {
   const path = stripBase(url);
   const isEn = path === "/en" || path.startsWith("/en/");
   return lang === "en" ? isEn : !isEn;
+}
+
+/** Проверяет, относится ли результат поиска к нужному языку и разделу сайта. */
+export function isScopeUrl(url: string, lang: Lang, scope: "wiki" | "tutorials"): boolean {
+  if (!isLangUrl(url, lang)) return false;
+  let path = stripBase(url);
+  if (lang === "en") path = path.slice(3) || "/";
+  return scope === "tutorials" ? path.startsWith("/tutorials/") : path.startsWith("/wiki/");
 }
 
 /** id раздела из фильтров результата (data-pagefind-filter="section"). */

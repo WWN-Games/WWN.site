@@ -18,8 +18,11 @@
       case "dashboard":
         return ["Обзор"];
       case "articles":
-        return ["Статьи"];
+        return [route.kind === "tutorials" ? "Туториалы" : "Статьи"];
       case "article": {
+        if (route.kind === "tutorials") {
+          return ["Туториалы", route.slug ?? "Новый туториал"];
+        }
         if (!route.slug) return ["Статьи", "Новая статья"];
         const sectionId = route.slug.split("/")[0] ?? "";
         const section = bootstrap.sections.find((item) => item.id === sectionId);

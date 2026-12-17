@@ -3,8 +3,7 @@ import { getCollection } from "astro:content";
 import { existsSync } from "node:fs";
 import path from "node:path";
 
-import PageIntro from "@/components/ui/PageIntro.astro";
-import { t } from "@/i18n";
+import { plural, t } from "@/i18n";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { isBadgeNew } from "@/lib/cards";
 import { collectionJsonLd } from "@/lib/seo";
@@ -28,6 +27,34 @@ const jsonLd = collectionJsonLd({
   description,
   count: entries.length,
 });
+
+const mapWord = (count: number) =>
+  plural(lang, count, {
+    one: t(lang, "maps.cards.one"),
+    few: t(lang, "maps.cards.few"),
+    many: t(lang, "maps.cards.many"),
+    other: t(lang, "maps.cards.other"),
+  });
+const modeWord = (count: number) =>
+  plural(lang, count, {
+    one: t(lang, "maps.modes.one"),
+    few: t(lang, "maps.modes.few"),
+    many: t(lang, "maps.modes.many"),
+    other: t(lang, "maps.modes.other"),
+  });
+
+const grouped = new Map<string, typeof entries>();
+for (const entry of entries) {
+  const mode = entry.data.mode?.[lang] ?? t(lang, "maps.otherMode");
+  const list = grouped.get(mode);
+  if (list) list.push(entry);
+  else grouped.set(mode, [entry]);
+}
+const modeGroups = [...grouped.entries()].map(([mode, items], index) => ({
+  mode,
+  items,
+  index,
+}));
 ---
 
 <BaseLayout
@@ -39,68 +66,126 @@ const jsonLd = collectionJsonLd({
 >
   <section class="section section--bordered">
     <div class="wrap">
-      <PageIntro
-        kicker={t(lang, "maps.kicker")}
-        title={t(lang, "maps.title")}
-        subtitle={t(lang, "maps.subtitle")}
-      />
+      <header class="maps-header">
+        <div class="maps-header__text">
+          <span class="kicker">{t(lang, "maps.kicker")}</span>
+          <h1>{t(lang, "maps.title")}</h1>
+          <p>{t(lang, "maps.subtitle")}</p>
+        </div>
+        <div class="maps-header__stats">
+          <span><b>{formatNumber(entries.length, lang)}</b>{mapWord(entries.length)}</span>
+          <span><b>{formatNumber(modeGroups.length, lang)}</b>{modeWord(modeGroups.length)}</span>
+        </div>
+      </header>
 
       {
         entries.length > 0 ? (
-          <div class="catalog-grid">
-            {entries.map((entry) => {
-              const data = entry.data;
-              const showNew = isBadgeNew(data.new, data.newUntil);
-              const defaultImage = `img/maps/${entry.id}.avif`;
-              const image =
-                data.image || existsSync(path.join(publicRoot, defaultImage))
-                  ? href(data.image ?? defaultImage)
-                  : null;
-              return (
-                <article class="catalog-card map-card" style="--faction-color:#29b8ff">
-                  {showNew && (
-                    <span class="badge-new" data-new-until={data.newUntil}>
-                      {t(lang, "database.new")}
-                    </span>
-                  )}
-                  {image ? (
-                    <a class="catalog-card__media map-card__img" href={image} target="_blank" rel="noopener">
-                      <img src={image} alt={data.name[lang]} width="640" height="360" loading="lazy" />
-                    </a>
-                  ) : (
-                    <div class="catalog-card__media map-card__img map-card__img--empty">{data.name[lang].slice(0, 2)}</div>
-                  )}
-                  <h2 class="catalog-card__title">{data.name[lang]}</h2>
-                  <div class="catalog-card__meta map-card__chips">
-                    {data.players !== undefined && (
-                      <span class="chip">
-                        {t(lang, "maps.players")}: {formatNumber(data.players, lang)}
-                      </span>
-                    )}
-                    {data.mode && <span class="chip">{data.mode[lang]}</span>}
-                    {data.size && (
-                      <span class="chip">
-                        {t(lang, "maps.size")}: {data.size[lang]}
-                      </span>
-                    )}
-                    {data.author && (
-                      <span class="chip">
-                        {t(lang, "maps.author")}: {data.author[lang]}
-                      </span>
-                    )}
-                  </div>
-                  <p class="catalog-card__desc">{data.desc[lang]}</p>
-                  {data.download && (
-                    <div class="catalog-card__footer">
-                      <a class="btn btn--sm" href={data.download} target="_blank" rel="noopener">
-                        {t(lang, "maps.download")}
-                      </a>
-                    </div>
-                  )}
-                </article>
-              );
-            })}
-          </div>
+          <>
+            <nav class="maps-modes" aria-label={t(lang, "maps.modeNav")}>
+              {modeGroups.map((group) => (
+                <a href={`#map-mode-${group.index + 1}`}>
+                  {group.mode}
+                  <span>{group.items.length}</span>
+                </a>
+              ))}
+            </nav>
+
+            {modeGroups.map((group) => (
+              <section
+                class="maps-group"
+                id={`map-mode-${group.index + 1}`}
+                aria-labelledby={`map-mode-${group.index + 1}-title`}
+              >
+                <header class="maps-group__head">
+                  <h2 id={`map-mode-${group.index + 1}-title`}>{group.mode}</h2>
+                  <span>
+                    {group.items.length} {mapWord(group.items.length)}
+                  </span>
+                </header>
+
+                <div class="maps-grid">
+                  {group.items.map((entry) => {
+                    const data = entry.data;
+                    const showNew = isBadgeNew(data.new, data.newUntil);
+                    const defaultImage = `img/maps/${entry.id}.avif`;
+                    const image =
+                      data.image || existsSync(path.join(publicRoot, defaultImage))
+                        ? href(data.image ?? defaultImage)
+                        : null;
+                    const hasFacts =
+                      data.players !== undefined || Boolean(data.size) || Boolean(data.author);
+                    return (
+                      <article class="map-tile">
+                        <div class="map-tile__media">
+                          {image ? (
+                            <a
+                              href={image}
+                              target="_blank"
+                              rel="noopener"
+                              aria-label={`${data.name[lang]} — ${t(lang, "maps.openImage")}`}
+                            >
+                              <img
+                                src={image}
+                                alt={data.name[lang]}
+                                width="500"
+                                height="500"
+                                decoding="async"
+                              />
+                            </a>
+                          ) : (
+                            <span class="map-tile__placeholder">{data.name[lang].slice(0, 2)}</span>
+                          )}
+                        </div>
+
+                        <div class="map-tile__body">
+                          <div class="map-tile__head">
+                            <h3>{data.name[lang]}</h3>
+                            {showNew && (
+                              <span class="badge-new" data-new-until={data.newUntil}>
+                                {t(lang, "database.new")}
+                              </span>
+                            )}
+                          </div>
+                          <p class="map-tile__desc">{data.desc[lang]}</p>
+
+                          {hasFacts && (
+                            <dl class="map-tile__facts">
+                              {data.players !== undefined && (
+                                <div>
+                                  <dt>{t(lang, "maps.players")}</dt>
+                                  <dd>{formatNumber(data.players, lang)}</dd>
+                                </div>
+                              )}
+                              {data.size && (
+                                <div>
+                                  <dt>{t(lang, "maps.size")}</dt>
+                                  <dd>{data.size[lang]}</dd>
+                                </div>
+                              )}
+                              {data.author && (
+                                <div>
+                                  <dt>{t(lang, "maps.author")}</dt>
+                                  <dd>{data.author[lang]}</dd>
+                                </div>
+                              )}
+                            </dl>
+                          )}
+
+                          {data.download && (
+                            <div class="map-tile__foot">
+                              <a class="btn btn--sm" href={data.download} target="_blank" rel="noopener">
+                                {t(lang, "maps.download")}
+                              </a>
+                            </div>
+                          )}
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </section>
+            ))}
+          </>
         ) : (
           <p class="empty-block">{t(lang, "maps.empty")}</p>
         )
@@ -110,20 +195,242 @@ const jsonLd = collectionJsonLd({
 </BaseLayout>
 
 <style>
-  .map-card {
-    border-top: 2px solid var(--cyan);
+  .maps-header {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 32px;
+    margin-bottom: 24px;
+    padding: clamp(24px, 4vw, 38px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(560px 320px at 92% 0%, rgba(var(--cyan-rgb), 0.14), transparent 65%),
+      linear-gradient(135deg, rgba(13, 29, 51, 0.94), rgba(5, 11, 21, 0.98));
+    overflow: hidden;
   }
-  .map-card :global(.badge-new) {
-    position: absolute;
-    top: var(--space-3);
-    right: var(--space-3);
-    z-index: 1;
+  .maps-header__text {
+    max-width: 680px;
   }
-  .map-card__img--empty {
+  .maps-header__text h1 {
+    margin: 10px 0 8px;
+    font-family: var(--font-display);
+    font-size: clamp(30px, 4.5vw, 46px);
+    font-weight: 400;
+    line-height: 1.08;
+    color: #fff;
+  }
+  .maps-header__text p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .maps-header__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 26px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .maps-header__stats b {
+    display: block;
+    margin-bottom: 2px;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: #fff;
+  }
+
+  .maps-modes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 34px;
+  }
+  .maps-modes a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: rgba(9, 19, 34, 0.55);
+    transition:
+      color 0.18s,
+      border-color 0.18s,
+      background 0.18s;
+  }
+  .maps-modes a:hover {
+    color: #fff;
+    border-color: var(--line-strong);
+    background: rgba(18, 40, 68, 0.55);
+  }
+  .maps-modes span {
+    padding: 1px 7px;
+    font-size: 10px;
+    color: var(--cyan-hi);
+    border: 1px solid rgba(var(--cyan-rgb), 0.25);
+    border-radius: var(--radius-pill);
+    background: rgba(var(--cyan-rgb), 0.08);
+  }
+
+  .maps-group + .maps-group {
+    margin-top: 42px;
+  }
+  .maps-group__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px 14px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .maps-group__head h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.1;
+    color: #fff;
+  }
+  .maps-group__head span {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .maps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 265px), 1fr));
+    gap: 18px;
+  }
+
+  .map-tile {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: rgba(8, 17, 31, 0.82);
+    transition:
+      transform 0.18s var(--ease-out),
+      border-color 0.18s,
+      background 0.18s;
+  }
+  .map-tile:hover {
+    transform: translateY(-2px);
+    border-color: var(--line-strong);
+    background: rgba(14, 30, 52, 0.84);
+  }
+
+  .map-tile__media {
+    position: relative;
     display: grid;
     place-items: center;
+    aspect-ratio: 1 / 1;
+    margin: 12px 12px 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: #040a14;
+  }
+  .map-tile__media a {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+  }
+  .map-tile__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: filter 0.2s;
+  }
+  .map-tile:hover .map-tile__media img {
+    filter: brightness(1.05);
+  }
+  .map-tile__placeholder {
     font-family: var(--font-display);
     font-size: 34px;
     color: var(--cyan);
+  }
+
+  .map-tile__body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px 16px;
+    flex: 1;
+  }
+  .map-tile__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .map-tile__head h3 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.25;
+    color: #fff;
+    overflow-wrap: anywhere;
+  }
+  .map-tile__desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .map-tile__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    gap: 8px 12px;
+    margin: 2px 0 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .map-tile__facts div {
+    min-width: 0;
+  }
+  .map-tile__facts dt {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+  }
+  .map-tile__facts dd {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--text-soft);
+    overflow-wrap: anywhere;
+  }
+  .map-tile__foot {
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  @media (max-width: 680px) {
+    .maps-header {
+      padding: 22px 18px;
+    }
+    .maps-header__stats {
+      gap: 14px 22px;
+    }
+    .maps-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

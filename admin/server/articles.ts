@@ -9,6 +9,7 @@ import { isSlug } from "../shared/slug.ts";
 import type {
   Article,
   ArticleFile,
+  ArticleKind,
   ArticleSaveInput,
   ArticleSummary,
   Lang,
@@ -18,7 +19,10 @@ import { readSections } from "./data.ts";
 import { atomicWrite, fileExists, HttpError, isInside, readText, toPosix } from "./http.ts";
 import { runValidation } from "./validation.ts";
 
-const WIKI_ROOT = path.join(SITE_ROOT, "src/content/wiki");
+const CONTENT_ROOTS: Record<ArticleKind, string> = {
+  wiki: path.join(SITE_ROOT, "src/content/wiki"),
+  tutorials: path.join(SITE_ROOT, "src/content/tutorials"),
+};
 const LANGS: Lang[] = ["ru", "en"];
 
 interface ParsedFile extends WikiFrontMatter {
@@ -28,11 +32,31 @@ interface ParsedFile extends WikiFrontMatter {
   exists: boolean;
 }
 
-function articlePath(lang: Lang, slug: string): string {
-  const root = path.resolve(WIKI_ROOT, lang);
+export function parseArticleKind(value: unknown): ArticleKind {
+  return value === "tutorials" ? "tutorials" : "wiki";
+}
+
+function articlePath(kind: ArticleKind, lang: Lang, slug: string): string {
+  const root = path.resolve(CONTENT_ROOTS[kind], lang);
   const target = path.resolve(root, `${slug}.md`);
   if (!isInside(root, target)) throw new HttpError(400, "Некорректный путь статьи");
   return target;
+}
+
+function validateSlug(kind: ArticleKind, slug: string): void {
+  const parts = slug.split("/");
+  if (kind === "tutorials") {
+    if (parts.length !== 1 || !isSlug(parts[0] ?? "")) {
+      throw new HttpError(
+        400,
+        "Slug туториала должен содержать только строчную латиницу, цифры и дефис",
+      );
+    }
+    return;
+  }
+  if (parts.length !== 2 || !parts[0] || !isSlug(parts[1] ?? "")) {
+    throw new HttpError(400, "Некорректный slug статьи");
+  }
 }
 
 function serializeArticle(file: ParsedFile): string {
@@ -48,8 +72,8 @@ function serializeArticle(file: ParsedFile): string {
   return serializeArticleFrontMatter(data, file.body.trimEnd(), file.extra);
 }
 
-async function readOne(lang: Lang, slug: string): Promise<ParsedFile | null> {
-  const file = articlePath(lang, slug);
+async function readOne(kind: ArticleKind, lang: Lang, slug: string): Promise<ParsedFile | null> {
+  const file = articlePath(kind, lang, slug);
   if (!(await fileExists(file))) return null;
   const relative = toPosix(path.relative(SITE_ROOT, file));
   const raw = await readText(file);
@@ -99,22 +123,22 @@ async function walk(dir: string, prefix = ""): Promise<string[]> {
   return result.toSorted((a, b) => a.localeCompare(b));
 }
 
-export async function listArticles(): Promise<ArticleSummary[]> {
+export async function listArticles(kind: ArticleKind = "wiki"): Promise<ArticleSummary[]> {
   const sections = await readSections();
   const sectionOrder = new Map(sections.map((section) => [section.id, section.order]));
   const slugs = new Set<string>();
   for (const lang of LANGS) {
-    for (const slug of await walk(path.join(WIKI_ROOT, lang))) slugs.add(slug);
+    for (const slug of await walk(path.join(CONTENT_ROOTS[kind], lang))) slugs.add(slug);
   }
 
   const summaries: ArticleSummary[] = [];
   for (const slug of slugs) {
-    const section = slug.split("/")[0] ?? "";
+    const section = kind === "wiki" ? (slug.split("/")[0] ?? "") : "";
     let ru: ParsedFile | null = null;
     let en: ParsedFile | null = null;
     let error: string | undefined;
     try {
-      [ru, en] = await Promise.all([readOne("ru", slug), readOne("en", slug)]);
+      [ru, en] = await Promise.all([readOne(kind, "ru", slug), readOne(kind, "en", slug)]);
     } catch (cause) {
       error = cause instanceof Error ? cause.message : String(cause);
     }
@@ -130,6 +154,7 @@ export async function listArticles(): Promise<ArticleSummary[]> {
       }
     }
     summaries.push({
+      kind,
       slug,
       section,
       title: { ru: ru?.title ?? "", en: en?.title ?? "" },
@@ -149,24 +174,24 @@ export async function listArticles(): Promise<ArticleSummary[]> {
   }
 
   return summaries.toSorted((a, b) => {
-    const sectionA = sectionOrder.get(a.section) ?? 999;
-    const sectionB = sectionOrder.get(b.section) ?? 999;
-    return (
-      sectionA - sectionB ||
-      a.section.localeCompare(b.section) ||
-      a.order - b.order ||
-      a.title.ru.localeCompare(b.title.ru, "ru")
-    );
+    if (kind === "wiki") {
+      const sectionA = sectionOrder.get(a.section) ?? 999;
+      const sectionB = sectionOrder.get(b.section) ?? 999;
+      const diff =
+        sectionA - sectionB ||
+        a.section.localeCompare(b.section) ||
+        a.order - b.order ||
+        a.title.ru.localeCompare(b.title.ru, "ru");
+      if (diff !== 0) return diff;
+    }
+    return a.order - b.order || a.title.ru.localeCompare(b.title.ru, "ru");
   });
 }
 
-export async function readArticle(slug: string): Promise<Article> {
-  const parts = slug.split("/");
-  if (parts.length !== 2 || !parts[0] || !isSlug(parts[1] ?? "")) {
-    throw new HttpError(400, "Некорректный slug статьи");
-  }
-  const [section] = parts as [string, string];
-  const [ru, en] = await Promise.all([readOne("ru", slug), readOne("en", slug)]);
+export async function readArticle(kind: ArticleKind, slug: string): Promise<Article> {
+  validateSlug(kind, slug);
+  const section = kind === "wiki" ? (slug.split("/")[0] ?? "") : "";
+  const [ru, en] = await Promise.all([readOne(kind, "ru", slug), readOne(kind, "en", slug)]);
   if (!ru && !en) throw new HttpError(404, `Статья «${slug}» не найдена`);
 
   const base = ru ?? en;
@@ -174,7 +199,7 @@ export async function readArticle(slug: string): Promise<Article> {
     title: "",
     desc: "",
     body: "",
-    file: toPosix(path.relative(SITE_ROOT, articlePath(lang, slug))),
+    file: toPosix(path.relative(SITE_ROOT, articlePath(kind, lang, slug))),
     exists: false,
   });
   const toFile = (file: ParsedFile | null, lang: Lang): ArticleFile =>
@@ -190,6 +215,7 @@ export async function readArticle(slug: string): Promise<Article> {
       : empty(lang);
 
   return {
+    kind,
     slug,
     section,
     order: base?.order ?? 1,
@@ -209,21 +235,22 @@ export async function saveArticle(input: ArticleSaveInput): Promise<{
   validation: ReturnType<typeof runValidation>;
 }> {
   if (input === null || typeof input !== "object") throw new HttpError(400, "Нет данных статьи");
+  const kind = parseArticleKind(input.kind);
   const sections = await readSections();
-  if (!sections.some((section) => section.id === input.section)) {
-    throw new HttpError(400, `Неизвестный раздел «${input.section}»`);
+
+  if (kind === "wiki") {
+    if (!sections.some((section) => section.id === input.section)) {
+      throw new HttpError(400, `Неизвестный раздел «${input.section}»`);
+    }
+    const parts = input.slug.split("/");
+    if (parts.length !== 2 || parts[0] !== input.section || !isSlug(parts[1] ?? "")) {
+      throw new HttpError(400, "Slug должен быть в формате «раздел/статья» и содержать латиницу");
+    }
+  } else {
+    validateSlug(kind, input.slug);
   }
 
-  const parts = input.slug.split("/");
-  if (parts.length !== 2 || parts[0] !== input.section || !isSlug(parts[1] ?? "")) {
-    throw new HttpError(400, "Slug должен быть в формате «раздел/статья» и содержать латиницу");
-  }
-  if (input.originalSlug) {
-    const originalParts = input.originalSlug.split("/");
-    if (originalParts.length !== 2 || !originalParts[0] || !isSlug(originalParts[1] ?? "")) {
-      throw new HttpError(400, "Некорректный originalSlug");
-    }
-  }
+  if (input.originalSlug) validateSlug(kind, input.originalSlug);
   if (!isRealDate(input.updated)) throw new HttpError(400, "Дата должна быть в формате YYYY-MM-DD");
   if (typeof input.draft !== "boolean") throw new HttpError(400, "draft должен быть boolean");
   if (typeof input.new !== "boolean") throw new HttpError(400, "new должен быть boolean");
@@ -244,19 +271,22 @@ export async function saveArticle(input: ArticleSaveInput): Promise<{
     }
   }
 
-  const all = await listArticles();
+  const all = await listArticles(kind);
   const original = input.originalSlug
     ? all.find((article) => article.slug === input.originalSlug)
     : undefined;
+  const sameSection = kind !== "wiki" || original?.section === input.section;
   const order =
-    original && original.section === input.section
+    original && sameSection
       ? original.order
-      : nextOrder(all.filter((article) => article.section === input.section));
+      : nextOrder(
+          kind === "wiki" ? all.filter((article) => article.section === input.section) : all,
+        );
 
   const oldPaths = input.originalSlug
-    ? LANGS.map((lang) => articlePath(lang, input.originalSlug as string))
+    ? LANGS.map((lang) => articlePath(kind, lang, input.originalSlug as string))
     : [];
-  const newPaths = LANGS.map((lang) => articlePath(lang, input.slug));
+  const newPaths = LANGS.map((lang) => articlePath(kind, lang, input.slug));
   const renaming = Boolean(input.originalSlug && input.originalSlug !== input.slug);
   if (renaming) {
     for (const target of newPaths) {
@@ -279,7 +309,7 @@ export async function saveArticle(input: ArticleSaveInput): Promise<{
   }
 
   const oldFiles = input.originalSlug
-    ? await Promise.all(LANGS.map((lang) => readOne(lang, input.originalSlug as string)))
+    ? await Promise.all(LANGS.map((lang) => readOne(kind, lang, input.originalSlug as string)))
     : [null, null];
 
   for (const [index, lang] of LANGS.entries()) {
@@ -307,24 +337,27 @@ export async function saveArticle(input: ArticleSaveInput): Promise<{
   }
 
   return {
-    article: await readArticle(input.slug),
+    article: await readArticle(kind, input.slug),
     validation: runValidation(),
   };
 }
 
 export async function reorderArticles(
+  kind: ArticleKind,
   section: string,
   slugs: string[],
 ): Promise<{
   articles: ArticleSummary[];
   validation: ReturnType<typeof runValidation>;
 }> {
-  const sections = await readSections();
-  if (!sections.some((entry) => entry.id === section)) {
-    throw new HttpError(400, `Неизвестный раздел «${section}»`);
+  if (kind === "wiki") {
+    const sections = await readSections();
+    if (!sections.some((entry) => entry.id === section)) {
+      throw new HttpError(400, `Неизвестный раздел «${section}»`);
+    }
   }
-  const all = await listArticles();
-  const inSection = all.filter((article) => article.section === section);
+  const all = await listArticles(kind);
+  const inSection = kind === "wiki" ? all.filter((article) => article.section === section) : all;
   if (inSection.some((article) => article.error)) {
     throw new HttpError(409, "В разделе есть статьи с ошибками — сначала исправьте их");
   }
@@ -341,7 +374,7 @@ export async function reorderArticles(
     const order = index + 1;
     const current = inSection.find((article) => article.slug === slug);
     if (!current || current.order === order) continue;
-    const files = await Promise.all(LANGS.map((lang) => readOne(lang, slug)));
+    const files = await Promise.all(LANGS.map((lang) => readOne(kind, lang, slug)));
     for (const file of files) {
       if (!file || file.order === order) continue;
       await atomicWrite(path.join(SITE_ROOT, file.file), serializeArticle({ ...file, order }));
@@ -349,39 +382,43 @@ export async function reorderArticles(
   }
 
   return {
-    articles: await listArticles(),
+    articles: await listArticles(kind),
     validation: runValidation(),
   };
 }
 
-export async function deleteArticle(slug: string): Promise<ReturnType<typeof runValidation>> {
-  const parts = slug.split("/");
-  if (parts.length !== 2 || !parts[0] || !isSlug(parts[1] ?? "")) {
-    throw new HttpError(400, "Некорректный slug статьи");
-  }
-  const paths = LANGS.map((lang) => articlePath(lang, slug));
+export async function deleteArticle(
+  kind: ArticleKind,
+  slug: string,
+): Promise<ReturnType<typeof runValidation>> {
+  validateSlug(kind, slug);
+  const paths = LANGS.map((lang) => articlePath(kind, lang, slug));
   const existed = await Promise.all(paths.map((file) => fileExists(file)));
   if (!existed.some(Boolean)) throw new HttpError(404, `Статья «${slug}» не найдена`);
   for (const file of paths) await fs.rm(file, { force: true });
   return runValidation();
 }
 
-export async function duplicateArticle(slug: string): Promise<{
+export async function duplicateArticle(
+  kind: ArticleKind,
+  slug: string,
+): Promise<{
   article: Article;
   validation: ReturnType<typeof runValidation>;
 }> {
-  const source = await readArticle(slug);
+  const source = await readArticle(kind, slug);
   const section = source.section;
   let candidate = `${slug}-copy`;
   let counter = 2;
   while (
-    (await fileExists(articlePath("ru", candidate))) ||
-    (await fileExists(articlePath("en", candidate)))
+    (await fileExists(articlePath(kind, "ru", candidate))) ||
+    (await fileExists(articlePath(kind, "en", candidate)))
   ) {
     candidate = `${slug}-copy-${counter}`;
     counter += 1;
   }
   return saveArticle({
+    kind,
     section,
     slug: candidate,
     updated: todayIso(),

@@ -16,6 +16,7 @@ import { expectedWeaponEnglishName } from "../src/lib/weapon-fields.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const WIKI_DIR = path.join(ROOT, "src", "content", "wiki");
+const TUTORIALS_DIR = path.join(ROOT, "src", "content", "tutorials");
 const DATA_DIR = path.join(ROOT, "src", "data");
 const PUBLIC_DIR = path.join(ROOT, "public");
 
@@ -25,6 +26,7 @@ type Lang = (typeof LANGS)[number];
 interface Article {
   file: string;
   lang: Lang;
+  collection: "wiki" | "tutorials";
   section: string;
   slug: string;
   dir: string;
@@ -146,12 +148,9 @@ export function validateContent(): string[] {
     }
   }
 
-  // --- статьи вики ------------------------------------------------------------
-  const articles: Article[] = [];
-  const slugsByLang = new Map<Lang, Set<string>>(LANGS.map((lang) => [lang, new Set<string>()]));
-  const publishedSlugsByLang = new Map<Lang, Set<string>>(
-    LANGS.map((lang) => [lang, new Set<string>()]),
-  );
+  // --- статьи вики и туториалов ----------------------------------------------
+  const wikiArticles: Article[] = [];
+  const tutorialArticles: Article[] = [];
 
   for (const file of listFiles(WIKI_DIR, ".md")) {
     const name = relative(file);
@@ -189,51 +188,120 @@ export function validateContent(): string[] {
       continue;
     }
     const dir = slug.split("/").slice(0, -1).join("/");
-    articles.push({ file: name, lang, section, slug, dir, data: result.data, body: parsed.body });
-    slugsByLang.get(lang)?.add(slug);
-    if (!result.data.draft) publishedSlugsByLang.get(lang)?.add(slug);
+    wikiArticles.push({
+      file: name,
+      lang,
+      collection: "wiki",
+      section,
+      slug,
+      dir,
+      data: result.data,
+      body: parsed.body,
+    });
   }
 
-  // паритет языков
-  const bySlug = new Map<string, Map<Lang, Article>>();
-  for (const article of articles) {
-    let langs = bySlug.get(article.slug);
-    if (!langs) {
-      langs = new Map<Lang, Article>();
-      bySlug.set(article.slug, langs);
+  for (const file of listFiles(TUTORIALS_DIR, ".md")) {
+    const name = relative(file);
+    const parts = name.slice("src/content/tutorials/".length).split("/");
+    const lang = parts[0];
+    if (lang !== "ru" && lang !== "en") {
+      errors.push(`${name}: туториал должен лежать в папке ru или en`);
+      continue;
     }
-    langs.set(article.lang, article);
-  }
-  for (const [slug, langs] of [...bySlug.entries()].toSorted(([a], [b]) => a.localeCompare(b))) {
-    for (const lang of LANGS) {
-      if (!langs.has(lang))
-        errors.push(`вики: у статьи «${slug}» нет версии ${lang.toUpperCase()}`);
+    if (parts.length !== 2) {
+      errors.push(`${name}: туториал должен лежать плоско (ru/<slug>.md)`);
+      continue;
     }
-    const ru = langs.get("ru");
-    const en = langs.get("en");
-    if (ru && en) {
-      if (ru.data.order !== en.data.order) {
-        errors.push(
-          `вики: у статьи «${slug}» order не совпадает (ru: ${ru.data.order}, en: ${en.data.order})`,
-        );
-      }
-      if (ru.data.draft !== en.data.draft) {
-        errors.push(
-          `вики: у статьи «${slug}» draft не совпадает (ru: ${ru.data.draft}, en: ${en.data.draft})`,
-        );
-      }
-      if ((ru.data.new ?? false) !== (en.data.new ?? false)) {
-        errors.push(`вики: у статьи «${slug}» флаг new не совпадает в RU/EN`);
-      }
-      if (ru.data.newUntil !== en.data.newUntil) {
-        errors.push(`вики: у статьи «${slug}» newUntil не совпадает в RU/EN`);
-      }
+    const slug = (parts[1] ?? "").replace(/\.md$/i, "");
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+      errors.push(
+        `${name}: slug туториала должен содержать только строчную латиницу, цифры и дефис`,
+      );
+      continue;
     }
+    const raw = readFileSync(file, "utf8");
+    let parsed: ReturnType<typeof parseArticleFrontMatter>;
+    try {
+      parsed = parseArticleFrontMatter(raw);
+    } catch (error) {
+      errors.push(`${name}: ${error instanceof Error ? error.message : String(error)}`);
+      continue;
+    }
+    const result = wikiSchema.safeParse(parsed.data);
+    if (!result.success) {
+      for (const issue of result.error.issues) {
+        const at = issue.path.length > 0 ? `.${issue.path.map(String).join(".")}` : "";
+        errors.push(`${name}: front matter${at}: ${issue.message}`);
+      }
+      continue;
+    }
+    tutorialArticles.push({
+      file: name,
+      lang,
+      collection: "tutorials",
+      section: "tutorials",
+      slug,
+      dir: "tutorials",
+      data: result.data,
+      body: parsed.body,
+    });
   }
 
-  // order уникален внутри раздела (для каждого языка)
+  // Общий набор логических slug для проверки .md-ссылок между коллекциями:
+  // вики — <раздел>/<статья>, туториалы — tutorials/<slug>.
+  const slugsByLang = new Map<Lang, Set<string>>(LANGS.map((lang) => [lang, new Set<string>()]));
+  const publishedSlugsByLang = new Map<Lang, Set<string>>(
+    LANGS.map((lang) => [lang, new Set<string>()]),
+  );
+  for (const article of [...wikiArticles, ...tutorialArticles]) {
+    const key = article.collection === "wiki" ? article.slug : `tutorials/${article.slug}`;
+    slugsByLang.get(article.lang)?.add(key);
+    if (!article.data.draft) publishedSlugsByLang.get(article.lang)?.add(key);
+  }
+
+  const checkParity = (label: string, articles: Article[]) => {
+    const bySlug = new Map<string, Map<Lang, Article>>();
+    for (const article of articles) {
+      let langs = bySlug.get(article.slug);
+      if (!langs) {
+        langs = new Map<Lang, Article>();
+        bySlug.set(article.slug, langs);
+      }
+      langs.set(article.lang, article);
+    }
+    for (const [slug, langs] of [...bySlug.entries()].toSorted(([a], [b]) => a.localeCompare(b))) {
+      for (const lang of LANGS) {
+        if (!langs.has(lang))
+          errors.push(`${label}: у статьи «${slug}» нет версии ${lang.toUpperCase()}`);
+      }
+      const ru = langs.get("ru");
+      const en = langs.get("en");
+      if (ru && en) {
+        if (ru.data.order !== en.data.order) {
+          errors.push(
+            `${label}: у статьи «${slug}» order не совпадает (ru: ${ru.data.order}, en: ${en.data.order})`,
+          );
+        }
+        if (ru.data.draft !== en.data.draft) {
+          errors.push(
+            `${label}: у статьи «${slug}» draft не совпадает (ru: ${ru.data.draft}, en: ${en.data.draft})`,
+          );
+        }
+        if ((ru.data.new ?? false) !== (en.data.new ?? false)) {
+          errors.push(`${label}: у статьи «${slug}» флаг new не совпадает в RU/EN`);
+        }
+        if (ru.data.newUntil !== en.data.newUntil) {
+          errors.push(`${label}: у статьи «${slug}» newUntil не совпадает в RU/EN`);
+        }
+      }
+    }
+  };
+  checkParity("вики", wikiArticles);
+  checkParity("туториалы", tutorialArticles);
+
+  // order уникален внутри раздела вики / внутри всех туториалов
   const orderKeys = new Map<string, string>();
-  for (const article of articles) {
+  for (const article of wikiArticles) {
     const key = `${article.lang}/${article.section}/${article.data.order}`;
     const previous = orderKeys.get(key);
     if (previous !== undefined && previous !== article.slug) {
@@ -244,9 +312,21 @@ export function validateContent(): string[] {
       orderKeys.set(key, article.slug);
     }
   }
+  const tutorialOrderKeys = new Map<string, string>();
+  for (const article of tutorialArticles) {
+    const key = `${article.lang}/${article.data.order}`;
+    const previous = tutorialOrderKeys.get(key);
+    if (previous !== undefined && previous !== article.slug) {
+      errors.push(
+        `туториалы: order ${article.data.order} повторяется (${article.lang}): «${previous}», «${article.slug}»`,
+      );
+    } else {
+      tutorialOrderKeys.set(key, article.slug);
+    }
+  }
 
-  // ссылки, картинки и сырые ассеты в телах статей
-  for (const article of articles) {
+  // ссылки, картинки и сырые ассеты в телах статей и туториалов
+  for (const article of [...wikiArticles, ...tutorialArticles]) {
     const body = stripCode(article.body);
     for (const match of body.matchAll(/\]\(([^)\s]+\.md)(?:#[^)]*)?\)/gi)) {
       const raw = match[1];

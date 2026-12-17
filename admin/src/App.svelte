@@ -220,6 +220,7 @@
             <Dashboard {bootstrap} {navigate} />
           {:else if route.view === "articles"}
             <ArticlesPage
+              kind={route.kind}
               {bootstrap}
               {navigate}
               {toast}
@@ -228,6 +229,7 @@
             />
           {:else if route.view === "article"}
             <ArticleEditor
+              kind={route.kind}
               slug={route.slug}
               newSection={route.section}
               {bootstrap}

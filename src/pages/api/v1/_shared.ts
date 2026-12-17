@@ -28,8 +28,6 @@ export const STAT_IDS = [
   "units",
 ] as const;
 
-export { withDerivedCard, withDerivedDps } from "../../../lib/cards.ts";
-
 /** Стабильный порядок по id. */
 export function byId<T extends { id: string }>(a: T, b: T): number {
   if (a.id < b.id) return -1;

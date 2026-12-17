@@ -1,0 +1,32 @@
+---
+import { t } from "@/i18n";
+import type { Lang } from "@/lib/site";
+import { type TutorialEntry, tutorialHref } from "@/lib/tutorials";
+
+interface Props {
+  lang: Lang;
+  prev?: TutorialEntry | undefined;
+  next?: TutorialEntry | undefined;
+}
+
+const { lang, prev, next } = Astro.props;
+---
+
+{
+  (prev || next) && (
+    <div class="article__pager" data-pagefind-ignore>
+      {prev && (
+        <a href={tutorialHref(prev)}>
+          <small>← {t(lang, "wiki.prev")}</small>
+          <b>{prev.data.title}</b>
+        </a>
+      )}
+      {next && (
+        <a class="pager-next" href={tutorialHref(next)}>
+          <small>{t(lang, "wiki.next")} →</small>
+          <b>{next.data.title}</b>
+        </a>
+      )}
+    </div>
+  )
+}

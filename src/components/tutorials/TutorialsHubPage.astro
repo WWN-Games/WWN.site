@@ -1,0 +1,46 @@
+---
+import WikiSearch from "@/components/search/WikiSearch.svelte";
+import TutorialsHub from "@/components/tutorials/TutorialsHub.astro";
+import { t } from "@/i18n";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { searchLabels } from "@/lib/search-labels";
+import { href, type Lang, localeHref, SITE } from "@/lib/site";
+import { getPublishedTutorials } from "@/lib/tutorials";
+import "@/styles/wiki.css";
+import "@/styles/tutorials.css";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const tutorials = await getPublishedTutorials(lang);
+const labels = searchLabels(lang, "tutorials");
+
+const title = t(lang, "meta.title.tutorials");
+const description = t(lang, "tutorials.subtitle");
+const siteUrl = `${SITE}${href("")}`;
+const hubUrl = `${SITE}${localeHref(lang, "tutorials/")}`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", name: "WWN", url: siteUrl, inLanguage: lang },
+    {
+      "@type": "CollectionPage",
+      name: title,
+      description,
+      url: hubUrl,
+      inLanguage: lang,
+      isPartOf: { "@type": "WebSite", name: "WWN", url: siteUrl },
+    },
+  ],
+};
+---
+
+<BaseLayout lang={lang} title={title} description={description} path="tutorials/" jsonLd={jsonLd}>
+  <div class="tutorials-page">
+    <TutorialsHub lang={lang} tutorials={tutorials} />
+  </div>
+  <WikiSearch lang={lang} sections={[]} labels={labels} searchScope="tutorials" client:idle />
+</BaseLayout>

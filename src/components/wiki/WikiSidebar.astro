@@ -4,6 +4,7 @@ import { Icon } from "astro-icon/components";
 import WikiSearch from "@/components/search/WikiSearch.svelte";
 
 import { t } from "@/i18n";
+import { searchLabels } from "@/lib/search-labels";
 import { type Lang, localeHref } from "@/lib/site";
 import { entryHref, entrySlug } from "@/lib/wiki";
 
@@ -22,18 +23,7 @@ const searchSections = visibleSections.map((section) => ({
   id: section.id,
   title: section.title[lang],
 }));
-const searchLabels = {
-  title: t(lang, "wiki.search.title"),
-  placeholder: t(lang, "wiki.search.placeholder"),
-  close: t(lang, "gallery.close"),
-  hint: t(lang, "wiki.search.hint"),
-  found: t(lang, "wiki.search.found"),
-  all: t(lang, "wiki.search.all"),
-  recent: t(lang, "wiki.search.recent"),
-  empty: t(lang, "wiki.search.empty"),
-  more: t(lang, "wiki.search.more"),
-  loadError: t(lang, "wiki.loadError.desc"),
-};
+const labels = searchLabels(lang, "wiki");
 ---
 
 <aside class="wiki-sidebar" aria-label={t(lang, "wiki.sidebar")}>
@@ -87,5 +77,5 @@ const searchLabels = {
     <a class="btn btn--sm" href={`${localeHref(lang, "")}#download`}>{t(lang, "nav.download")}</a>
   </div>
 
-  <WikiSearch lang={lang} sections={searchSections} labels={searchLabels} client:idle />
+  <WikiSearch lang={lang} sections={searchSections} labels={labels} client:idle />
 </aside>

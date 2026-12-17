@@ -11,7 +11,7 @@ export interface IniSection {
   entries: Array<[string, string]>;
 }
 
-export interface ParsedIni {
+interface ParsedIni {
   file: string;
   sections: Map<string, IniSection>;
   globals: Map<string, string>;
@@ -28,7 +28,7 @@ export interface MergedIni {
 const sectionRe = /^\s*\[([^\]]+)\]\s*$/;
 const keyRe = /^\s*([^:=]+?)\s*[:=]\s*(.*?)\s*$/;
 
-export function parseIni(file: string): ParsedIni {
+function parseIni(file: string): ParsedIni {
   const text = readFileSync(file, "utf8");
   const sections = new Map<string, IniSection>();
   const globals = new Map<string, string>();

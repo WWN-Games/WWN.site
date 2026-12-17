@@ -1,0 +1,89 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { Icon } from "astro-icon/components";
+
+import { t } from "@/i18n";
+import type { Lang } from "@/lib/site";
+import { type TutorialEntry, tutorialHref, tutorialSlug } from "@/lib/tutorials";
+import { formatDate } from "@/lib/utils";
+
+interface Props {
+  lang: Lang;
+  tutorials: TutorialEntry[];
+}
+
+const { lang, tutorials } = Astro.props;
+
+const COVERS: Record<string, string> = {
+  "death-star-complex": "death-star-complex.avif",
+  bug: "bug-clamp-1.avif",
+  veterancy: "veterancy-overview.avif",
+  stun: "stun-effect.avif",
+  "spatial-rift": "spatial-rift-portal.avif",
+};
+
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/assets/img/lore/*.avif",
+  { eager: true },
+);
+
+const cards = tutorials.map((tutorial) => {
+  const slug = tutorialSlug(tutorial);
+  const coverName = COVERS[slug];
+  const cover = coverName
+    ? images[`/src/assets/img/lore/${coverName}`]?.default
+    : undefined;
+  return {
+    href: tutorialHref(tutorial),
+    title: tutorial.data.title,
+    updated: formatDate(tutorial.data.updated, lang),
+    cover,
+  };
+});
+---
+
+<header class="tutorials-head">
+  <div class="tutorials-head__text">
+    <h1>{t(lang, "tutorials.title")}</h1>
+    <p>{t(lang, "tutorials.subtitle")}</p>
+  </div>
+  <button type="button" class="tutorials-search" data-search-open>
+    <Icon name="icon-park-outline:search" />
+    <span class="tutorials-search__text">{t(lang, "tutorials.search.placeholder")}</span>
+    <kbd>Ctrl K</kbd>
+  </button>
+</header>
+
+{
+  cards.length > 0 ? (
+    <div class="tutorials-grid">
+      {cards.map((card) => (
+        <a class="tutorial-card" href={card.href}>
+          <span class="tutorial-card__date">
+            {t(lang, "wiki.updated")}: {card.updated}
+          </span>
+          <h2>{card.title}</h2>
+          {card.cover && (
+            <div class="tutorial-card__media">
+              <Image
+                src={card.cover}
+                alt=""
+                widths={[420, 640, 840]}
+                sizes="(max-width: 680px) 100vw, (max-width: 1040px) 50vw, 33vw"
+                format="avif"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          )}
+          <div class="tutorial-card__tags">
+            <span class="tutorial-card__arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  ) : (
+    <p class="tutorials-empty">{t(lang, "tutorials.empty")}</p>
+  )
+}

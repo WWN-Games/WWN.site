@@ -33,7 +33,7 @@ export interface StatValueSource {
   range: number;
 }
 
-export interface StatScaleEntry {
+interface StatScaleEntry {
   max: number;
   median: number;
 }
@@ -63,7 +63,7 @@ export function weaponDps(weapon: WeaponLike): number {
 }
 
 /** Суммарный DPS всех орудий без учёта флагов. */
-export function totalWeaponDps(weapons: readonly WeaponLike[] | undefined): number {
+function totalWeaponDps(weapons: readonly WeaponLike[] | undefined): number {
   if (!weapons?.length) return 0;
   let sum = 0;
   for (const weapon of weapons) sum += weaponDps(weapon);

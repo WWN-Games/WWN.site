@@ -38,17 +38,17 @@ export interface TransportData {
   unload: string[];
 }
 
-export interface EntrenchData {
+interface EntrenchData {
   digIn: number;
   digOut: number;
 }
 
-export interface CaptureData {
+interface CaptureData {
   time: number;
   radius: number;
 }
 
-export interface UpgradeData {
+interface UpgradeData {
   units: string[];
   cost: number;
   energy: number;
@@ -174,7 +174,7 @@ function getSection(merged: MergedIni, name: string): IniSection | undefined {
   return merged.sections.get(name.toLowerCase());
 }
 
-export function expandEntries(
+function expandEntries(
   merged: MergedIni,
   name: string,
   prefix: string,
@@ -372,7 +372,7 @@ function buildCardTags(
 }
 
 /** Целевые теги орудия: воздух, земля, подводные и орбита. */
-export function weaponTargetTags(
+function weaponTargetTags(
   merged: MergedIni,
   turret: Array<[string, string]>,
   projectile: Array<[string, string]>,
@@ -589,7 +589,7 @@ function turretRefName(raw: string): string | undefined {
 }
 
 /** Турели, которые стреляют через действия, а не обычным наведением. */
-export function collectActionFiredTurrets(merged: MergedIni): Map<string, ActionFireInfo[]> {
+function collectActionFiredTurrets(merged: MergedIni): Map<string, ActionFireInfo[]> {
   const result = new Map<string, ActionFireInfo[]>();
   for (const [sectionName, section] of merged.sections) {
     // Только действия игрока; hiddenAction — это автотриггеры и смерти.
@@ -629,7 +629,7 @@ function actionCycle(merged: MergedIni, actions: ActionFireInfo[]): number | und
 }
 
 /** Разрешение на атаку: `true`, `1` или условное `if ...` считаются разрешением. */
-export function attackPermission(
+function attackPermission(
   merged: MergedIni,
   turret: Array<[string, string]>,
   key: string,
@@ -643,11 +643,7 @@ export function attackPermission(
 }
 
 /** Список тегов из canOnlyAttackUnitsWithTags / WithoutTags. */
-export function targetTagList(
-  merged: MergedIni,
-  turret: Array<[string, string]>,
-  key: string,
-): string[] {
+function targetTagList(merged: MergedIni, turret: Array<[string, string]>, key: string): string[] {
   const raw = fieldValue(merged, "attack", turret, key, "attack");
   return raw ? splitList(raw).map((tag) => tag.toLowerCase()) : [];
 }
