@@ -1,9 +1,10 @@
 ---
-title: "Reclaim"
+title: Reclaim
 desc: "Wreckage of destroyed units: durability, corrosion, resource collection and tactics."
 order: 6
-updated: 2026-12-18
+updated: "2026-12-18"
 draft: false
+new: false
 ---
 
 **Reclaim** (or the wreckage of destroyed combat units) is a standard resource recovery mechanic found in classic RTS games. When a unit is destroyed, it leaves behind wreckage that can be collected and recycled into resources.
@@ -132,7 +133,7 @@ You can do this in several ways:
 - **Enemy artillery:** sometimes you can provoke the enemy into shelling an area with reclaim by exposing your own units to fire.
 - **Weapons with wide spread:** you can attack enemy builders that are already collecting reclaim, using, for example, Longshots or Plaraz.
 
-![Destroying reclaim with a tactical strike](../../../assets/img/lore/reclaim-destruction.avif)
+![The destruction of advertising by napalm](../../../assets/img/lore/reclaim-destruction.avif)
 
 For example, your opponent may gain access to the wreckage of a Levetor Titan, containing resources worth 8,000 units of currency. In this situation, you can spend 1,000 units on a tactical missile to destroy a significant portion of that reclaim, preventing the enemy from benefiting from it.
 
