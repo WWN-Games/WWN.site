@@ -8,6 +8,7 @@
 
   const paths: Record<string, string[]> = {
     dashboard: ["M4 4h6v6H4z", "M14 4h6v10h-6z", "M4 14h6v6H4z", "M14 18h6v2h-6z"],
+    home: ["M3 11l9-8 9 8", "M5 10v10h14V10", "M10 20v-6h4v6"],
     article: ["M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z", "M8 8h7", "M8 12h7", "M8 16h4"],
     cube: ["M12 3l8 4.5v9L12 21l-8-4.5v-9z", "M4 7.5l8 4.5 8-4.5", "M12 12v9"],
     building: ["M5 21V5l7-2v18", "M12 21h7V9l-7-3", "M8 7v.01", "M8 11v.01", "M8 15v.01", "M16 12v.01", "M16 16v.01"],

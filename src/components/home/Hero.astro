@@ -4,7 +4,7 @@ import { Icon } from "astro-icon/components";
 
 import banner from "@/assets/img/bg/banner-1900.avif";
 import { t } from "@/i18n";
-import { LINKS, WWN_VERSION } from "@/lib/config";
+import { LINKS, WWN_VERSION, WWN_VERSION_SOON } from "@/lib/config";
 import { type Lang, localeHref } from "@/lib/site";
 import { formatNumber } from "@/lib/utils";
 import { getStats } from "@/lib/wiki";
@@ -37,6 +37,7 @@ const external = { target: "_blank", rel: "noopener" } as const;
     <span class="hero__badge">
       <span class="dot"></span>
       <span>{t(lang, "hero.badge", { version: WWN_VERSION })}</span>
+      {WWN_VERSION_SOON && <span class="hero__soon">{t(lang, "hero.soon")}</span>}
     </span>
 
     <div class="hero__divider" aria-hidden="true">

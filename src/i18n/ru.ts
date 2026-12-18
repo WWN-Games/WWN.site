@@ -59,6 +59,7 @@ export const ru = {
   "a11y.gallery": "Галерея",
   "a11y.breadcrumb": "Хлебные крошки",
   "hero.badge": "версия {version}",
+  "hero.soon": "Скоро",
   // biome-ignore format: двойные кавычки в HTML-разметке значения
   "hero.title": "Галактика на грани <span class=\"accent\">Тройственного Конфликта</span>",
   "hero.desc":
@@ -142,7 +143,7 @@ export const ru = {
   "download.step3.title": "Играй",
   "download.step3.desc": "Запусти Rusted Warfare, включи мод в меню модов и создай игру.",
   "meta.desc":
-    "Официальный сайт мода WWN для Rusted Warfare: космические флоты, наземные сражения, две фракции, собственная вселенная и живая лига игроков. Скачать бесплатно в Steam Workshop; полная вики с лором.",
+    "Официальный сайт мода WWN для Rusted Warfare: скачать бесплатно в Steam Workshop, база юнитов и фракций, карты, вики, туториалы и рейтинг игроков.",
   "wiki.title": "Вики WWN",
   "wiki.subtitle": "Справочник по моду: лор, фракции, расы, юниты, строения, механики и гайды.",
   "wiki.sidebar": "Разделы вики",

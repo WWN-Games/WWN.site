@@ -27,6 +27,7 @@
 
   const items = $derived([
     { key: "dashboard", label: "Обзор", icon: "dashboard", href: "#/", count: null, active: route.view === "dashboard" },
+    { key: "home", label: "Главная", icon: "home", href: "#/home", count: null, active: route.view === "home" },
     { key: "articles", label: "Статьи вики", icon: "article", href: "#/articles", count: counts.articles, active: isWikiArticles },
     { key: "tutorials", label: "Туториалы", icon: "layers", href: "#/tutorials", count: counts.tutorials, active: isTutorials },
     { key: "news", label: "Новости", icon: "article", href: "#/collections/news", count: counts.news, active: activeCollection === "news" },

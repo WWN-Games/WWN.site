@@ -17,6 +17,8 @@
     switch (route.view) {
       case "dashboard":
         return ["Обзор"];
+      case "home":
+        return ["Главная"];
       case "articles":
         return [route.kind === "tutorials" ? "Туториалы" : "Статьи"];
       case "article": {

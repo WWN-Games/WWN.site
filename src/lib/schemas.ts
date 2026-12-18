@@ -277,6 +277,25 @@ export type Tag = z.infer<typeof tagSchema>;
 export type Section = z.infer<typeof sectionSchema>;
 export type WikiFrontMatter = z.infer<typeof wikiSchema>;
 
+const httpUrl = z
+  .url()
+  .refine((value) => /^https?:\/\//i.test(value), "URL должен начинаться с http:// или https://");
+
+export const homeSchema = z.object({
+  version: z.string().trim().min(1),
+  soon: z.boolean().default(false),
+  links: z.object({
+    steam: httpUrl,
+    drive: httpUrl,
+    discord: httpUrl,
+    telegram: httpUrl,
+    youtubeRu: httpUrl,
+    youtubeEn: httpUrl,
+  }),
+});
+
+export type HomeData = z.infer<typeof homeSchema>;
+
 /* — новости и рейтинг — */
 
 const NEWS_TAGS = ["update", "news"] as const;

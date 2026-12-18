@@ -842,6 +842,16 @@ body:has(.mobile-nav:popover-open) {
   box-shadow: 0 0 12px var(--cyan);
   animation: pulse 2.4s infinite;
 }
+.hero__soon {
+  padding: 3px 8px;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  border: 1px solid rgba(var(--gold-rgb), 0.45);
+  border-radius: var(--radius-pill);
+  background: rgba(var(--gold-rgb), 0.12);
+}
 @keyframes pulse {
   0%,
   100% {

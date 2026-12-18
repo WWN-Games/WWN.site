@@ -2,6 +2,7 @@ import type { ArticleKind } from "../../shared/types";
 
 export type Route =
   | { view: "dashboard" }
+  | { view: "home" }
   | { view: "articles"; kind: ArticleKind; section?: string | undefined }
   | { view: "article"; kind: ArticleKind; slug?: string | undefined; section?: string | undefined }
   | { view: "collections"; name: string }
@@ -29,6 +30,7 @@ export function parseRoute(hash: string): Route {
   const query = new URLSearchParams(queryPart);
 
   if (parts.length === 0) return { view: "dashboard" };
+  if (parts[0] === "home") return { view: "home" };
   if (parts[0] === "tutorials") {
     if (parts[1] === "new") return { view: "article", kind: "tutorials" };
     return { view: "articles", kind: "tutorials" };
@@ -64,6 +66,8 @@ export function routeKey(route: Route): string {
   switch (route.view) {
     case "dashboard":
       return "dashboard";
+    case "home":
+      return "home";
     case "articles":
       return `articles:${route.kind}:${route.section ?? ""}`;
     case "article":

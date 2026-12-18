@@ -19,7 +19,7 @@ const suffix = clean ? `${clean}/` : "";
 const canonicalUrl = `${SITE}${localeHref(lang, suffix)}`;
 const ruUrl = `${SITE}${href(suffix)}`;
 const enUrl = `${SITE}${href(`en/${suffix}`)}`;
-const ogImage = `${SITE}${href("img/bg/og-banner.webp")}`;
+const ogImage = `${SITE}${href("img/bg/preview.webp")}`;
 const ogLocale = lang === "ru" ? "ru_RU" : "en_US";
 const ogLocaleAlt = lang === "ru" ? "en_US" : "ru_RU";
 const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];

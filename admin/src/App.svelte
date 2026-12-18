@@ -7,6 +7,7 @@
   import CollectionsPage from "./components/CollectionsPage.svelte";
   import Dashboard from "./components/Dashboard.svelte";
   import GitPage from "./components/GitPage.svelte";
+  import HomeEditor from "./components/HomeEditor.svelte";
   import ItemEditor from "./components/ItemEditor.svelte";
   import Sidebar from "./components/Sidebar.svelte";
   import Toasts from "./components/Toasts.svelte";
@@ -218,6 +219,8 @@
         {#key routeKey(route)}
           {#if route.view === "dashboard"}
             <Dashboard {bootstrap} {navigate} />
+          {:else if route.view === "home"}
+            <HomeEditor {toast} refresh={refresh} />
           {:else if route.view === "articles"}
             <ArticlesPage
               kind={route.kind}

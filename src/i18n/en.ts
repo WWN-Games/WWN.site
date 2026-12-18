@@ -60,6 +60,7 @@ export const en = {
   "a11y.gallery": "Gallery",
   "a11y.breadcrumb": "Breadcrumb",
   "hero.badge": "version {version}",
+  "hero.soon": "Soon",
   // biome-ignore format: двойные кавычки в HTML-разметке значения
   "hero.title": "A galaxy on the edge of <span class=\"accent\">the Triple Conflict</span>",
   "hero.desc":
@@ -142,7 +143,7 @@ export const en = {
   "download.step3.title": "Play",
   "download.step3.desc": "Launch Rusted Warfare, enable the mod in the mods menu and host a game.",
   "meta.desc":
-    "Official site of the WWN mod for Rusted Warfare: space fleets, ground battles, two factions, its own universe and a living players' league. Download for free on Steam Workshop; full wiki with lore.",
+    "Official WWN mod site for Rusted Warfare: free Steam Workshop download, unit and faction database, maps, wiki, tutorials and player ratings.",
   "wiki.title": "WWN Wiki",
   "wiki.subtitle": "Mod reference: lore, factions, races, units, structures, mechanics and guides.",
   "wiki.sidebar": "Wiki sections",

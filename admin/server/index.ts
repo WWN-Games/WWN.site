@@ -38,6 +38,7 @@ import {
 } from "./config.ts";
 import { readFactions, readItems, readSections, readTags } from "./data.ts";
 import { gitCommit, gitDiff, gitPush, gitStatus } from "./git.ts";
+import { readHome, saveHome } from "./home.ts";
 import { applySecurityHeaders, HttpError, readJsonBody, sendJson, serveMedia } from "./http.ts";
 import { saveUpload, type UploadKind } from "./images.ts";
 import { renderPreview } from "./preview.ts";
@@ -186,6 +187,16 @@ const apiRoutes: ApiRoute[] = [
     method: "POST",
     pattern: new URLPattern({ pathname: "/api/validate" }),
     handle: async ({ res }) => sendJson(res, 200, runValidation()),
+  },
+  {
+    method: "GET",
+    pattern: new URLPattern({ pathname: "/api/home" }),
+    handle: async ({ res }) => sendJson(res, 200, await readHome()),
+  },
+  {
+    method: "POST",
+    pattern: new URLPattern({ pathname: "/api/home" }),
+    handle: async ({ req, res }) => sendJson(res, 200, await saveHome(await readJsonBody(req))),
   },
   {
     method: "GET",

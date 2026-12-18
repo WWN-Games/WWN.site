@@ -24,6 +24,7 @@
     if (tutorial) return `/tutorial/${tutorial[1]}`;
     const article = /src\/content\/wiki\/(?:ru|en)\/([^/]+)\/(.+?)\.md/.exec(error);
     if (article) return `/article/${article[1]}/${article[2]}`;
+    if (error.includes("src/data/home.json")) return "/home";
     const data =
       /src\/data\/(units|buildings|misc|factions|tags|sections|maps|gallery|videos|feats|news|ratings)\.json/.exec(
         error,

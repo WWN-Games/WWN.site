@@ -11,7 +11,7 @@ import type { ZodType } from "astro/zod";
 import { COLLECTION_SCHEMAS } from "../src/lib/collections.ts";
 import { CARD_TAG_GROUPS, WEAPON_TAG_GROUPS } from "../src/lib/content-constants.ts";
 import { parseArticleFrontMatter } from "../src/lib/frontmatter.ts";
-import { type WikiFrontMatter, wikiSchema } from "../src/lib/schemas.ts";
+import { homeSchema, type WikiFrontMatter, wikiSchema } from "../src/lib/schemas.ts";
 import { expectedWeaponEnglishName } from "../src/lib/weapon-fields.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -127,6 +127,18 @@ function uniqueIds<T extends { id: string }>(
 /** Все проверки контента и данных; пустой массив — всё в порядке. */
 export function validateContent(): string[] {
   const errors: string[] = [];
+
+  // --- настройки главной ------------------------------------------------------
+  const homeValue = loadJson("home.json", errors);
+  if (homeValue !== null) {
+    const parsed = homeSchema.safeParse(homeValue);
+    if (!parsed.success) {
+      for (const issue of parsed.error.issues) {
+        const where = issue.path.length > 0 ? `.${issue.path.map(String).join(".")}` : "";
+        errors.push(`src/data/home.json${where}: ${issue.message}`);
+      }
+    }
+  }
 
   // --- разделы вики -----------------------------------------------------------
   const sections = parseItems(
