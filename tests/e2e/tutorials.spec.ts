@@ -4,7 +4,7 @@ test.describe("Туториалы", () => {
   test("RU-хаб и статья открываются отдельно от вики", async ({ page }) => {
     await page.goto("tutorials/");
     await expect(page.locator("h1")).toContainText("Туториалы");
-    await expect(page.locator(".tutorial-card")).toHaveCount(6);
+    await expect(page.locator(".tutorial-card")).toHaveCount(7);
     await expect(page.locator('#mainNav a[href$="/tutorials/"]')).toHaveClass(/is-active/);
 
     await page.goto("tutorials/bug/");
