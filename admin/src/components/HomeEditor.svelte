@@ -139,23 +139,25 @@
           <span class="field__hint">Показывается в бейдже над заголовком главной.</span>
         </div>
         <div class="field">
-          <label for="home-soon">Статус</label>
-          <label class="tag-option tag-option--check">
-            <input
-              id="home-soon"
-              type="checkbox"
-              checked={home.soon}
-              onchange={(event) => (home.soon = event.currentTarget.checked)}
-            />
-            <span>Скоро (Soon)</span>
-          </label>
-          <span class="field__hint">Добавляет плашку «Скоро» / «Soon» рядом с версией.</span>
+          <label for="home-status">Статус</label>
+          <select
+            id="home-status"
+            value={home.status}
+            onchange={(event) => (home.status = event.currentTarget.value as HomeData["status"])}
+          >
+            <option value="none">Без плашки</option>
+            <option value="soon">Скоро (Soon)</option>
+            <option value="released">Новое (New)</option>
+          </select>
+          <span class="field__hint">Добавляет плашку рядом с версией: «Скоро» или «Новое».</span>
         </div>
       </div>
       <div class="quick-actions" style="margin-top: 12px">
         <span class="badge badge--cyan">Версия {home.version.trim() || "…"}</span>
-        {#if home.soon}
+        {#if home.status === "soon"}
           <span class="badge badge--warn">Скоро / Soon</span>
+        {:else if home.status === "released"}
+          <span class="badge badge--ok">Новое / New</span>
         {/if}
       </div>
     </div>

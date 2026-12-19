@@ -281,9 +281,12 @@ const httpUrl = z
   .url()
   .refine((value) => /^https?:\/\//i.test(value), "URL должен начинаться с http:// или https://");
 
+export const homeStatusSchema = z.enum(["none", "soon", "released"]);
+export type HomeStatus = z.infer<typeof homeStatusSchema>;
+
 export const homeSchema = z.object({
   version: z.string().trim().min(1),
-  soon: z.boolean().default(false),
+  status: homeStatusSchema.default("none"),
   links: z.object({
     steam: httpUrl,
     drive: httpUrl,

@@ -842,15 +842,23 @@ body:has(.mobile-nav:popover-open) {
   box-shadow: 0 0 12px var(--cyan);
   animation: pulse 2.4s infinite;
 }
-.hero__soon {
+.hero__soon,
+.hero__released {
   padding: 3px 8px;
   font-size: 10px;
   line-height: 1;
   letter-spacing: 0.1em;
+  border-radius: var(--radius-pill);
+}
+.hero__soon {
   color: var(--gold);
   border: 1px solid rgba(var(--gold-rgb), 0.45);
-  border-radius: var(--radius-pill);
   background: rgba(var(--gold-rgb), 0.12);
+}
+.hero__released {
+  color: #7dffb2;
+  border: 1px solid rgba(125, 255, 178, 0.45);
+  background: rgba(125, 255, 178, 0.12);
 }
 @keyframes pulse {
   0%,

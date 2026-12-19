@@ -60,6 +60,7 @@ export const ru = {
   "a11y.breadcrumb": "Хлебные крошки",
   "hero.badge": "версия {version}",
   "hero.soon": "Скоро",
+  "hero.released": "Новое",
   // biome-ignore format: двойные кавычки в HTML-разметке значения
   "hero.title": "Галактика на грани <span class=\"accent\">Тройственного Конфликта</span>",
   "hero.desc":

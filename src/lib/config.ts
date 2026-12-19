@@ -6,7 +6,7 @@
 import homeData from "../data/home.json";
 
 export const WWN_VERSION = homeData.version;
-export const WWN_VERSION_SOON = homeData.soon;
+export const WWN_VERSION_STATUS = homeData.status;
 export const LINKS = homeData.links;
 
 export function youtubeFor(lang: "ru" | "en"): string {

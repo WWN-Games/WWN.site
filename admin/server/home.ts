@@ -33,7 +33,7 @@ export async function saveHome(input: unknown): Promise<{
   const data = parsed.data;
   const home: HomeData = {
     version: data.version,
-    soon: data.soon,
+    status: data.status,
     links: {
       steam: data.links.steam,
       drive: data.links.drive,

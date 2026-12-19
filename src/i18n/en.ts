@@ -61,6 +61,7 @@ export const en = {
   "a11y.breadcrumb": "Breadcrumb",
   "hero.badge": "version {version}",
   "hero.soon": "Soon",
+  "hero.released": "New",
   // biome-ignore format: двойные кавычки в HTML-разметке значения
   "hero.title": "A galaxy on the edge of <span class=\"accent\">the Triple Conflict</span>",
   "hero.desc":
