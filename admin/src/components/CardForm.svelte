@@ -340,8 +340,8 @@
     <p class="field__hint">Орудий нет — DPS карточки будет 0.</p>
   {/if}
   {#each weapons as weapon, index (index)}
-    {@const hasSplash = (weapon.tags ?? []).includes("splash")}
-    {@const hasStun = (weapon.tags ?? []).includes("stun")}
+    {const hasSplash = $derived((weapon.tags ?? []).includes("splash"))}
+    {const hasStun = $derived((weapon.tags ?? []).includes("stun"))}
     <div class="weapon-card">
       <div class="weapon-card__head">
         <b>Орудие {index + 1} · DPS {weaponDps(weapon).toFixed(2)}{weapon.mainDps ? " · основной" : ""}{weapon.ignoreMaxDps ? " · не в макс. ДПС" : ""}</b>

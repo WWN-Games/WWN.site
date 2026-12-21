@@ -9,16 +9,16 @@ import heroRu1x from "@/assets/img/lore/tc-ru-960.avif";
 import { plural, t } from "@/i18n";
 import { isBadgeNew } from "@/lib/cards";
 import type { Lang } from "@/lib/site";
+import type { SiteStats } from "@/lib/stats";
 import { formatDate, formatNumber } from "@/lib/utils";
-import { entryHref, entrySection } from "@/lib/wiki";
+import { entryHref, entrySection, type WikiEntry, type WikiNav } from "@/lib/wiki";
 import { sectionIconName } from "./icons";
-import type { WikiEntry, WikiNav, WikiStats } from "./types";
 
 interface Props {
   lang: Lang;
   sections: WikiNav;
   articles: WikiEntry[];
-  stats: WikiStats;
+  stats: SiteStats;
 }
 
 const { lang, sections, articles, stats } = Astro.props;

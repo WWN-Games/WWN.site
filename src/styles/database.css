@@ -44,8 +44,11 @@
 }
 .tab.is-active {
   color: #fff;
-  background: var(--surface-on);
+  background:
+    linear-gradient(180deg, rgba(var(--cyan-rgb), 0.2), rgba(var(--iris-rgb), 0.14)),
+    rgba(10, 14, 38, 0.6);
   border-color: rgba(var(--cyan-rgb), 0.45);
+  box-shadow: inset 0 0 14px rgba(var(--cyan-rgb), 0.1);
 }
 
 .database-toolbar {
@@ -54,6 +57,9 @@
   gap: var(--space-2);
   margin-bottom: var(--space-4);
   align-items: center;
+}
+.database-toolbar__filters {
+  display: contents;
 }
 .database-search {
   position: relative;
@@ -141,7 +147,7 @@
   color: var(--muted-2);
 }
 .database-toolbar select option {
-  background: #0a1729;
+  background: #0c102e;
   color: var(--text);
 }
 
@@ -242,7 +248,7 @@
   color: var(--text-soft);
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
-  background: rgba(9, 19, 34, 0.6);
+  background: rgba(9, 12, 32, 0.6);
   transition:
     color 0.18s,
     border-color 0.18s,
@@ -280,7 +286,6 @@
 }
 .database-active__reset {
   color: var(--cyan-hi);
-  border-style: dashed;
 }
 .database-explorer__notice {
   flex-basis: 100%;
@@ -300,7 +305,7 @@
   text-align: center;
   border: 1px solid var(--border-1);
   border-radius: var(--radius-pill);
-  background: rgba(7, 15, 28, 0.55);
+  background: rgba(8, 11, 30, 0.55);
 }
 .tab.is-active .tab__count {
   color: var(--cyan-hi);
@@ -361,8 +366,8 @@ html[data-db-tab]:not([data-db-enhanced])[data-db-tab="misc"] .database-grid[dat
   border: 1px solid color-mix(in srgb, var(--faction-color, var(--cyan)) 26%, var(--line));
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--faction-color, var(--cyan)) 16%, rgba(7, 13, 25, 0.96)),
-    rgba(5, 10, 19, 0.97) 76%
+    color-mix(in srgb, var(--faction-color, var(--cyan)) 16%, rgba(8, 10, 26, 0.96)),
+    rgba(7, 9, 24, 0.97) 76%
   );
   overflow: hidden;
 }
@@ -452,7 +457,7 @@ html[data-db-tab]:not([data-db-enhanced])[data-db-tab="misc"] .database-grid[dat
 .unit-card__name {
   min-width: 0;
   overflow-wrap: break-word;
-  hyphens: auto;
+  hyphens: manual;
   font-family: var(--font-display);
   font-size: 15.5px;
   color: #fff;
@@ -474,7 +479,7 @@ html[data-db-tab]:not([data-db-enhanced])[data-db-tab="misc"] .database-grid[dat
   border-radius: var(--radius-pill);
   background:
     linear-gradient(180deg, rgba(var(--gold-rgb), 0.2), rgba(var(--gold-rgb), 0.08)),
-    rgba(11, 22, 39, 0.9);
+    rgba(14, 17, 44, 0.9);
   box-shadow: 0 0 16px rgba(var(--gold-rgb), 0.18);
 }
 /* место под плашку и кнопку, чтобы длинное имя не заезжало под них */
@@ -496,7 +501,7 @@ html[data-db-tab]:not([data-db-enhanced])[data-db-tab="misc"] .database-grid[dat
   color: var(--muted);
   border: 1px solid var(--border-1);
   border-radius: 50%;
-  background: rgba(7, 15, 28, 0.86);
+  background: rgba(8, 11, 30, 0.86);
   transition:
     color 0.18s,
     border-color 0.18s,
@@ -529,7 +534,7 @@ html[data-db-tab]:not([data-db-enhanced])[data-db-tab="misc"] .database-grid[dat
 .unit-card.is-compared .unit-card__compare {
   color: var(--faction-color, var(--cyan-hi));
   border-color: color-mix(in srgb, var(--faction-color, var(--cyan)) 64%, transparent);
-  background: color-mix(in srgb, var(--faction-color, var(--cyan)) 20%, rgba(7, 15, 28, 0.86));
+  background: color-mix(in srgb, var(--faction-color, var(--cyan)) 20%, rgba(8, 11, 30, 0.86));
   box-shadow: 0 0 14px color-mix(in srgb, var(--faction-color, var(--cyan)) 30%, transparent);
 }
 .unit-card.is-compared .unit-card__compare::before {
@@ -606,7 +611,7 @@ html[data-db-enhanced] .unit-card__desc.is-expanded {
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   color: var(--text);
-  background: linear-gradient(180deg, rgba(13, 26, 46, 0.99), rgba(5, 11, 21, 0.995));
+  background: linear-gradient(180deg, rgba(17, 20, 50, 0.99), rgba(7, 9, 24, 0.995));
   box-shadow:
     0 26px 60px rgba(0, 0, 0, 0.6),
     0 0 30px rgba(var(--cyan-rgb), 0.12);
@@ -650,7 +655,7 @@ html[data-db-enhanced] .unit-card__desc.is-expanded {
   min-inline-size: 0;
   border: 1px solid var(--border-1);
   border-radius: var(--control-radius-sm);
-  background: rgba(7, 15, 28, 0.6);
+  background: rgba(8, 11, 30, 0.6);
 }
 .tag-mode__btn {
   min-width: 38px;
@@ -754,7 +759,7 @@ html[data-db-enhanced] .unit-card__desc.is-expanded {
   flex: none;
   padding: 12px 14px;
   border-top: 1px solid var(--line-soft);
-  background: rgba(6, 12, 22, 0.6);
+  background: rgba(8, 10, 26, 0.6);
 }
 .tag-panel__foot .btn {
   padding: 10px 16px;
@@ -787,7 +792,16 @@ html[data-db-enhanced] .unit-card__desc.is-expanded {
   position: relative;
   height: 6px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.06);
+  background:
+    linear-gradient(90deg, transparent calc(100% - 8px), rgba(255, 255, 255, 0.55) 100%) 0 0 /
+    var(--w, 0%) 100% no-repeat,
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--faction-color, var(--cyan)) 58%, #0b0f2a),
+      color-mix(in srgb, var(--faction-color, var(--cyan)) 86%, #fff)
+    )
+    0 0 / var(--w, 0%) 100% no-repeat,
+    rgba(255, 255, 255, 0.06);
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
   overflow: hidden;
 }
@@ -797,32 +811,6 @@ html[data-db-enhanced] .unit-card__desc.is-expanded {
   inset: 0 auto 0 var(--median, 50%);
   width: 1px;
   background: rgba(255, 255, 255, 0.34);
-}
-.statbar__fill {
-  position: relative;
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--faction-color, var(--cyan)) 58%, #0a1424),
-    color-mix(in srgb, var(--faction-color, var(--cyan)) 86%, #fff)
-  );
-  width: 0;
-  transition: width 0.55s var(--ease-out);
-}
-/* светлый кончик: полоска читается и на 10%, и на 100% */
-.statbar__fill::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: 8px;
-  border-radius: inherit;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55));
-}
-/* ширины полос лежат в разметке (--w), класс на сетке запускает одну общую анимацию */
-.database-grid.is-shown .statbar__fill {
-  width: var(--w, 0%);
 }
 .statbar__val {
   min-width: 40px;
@@ -848,10 +836,10 @@ html[data-db-enhanced] .unit-card__desc.is-expanded {
   flex: none;
 }
 .unit-card__lists .vs-strong {
-  color: #9adf8f;
+  color: #8ee6b0;
 }
 .unit-card__lists .vs-weak {
-  color: #ff9fa9;
+  color: #ff8a98;
 }
 
 /* карточки фракций — одного размера, кнопка прижата к низу */
@@ -874,7 +862,7 @@ html[data-db-enhanced] .unit-card__desc.is-expanded {
   display: grid;
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--faction-color, var(--cyan)) 26%, transparent);
-  background: color-mix(in srgb, var(--faction-color, var(--cyan)) 9%, rgba(6, 12, 22, 0.9));
+  background: color-mix(in srgb, var(--faction-color, var(--cyan)) 9%, rgba(8, 10, 26, 0.9));
   border-radius: var(--radius-3);
   overflow: hidden;
 }
@@ -891,7 +879,7 @@ html[data-db-enhanced] .unit-card__desc.is-expanded {
 }
 .unit-card__img {
   border: 1px solid color-mix(in srgb, var(--faction-color, var(--cyan)) 26%, transparent);
-  background: color-mix(in srgb, var(--faction-color, var(--cyan)) 9%, rgba(6, 12, 22, 0.9));
+  background: color-mix(in srgb, var(--faction-color, var(--cyan)) 9%, rgba(8, 10, 26, 0.9));
 }
 .faction-card__namerow {
   display: flex;
@@ -908,7 +896,7 @@ html[data-db-enhanced] .unit-card__desc.is-expanded {
   padding: 14px 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  background: rgba(9, 19, 34, 0.55);
+  background: rgba(9, 12, 32, 0.55);
 }
 .faction-block h2 {
   font-family: var(--font-display);
@@ -941,7 +929,6 @@ html[data-db-enhanced] .unit-card__desc.is-expanded {
   justify-content: space-between;
   gap: 14px;
   padding: 22px 24px;
-  border-style: dashed;
 }
 
 /* — сравнение: нижняя панель — */
@@ -960,7 +947,7 @@ html[data-db-enhanced] .unit-card__desc.is-expanded {
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   color: var(--text);
-  background: linear-gradient(180deg, rgba(13, 28, 49, 0.97), rgba(5, 11, 21, 0.98)), var(--bg-0);
+  background: linear-gradient(180deg, rgba(17, 20, 50, 0.97), rgba(7, 9, 24, 0.98)), var(--bg-0);
   box-shadow:
     0 22px 60px rgba(0, 0, 0, 0.6),
     0 0 30px rgba(var(--cyan-rgb), 0.12);
@@ -1014,7 +1001,7 @@ body.has-compare-tray .database-page {
   padding: 3px 5px 3px 3px;
   border: 1px solid color-mix(in srgb, var(--faction-color, var(--cyan)) 34%, var(--line));
   border-radius: var(--radius-pill);
-  background: rgba(7, 15, 28, 0.75);
+  background: rgba(8, 11, 30, 0.75);
 }
 .compare-chip__img {
   display: grid;
@@ -1086,12 +1073,12 @@ body.has-compare-tray .database-page {
   color: var(--text);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-lg);
-  background: linear-gradient(180deg, rgba(12, 26, 46, 0.99), rgba(4, 9, 17, 0.995));
+  background: linear-gradient(180deg, rgba(16, 19, 48, 0.99), rgba(6, 8, 22, 0.995));
   box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72);
   overflow: hidden;
 }
 .compare-dialog::backdrop {
-  background: rgba(1, 4, 9, 0.72);
+  background: rgba(2, 3, 12, 0.72);
   backdrop-filter: blur(5px);
 }
 .compare-dialog__panel {
@@ -1185,7 +1172,7 @@ body.has-compare-tray .database-page {
   top: 0;
   z-index: 2;
   padding: 0;
-  background: #081426;
+  background: #080b22;
   vertical-align: top;
 }
 .compare-table thead th.compare-table__label {
@@ -1196,13 +1183,13 @@ body.has-compare-tray .database-page {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
-  background: #081426;
+  background: #080b22;
 }
 .compare-table thead th:not(.compare-table__label) {
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--faction-color, var(--cyan)) 9%, #081426),
-    #081426 82%
+    color-mix(in srgb, var(--faction-color, var(--cyan)) 9%, #080b22),
+    #080b22 82%
   );
 }
 .compare-table tbody th {
@@ -1213,7 +1200,7 @@ body.has-compare-tray .database-page {
   min-width: 150px;
   font-weight: 400;
   color: var(--muted-2);
-  background: #081426;
+  background: #080b22;
 }
 .compare-table tbody td {
   min-width: 150px;
@@ -1250,8 +1237,8 @@ body.has-compare-tray .database-page {
   border-radius: var(--radius-sm);
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--faction-color, var(--cyan)) 17%, rgba(7, 13, 25, 0.96)),
-    rgba(5, 10, 19, 0.97) 78%
+    color-mix(in srgb, var(--faction-color, var(--cyan)) 17%, rgba(8, 10, 26, 0.96)),
+    rgba(7, 9, 24, 0.97) 78%
   );
   box-shadow:
     0 8px 22px rgba(0, 0, 0, 0.22),
@@ -1302,7 +1289,7 @@ body.has-compare-tray .database-page {
   color: var(--faction-color, var(--cyan));
   border: 1px solid color-mix(in srgb, var(--faction-color, var(--cyan)) 30%, transparent);
   border-radius: 10px;
-  background: color-mix(in srgb, var(--faction-color, var(--cyan)) 12%, rgba(6, 12, 22, 0.9));
+  background: color-mix(in srgb, var(--faction-color, var(--cyan)) 12%, rgba(8, 10, 26, 0.9));
   box-shadow: inset 0 0 18px color-mix(in srgb, var(--faction-color, var(--cyan)) 8%, transparent);
 }
 .compare-cardhead__img img {
@@ -1482,7 +1469,7 @@ body.has-compare-tray .database-page {
       color-mix(in srgb, var(--faction-color, var(--cyan)) 22%, transparent),
       transparent 70%
     ),
-    color-mix(in srgb, var(--faction-color, var(--cyan)) 10%, rgba(6, 12, 22, 0.94));
+    color-mix(in srgb, var(--faction-color, var(--cyan)) 10%, rgba(8, 10, 26, 0.94));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
     inset 0 -14px 28px rgba(0, 0, 0, 0.28),
@@ -1514,26 +1501,12 @@ body.has-compare-tray .database-page {
     ),
     linear-gradient(
       180deg,
-      color-mix(in srgb, var(--faction-color, var(--cyan)) 13%, rgba(7, 13, 25, 0.97)),
-      rgba(5, 10, 19, 0.985) 76%
+      color-mix(in srgb, var(--faction-color, var(--cyan)) 13%, rgba(8, 10, 26, 0.97)),
+      rgba(7, 9, 24, 0.985) 76%
     );
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 14px 30px rgba(0, 0, 0, 0.2);
-}
-.unit-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    color-mix(in srgb, var(--faction-color, var(--cyan)) 60%, #fff),
-    transparent
-  );
-  opacity: 0.55;
-  pointer-events: none;
 }
 .unit-card:hover {
   box-shadow:
@@ -1565,7 +1538,7 @@ body.has-compare-tray .database-page {
   color: var(--text-soft);
   border: 1px solid var(--line);
   border-radius: var(--control-radius-sm);
-  background: rgba(7, 15, 28, 0.55);
+  background: rgba(8, 11, 30, 0.55);
   transition:
     color 0.18s,
     border-color 0.18s,
@@ -1581,7 +1554,7 @@ body.has-compare-tray .database-page {
 .unit-card__detail:hover {
   color: #fff;
   border-color: color-mix(in srgb, var(--faction-color, var(--cyan)) 52%, var(--line));
-  background: color-mix(in srgb, var(--faction-color, var(--cyan)) 12%, rgba(7, 15, 28, 0.7));
+  background: color-mix(in srgb, var(--faction-color, var(--cyan)) 12%, rgba(8, 11, 30, 0.7));
 }
 .unit-card__detail:focus-visible {
   outline: 2px solid var(--faction-color, var(--cyan-hi));
@@ -1607,21 +1580,21 @@ body.has-compare-tray .database-page {
   color: var(--text);
   border: 1px solid color-mix(in srgb, var(--faction-color, var(--cyan)) 42%, var(--line-strong));
   border-top: 3px solid var(--faction-color, var(--cyan));
-  border-radius: 20px;
+  border-radius: var(--radius-lg);
   background:
     radial-gradient(
       120% 80% at 50% 0%,
       color-mix(in srgb, var(--faction-color, var(--cyan)) 12%, transparent),
       transparent 60%
     ),
-    linear-gradient(180deg, rgba(12, 26, 46, 0.995), rgba(4, 9, 17, 0.998));
+    linear-gradient(180deg, rgba(16, 19, 48, 0.995), rgba(6, 8, 22, 0.998));
   box-shadow:
     0 34px 100px rgba(0, 0, 0, 0.75),
     0 0 44px color-mix(in srgb, var(--faction-color, var(--cyan)) 18%, transparent);
   overflow: hidden;
 }
 .detail-dialog::backdrop {
-  background: rgba(1, 4, 9, 0.74);
+  background: rgba(2, 3, 12, 0.74);
   backdrop-filter: blur(6px);
 }
 .detail-dialog__panel {
@@ -1645,8 +1618,8 @@ body.has-compare-tray .database-page {
     ),
     linear-gradient(
       180deg,
-      color-mix(in srgb, var(--faction-color, var(--cyan)) 10%, rgba(9, 20, 36, 0.98)),
-      rgba(5, 11, 21, 0.99)
+      color-mix(in srgb, var(--faction-color, var(--cyan)) 10%, rgba(12, 15, 40, 0.98)),
+      rgba(7, 9, 24, 0.99)
     );
 }
 .detail-hero__img {
@@ -1659,10 +1632,10 @@ body.has-compare-tray .database-page {
   font-size: 42px;
   color: var(--faction-color, var(--cyan));
   border: 1px solid color-mix(in srgb, var(--faction-color, var(--cyan)) 40%, var(--line));
-  border-radius: 24px;
+  border-radius: var(--radius-4);
   background:
     radial-gradient(90% 90% at 32% 22%, rgba(255, 255, 255, 0.14), transparent 62%),
-    color-mix(in srgb, var(--faction-color, var(--cyan)) 12%, rgba(6, 12, 22, 0.94));
+    color-mix(in srgb, var(--faction-color, var(--cyan)) 12%, rgba(8, 10, 26, 0.94));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
     0 18px 36px color-mix(in srgb, var(--faction-color, var(--cyan)) 22%, transparent);
@@ -1712,8 +1685,8 @@ body.has-compare-tray .database-page {
   object-fit: contain;
   image-rendering: pixelated;
   border: 1px solid color-mix(in srgb, var(--faction-color, var(--cyan)) 30%, var(--line));
-  border-radius: 18px;
-  background: color-mix(in srgb, var(--faction-color, var(--cyan)) 8%, rgba(6, 12, 22, 0.72));
+  border-radius: var(--radius-4);
+  background: color-mix(in srgb, var(--faction-color, var(--cyan)) 8%, rgba(8, 10, 26, 0.72));
   filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
   transform: translate(-50%, -50%);
 }
@@ -1766,7 +1739,7 @@ body.has-compare-tray .database-page {
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  background: rgba(9, 19, 34, 0.55);
+  background: rgba(9, 12, 32, 0.55);
 }
 .detail-stats span {
   font-size: 9.5px;
@@ -1801,7 +1774,7 @@ body.has-compare-tray .database-page {
 .detail-empty {
   padding: 14px 16px;
   color: var(--muted);
-  border: 1px dashed var(--line);
+  border: 1px solid var(--line);
   border-radius: var(--radius-sm);
 }
 .detail-weapon-filter {
@@ -1810,7 +1783,7 @@ body.has-compare-tray .database-page {
   padding: 10px 12px;
   border: 1px solid var(--line-soft);
   border-radius: var(--radius-sm);
-  background: rgba(7, 15, 28, 0.55);
+  background: rgba(8, 11, 30, 0.55);
 }
 .detail-weapon-filter__head,
 .detail-weapon-filter__foot {
@@ -1857,7 +1830,7 @@ body.has-compare-tray .database-page {
   top: 0;
   z-index: 1;
   padding: 0;
-  background: #081426;
+  background: #080b22;
 }
 .weapon-table thead th button {
   width: 100%;
@@ -1916,7 +1889,7 @@ body.has-compare-tray .database-page {
   padding: 13px 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  background: linear-gradient(180deg, rgba(14, 29, 51, 0.62), rgba(7, 14, 26, 0.6));
+  background: linear-gradient(180deg, rgba(18, 21, 52, 0.62), rgba(7, 14, 26, 0.6));
 }
 .detail-card__head {
   display: flex;
@@ -1965,7 +1938,7 @@ body.has-compare-tray .database-page {
   gap: 10px;
   padding: 14px 24px calc(16px + var(--safe-bottom));
   border-top: 1px solid var(--line-soft);
-  background: rgba(6, 12, 22, 0.65);
+  background: rgba(8, 10, 26, 0.65);
 }
 
 /* — фильтр оружия в сравнении — */
@@ -1973,7 +1946,7 @@ body.has-compare-tray .database-page {
   margin: 0 20px 4px;
   border: 1px solid var(--line-soft);
   border-radius: var(--radius-sm);
-  background: rgba(7, 15, 28, 0.55);
+  background: rgba(8, 11, 30, 0.55);
 }
 .compare-weapon-filter summary {
   padding: 9px 12px;
@@ -2197,7 +2170,7 @@ body.has-compare-tray .database-page {
 .faction-block {
   padding: 11px 12px;
   border-radius: var(--radius-sm);
-  background: linear-gradient(180deg, rgba(14, 29, 51, 0.55), rgba(7, 14, 26, 0.55));
+  background: linear-gradient(180deg, rgba(18, 21, 52, 0.55), rgba(7, 14, 26, 0.55));
 }
 .faction-block h2 {
   font-size: 9.5px;
@@ -2214,7 +2187,7 @@ body.has-compare-tray .database-page {
   border-radius: 22px;
   background:
     radial-gradient(80% 60% at 50% 0%, rgba(var(--cyan-rgb), 0.07), transparent 60%),
-    linear-gradient(180deg, rgba(12, 26, 46, 0.995), rgba(4, 9, 17, 0.998));
+    linear-gradient(180deg, rgba(16, 19, 48, 0.995), rgba(6, 8, 22, 0.998));
 }
 @media (min-width: 721px) {
   .compare-dialog {
@@ -2239,7 +2212,7 @@ body.has-compare-tray .database-page {
   border-radius: var(--radius-4);
   background:
     radial-gradient(90% 90% at 32% 22%, rgba(255, 255, 255, 0.12), transparent 62%),
-    color-mix(in srgb, var(--faction-color, var(--cyan)) 14%, rgba(6, 12, 22, 0.94));
+    color-mix(in srgb, var(--faction-color, var(--cyan)) 14%, rgba(8, 10, 26, 0.94));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
     0 10px 22px color-mix(in srgb, var(--faction-color, var(--cyan)) 16%, transparent);
@@ -2276,7 +2249,7 @@ body.has-compare-tray .database-page {
   image-rendering: pixelated;
   border: 1px solid color-mix(in srgb, var(--faction-color, var(--cyan)) 28%, transparent);
   border-radius: 12px;
-  background: color-mix(in srgb, var(--faction-color, var(--cyan)) 10%, rgba(6, 12, 22, 0.74));
+  background: color-mix(in srgb, var(--faction-color, var(--cyan)) 10%, rgba(8, 10, 26, 0.74));
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.4));
 }
 .compare-cardhead__name {
@@ -2303,14 +2276,14 @@ body.has-compare-tray .database-page {
   color: var(--cyan-hi);
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--faction-color, var(--cyan)) 18%, rgba(7, 15, 28, 0.6)),
-    color-mix(in srgb, var(--faction-color, var(--cyan)) 9%, rgba(7, 15, 28, 0.6))
+    color-mix(in srgb, var(--faction-color, var(--cyan)) 18%, rgba(8, 11, 30, 0.6)),
+    color-mix(in srgb, var(--faction-color, var(--cyan)) 9%, rgba(8, 11, 30, 0.6))
   );
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--faction-color, var(--cyan)) 34%, transparent);
   font-weight: 600;
 }
 .compare-table tbody th {
-  background: #071426;
+  background: #070a20;
 }
 .compare-table__group th {
   padding-top: 20px;
@@ -2337,7 +2310,7 @@ body.has-compare-tray .database-page {
   padding-bottom: 10px;
 }
 .compare-dialog__foot {
-  background: rgba(6, 12, 22, 0.72);
+  background: rgba(8, 10, 26, 0.72);
 }
 @media (max-width: 720px) {
   .compare-cardhead {
@@ -2358,5 +2331,37 @@ body.has-compare-tray .database-page {
   .compare-cardhead__name {
     max-width: 160px;
     font-size: 14px;
+  }
+}
+
+/* Компактная панель тулбара */
+.database-toolbar {
+  padding: var(--space-3);
+  margin-bottom: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-panel);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.database-toolbar .database-count {
+  flex-basis: 100%;
+  margin: 0;
+  padding: 2px 2px 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.database-toolbar .database-active {
+  flex-basis: 100%;
+  margin: 0;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line-soft);
+}
+.database-toolbar .database-explorer__notice {
+  margin-bottom: 0;
+}
+@media (max-width: 720px) {
+  .database-toolbar {
+    padding: var(--space-2);
   }
 }

@@ -60,7 +60,7 @@
   let weaponTagMode = $state<TagMatchMode>("all");
 
   const tagMap = $derived(new Map(tags.map((tag) => [tag.id, tag.name[lang]])));
-  const detailColor = $derived(item?.factionColor ?? "#29b8ff");
+  const detailColor = $derived(item?.factionColor ?? "#38bdf8");
   const unloadLabels = $derived.by((): Record<string, string> => ({
     shore: detail.unloadShore,
     water: detail.unloadWater,
@@ -388,8 +388,7 @@
                     <legend class="visually-hidden">{detail.weaponFilter}</legend>
                     <button
                       type="button"
-                      class="tag-mode__btn"
-                      class:is-active={weaponTagMode === "all"}
+                      class={["tag-mode__btn", { "is-active": weaponTagMode === "all" }]}
                       aria-pressed={weaponTagMode === "all"}
                       onclick={() => (weaponTagMode = "all")}
                     >
@@ -397,8 +396,7 @@
                     </button>
                     <button
                       type="button"
-                      class="tag-mode__btn"
-                      class:is-active={weaponTagMode === "any"}
+                      class={["tag-mode__btn", { "is-active": weaponTagMode === "any" }]}
                       aria-pressed={weaponTagMode === "any"}
                       onclick={() => (weaponTagMode = "any")}
                     >

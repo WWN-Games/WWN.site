@@ -27,13 +27,19 @@ async function copyText(text: string): Promise<boolean> {
 }
 
 /** «Скопировано» на 1.6 с, затем возврат исходной подписи. */
+const flashTimers = new Map<HTMLButtonElement, number>();
+
 function flash(button: HTMLButtonElement, doneLabel: string, idleLabel: string): void {
+  const previous = flashTimers.get(button);
+  if (previous !== undefined) window.clearTimeout(previous);
   button.textContent = doneLabel;
   button.classList.add("is-done");
-  window.setTimeout(() => {
+  const timer = window.setTimeout(() => {
+    flashTimers.delete(button);
     button.textContent = idleLabel;
     button.classList.remove("is-done");
   }, 1600);
+  flashTimers.set(button, timer);
 }
 
 function bind(
@@ -74,5 +80,9 @@ function initCopy(): void {
   }
 }
 
+document.addEventListener("astro:before-swap", () => {
+  for (const timer of flashTimers.values()) window.clearTimeout(timer);
+  flashTimers.clear();
+});
 document.addEventListener("astro:page-load", initCopy);
 initCopy();

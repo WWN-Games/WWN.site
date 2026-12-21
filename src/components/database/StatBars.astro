@@ -8,10 +8,9 @@ import type { StatBarData } from "@/lib/database";
 
 interface Props {
   bars: StatBarData[];
-  color: string;
 }
 
-const { bars, color } = Astro.props;
+const { bars } = Astro.props;
 ---
 
 <div class="statbars">
@@ -20,14 +19,10 @@ const { bars, color } = Astro.props;
       <div
         class="statbar"
         data-stat={bar.key}
-        data-value={bar.value}
-        style={`--faction-color:${color};--median:${bar.medianPercent}%`}
-        title={`${bar.label}: ${bar.display}`}
+        style={`--median:${bar.medianPercent}%;--w:${bar.percent}%`}
       >
         <span class="statbar__label">{bar.label}</span>
-        <span class="statbar__track">
-          <span class="statbar__fill" data-stat-fill style={`--w:${bar.percent}%`} />
-        </span>
+        <span class="statbar__track"></span>
         <span class="statbar__val" data-stat-value>{bar.display}</span>
       </div>
     ))

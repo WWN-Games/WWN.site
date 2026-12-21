@@ -1,101 +1,90 @@
 ---
-import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 
-import banner from "@/assets/img/bg/banner-1900.avif";
 import { t } from "@/i18n";
 import { LINKS, WWN_VERSION, WWN_VERSION_STATUS } from "@/lib/config";
-import { type Lang, localeHref } from "@/lib/site";
+import { href, type Lang, localeHref } from "@/lib/site";
+import { collectStats } from "@/lib/stats";
 import { formatNumber } from "@/lib/utils";
-import { getStats } from "@/lib/wiki";
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
-const stats = await getStats();
+const stats = await collectStats();
 const external = { target: "_blank", rel: "noopener" } as const;
 ---
 
 <section class="hero">
-  <div class="hero__bg" aria-hidden="true">
-    <Image
-      src={banner}
-      alt=""
-      class="hero__bg-img"
-      layout="full-width"
-      widths={[960, 1440, 1900]}
-      priority
-    />
+  <div class="hero__backdrop" aria-hidden="true">
+    <canvas class="hero__canvas" data-logo-src={href("img/brand/logo.svg")}></canvas>
   </div>
-  <div class="hero__grade" aria-hidden="true"></div>
-  <div class="hero__aura" aria-hidden="true"></div>
-  <div class="hero__meteors" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
   <div class="wrap hero__inner">
-    <span class="hero__badge">
-      <span class="dot"></span>
-      <span>{t(lang, "hero.badge", { version: WWN_VERSION })}</span>
-      {WWN_VERSION_STATUS === "soon" && (
-        <span class="hero__soon">{t(lang, "hero.soon")}</span>
-      )}
-      {WWN_VERSION_STATUS === "released" && (
-        <span class="hero__released">{t(lang, "hero.released")}</span>
-      )}
-    </span>
+    <div class="hero__stage" aria-hidden="true"></div>
 
-    <div class="hero__divider" aria-hidden="true">
-      <span></span><i>WWN&nbsp;//&nbsp;RUSTED&nbsp;WARFARE</i><span></span>
-    </div>
+    <div class="hero__content">
+      <span class="hero__badge">
+        <span class="dot"></span>
+        <span>{t(lang, "hero.badge", { version: WWN_VERSION })}</span>
+        {WWN_VERSION_STATUS === "soon" && (
+          <span class="hero__soon">{t(lang, "hero.soon")}</span>
+        )}
+        {WWN_VERSION_STATUS === "released" && (
+          <span class="hero__released">{t(lang, "hero.released")}</span>
+        )}
+      </span>
 
-    <h1 class="hero__title"><Fragment set:html={t(lang, "hero.title")} /></h1>
+      <h1 class="hero__title"><Fragment set:html={t(lang, "hero.title")} /></h1>
 
-    <p class="hero__desc">{t(lang, "hero.desc")}</p>
+      <p class="hero__desc">{t(lang, "hero.desc")}</p>
 
-    <div class="hero__cta">
-      <a class="btn btn--cyan btn--lg" href={LINKS.steam} {...external}>
-        <Icon name="simple-icons:steam" />
-        <span>{t(lang, "hero.downloadSteam")}</span>
-      </a>
-      <a class="btn btn--lg" href={LINKS.drive} {...external}>
-        <Icon name="simple-icons:googledrive" />
-        <span>{t(lang, "hero.downloadDrive")}</span>
-      </a>
-      <a class="btn btn--lg" href={localeHref(lang, "wiki/")}>
-        <Icon name="icon-park-outline:book-open" />
-        <span>{t(lang, "hero.openWiki")}</span>
-      </a>
-      <div class="hero__social">
-        <a class="btn btn--lg" href={LINKS.discord} aria-label="Discord" {...external}>
-          <Icon name="simple-icons:discord" />
-          <span>Discord</span>
+      <div class="hero__cta">
+        <a class="btn btn--cyan btn--lg" href={LINKS.steam} {...external}>
+          <Icon name="simple-icons:steam" />
+          <span>{t(lang, "hero.downloadSteam")}</span>
         </a>
-        <a class="btn btn--lg" href={LINKS.telegram} aria-label="Telegram" {...external}>
-          <Icon name="simple-icons:telegram" />
-          <span>Telegram</span>
+        <a class="btn btn--lg" href={LINKS.drive} {...external}>
+          <Icon name="simple-icons:googledrive" />
+          <span>{t(lang, "hero.downloadDrive")}</span>
         </a>
+        <a class="btn btn--lg" href={localeHref(lang, "wiki/")}>
+          <Icon name="icon-park-outline:book-open" />
+          <span>{t(lang, "hero.openWiki")}</span>
+        </a>
+        <div class="hero__social">
+          <a class="btn btn--lg" href={LINKS.discord} aria-label="Discord" {...external}>
+            <Icon name="simple-icons:discord" />
+            <span>Discord</span>
+          </a>
+          <a class="btn btn--lg" href={LINKS.telegram} aria-label="Telegram" {...external}>
+            <Icon name="simple-icons:telegram" />
+            <span>Telegram</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__stats">
+        <span class="stat"
+          ><b class="stat__num" data-target={stats.cards}>{formatNumber(stats.cards, lang)}</b
+          ><span class="stat__label">{t(lang, "stats.units")}</span></span
+        >
+        <span class="stat"
+          ><b class="stat__num" data-target={stats.factions}
+            >{formatNumber(stats.factions, lang)}</b
+          ><span class="stat__label">{t(lang, "stats.factions")}</span></span
+        >
+        <span class="stat"
+          ><b class="stat__num" data-target={stats.maps}>{formatNumber(stats.maps, lang)}</b
+          ><span class="stat__label">{t(lang, "stats.maps")}</span></span
+        >
       </div>
     </div>
-  </div>
-
-  <div class="hero__stats">
-    <span class="stat"
-      ><b class="stat__num" data-target={stats.cards}>{formatNumber(stats.cards, lang)}</b
-      ><span class="stat__label">{t(lang, "stats.units")}</span></span
-    >
-    <span class="stat"
-      ><b class="stat__num" data-target={stats.factions}>{formatNumber(stats.factions, lang)}</b
-      ><span class="stat__label">{t(lang, "stats.factions")}</span></span
-    >
-    <span class="stat"
-      ><b class="stat__num" data-target={stats.maps}>{formatNumber(stats.maps, lang)}</b
-      ><span class="stat__label">{t(lang, "stats.maps")}</span></span
-    >
   </div>
 </section>
 
 <script>
-  import "@/scripts/home/hero";
+  import "@/scripts/home/hero-canvas";
   import "@/scripts/home/stats";
 </script>

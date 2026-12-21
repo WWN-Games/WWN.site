@@ -9,7 +9,7 @@ test.describe("Главная", () => {
     for (const id of ["features", "factions", "gallery", "download"]) {
       await expect(page.locator(`#${id}`)).toBeVisible();
     }
-    await expect(page.locator("#newsGrid .news__card")).toHaveCount(2);
+    await expect(page.locator("#newsGrid .news__card")).toHaveCount(3);
     await expect(page.locator("#galleryGrid .gallery__item")).toHaveCount(3);
     await expect(page.locator('a[href*="steamcommunity.com"]').first()).toHaveAttribute(
       "target",

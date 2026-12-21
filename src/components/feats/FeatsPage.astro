@@ -1,7 +1,5 @@
 ---
 import { getCollection } from "astro:content";
-import { existsSync } from "node:fs";
-import path from "node:path";
 import PageIntro from "@/components/ui/PageIntro.astro";
 import { t } from "@/i18n";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -14,6 +12,7 @@ import {
   featPayoff,
   featPrice,
 } from "@/lib/feats";
+import { publicAssetExists } from "@/lib/public-assets";
 import { collectionJsonLd } from "@/lib/seo";
 import { href, type Lang, localeHref } from "@/lib/site";
 import { formatDate, formatNumber } from "@/lib/utils";
@@ -23,7 +22,6 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const publicRoot = path.join(process.cwd(), "public");
 const [featEntries, unitEntries, ratingEntries] = await Promise.all([
   getCollection("feats"),
   getCollection("units"),
@@ -50,7 +48,7 @@ const cards = featEntries
     const showNew = isBadgeNew(data.new, data.newUntil);
     const defaultImage = `img/feats/${entry.id}.avif`;
     const image =
-      data.image || existsSync(path.join(publicRoot, defaultImage))
+      data.image || publicAssetExists(defaultImage)
         ? href(data.image ?? defaultImage)
         : null;
     const commander = data.commanderId ? ratingById.get(data.commanderId) : undefined;
@@ -162,7 +160,12 @@ const sortOptions = [
                       </span>
                     )}
                     {card.image && (
-                      <a class="catalog-card__media feat-card__img" href={card.image} target="_blank" rel="noopener">
+                      <a
+                        class="catalog-card__media feat-card__img"
+                        href={card.image}
+                        target="_blank"
+                        rel="noopener"
+                      >
                         <img src={card.image} alt={data.name[lang]} width="480" height="270" loading="lazy" />
                       </a>
                     )}

@@ -63,7 +63,7 @@
   />
   <div class="tag-picker__panel">
     {#each groupDefs.filter((group) => groups.includes(group.id)) as group}
-      {@const tags = filtered.filter((tag) => tag.group === group.id)}
+      {const tags = $derived(filtered.filter((tag) => tag.group === group.id))}
       {#if tags.length > 0}
         <div class="tag-group">
           <div class="tag-group__label">{group.label}</div>

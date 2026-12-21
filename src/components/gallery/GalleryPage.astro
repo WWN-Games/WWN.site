@@ -1,6 +1,5 @@
 ---
-import { Image } from "astro:assets";
-
+import GalleryGrid from "@/components/gallery/GalleryGrid.astro";
 import GalleryLightbox from "@/components/home/GalleryLightbox.svelte";
 import PageIntro from "@/components/ui/PageIntro.astro";
 import { t } from "@/i18n";
@@ -14,6 +13,8 @@ interface Props {
 
 const { lang } = Astro.props;
 const items = await loadGallery(lang);
+const thumbSizesWide = "(max-width: 900px) 100vw, 50vw";
+const thumbSizes = "(max-width: 580px) 100vw, (max-width: 900px) 50vw, (max-width: 1120px) 33vw, 25vw";
 const lightboxItems = items.map((item) => ({ src: item.lightboxSrc, caption: item.caption }));
 const labels = {
   dialog: t(lang, "a11y.gallery"),
@@ -45,27 +46,12 @@ const jsonLd = {
 
       {
         items.length > 0 ? (
-          <div class="gallery">
-            {items.map((item, index) => (
-              <button
-                type="button"
-                class={`gallery__item${item.wide ? " gallery__item--wide" : ""}`}
-                data-gallery-index={index}
-                aria-label={item.caption}
-              >
-                <Image
-                  src={item.image}
-                  alt={item.caption}
-                  widths={[320, 480, 640, 960, 1440]}
-                  sizes="(max-width: 700px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  format="avif"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span class="gallery__cap">{item.caption}</span>
-              </button>
-            ))}
-          </div>
+          <GalleryGrid
+            items={items}
+            {lang}
+            sizes={thumbSizes}
+            sizesWide={thumbSizesWide}
+          />
         ) : (
           <p class="empty-block">{t(lang, "gallery.empty")}</p>
         )

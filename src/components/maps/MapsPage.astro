@@ -1,11 +1,11 @@
 ---
 import { getCollection } from "astro:content";
-import { existsSync } from "node:fs";
-import path from "node:path";
 
+import PageIntro from "@/components/ui/PageIntro.astro";
 import { plural, t } from "@/i18n";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { isBadgeNew } from "@/lib/cards";
+import { publicAssetExists } from "@/lib/public-assets";
 import { collectionJsonLd } from "@/lib/seo";
 import { href, type Lang } from "@/lib/site";
 import { formatNumber } from "@/lib/utils";
@@ -15,7 +15,6 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const publicRoot = path.join(process.cwd(), "public");
 const entries = (await getCollection("maps")).toSorted(
   (a, b) => a.data.order - b.data.order || a.data.name[lang].localeCompare(b.data.name[lang], lang),
 );
@@ -66,17 +65,24 @@ const modeGroups = [...grouped.entries()].map(([mode, items], index) => ({
 >
   <section class="section section--bordered">
     <div class="wrap">
-      <header class="maps-header">
-        <div class="maps-header__text">
-          <span class="kicker">{t(lang, "maps.kicker")}</span>
-          <h1>{t(lang, "maps.title")}</h1>
-          <p>{t(lang, "maps.subtitle")}</p>
-        </div>
-        <div class="maps-header__stats">
-          <span><b>{formatNumber(entries.length, lang)}</b>{mapWord(entries.length)}</span>
-          <span><b>{formatNumber(modeGroups.length, lang)}</b>{modeWord(modeGroups.length)}</span>
-        </div>
-      </header>
+      <PageIntro
+        kicker={t(lang, "maps.kicker")}
+        title={t(lang, "maps.title")}
+        subtitle={t(lang, "maps.subtitle")}
+      >
+        <Fragment slot="meta">
+          <div class="stat-strip">
+            <span class="stat-strip__item">
+              <b class="stat-strip__value">{formatNumber(entries.length, lang)}</b>
+              <span class="stat-strip__label">{mapWord(entries.length)}</span>
+            </span>
+            <span class="stat-strip__item">
+              <b class="stat-strip__value">{formatNumber(modeGroups.length, lang)}</b>
+              <span class="stat-strip__label">{modeWord(modeGroups.length)}</span>
+            </span>
+          </div>
+        </Fragment>
+      </PageIntro>
 
       {
         entries.length > 0 ? (
@@ -109,14 +115,14 @@ const modeGroups = [...grouped.entries()].map(([mode, items], index) => ({
                     const showNew = isBadgeNew(data.new, data.newUntil);
                     const defaultImage = `img/maps/${entry.id}.avif`;
                     const image =
-                      data.image || existsSync(path.join(publicRoot, defaultImage))
+                      data.image || publicAssetExists(defaultImage)
                         ? href(data.image ?? defaultImage)
                         : null;
                     const hasFacts =
                       data.players !== undefined || Boolean(data.size) || Boolean(data.author);
                     return (
-                      <article class="map-tile">
-                        <div class="map-tile__media">
+                      <article class="catalog-card map-tile">
+                        <div class="catalog-card__media map-tile__media">
                           {image ? (
                             <a
                               href={image}
@@ -138,15 +144,15 @@ const modeGroups = [...grouped.entries()].map(([mode, items], index) => ({
                         </div>
 
                         <div class="map-tile__body">
-                          <div class="map-tile__head">
-                            <h3>{data.name[lang]}</h3>
+                          <div class="catalog-card__head map-tile__head">
+                            <h3 class="catalog-card__title">{data.name[lang]}</h3>
                             {showNew && (
                               <span class="badge-new" data-new-until={data.newUntil}>
                                 {t(lang, "database.new")}
                               </span>
                             )}
                           </div>
-                          <p class="map-tile__desc">{data.desc[lang]}</p>
+                          <p class="catalog-card__desc map-tile__desc">{data.desc[lang]}</p>
 
                           {hasFacts && (
                             <dl class="map-tile__facts">
@@ -172,7 +178,7 @@ const modeGroups = [...grouped.entries()].map(([mode, items], index) => ({
                           )}
 
                           {data.download && (
-                            <div class="map-tile__foot">
+                            <div class="catalog-card__footer map-tile__foot">
                               <a class="btn btn--sm" href={data.download} target="_blank" rel="noopener">
                                 {t(lang, "maps.download")}
                               </a>
@@ -195,57 +201,6 @@ const modeGroups = [...grouped.entries()].map(([mode, items], index) => ({
 </BaseLayout>
 
 <style>
-  .maps-header {
-    position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 20px 32px;
-    margin-bottom: 24px;
-    padding: clamp(24px, 4vw, 38px);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    background:
-      radial-gradient(560px 320px at 92% 0%, rgba(var(--cyan-rgb), 0.14), transparent 65%),
-      linear-gradient(135deg, rgba(13, 29, 51, 0.94), rgba(5, 11, 21, 0.98));
-    overflow: hidden;
-  }
-  .maps-header__text {
-    max-width: 680px;
-  }
-  .maps-header__text h1 {
-    margin: 10px 0 8px;
-    font-family: var(--font-display);
-    font-size: clamp(30px, 4.5vw, 46px);
-    font-weight: 400;
-    line-height: 1.08;
-    color: #fff;
-  }
-  .maps-header__text p {
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.55;
-  }
-  .maps-header__stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 26px;
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .maps-header__stats b {
-    display: block;
-    margin-bottom: 2px;
-    font-family: var(--font-display);
-    font-size: 24px;
-    font-weight: 400;
-    letter-spacing: 0;
-    color: #fff;
-  }
-
   .maps-modes {
     display: flex;
     flex-wrap: wrap;
@@ -257,13 +212,14 @@ const modeGroups = [...grouped.entries()].map(([mode, items], index) => ({
     align-items: center;
     gap: 8px;
     padding: 8px 13px;
+    font-family: var(--font-display);
     font-size: 12px;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--text-soft);
     border: 1px solid var(--line);
     border-radius: var(--radius-pill);
-    background: rgba(9, 19, 34, 0.55);
+    background: rgba(9, 12, 32, 0.52);
     transition:
       color 0.18s,
       border-color 0.18s,
@@ -272,9 +228,9 @@ const modeGroups = [...grouped.entries()].map(([mode, items], index) => ({
   .maps-modes a:hover {
     color: #fff;
     border-color: var(--line-strong);
-    background: rgba(18, 40, 68, 0.55);
+    background: var(--surface-2);
   }
-  .maps-modes span {
+  .maps-modes a span {
     padding: 1px 7px;
     font-size: 10px;
     color: var(--cyan-hi);
@@ -284,7 +240,7 @@ const modeGroups = [...grouped.entries()].map(([mode, items], index) => ({
   }
 
   .maps-group + .maps-group {
-    margin-top: 42px;
+    margin-top: 44px;
   }
   .maps-group__head {
     display: flex;
@@ -298,13 +254,14 @@ const modeGroups = [...grouped.entries()].map(([mode, items], index) => ({
   .maps-group__head h2 {
     margin: 0;
     font-family: var(--font-display);
-    font-size: 24px;
+    font-size: clamp(22px, 2.4vw, 28px);
     font-weight: 400;
     line-height: 1.1;
     color: #fff;
   }
   .maps-group__head span {
-    font-size: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--muted);
@@ -312,87 +269,54 @@ const modeGroups = [...grouped.entries()].map(([mode, items], index) => ({
 
   .maps-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 265px), 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+    gap: var(--grid-gap);
   }
 
   .map-tile {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    background: rgba(8, 17, 31, 0.82);
-    transition:
-      transform 0.18s var(--ease-out),
-      border-color 0.18s,
-      background 0.18s;
+    padding: var(--card-pad);
   }
-  .map-tile:hover {
-    transform: translateY(-2px);
-    border-color: var(--line-strong);
-    background: rgba(14, 30, 52, 0.84);
-  }
-
   .map-tile__media {
-    position: relative;
-    display: grid;
-    place-items: center;
     aspect-ratio: 1 / 1;
-    margin: 12px 12px 0;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    background: #040a14;
   }
   .map-tile__media a {
-    display: grid;
-    place-items: center;
+    display: block;
     width: 100%;
     height: 100%;
   }
   .map-tile__media img {
-    display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
-    transition: filter 0.2s;
+    padding: 10px;
+    transition: transform 0.3s var(--ease-out);
   }
   .map-tile:hover .map-tile__media img {
-    filter: brightness(1.05);
+    transform: scale(1.03);
   }
   .map-tile__placeholder {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
     font-family: var(--font-display);
     font-size: 34px;
     color: var(--cyan);
+    background: linear-gradient(135deg, rgba(var(--iris-rgb), 0.18), rgba(var(--cyan-rgb), 0.08));
   }
 
   .map-tile__body {
     display: flex;
+    flex: 1;
     flex-direction: column;
     gap: 10px;
-    padding: 14px 16px 16px;
-    flex: 1;
+    min-height: 0;
   }
   .map-tile__head {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 10px;
-  }
-  .map-tile__head h3 {
-    margin: 0;
-    font-size: 18px;
-    line-height: 1.25;
-    color: #fff;
-    overflow-wrap: anywhere;
-  }
-  .map-tile__desc {
-    margin: 0;
-    font-size: 13px;
-    line-height: 1.45;
-    color: var(--muted);
   }
   .map-tile__facts {
     display: grid;
@@ -406,7 +330,8 @@ const modeGroups = [...grouped.entries()].map(([mode, items], index) => ({
     min-width: 0;
   }
   .map-tile__facts dt {
-    font-size: 10px;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--muted-2);
@@ -423,11 +348,8 @@ const modeGroups = [...grouped.entries()].map(([mode, items], index) => ({
   }
 
   @media (max-width: 680px) {
-    .maps-header {
-      padding: 22px 18px;
-    }
-    .maps-header__stats {
-      gap: 14px 22px;
+    .maps-group + .maps-group {
+      margin-top: 32px;
     }
     .maps-grid {
       grid-template-columns: 1fr;

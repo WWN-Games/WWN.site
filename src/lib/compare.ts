@@ -117,7 +117,7 @@ function isCardTab(value: string): value is CardTab {
 /** `units:ahaosa,argo` → проверенный набор id (не более MAX_COMPARE). */
 export function parseCompareParam(
   value: string | null,
-  items: Map<string, ExplorerItem>,
+  items: ReadonlyMap<string, { tab: CardTab }>,
 ): CompareSelection | null {
   if (!value) return null;
   const separator = value.indexOf(":");
@@ -143,7 +143,7 @@ export function parseCompareParam(
 /** `units:ahaosa` → одна карточка для модального окна. */
 export function parseCardParam(
   value: string | null,
-  items: Map<string, ExplorerItem>,
+  items: ReadonlyMap<string, { tab: CardTab }>,
 ): CardSelection | null {
   if (!value) return null;
   const separator = value.indexOf(":");

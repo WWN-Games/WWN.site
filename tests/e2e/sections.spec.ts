@@ -16,6 +16,6 @@ test.describe("Новые разделы", () => {
 
   test("новости вынесены на отдельную страницу", async ({ page }) => {
     await page.goto("news/");
-    await expect(page.locator(".news__card")).toHaveCount(2);
+    await expect(page.locator(".news__card")).toHaveCount(3);
   });
 });

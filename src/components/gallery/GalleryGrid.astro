@@ -1,0 +1,52 @@
+---
+/* ============================================================================
+   WWN — сетка скриншотов галереи: общая разметка главной и /gallery/.
+   ============================================================================ */
+
+import { Image } from "astro:assets";
+
+import { t } from "@/i18n";
+import type { ResolvedGalleryItem } from "@/lib/gallery";
+import type { Lang } from "@/lib/site";
+
+interface Props {
+  items: ResolvedGalleryItem[];
+  lang: Lang;
+  /** sizes для обычной плитки и для широкой (2×2). */
+  sizes: string;
+  sizesWide?: string;
+  class?: string;
+  id?: string;
+  reveal?: boolean;
+}
+
+const { items, lang, sizes, sizesWide = sizes, class: className, id, reveal = false } = Astro.props;
+---
+
+<div
+  class:list={["gallery", className]}
+  id={id}
+  {...(reveal ? { "data-reveal": true } : {})}
+>
+  {
+    items.map((item, index) => (
+      <button
+        type="button"
+        class={`gallery__item${item.wide ? " gallery__item--wide" : ""}`}
+        data-gallery-index={index}
+        aria-label={item.caption || `${t(lang, "gallery.screenshot")} ${index + 1}`}
+      >
+        <Image
+          src={item.image}
+          alt={item.caption}
+          widths={[320, 480, 640, 960]}
+          sizes={item.wide ? sizesWide : sizes}
+          format="avif"
+          loading="lazy"
+          decoding="async"
+        />
+        {item.caption && <span class="gallery__cap">{item.caption}</span>}
+      </button>
+    ))
+  }
+</div>

@@ -1,6 +1,5 @@
 ---
-import { Image } from "astro:assets";
-
+import GalleryGrid from "@/components/gallery/GalleryGrid.astro";
 import { t } from "@/i18n";
 import { loadGallery } from "@/lib/gallery";
 import { type Lang, localeHref } from "@/lib/site";
@@ -11,8 +10,7 @@ interface Props {
   lang: Lang;
 }
 
-const GALLERY_SIZES =
-  "(max-width: 580px) 100vw, (max-width: 1120px) 50vw, (max-width: 1400px) 33vw, 25vw";
+const GALLERY_SIZES = "(max-width: 720px) 100vw, 33vw";
 
 const { lang } = Astro.props;
 const resolved = await loadGallery(lang, 3);
@@ -29,51 +27,27 @@ const lightboxLabels = {
   <>
     <section class="section section--bordered section--alt" id="gallery">
       <div class="wrap">
-        <div class="section__head" data-reveal>
-          <span class="kicker">{t(lang, "gallery.title")}</span>
-          <h2 class="section__title">{t(lang, "gallery.subtitle")}</h2>
+        <div class="section__head section__head--split" data-reveal>
+          <div class="section__head-main">
+            <span class="kicker">{t(lang, "gallery.title")}</span>
+            <h2 class="section__title">{t(lang, "gallery.subtitle")}</h2>
+          </div>
+          <a class="btn btn--ghost btn--sm section__link" href={localeHref(lang, "gallery/")}>
+            {t(lang, "gallery.all")}
+          </a>
         </div>
 
-        <div class="gallery" id="galleryGrid" data-reveal>
-          {resolved.map((item, index) => (
-            <button
-              type="button"
-              class={`gallery__item${item.wide ? " gallery__item--wide" : ""}`}
-              data-gallery-index={index}
-              aria-label={item.caption}
-            >
-              <Image
-                src={item.image}
-                alt={item.caption}
-                widths={[320, 480, 640, 960]}
-                sizes={GALLERY_SIZES}
-                format="avif"
-                loading="lazy"
-                decoding="async"
-              />
-              <span class="gallery__cap">{item.caption}</span>
-            </button>
-          ))}
-        </div>
-
-        <div class="section__actions">
-          <a class="btn btn--ghost" href={localeHref(lang, "gallery/")}>{t(lang, "gallery.all")}</a>
-        </div>
+        <GalleryGrid
+          items={resolved}
+          {lang}
+          sizes={GALLERY_SIZES}
+          class="gallery--home"
+          id="galleryGrid"
+          reveal
+        />
       </div>
     </section>
 
     <GalleryLightbox client:idle items={lightboxItems} labels={lightboxLabels} />
   </>
 )}
-
-<style>
-  .gallery__item {
-    display: block;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    font: inherit;
-    color: inherit;
-    text-align: inherit;
-  }
-</style>

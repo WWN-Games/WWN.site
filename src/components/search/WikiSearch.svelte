@@ -1,6 +1,6 @@
 <script lang="ts">
 import { Close } from "@icon-park/svg";
-import { onDestroy, onMount } from "svelte";
+import { onMount } from "svelte";
 import { iconSvg } from "@/components/ui/icon";
 import type { Lang } from "@/i18n";
 import {
@@ -260,10 +260,12 @@ function hubHref(sectionId: string): string {
 
 onMount(() => {
   recents = readRecent();
-});
-
-onDestroy(() => {
-  destroyed = true;
+  return () => {
+    destroyed = true;
+    /* Инвалидируем ответы уже запущенных запросов и отменяем отложенный ввод. */
+    searchSeq += 1;
+    debouncedSearch.cancel();
+  };
 });
 
 /* Делегированные триггеры: кнопки/поля страниц, сайдбар и Ctrl/Cmd+K. */
@@ -340,8 +342,7 @@ $effect(() => {
         <legend class="visually-hidden">{labels.title}</legend>
         <button
           type="button"
-          class="search-chip"
-          class:is-active={!activeSection}
+          class={["search-chip", { "is-active": !activeSection }]}
           aria-pressed={!activeSection}
           onclick={() => selectSection("")}
         >
@@ -350,8 +351,7 @@ $effect(() => {
         {#each filterSections as section (section.id)}
           <button
             type="button"
-            class="search-chip"
-            class:is-active={activeSection === section.id}
+            class={["search-chip", { "is-active": activeSection === section.id }]}
             aria-pressed={activeSection === section.id}
             onclick={() => selectSection(section.id)}
           >
@@ -365,8 +365,7 @@ $effect(() => {
     <p class="search-panel__hint" id="searchHint" role="status">{hintText}</p>
 
     <div
-      class="search-results"
-      class:is-loading={loading}
+      class={["search-results", { "is-loading": loading }]}
       id="searchResults"
       bind:this={resultsBox}
     >
@@ -447,7 +446,7 @@ $effect(() => {
   height: 34px;
   padding: 0;
   color: var(--muted);
-  background: rgba(9, 19, 34, 0.8);
+  background: rgba(9, 12, 32, 0.8);
   border: 1px solid var(--line);
   border-radius: 999px;
   transition:

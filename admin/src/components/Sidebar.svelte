@@ -49,7 +49,7 @@
   <button class="sidebar-backdrop" type="button" aria-label="Закрыть меню" onclick={onclose}></button>
 {/if}
 
-<aside class="sidebar" class:is-open={open}>
+<aside class={["sidebar", { "is-open": open }]}>
   <a class="sidebar__brand" href="#/" onclick={onclose}>
     <img class="sidebar__logo" src="/logo.svg" alt="WWN" width="40" height="40" />
     <span>
@@ -61,8 +61,7 @@
     <div class="nav-label">Контент</div>
     {#each items as item}
       <a
-        class="nav-item"
-        class:is-active={item.active}
+        class={["nav-item", { "is-active": item.active }]}
         href={item.href}
         onclick={onclose}
       >
@@ -75,7 +74,7 @@
     {/each}
 
     <div class="nav-label">Инструменты</div>
-    <a class="nav-item" class:is-active={route.view === "validation"} href="#/validation" onclick={onclose}>
+    <a class={["nav-item", { "is-active": route.view === "validation" }]} href="#/validation" onclick={onclose}>
       <Icon name="checkCircle" size={17} />
       <span>Проверка</span>
       {#if errorCount > 0}
@@ -84,7 +83,7 @@
         <span class="nav-item__count">OK</span>
       {/if}
     </a>
-    <a class="nav-item" class:is-active={route.view === "git"} href="#/git" onclick={onclose}>
+    <a class={["nav-item", { "is-active": route.view === "git" }]} href="#/git" onclick={onclose}>
       <Icon name="git" size={17} />
       <span>Git</span>
       {#if git.dirty}

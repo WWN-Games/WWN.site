@@ -55,9 +55,13 @@
   function labelOf(item: CollectionItem): string {
     if ("name" in item) return item.name.ru || item.name.en || item.id;
     if ("title" in item) return item.title.ru || item.title.en || item.id;
-    if ("caption" in item) return item.caption.ru || item.caption.en || item.id;
+    if ("caption" in item) return item.caption?.ru || item.caption?.en || item.id;
     if ("nickname" in item) return item.nickname || item.id;
     return item.id;
+  }
+
+  function galleryImage(item: CollectionItem): string {
+    return "image" in item && typeof item.image === "string" ? item.image : "";
   }
 
   const filtered = $derived.by(() => {
@@ -348,7 +352,7 @@
         <tbody>
           {#each filtered as item (item.id)}
             {#if isCard(item)}
-            {@const card = item}
+            {const card = $derived(item)}
             <tr class="is-clickable" onclick={() => navigate(`/collections/${name}/${card.id}`)}>
               <td><CardThumb id={card.id} image={card.image} name={card.name.ru} /></td>
               <td>
@@ -406,11 +410,12 @@
         <tbody>
           {#each filtered as item (item.id)}
             {#if isFaction(item)}
-            {@const faction = item}
+            {const faction = $derived(item)}
             <tr
-              class="is-clickable"
-              class:is-dragging={dragId === faction.id}
-              class:is-drag-over={dragOverId === faction.id && dragId !== faction.id}
+              class={["is-clickable", {
+                "is-dragging": dragId === faction.id,
+                "is-drag-over": dragOverId === faction.id && dragId !== faction.id,
+              }]}
               draggable={canReorder}
               ondragstart={(event) => onDragStart(event, faction)}
               ondragover={(event) => onDragOver(event, faction)}
@@ -469,7 +474,7 @@
         <tbody>
           {#each filtered as item (item.id)}
             {#if isTag(item)}
-            {@const tag = item}
+            {const tag = $derived(item)}
             <tr class="is-clickable" onclick={() => navigate(`/collections/tags/${tag.id}`)}>
               <td><b>{tag.name.ru}</b> <span class="badge">{tag.name.en}</span></td>
               <td><code>{tag.id}</code></td>
@@ -506,7 +511,7 @@
         </thead>
         <tbody>
           {#each filtered as item (item.id)}
-            {@const news = item as NewsItem}
+            {const news = $derived(item as NewsItem)}
             <tr class="is-clickable" onclick={() => navigate(`/collections/news/${news.id}`)}>
               <td>{news.date}</td>
               <td>
@@ -551,7 +556,7 @@
         </thead>
         <tbody>
           {#each filtered as item (item.id)}
-            {@const entry = item as RatingEntry}
+            {const entry = $derived(item as RatingEntry)}
             <tr>
               <td><b>{entry.nickname}</b></td>
               <td><code>{entry.id}</code></td>
@@ -566,6 +571,7 @@
       <table class="table">
         <thead>
           <tr>
+            {#if name === "gallery"}<th>Скриншот</th>{/if}
             <th>Название</th>
             <th>ID</th>
             <th>Порядок</th>
@@ -575,12 +581,14 @@
         </thead>
         <tbody>
           {#each filtered as item (item.id)}
-            {@const order = "order" in item ? item.order : 0}
-            {@const isNewItem = "new" in item && item.new}
+            {const order = $derived("order" in item ? item.order : 0)}
+            {const isNewItem = $derived("new" in item && item.new)}
+            {const shot = $derived(name === "gallery" ? galleryImage(item) : "")}
             <tr
-              class="is-clickable"
-              class:is-dragging={dragId === item.id}
-              class:is-drag-over={dragOverId === item.id && dragId !== item.id}
+              class={["is-clickable", {
+                "is-dragging": dragId === item.id,
+                "is-drag-over": dragOverId === item.id && dragId !== item.id,
+              }]}
               draggable={canReorder}
               ondragstart={(event) => onDragStart(event, item)}
               ondragover={(event) => onDragOver(event, item)}
@@ -589,6 +597,23 @@
               ondragend={onDragEnd}
               onclick={() => navigate(`/collections/${name}/${item.id}`)}
             >
+              {#if name === "gallery"}
+                <td>
+                  {#if shot}
+                    <img
+                      class="table__thumb table__thumb--wide"
+                      src={assetUrl(shot)}
+                      alt=""
+                      width="84"
+                      height="48"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  {:else}
+                    <span class="thumb-fallback table__thumb--wide">—</span>
+                  {/if}
+                </td>
+              {/if}
               <td>
                 {#if canReorder}<span class="drag-handle" title="Перетащите, чтобы изменить порядок">⋮⋮</span>{/if}
                 <b>{labelOf(item)}</b>
@@ -632,11 +657,12 @@
         <tbody>
           {#each filtered as item (item.id)}
             {#if isSection(item)}
-            {@const section = item}
+            {const section = $derived(item)}
             <tr
-              class="is-clickable"
-              class:is-dragging={dragId === section.id}
-              class:is-drag-over={dragOverId === section.id && dragId !== section.id}
+              class={["is-clickable", {
+                "is-dragging": dragId === section.id,
+                "is-drag-over": dragOverId === section.id && dragId !== section.id,
+              }]}
               draggable={canReorder}
               ondragstart={(event) => onDragStart(event, section)}
               ondragover={(event) => onDragOver(event, section)}

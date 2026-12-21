@@ -4,8 +4,14 @@ import {
   availableWeaponTags,
   barPercent,
   computeStatScale,
+  filteredMainWeaponDps,
+  filteredMainWeaponDpsSummary,
+  filteredWeaponDps,
+  filteredWeaponDpsSummary,
   type StatValueSource,
   toggleTag,
+  type WeaponLike,
+  weaponDps,
 } from "../../src/lib/card-stats";
 
 function source(overrides: Partial<StatValueSource> = {}): StatValueSource {
@@ -92,6 +98,39 @@ describe("weapon tags", () => {
       { id: "splash", label: "Сплеш" },
       { id: "front", label: "Перед" },
     ]);
+  });
+
+  it("компактный индекс оружия совпадает с расчётом по полным данным", () => {
+    const weapons: WeaponLike[] = [
+      {
+        count: 2,
+        projectileCount: 2,
+        damage: 5,
+        areaDamage: 1,
+        fireDelay: 2,
+        mainDps: true,
+        ignoreMaxDps: false,
+        tags: ["long", "splash"],
+      },
+      { damage: 10, fireDelay: 1, mainDps: false, ignoreMaxDps: true, tags: ["front"] },
+      { damage: 4, fireDelay: 1, tags: ["front", "splash"] },
+    ];
+    const summary = weapons.map((weapon) => ({
+      tags: weapon.tags ?? [],
+      dps: weaponDps(weapon),
+      mainDps: weapon.mainDps ?? false,
+      ignoreMaxDps: weapon.ignoreMaxDps ?? false,
+    }));
+    for (const tags of [[], ["splash"], ["front", "splash"], ["long", "front"]]) {
+      for (const mode of ["all", "any"] as const) {
+        expect(filteredWeaponDpsSummary(summary, tags, mode)).toBe(
+          filteredWeaponDps(weapons, tags, mode),
+        );
+        expect(filteredMainWeaponDpsSummary(summary, tags, mode)).toBe(
+          filteredMainWeaponDps(weapons, tags, mode),
+        );
+      }
+    }
   });
 
   it("переключает тег, не меняя исходный массив", () => {

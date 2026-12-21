@@ -1,11 +1,9 @@
 ---
-import { getCollection } from "astro:content";
-
 import NewsCard from "@/components/news/NewsCard.astro";
 import PageIntro from "@/components/ui/PageIntro.astro";
 import { t } from "@/i18n";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { sortNews } from "@/lib/news";
+import { getPublishedNews } from "@/lib/news-content";
 import { collectionJsonLd } from "@/lib/seo";
 import type { Lang } from "@/lib/site";
 
@@ -14,10 +12,7 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const items = (await getCollection("news"))
-  .filter((entry) => !entry.data.draft)
-  .map((entry) => entry.data)
-  .toSorted(sortNews);
+const items = await getPublishedNews();
 const description = t(lang, "meta.desc.news");
 const jsonLd = collectionJsonLd({
   lang,

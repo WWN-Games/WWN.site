@@ -309,9 +309,10 @@
         <tbody>
           {#each filtered as article (article.slug)}
             <tr
-              class="is-clickable"
-              class:is-dragging={dragSlug === article.slug}
-              class:is-drag-over={dragOverSlug === article.slug && dragSlug !== article.slug}
+              class={["is-clickable", {
+                "is-dragging": dragSlug === article.slug,
+                "is-drag-over": dragOverSlug === article.slug && dragSlug !== article.slug,
+              }]}
               draggable={canReorder}
               ondragstart={(event) => onDragStart(event, article)}
               ondragover={(event) => onDragOver(event, article)}

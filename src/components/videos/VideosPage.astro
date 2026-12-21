@@ -5,7 +5,6 @@ import PageIntro from "@/components/ui/PageIntro.astro";
 import VideosExplorer from "@/components/videos/VideosExplorer.svelte";
 import { t } from "@/i18n";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { LINKS } from "@/lib/config";
 import { collectionJsonLd } from "@/lib/seo";
 import type { Lang } from "@/lib/site";
 
@@ -15,18 +14,15 @@ interface Props {
 
 const { lang } = Astro.props;
 const items = (await getCollection("videos"))
+  .filter((entry) => entry.data.lang === lang)
   .toSorted(
     (a, b) =>
-      a.data.order - b.data.order ||
       (b.data.date ?? "").localeCompare(a.data.date ?? "") ||
+      a.data.order - b.data.order ||
       a.id.localeCompare(b.id),
   )
   .map((entry) => entry.data);
 const labels = {
-  title: t(lang, "videos.title"),
-  all: t(lang, "videos.all"),
-  ru: t(lang, "videos.ru"),
-  en: t(lang, "videos.en"),
   watch: t(lang, "videos.watch"),
   empty: t(lang, "videos.empty"),
 };
@@ -49,16 +45,7 @@ const jsonLd = collectionJsonLd({
 >
   <section class="section section--bordered">
     <div class="wrap">
-      <PageIntro
-        kicker={t(lang, "videos.kicker")}
-        title={t(lang, "videos.title")}
-        subtitle={t(lang, "videos.subtitle")}
-      >
-        <div class="page-intro__actions">
-          <a class="btn btn--ghost btn--sm" href={LINKS.youtubeRu} target="_blank" rel="noopener">YouTube RU</a>
-          <a class="btn btn--ghost btn--sm" href={LINKS.youtubeEn} target="_blank" rel="noopener">YouTube EN</a>
-        </div>
-      </PageIntro>
+      <PageIntro kicker={t(lang, "videos.kicker")} title={t(lang, "videos.title")} />
 
       <VideosExplorer client:idle {lang} {items} {labels} />
     </div>

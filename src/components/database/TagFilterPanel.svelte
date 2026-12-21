@@ -76,11 +76,10 @@
   }: Props = $props();
 </script>
 
-<div class="tag-filter" class:tag-filter--weapon={weapon}>
+<div class={["tag-filter", { "tag-filter--weapon": weapon }]}>
   <button
     type="button"
-    class="wwn-select__btn"
-    class:is-open={open}
+    class={["wwn-select__btn", { "is-open": open }]}
     bind:this={button}
     popovertarget={id}
     aria-haspopup="dialog"
@@ -109,8 +108,7 @@
       <legend class="visually-hidden">{modeLabels.label}</legend>
       <button
         type="button"
-        class="tag-mode__btn"
-        class:is-active={mode === "all"}
+        class={["tag-mode__btn", { "is-active": mode === "all" }]}
         aria-pressed={mode === "all"}
         onclick={() => onmode("all")}
       >
@@ -118,8 +116,7 @@
       </button>
       <button
         type="button"
-        class="tag-mode__btn"
-        class:is-active={mode === "any"}
+        class={["tag-mode__btn", { "is-active": mode === "any" }]}
         aria-pressed={mode === "any"}
         onclick={() => onmode("any")}
       >
@@ -150,7 +147,7 @@
     {/each}
   </div>
   <div class="tag-panel__preview" role="status" aria-live="polite">
-    <span class:is-empty={emptyHint}>{formatTemplate(modeLabels.preview, { n: previewCount })}</span>
+    <span class={{ "is-empty": emptyHint }}>{formatTemplate(modeLabels.preview, { n: previewCount })}</span>
     {#if emptyHint}
       <span class="tag-panel__warning">{modeLabels.emptyHint}</span>
     {/if}

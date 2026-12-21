@@ -27,9 +27,8 @@
 | `getNav` | разделы с опубликованными статьями — сайдбар и хаб |
 | `getRelated` | «Читать также»: исходящие и входящие `.md`-ссылки + соседи по разделу, максимум 4 |
 | `getPager` | предыдущая/следующая статья в общем порядке |
-| `getStats` | юниты + строения + разное, фракции и карты — по соответствующим коллекциям |
 
-Компоненты — в `src/components/wiki/`: `WikiSidebar`, `WikiHub`, `Related`, `Pager`, `Toc`, `Breadcrumbs`, `ArticleMeta`. Оглавление строится из `headings` рендера (`h2`/`h3`, если их не меньше трёх). Меню, related и пейджер руками не правятся.
+Компоненты — в `src/components/wiki/`: `WikiSidebar` (на `WikiSidebarShell`), `WikiHub`, `Related`, `Pager`, `Toc`, `Breadcrumbs`, `ArticleMeta`. Общие цифры сайта — `collectStats()` из `src/lib/stats.ts`. Оглавление строится из `headings` рендера (`h2`/`h3`, если их не меньше трёх). Меню, related и пейджер руками не правятся.
 
 ## Черновики
 

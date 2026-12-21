@@ -29,6 +29,19 @@ export function canonical(path: string): string {
   return `${SITE}${href(path)}`;
 }
 
+/** Полный URL языковой страницы. */
+export function localizedCanonical(lang: Lang, path: string): string {
+  return `${SITE}${localeHref(lang, path)}`;
+}
+
+export const REPO_URL = "https://github.com/WWN-Games/WWN.site";
+export const REPO_ISSUES_URL = `${REPO_URL}/issues/new`;
+
+/** Ссылка на исходник Markdown-статьи в репозитории. */
+export function contentEditUrl(kind: "wiki" | "tutorials", lang: Lang, slug: string): string {
+  return `${REPO_URL}/blob/main/src/content/${kind}/${lang}/${slug}.md`;
+}
+
 /** Тот же путь на другом языке: /wiki/… ↔ /en/wiki/…. */
 export function switchLangPath(pathname: string, target: Lang): string {
   const clean = pathname.startsWith(BASE_PREFIX) ? pathname.slice(BASE_PREFIX.length) : pathname;

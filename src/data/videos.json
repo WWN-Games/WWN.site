@@ -25,6 +25,28 @@
       "en": "WWN v1.1.6 Тизер"
     },
     "date": "2026-12-12"
+  },
+  {
+    "id": "update116en",
+    "order": 3,
+    "youtubeId": "YJZNu1XpuEA",
+    "lang": "en",
+    "title": {
+      "ru": "WWN experimental v1.1.6 Trailer",
+      "en": "WWN experimental v1.1.6 Trailer"
+    },
+    "date": "2026-12-19"
+  },
+  {
+    "id": "update116ru",
+    "order": 4,
+    "youtubeId": "sctCPRmjIuM",
+    "lang": "ru",
+    "title": {
+      "ru": "WWN v1.1.6 Трейлер",
+      "en": "WWN v1.1.6 Трейлер"
+    },
+    "date": "2026-12-19"
   }
 ]
 }

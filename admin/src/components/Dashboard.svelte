@@ -58,7 +58,7 @@
     <div class="stat__value">{formatCount(bootstrap.counts.factions)} / {formatCount(bootstrap.counts.tags)}</div>
     <div class="stat__hint">фракции / теги</div>
   </div>
-  <div class="stat" class:stat--gold={bootstrap.git.dirty} class:stat--red={!bootstrap.validation.ok}>
+  <div class={["stat", { "stat--gold": bootstrap.git.dirty, "stat--red": !bootstrap.validation.ok }]}>
     <div class="stat__label">Состояние</div>
     <div class="stat__value">{bootstrap.validation.ok ? "OK" : `${bootstrap.validation.errors.length}`}</div>
     <div class="stat__hint">
@@ -70,7 +70,7 @@
 {#if bootstrap.warnings.length > 0}
   <div class="warning-list warning-list--spaced">
     {#each bootstrap.warnings as warning}
-      <div class="warning" class:warning--error={!bootstrap.validation.ok}>
+      <div class={["warning", { "warning--error": !bootstrap.validation.ok }]}>
         <Icon name="warning" size={15} />
         <span>{warning}</span>
       </div>

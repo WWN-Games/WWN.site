@@ -1,8 +1,9 @@
 ---
 import { t } from "@/i18n";
 import { NAV_MENU } from "@/lib/nav";
-import { href, type Lang, localeHref } from "@/lib/site";
+import { type Lang, localeHref } from "@/lib/site";
 import LangSwitch from "./LangSwitch.astro";
+import BrandLogo from "./ui/BrandLogo.astro";
 
 interface Props {
   lang: Lang;
@@ -38,7 +39,7 @@ const navEntries = NAV_MENU.map((entry) => {
 <header class="header" id="header">
   <div class="header__inner">
     <a class="brand" href={home} aria-label="WWN">
-      <img src={href("img/brand/logo.svg")} alt="WWN" width="862" height="252" />
+      <BrandLogo uid="header" class="brand__logo" label="" />
       <span class="brand__sub">{t(lang, "brand.sub")}</span>
     </a>
 

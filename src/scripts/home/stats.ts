@@ -10,6 +10,15 @@ import { formatNumber, prefersReducedMotion } from "@/lib/utils";
 const DURATION = 1400;
 
 let observer: IntersectionObserver | null = null;
+/** Кадры текущих анимаций счётчиков: отменяются при уходе со страницы. */
+const activeFrames = new Set<number>();
+let animationGeneration = 0;
+
+function cancelAnimations(): void {
+  animationGeneration += 1;
+  for (const frame of activeFrames) cancelAnimationFrame(frame);
+  activeFrames.clear();
+}
 
 function currentLang(): Lang {
   return document.documentElement.lang === "en" ? "en" : "ru";
@@ -21,13 +30,21 @@ function targetOf(element: HTMLElement): number {
 }
 
 function animate(element: HTMLElement, target: number, lang: Lang): void {
+  const generation = animationGeneration;
   const start = performance.now();
-  const step = (now: number): void => {
+  let frame = requestAnimationFrame(step);
+  activeFrames.add(frame);
+
+  function step(now: number): void {
+    activeFrames.delete(frame);
+    if (generation !== animationGeneration) return;
     const progress = Math.min((now - start) / DURATION, 1);
     element.textContent = formatNumber(Math.round(target * (1 - (1 - progress) ** 3)), lang);
-    if (progress < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
+    if (progress < 1) {
+      frame = requestAnimationFrame(step);
+      activeFrames.add(frame);
+    }
+  }
 }
 
 function initStats(): void {
@@ -71,6 +88,7 @@ function initStats(): void {
 document.addEventListener("astro:before-swap", () => {
   observer?.disconnect();
   observer = null;
+  cancelAnimations();
 });
 
 document.addEventListener("astro:page-load", initStats);

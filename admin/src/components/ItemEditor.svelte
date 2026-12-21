@@ -6,6 +6,7 @@
     AskConfirm,
     Bootstrap,
     CollectionItem,
+    GalleryItemData,
     ToastFn,
     ValidationState,
   } from "../../shared/types";
@@ -82,7 +83,7 @@
         id: "",
         order: Math.max(0, ...bootstrap.factions.map((entry) => entry.order)) + 1,
         name: { ru: "", en: "" },
-        color: "#29b8ff",
+        color: "#38bdf8",
         emblem: "",
         lore: "",
         desc: { ru: "", en: "" },
@@ -168,7 +169,12 @@
         const response = await api.get<{ item: CollectionItem }>(
           `/api/collections/${name}/${encodeURIComponent(id)}`,
         );
-        item = structuredClone(response.item);
+        const loaded = structuredClone(response.item);
+        if (name === "gallery") {
+          const shot = loaded as GalleryItemData;
+          if (!shot.caption) shot.caption = { ru: "", en: "" };
+        }
+        item = loaded;
         originalId = id;
       } else {
         item = createNew();
@@ -279,7 +285,7 @@
       </h1>
     </div>
     <div class="editor-head__actions">
-      <span class="badge" class:badge--warn={isDirty} class:badge--ok={!isDirty}>
+      <span class={["badge", isDirty ? "badge--warn" : "badge--ok"]}>
         {isDirty ? "не сохранено" : "сохранено"}
       </span>
       {#if !isReadOnly}

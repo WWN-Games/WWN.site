@@ -181,6 +181,8 @@ export interface CollectionSaveInput {
 export interface UploadResult {
   path: string;
   url: string;
+  /** Автоматически созданный или использованный id записи (сейчас — для скриншотов). */
+  id?: string;
   markdown?: string;
   width?: number;
   height?: number;

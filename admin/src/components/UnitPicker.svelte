@@ -38,7 +38,7 @@
 <div class="tag-picker">
   <div class="tag-picker__selected">
     {#each selected as id (id)}
-      {@const unit = units.find((item) => item.id === id)}
+      {const unit = $derived(units.find((item) => item.id === id))}
       <span class="tag-chip">
         {unit?.name.ru ?? id}
         <button type="button" aria-label={`Убрать ${id}`} onclick={() => toggle(id)}>

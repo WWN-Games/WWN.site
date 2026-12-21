@@ -21,7 +21,6 @@ const LATIN =
 export default defineConfig({
   site: SITE,
   base: BASE,
-  output: "static",
   trailingSlash: "always",
 
   redirects: {
@@ -55,7 +54,7 @@ export default defineConfig({
     icon(),
   ],
 
-  prefetch: { prefetchAll: true, defaultStrategy: "hover" },
+  prefetch: { prefetchAll: true },
 
   markdown: {
     processor: unified({
@@ -139,6 +138,4 @@ export default defineConfig({
   image: {
     service: { entrypoint: "./src/lib/image-service.ts" },
   },
-
-  compressHTML: true,
 });

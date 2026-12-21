@@ -215,7 +215,7 @@
                 </td>
                 <td><code>{file.path}</code></td>
                 <td>
-                  <span class="badge" class:badge--warn={file.status === "??"}>{statusLabel(file.status)}</span>
+                  <span class={["badge", { "badge--warn": file.status === "??" }]}>{statusLabel(file.status)}</span>
                   {#if file.staged}<span class="badge badge--ok">в индексе</span>{/if}
                 </td>
                 <td>

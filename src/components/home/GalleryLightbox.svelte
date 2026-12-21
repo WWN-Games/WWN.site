@@ -155,7 +155,6 @@ $effect(() => {
 >
   <button
     class="lightbox__close"
-    id="lbClose"
     type="button"
     aria-label={labels.close}
     onclick={() => dialog?.close()}
@@ -164,7 +163,6 @@ $effect(() => {
   </button>
   <button
     class="lightbox__prev"
-    id="lbPrev"
     type="button"
     aria-label={labels.prev}
     hidden={!many}
@@ -174,7 +172,6 @@ $effect(() => {
   </button>
   <button
     class="lightbox__next"
-    id="lbNext"
     type="button"
     aria-label={labels.next}
     hidden={!many}
@@ -183,7 +180,9 @@ $effect(() => {
     {@html iconSvg(Right)}
   </button>
   <div class="lightbox__body">
-    <img id="lbImg" src={current?.src} alt={current?.caption ?? ""}>
-    <p class="lightbox__cap" id="lbCap">{current?.caption ?? ""}</p>
+    <img src={current?.src} alt={current?.caption ?? ""}>
+    {#if current?.caption}
+      <p class="lightbox__cap">{current.caption}</p>
+    {/if}
   </div>
 </dialog>

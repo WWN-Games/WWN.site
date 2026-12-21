@@ -594,7 +594,7 @@ async function validateGallery(
   const parsed = COLLECTION_SCHEMAS.gallery.safeParse({
     ...item,
     order: item.order,
-    caption: cleanText(item.caption),
+    caption: item.caption,
   });
   if (!parsed.success) {
     throw new HttpError(400, "Проверьте поля галереи", zodMessages("gallery", parsed.error));

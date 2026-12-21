@@ -43,14 +43,49 @@
   <g transform="translate(41 41) scale(.84)">
 <g id="emblem">
     <g fill="url(#rayG)">
-      <use xlink:href="#ray"/>
-      <use xlink:href="#ray" transform="rotate(45 256 256)"/>
-      <use xlink:href="#ray" transform="rotate(90 256 256)"/>
-      <use xlink:href="#ray" transform="rotate(135 256 256)"/>
-      <use xlink:href="#ray" transform="rotate(180 256 256)"/>
-      <use xlink:href="#ray" transform="rotate(225 256 256)"/>
-      <use xlink:href="#ray" transform="rotate(270 256 256)"/>
-      <use xlink:href="#ray" transform="rotate(315 256 256)"/>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0 256 256" to="360 256 256" dur="24s" repeatCount="indefinite"/>
+        <g transform="rotate(0 256 256)"><g>
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 -15;0 0;0 0" calcMode="spline" keyTimes="0;.18;.45;1" keySplines=".4 0 .2 1;.4 0 .2 1;0 0 1 1" dur="2.4s" repeatCount="indefinite" begin="-2.4s"/>
+          <use xlink:href="#ray"/>
+          <use xlink:href="#ray" style="fill:#D9FBE9" opacity="0"><animate attributeName="opacity" values="0;.6;0;0" calcMode="spline" keyTimes="0;.18;.45;1" keySplines=".4 0 .2 1;.4 0 .2 1;0 0 1 1" dur="2.4s" repeatCount="indefinite" begin="-2.4s"/></use>
+        </g></g>
+        <g transform="rotate(45 256 256)"><g>
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 -15;0 0;0 0" calcMode="spline" keyTimes="0;.18;.45;1" keySplines=".4 0 .2 1;.4 0 .2 1;0 0 1 1" dur="2.4s" repeatCount="indefinite" begin="-2.1s"/>
+          <use xlink:href="#ray"/>
+          <use xlink:href="#ray" style="fill:#D9FBE9" opacity="0"><animate attributeName="opacity" values="0;.6;0;0" calcMode="spline" keyTimes="0;.18;.45;1" keySplines=".4 0 .2 1;.4 0 .2 1;0 0 1 1" dur="2.4s" repeatCount="indefinite" begin="-2.1s"/></use>
+        </g></g>
+        <g transform="rotate(90 256 256)"><g>
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 -15;0 0;0 0" calcMode="spline" keyTimes="0;.18;.45;1" keySplines=".4 0 .2 1;.4 0 .2 1;0 0 1 1" dur="2.4s" repeatCount="indefinite" begin="-1.8s"/>
+          <use xlink:href="#ray"/>
+          <use xlink:href="#ray" style="fill:#D9FBE9" opacity="0"><animate attributeName="opacity" values="0;.6;0;0" calcMode="spline" keyTimes="0;.18;.45;1" keySplines=".4 0 .2 1;.4 0 .2 1;0 0 1 1" dur="2.4s" repeatCount="indefinite" begin="-1.8s"/></use>
+        </g></g>
+        <g transform="rotate(135 256 256)"><g>
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 -15;0 0;0 0" calcMode="spline" keyTimes="0;.18;.45;1" keySplines=".4 0 .2 1;.4 0 .2 1;0 0 1 1" dur="2.4s" repeatCount="indefinite" begin="-1.5s"/>
+          <use xlink:href="#ray"/>
+          <use xlink:href="#ray" style="fill:#D9FBE9" opacity="0"><animate attributeName="opacity" values="0;.6;0;0" calcMode="spline" keyTimes="0;.18;.45;1" keySplines=".4 0 .2 1;.4 0 .2 1;0 0 1 1" dur="2.4s" repeatCount="indefinite" begin="-1.5s"/></use>
+        </g></g>
+        <g transform="rotate(180 256 256)"><g>
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 -15;0 0;0 0" calcMode="spline" keyTimes="0;.18;.45;1" keySplines=".4 0 .2 1;.4 0 .2 1;0 0 1 1" dur="2.4s" repeatCount="indefinite" begin="-1.2s"/>
+          <use xlink:href="#ray"/>
+          <use xlink:href="#ray" style="fill:#D9FBE9" opacity="0"><animate attributeName="opacity" values="0;.6;0;0" calcMode="spline" keyTimes="0;.18;.45;1" keySplines=".4 0 .2 1;.4 0 .2 1;0 0 1 1" dur="2.4s" repeatCount="indefinite" begin="-1.2s"/></use>
+        </g></g>
+        <g transform="rotate(225 256 256)"><g>
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 -15;0 0;0 0" calcMode="spline" keyTimes="0;.18;.45;1" keySplines=".4 0 .2 1;.4 0 .2 1;0 0 1 1" dur="2.4s" repeatCount="indefinite" begin="-0.9s"/>
+          <use xlink:href="#ray"/>
+          <use xlink:href="#ray" style="fill:#D9FBE9" opacity="0"><animate attributeName="opacity" values="0;.6;0;0" calcMode="spline" keyTimes="0;.18;.45;1" keySplines=".4 0 .2 1;.4 0 .2 1;0 0 1 1" dur="2.4s" repeatCount="indefinite" begin="-0.9s"/></use>
+        </g></g>
+        <g transform="rotate(270 256 256)"><g>
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 -15;0 0;0 0" calcMode="spline" keyTimes="0;.18;.45;1" keySplines=".4 0 .2 1;.4 0 .2 1;0 0 1 1" dur="2.4s" repeatCount="indefinite" begin="-0.6s"/>
+          <use xlink:href="#ray"/>
+          <use xlink:href="#ray" style="fill:#D9FBE9" opacity="0"><animate attributeName="opacity" values="0;.6;0;0" calcMode="spline" keyTimes="0;.18;.45;1" keySplines=".4 0 .2 1;.4 0 .2 1;0 0 1 1" dur="2.4s" repeatCount="indefinite" begin="-0.6s"/></use>
+        </g></g>
+        <g transform="rotate(315 256 256)"><g>
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 -15;0 0;0 0" calcMode="spline" keyTimes="0;.18;.45;1" keySplines=".4 0 .2 1;.4 0 .2 1;0 0 1 1" dur="2.4s" repeatCount="indefinite" begin="-0.3s"/>
+          <use xlink:href="#ray"/>
+          <use xlink:href="#ray" style="fill:#D9FBE9" opacity="0"><animate attributeName="opacity" values="0;.6;0;0" calcMode="spline" keyTimes="0;.18;.45;1" keySplines=".4 0 .2 1;.4 0 .2 1;0 0 1 1" dur="2.4s" repeatCount="indefinite" begin="-0.3s"/></use>
+        </g></g>
+      </g>
     </g>
     <circle cx="256" cy="256" r="152" fill="url(#disc)" mask="url(#hole)"/>
     <circle cx="256" cy="256" r="152" fill="url(#vignette)" mask="url(#hole)"/>

@@ -1,7 +1,7 @@
 {
   "_schema": [
     "Галерея скриншотов. image — путь относительно src/ (assets/img/gallery/<файл>.avif).",
-    "caption — подпись { ru, en }; wide — плитка в две колонки; order — порядок."
+    "caption — необязательная подпись { ru, en } (может быть пустой); wide — плитка в две колонки; order — порядок."
   ],
   "gallery": [
     {
@@ -9,19 +9,70 @@
       "order": 1,
       "image": "assets/img/gallery/screenshot-1.avif",
       "wide": true,
-      "caption": { "ru": "Ядерный удар", "en": "Nuclear strike" }
+      "caption": {
+        "ru": "",
+        "en": ""
+      }
     },
     {
       "id": "fenearth-units",
       "order": 2,
       "image": "assets/img/gallery/screenshot-2.avif",
-      "caption": { "ru": "Фензем юниты", "en": "Fenearth units" }
+      "caption": {
+        "ru": "",
+        "en": ""
+      },
+      "wide": false
     },
     {
       "id": "proton-units",
       "order": 3,
       "image": "assets/img/gallery/screenshot-3.avif",
-      "caption": { "ru": "Протон юниты", "en": "Proton units" }
+      "caption": {
+        "ru": "",
+        "en": ""
+      },
+      "wide": false
+    },
+    {
+      "id": "20261220140138-1-2",
+      "order": 4,
+      "image": "assets/img/gallery/20261220140138-1-2.avif",
+      "caption": {
+        "ru": "",
+        "en": ""
+      },
+      "wide": true
+    },
+    {
+      "id": "20261212122834-1",
+      "order": 5,
+      "image": "assets/img/gallery/20261212122834-1.avif",
+      "caption": {
+        "ru": "",
+        "en": ""
+      },
+      "wide": true
+    },
+    {
+      "id": "20261211202049-1",
+      "order": 6,
+      "image": "assets/img/gallery/20261211202049-1.avif",
+      "caption": {
+        "ru": "",
+        "en": ""
+      },
+      "wide": true
+    },
+    {
+      "id": "20250220195641-1-3",
+      "order": 7,
+      "image": "assets/img/gallery/20250220195641-1-3.avif",
+      "caption": {
+        "ru": "",
+        "en": ""
+      },
+      "wide": true
     }
   ]
 }

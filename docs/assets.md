@@ -9,14 +9,13 @@
 | `fonts/` | woff2: Onest (вариативный 100–900, полный набор — латиница и кириллица), Geist Mono (сабсеты latin/cyrillic), Science Gothic (сабсеты latin/cyrillic), рядом лицензии `OFL-*.txt`. Подключаются через Fonts API в `astro.config.ts` (`cssVariable`: `--font-body`, `--font-mono`, `--font-display`), `<Font>` в `src/layouts/BaseLayout.astro` подключает их (display и body — с preload) |
 | `img/lore/` | картинки статей вики и туториалов (карты эпох, портреты, территории, обложки и иллюстрации). Astro оптимизирует их в AVIF |
 | `img/gallery/` | скриншоты галереи; список и подписи — `src/data/gallery.json` |
-| `img/bg/` | `banner-1900.avif` — обложка первого экрана: `Hero.astro` импортирует её и через `<Image widths={[960, 1440, 1900]}>` получает адаптивные размеры |
 | `img/factions/` | SVG-эмблемы фракций; `FactionCard` подключает их через `import.meta.glob`, имя файла указано в `factions.json` |
 
 ## public
 
 | Путь | Что внутри |
 | --- | --- |
-| `img/brand/` | `logo.svg`, `favicon.svg`, `icon-192.png`, `icon-512.png` — бренд и иконки PWA |
+| `img/brand/` | `logo.svg` (Aurora-вордмарк), `favicon.svg` (анимированная зелёная эмблема), `icon-192.png`, `icon-512.png` — бренд и статичные иконки PWA/Apple |
 | `img/bg/preview.webp` | превью для соцсетей (`og:image`, 1200×630). **Остаётся WebP** — скраперы не понимают AVIF |
 | `img/database/` | иконки карточек `<id>.avif`, ширина не более 256 px (бокс карточки 256 px) |
 | `img/database/mini/` | дополнительные мини-иконки карточек `<id>.avif` (необязательно, загружаются через админку) |
@@ -68,6 +67,8 @@ ffmpeg -i in.png -c:v libwebp -quality 78 -compression_level 6 out.webp
 - Трансформер — Lightning CSS (`vite.css.transformer: "lightningcss"` в `astro.config.ts`).
 - Переменные `--font-display`, `--font-body`, `--font-mono` создаёт Fonts API: локальные woff2, `display: swap`. Onest — один вариативный файл 100–900 (latin + cyrillic), Geist Mono и Science Gothic — сабсеты latin/cyrillic с `unicode-range`. Меняете набор или веса — правьте блок `fonts` в `astro.config.ts`; внешние Google Fonts не используются.
 - Onest обновляется из релиза [simpals/onest](https://github.com/simpals/onest/releases) (файл `fonts/webfonts/Onest[wght].woff2` + `OFL.txt`), Geist Mono — из набора Geist, Science Gothic — из Google Fonts (сабсеты уже нарезаны и лежат в репозитории).
-- Иконки — IconPark (outline, Apache-2.0): в `.astro`-шаблонах `astro-icon` + `@iconify-json/icon-park-outline` (`<Icon name="icon-park-outline:rocket" />`), в Svelte-островах `@icon-park/svg` + хелпер `src/components/ui/icon.ts`. Брендовые лого (Steam, Discord, Telegram, YouTube, Google Drive) — из `simple-icons` (CC0) там, где IconPark их не содержит. Ручные inline-SVG не используются; эмблемы фракций и брендовые картинки (лого, favicon) — по-прежнему файлы в `src/assets`/`public`.
+- В шапке и футере логотип рисует `src/components/ui/BrandLogo.astro` (инлайновый Aurora-SVG с hover-анимацией штрихов и уникальными id градиентов по `uid`); `public/img/brand/logo.svg` остаётся копией вордмарка для внешних ссылок и превью.
+- `favicon.svg` — анимированный SVG (SMIL: вращение и пульсация лучей); браузеры без поддержки анимации показывают первый кадр. `icon-192.png` и `icon-512.png` — статичные кадры для Apple/PWA; при замене favicon перегенерировать их из `favicon.svg`.
+- Иконки — IconPark (outline, Apache-2.0): в `.astro`-шаблонах `astro-icon` + `@iconify-json/icon-park-outline` (`<Icon name="icon-park-outline:rocket" />`), в Svelte-островах `@icon-park/svg` + хелпер `src/components/ui/icon.ts`. Брендовые лого (Steam, Discord, Telegram, YouTube, Google Drive) — из `simple-icons` (CC0) там, где IconPark их не содержит. Ручные inline-SVG не используются, кроме `BrandLogo.astro`; эмблемы фракций и брендовые картинки (favicon, иконки PWA) — файлы в `src/assets`/`public`.
 
 Локальный просмотр — `pnpm dev` (см. `docs/wiki.md`).

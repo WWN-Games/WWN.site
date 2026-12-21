@@ -5,7 +5,7 @@
 
 import { getCollection } from "astro:content";
 
-interface SiteStats {
+export interface SiteStats {
   units: number;
   buildings: number;
   misc: number;

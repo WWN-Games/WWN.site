@@ -58,7 +58,7 @@
     <h1>Проверка контента</h1>
   </div>
   <div class="page-head__actions">
-    <span class="badge" class:badge--ok={state.ok} class:badge--bad={!state.ok}>
+    <span class={["badge", state.ok ? "badge--ok" : "badge--bad"]}>
       {state.ok ? "всё чисто" : `${state.errors.length} ошибок`}
     </span>
     <button class="btn btn--cyan btn--xs" type="button" disabled={running} onclick={run}>
@@ -98,7 +98,7 @@
       <div class="success-box">Ошибок нет.</div>
     {:else}
       {#each state.errors as error, index}
-        {@const route = routeFor(error)}
+        {const route = $derived(routeFor(error))}
         <div class="warning warning--error" style="align-items: flex-start; font-family: var(--font-mono); font-size: 11.5px">
           <span style="opacity: .55; min-width: 24px">{index + 1}.</span>
           <span style="flex: 1; overflow-wrap: anywhere">{error}</span>

@@ -15,6 +15,16 @@ const text = z
 
 export type Text = { ru: string; en: string };
 
+/** Локализованный текст, который можно оставить пустым (например, подпись скриншота). */
+const optionalText = z
+  .object({ ru: z.string().optional(), en: z.string().optional() })
+  .default({})
+  .transform((value) => {
+    const ru = value.ru?.trim() ?? "";
+    const en = value.en?.trim() ?? "";
+    return { ru: ru || en, en: en || ru };
+  });
+
 const dateString = z.preprocess(
   (value) => (value instanceof Date ? value.toISOString().slice(0, 10) : value),
   z.iso.date(),
@@ -281,8 +291,7 @@ const httpUrl = z
   .url()
   .refine((value) => /^https?:\/\//i.test(value), "URL должен начинаться с http:// или https://");
 
-export const homeStatusSchema = z.enum(["none", "soon", "released"]);
-export type HomeStatus = z.infer<typeof homeStatusSchema>;
+const homeStatusSchema = z.enum(["none", "soon", "released"]);
 
 export const homeSchema = z.object({
   version: z.string().trim().min(1),
@@ -365,7 +374,8 @@ export const gallerySchema = z.object({
   order: z.number().int().nonnegative().default(0),
   /** Путь относительно src/: assets/img/gallery/<file>. */
   image: z.string().min(1),
-  caption: text,
+  /** Необязательная подпись: пустая строка скрывает её на сайте. */
+  caption: optionalText,
   wide: z.boolean().default(false),
 });
 

@@ -7,11 +7,11 @@
 import { CloseSmall } from "@icon-park/svg";
 
 import { iconSvg } from "@/components/ui/icon";
-import type { ExplorerItem, ExplorerLabels } from "@/lib/database";
+import type { ExplorerItemSummary, ExplorerLabels } from "@/lib/database";
 import { formatTemplate } from "@/lib/utils";
 
 interface Props {
-  items: ExplorerItem[];
+  items: ExplorerItemSummary[];
   labels: ExplorerLabels["compare"];
   max: number;
   onopen: () => void;

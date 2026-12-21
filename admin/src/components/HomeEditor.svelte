@@ -98,7 +98,7 @@
       <h1>Главная</h1>
     </div>
     <div class="page-head__actions">
-      <span class="badge" class:badge--warn={isDirty} class:badge--ok={!isDirty}>
+      <span class={["badge", isDirty ? "badge--warn" : "badge--ok"]}>
         {isDirty ? "не сохранено" : "сохранено"}
       </span>
       <button class="btn btn--cyan btn--xs" type="button" disabled={saving} onclick={save}>

@@ -1,6 +1,8 @@
 ---
 /* ============================================================================
    WWN — единый заголовок внутренней страницы.
+   Слоты: по умолчанию — дополнительный контент под подзаголовком,
+   meta — мета-полоса/статистика, actions — действие справа (поиск, кнопки).
    ============================================================================ */
 
 interface Props {
@@ -12,11 +14,31 @@ interface Props {
 }
 
 const { kicker, title, subtitle, align = "left", class: className } = Astro.props;
+const hasActions = Astro.slots.has("actions");
 ---
 
-<header class:list={["page-intro", align === "center" && "page-intro--center", className]}>
-  {kicker && <span class="kicker">{kicker}</span>}
-  <h1 class="page-intro__title">{title}</h1>
-  {subtitle && <p class="page-intro__sub">{subtitle}</p>}
-  <slot />
+<header
+  class:list={[
+    "page-intro",
+    align === "center" && "page-intro--center",
+    hasActions && "page-intro--split",
+    className,
+  ]}
+>
+  <div class="page-intro__text">
+    {kicker && <span class="kicker">{kicker}</span>}
+    <h1 class="page-intro__title">{title}</h1>
+    {subtitle && <p class="page-intro__sub">{subtitle}</p>}
+    <slot />
+    {Astro.slots.has("meta") && (
+      <div class="page-intro__meta">
+        <slot name="meta" />
+      </div>
+    )}
+  </div>
+  {hasActions && (
+    <div class="page-intro__side">
+      <slot name="actions" />
+    </div>
+  )}
 </header>

@@ -10,7 +10,7 @@
     path: string | undefined;
     label: string;
     toast: ToastFn;
-    onchange: (path: string) => void;
+    onchange: (path: string, id?: string) => void;
   }
 
   const { kind, id, path, label, toast, onchange }: Props = $props();
@@ -34,7 +34,7 @@
   });
 
   $effect(() => {
-    path;
+    url;
     failed = false;
   });
 
@@ -56,7 +56,8 @@
       toast("Нужен файл изображения", "warn");
       return;
     }
-    if (!id.trim()) {
+    const trimmedId = id.trim();
+    if (kind !== "gallery" && !trimmedId) {
       toast("Сначала задайте id", "warn");
       return;
     }
@@ -71,14 +72,20 @@
         "/api/upload",
         {
           kind,
-          id: id.trim(),
+          id: trimmedId || undefined,
           filename: file.name,
           dataUrl,
         },
         120_000,
       );
-      onchange(result.path);
-      toast(kind === "faction" ? "Эмблема обновлена" : "Изображение загружено");
+      onchange(result.path, result.id);
+      toast(
+        kind === "faction"
+          ? "Эмблема обновлена"
+          : kind === "gallery"
+            ? "Скриншот загружен"
+            : "Изображение загружено",
+      );
     } catch (cause) {
       toast(errorMessage(cause), "error");
     } finally {
@@ -130,7 +137,7 @@
   ondrop={onDrop}
 >
   <span class="field__label">{label}</span>
-  <div class="image-picker__preview" class:image-picker__preview--drag={dragging}>
+  <div class={["image-picker__preview", { "image-picker__preview--drag": dragging }]}>
     {#if url && !failed}
       <img src={url} alt="" onerror={() => (failed = true)} />
     {:else}
@@ -141,7 +148,9 @@
             ? "Без картинки — будут инициалы"
             : kind === "mini"
               ? "Мини-иконка не добавлена"
-              : "Нет изображения"}
+              : kind === "gallery"
+                ? "Скриншот ещё не загружен"
+                : "Нет изображения"}
       </div>
     {/if}
     {#if dragging}
@@ -169,7 +178,9 @@
   </div>
   <div class="image-picker__hint">Файл можно перетащить в область предпросмотра.</div>
   <div class="image-picker__path">
-    {#if path === ""}
+    {#if kind === "gallery" && path === ""}
+      Скриншот не загружен
+    {:else if path === ""}
       Без изображения
     {:else}
       {path ||

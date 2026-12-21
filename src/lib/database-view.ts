@@ -3,7 +3,7 @@
    Используются Svelte-островом и unit-тестами. Без DOM и без Astro.
    ============================================================================ */
 
-import { hasMatchingWeapon } from "./card-stats";
+import { hasMatchingWeapon, type WeaponTagSource } from "./card-stats";
 import type { ExplorerItem, SortDirection, SortKey } from "./database";
 import type { TagMatchMode } from "./database-constants";
 import { collator, foldSearch } from "./utils";
@@ -22,18 +22,37 @@ export function searchTokens(query: string): string[] {
   return foldSearch(query).trim().split(/\s+/).filter(Boolean);
 }
 
-export interface SearchableExplorerItem extends ExplorerItem {
+export interface FilterableExplorerItem {
   searchText: string;
+  faction: string;
+  tags: string[];
+  weapons?: readonly WeaponTagSource[] | undefined;
 }
 
-function matchesSearch(item: SearchableExplorerItem, tokens: readonly string[]): boolean {
+export interface SortableExplorerItem {
+  name: string;
+  fullCost: number;
+  buildTime: number;
+  hp: number;
+  shield: number;
+  armor: number;
+  dps: number;
+  mainDps: number;
+  speed: number;
+  range: number;
+  vision: number;
+}
+
+export type SearchableExplorerItem = ExplorerItem & { searchText: string };
+
+function matchesSearch(item: FilterableExplorerItem, tokens: readonly string[]): boolean {
   return tokens.every((token) => item.searchText.includes(token));
 }
 
-export function filterItems(
-  items: readonly SearchableExplorerItem[],
+export function filterItems<T extends FilterableExplorerItem>(
+  items: readonly T[],
   filters: DatabaseFilters,
-): SearchableExplorerItem[] {
+): T[] {
   const tokens = searchTokens(filters.query);
   return items.filter((item) => {
     if (tokens.length && !matchesSearch(item, tokens)) return false;
@@ -54,14 +73,15 @@ export function filterItems(
 }
 
 /** Сортировка без мутации входного массива; имя — стабильный tie-breaker. */
-export function sortItems(
-  items: readonly ExplorerItem[],
+export function sortItems<T extends SortableExplorerItem>(
+  items: readonly T[],
   sort: SortKey,
   direction: SortDirection,
   lang: "ru" | "en",
-): ExplorerItem[] {
+): T[] {
   const collate = collator(lang);
-  const compareName = (a: ExplorerItem, b: ExplorerItem): number => collate.compare(a.name, b.name);
+  const compareName = (a: SortableExplorerItem, b: SortableExplorerItem): number =>
+    collate.compare(a.name, b.name);
   const sign = direction === "asc" ? 1 : -1;
 
   if (sort === "name") {

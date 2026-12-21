@@ -9,7 +9,9 @@ import Toc from "@/components/wiki/Toc.astro";
 import WikiSidebar from "@/components/wiki/WikiSidebar.astro";
 import { t } from "@/i18n";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { href, localeHref, SITE } from "@/lib/site";
+import { articleJsonLd } from "@/lib/seo";
+import { contentEditUrl, localizedCanonical, REPO_ISSUES_URL } from "@/lib/site";
+import { readingTimeMinutes } from "@/lib/utils";
 import {
   entryLang,
   entrySection,
@@ -40,49 +42,27 @@ const [nav, related, pager] = await Promise.all([
 const sectionTitle = nav.find((section) => section.id === sectionId)?.title[lang] ?? sectionId;
 const sectionTitles = Object.fromEntries(nav.map((section) => [section.id, section.title[lang]]));
 
-const body = entry.body ?? "";
-const words = body.split(/\s+/).filter(Boolean).length;
-const readingTime = Math.max(1, Math.round(words / 180));
+const readingTime = readingTimeMinutes(entry.body ?? "");
 const updated = entry.data.updated;
 
 const title = `${entry.data.title} — ${t(lang, "meta.title.wiki")}`;
 const description = entry.data.desc;
 const path = `wiki/${slug}/`;
-const pageUrl = `${SITE}${localeHref(lang, path)}`;
-const hubUrl = `${SITE}${localeHref(lang, "wiki/")}`;
-const siteUrl = `${SITE}${href("")}`;
-
-const GITHUB = "https://github.com/WWN-Games/WWN.site";
-const editUrl = `${GITHUB}/blob/main/src/content/wiki/${lang}/${slug}.md`;
-const issueUrl = `${GITHUB}/issues/new`;
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Article",
-      headline: entry.data.title,
-      description: entry.data.desc,
-      inLanguage: lang,
-      dateModified: new Date(entry.data.updated).toISOString(),
-      mainEntityOfPage: pageUrl,
-      isPartOf: { "@type": "WebSite", name: "WWN", url: siteUrl },
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: t(lang, "meta.title.wiki"), item: hubUrl },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: sectionTitle,
-          item: `${hubUrl}#wiki-cat-${sectionId}`,
-        },
-        { "@type": "ListItem", position: 3, name: entry.data.title },
-      ],
-    },
+const hubUrl = localizedCanonical(lang, "wiki/");
+const editUrl = contentEditUrl("wiki", lang, slug);
+const issueUrl = REPO_ISSUES_URL;
+const jsonLd = articleJsonLd({
+  lang,
+  title: entry.data.title,
+  description: entry.data.desc,
+  path,
+  updated,
+  breadcrumbs: [
+    { name: t(lang, "meta.title.wiki"), item: hubUrl },
+    { name: sectionTitle, item: `${hubUrl}#wiki-cat-${sectionId}` },
+    { name: entry.data.title },
   ],
-};
+});
 ---
 
 <BaseLayout

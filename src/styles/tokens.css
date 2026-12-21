@@ -1,5 +1,7 @@
 /* ============================================================================
    WWN — дизайн-токены. Один источник значений для сайта и админки.
+   Стиль Aurora Glass: тёмная индиго-база, градиент cyan → indigo → violet → fuchsia,
+   мягкие стеклянные поверхности и скруглённые формы.
    Здесь только CSS-переменные: без селекторов, сброса и компонентов.
    ============================================================================ */
 
@@ -7,15 +9,23 @@
   color-scheme: dark;
 
   /* — палитра — */
-  --bg-0: #02040a;
+  --bg-0: #05060f;
 
-  --line: rgba(88, 168, 255, 0.14);
-  --line-soft: rgba(88, 168, 255, 0.08);
-  --line-strong: rgba(88, 178, 255, 0.42);
+  --line: rgba(129, 140, 248, 0.16);
+  --line-soft: rgba(129, 140, 248, 0.09);
+  --line-strong: rgba(103, 232, 249, 0.45);
 
-  --cyan: #2cb6ff;
-  --cyan-hi: #8ee0ff;
-  --cyan-rgb: 44, 182, 255;
+  --cyan: #38bdf8;
+  --cyan-hi: #7dd3fc;
+  --cyan-rgb: 56, 189, 248;
+
+  --iris: #6366f1;
+  --iris-rgb: 99, 102, 241;
+
+  --violet: #a855f7;
+  --violet-rgb: 168, 85, 247;
+
+  --pink: #f0abfc;
 
   --red: #ff4157;
   --red-rgb: 255, 65, 87;
@@ -23,23 +33,39 @@
   --gold: #ffc266;
   --gold-rgb: 255, 194, 102;
 
-  --ink: #03101d;
+  --ink: #050716;
 
-  --text: #eef5ff;
-  --text-soft: #c6d8f0;
-  --muted: #8ba6c9;
-  --muted-2: #6c86a8;
+  --text: #eef1ff;
+  --text-soft: #c8d0ee;
+  --muted: #929cc4;
+  --muted-2: #707aa3;
 
   /* семантические поверхности */
-  --surface-1: rgba(148, 163, 184, 0.12);
-  --surface-2: rgba(148, 163, 184, 0.2);
-  --surface-3: rgba(148, 163, 184, 0.28);
-  --surface-on: rgba(var(--cyan-rgb), 0.18);
-  --border-1: rgba(148, 163, 184, 0.26);
-  --border-2: rgba(203, 213, 225, 0.45);
-  --surface-input: rgba(3, 9, 18, 0.66);
-  --surface-card: linear-gradient(165deg, rgba(15, 31, 54, 0.78), rgba(5, 11, 21, 0.94));
-  --surface-panel: linear-gradient(180deg, rgba(12, 25, 44, 0.72), rgba(6, 14, 27, 0.72));
+  --surface-1: rgba(129, 140, 248, 0.1);
+  --surface-2: rgba(129, 140, 248, 0.17);
+  --surface-3: rgba(129, 140, 248, 0.25);
+  --surface-on: rgba(var(--cyan-rgb), 0.17);
+  --border-1: rgba(148, 163, 255, 0.22);
+  --border-2: rgba(186, 196, 255, 0.44);
+  --surface-input: rgba(7, 9, 26, 0.72);
+  --surface-card: linear-gradient(165deg, rgba(26, 30, 72, 0.74), rgba(8, 10, 26, 0.94));
+  --surface-panel: linear-gradient(180deg, rgba(22, 26, 62, 0.74), rgba(8, 10, 24, 0.74));
+
+  /* активные / выбранные элементы: единый стиль для меню, вики и поиска */
+  --active-bg: linear-gradient(135deg, rgba(var(--cyan-rgb), 0.2), rgba(var(--iris-rgb), 0.15));
+  --active-border: rgba(var(--cyan-rgb), 0.3);
+  --active-ring: inset 0 0 0 1px rgba(var(--cyan-rgb), 0.26);
+  --active-shadow: 0 4px 12px rgba(var(--iris-rgb), 0.14);
+
+  /* аврора-градиенты */
+  --grad-aurora: linear-gradient(
+    120deg,
+    #67e8f9 0%,
+    #38bdf8 26%,
+    #6366f1 54%,
+    #a855f7 78%,
+    #f0abfc 100%
+  );
 
   /* — отступы — */
   --space-1: 4px;
@@ -84,11 +110,11 @@
   --tracking-caps: 0.18em;
 
   /* — радиусы — */
-  --radius-1: 8px;
-  --radius-2: 10px;
-  --radius-3: 14px;
-  --radius-4: 18px;
-  --radius-5: 24px;
+  --radius-1: 4px;
+  --radius-2: 6px;
+  --radius-3: 8px;
+  --radius-4: 10px;
+  --radius-5: 14px;
   --radius-xs: var(--radius-1);
   --radius-sm: var(--radius-2);
   --radius: var(--radius-4);
@@ -107,12 +133,11 @@
   --control-tracking: 0.07em;
 
   /* — тени и фокус — */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.18), 0 6px 16px rgba(0, 0, 0, 0.2);
-  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.16), 0 14px 34px rgba(0, 0, 0, 0.24);
-  --shadow-deep: 0 6px 16px rgba(0, 0, 0, 0.28), 0 30px 70px rgba(0, 0, 0, 0.42);
-  --focus-ring: 0 0 0 3px rgba(var(--cyan-rgb), 0.22);
-  --glow-cyan: 0 0 26px rgba(var(--cyan-rgb), 0.45);
-  --glow-cyan-soft: 0 0 46px rgba(var(--cyan-rgb), 0.2);
+  --shadow-sm: 0 1px 3px rgba(1, 2, 12, 0.24), 0 6px 16px rgba(1, 2, 12, 0.28);
+  --shadow-card: 0 2px 6px rgba(1, 2, 12, 0.2), 0 14px 34px rgba(2, 3, 18, 0.32);
+  --shadow-deep: 0 6px 16px rgba(1, 2, 12, 0.34), 0 30px 70px rgba(2, 3, 20, 0.5);
+  --focus-ring: 0 0 0 3px rgba(var(--cyan-rgb), 0.24);
+  --glow-aurora: 0 0 26px rgba(var(--iris-rgb), 0.35), 0 0 46px rgba(var(--violet-rgb), 0.22);
 
   /* — движение — */
   --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
@@ -120,8 +145,14 @@
   --dur-base: 220ms;
   --dur-slow: 320ms;
 
-  --grad-cyan: linear-gradient(135deg, #38c3ff, #1a7fd4 60%, #0d4f92);
-  --grad-text: linear-gradient(100deg, #b6ecff, #47b6ff 45%, #d9f3ff);
+  --grad-text: linear-gradient(
+    100deg,
+    #e0f2fe 0%,
+    #bae6fd 22%,
+    #a5b4fc 48%,
+    #d8b4fe 74%,
+    #f5d0fe 100%
+  );
 
   /* — каркас — */
   --wrap: 1220px;
@@ -135,8 +166,8 @@
   /* — админка — */
   --admin-sidebar: 248px;
   --admin-page-max: 1480px;
-  --admin-surface: rgba(8, 17, 31, 0.82);
-  --admin-surface-2: rgba(12, 25, 44, 0.9);
+  --admin-surface: rgba(9, 12, 32, 0.84);
+  --admin-surface-2: rgba(18, 22, 54, 0.92);
   --admin-panel-radius: var(--radius-4);
 
   /* параметры появления блоков [data-reveal] */

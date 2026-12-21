@@ -9,7 +9,7 @@
       "id": "wiki-launch",
       "date": "2026-09-17",
       "tag": "update",
-      "featured": true,
+      "featured": false,
       "order": 0,
       "link": "wiki/",
       "title": {
@@ -19,7 +19,8 @@
       "text": {
         "ru": "История галактики, фракции, юниты и руководства — в отдельном разделе сайта. Начни с обзора вселенной WWN.",
         "en": "Galaxy history, factions, units and guides — in a dedicated section of the site. Start with the WWN universe overview."
-      }
+      },
+      "draft": false
     },
     {
       "id": "anniversary-10",
@@ -35,6 +36,23 @@
         "ru": "С юбилеем, WWN!",
         "en": "Happy Anniversary, WWN!"
       }
+    },
+    {
+      "id": "update116",
+      "date": "2026-12-19",
+      "tag": "update",
+      "link": "https://steamcommunity.com/sharedfiles/filedetails/?id=3247893564",
+      "title": {
+        "ru": "Большое обновление 1.1.6",
+        "en": "Major Update 1.1.6"
+      },
+      "text": {
+        "ru": "Мы рады представить вам новое обновление, которого пришлось немного подождать! Вас ждут новые механики, обновлённые текстуры и множество других улучшений. Наслаждайтесь игрой и приятного времяпрепровождения!",
+        "en": "We're excited to finally bring you a new update after a long wait! Discover new mechanics, refreshed textures, and many other improvements. Enjoy the game and have fun!"
+      },
+      "featured": true,
+      "draft": false,
+      "order": 2
     }
   ]
 }

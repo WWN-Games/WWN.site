@@ -20,6 +20,18 @@ export interface WeaponLike {
   ignoreMaxDps?: boolean | undefined;
 }
 
+/** Минимум полей оружия для фильтрации по тегам. */
+export interface WeaponTagSource {
+  tags?: readonly string[] | undefined;
+}
+
+/** Компактное оружие для клиентского индекса: только теги и готовый DPS. */
+export interface WeaponSummaryLike extends WeaponTagSource {
+  dps: number;
+  mainDps?: boolean | undefined;
+  ignoreMaxDps?: boolean | undefined;
+}
+
 export const STAT_KEYS = ["hp", "shield", "armor", "vision", "dps", "speed", "range"] as const;
 export type StatKey = (typeof STAT_KEYS)[number];
 
@@ -103,7 +115,7 @@ export function mainWeaponDps(weapons: readonly WeaponLike[] | undefined): numbe
 
 /** Подходит ли оружие под выбранные теги с учётом режима И / ИЛИ. */
 function weaponMatchesTags(
-  weapon: WeaponLike,
+  weapon: WeaponTagSource,
   tags: readonly string[],
   mode: TagMatchMode,
 ): boolean {
@@ -115,7 +127,7 @@ function weaponMatchesTags(
 }
 
 /** Оставляет только оружие, подходящее под выбранные теги. */
-export function filterWeapons<T extends WeaponLike>(
+export function filterWeapons<T extends WeaponTagSource>(
   weapons: readonly T[],
   tags: readonly string[],
   mode: TagMatchMode,
@@ -147,13 +159,43 @@ export function filteredMainWeaponDps(
 
 /** Есть ли у карточки хотя бы одно оружие под выбранные теги. */
 export function hasMatchingWeapon(
-  weapons: readonly WeaponLike[] | undefined,
+  weapons: readonly WeaponTagSource[] | undefined,
   tags: readonly string[],
   mode: TagMatchMode,
 ): boolean {
   if (tags.length === 0) return true;
   if (!weapons?.length) return false;
   return weapons.some((weapon) => weaponMatchesTags(weapon, tags, mode));
+}
+
+/** Максимальный DPS по компактному оружию (готовый dps уже посчитан на сборке). */
+export function filteredWeaponDpsSummary(
+  weapons: readonly WeaponSummaryLike[] | undefined,
+  tags: readonly string[],
+  mode: TagMatchMode,
+): number {
+  if (!weapons?.length) return 0;
+  let sum = 0;
+  for (const weapon of weapons) {
+    if (tags.length > 0 && !weaponMatchesTags(weapon, tags, mode)) continue;
+    if (!weapon.ignoreMaxDps) sum += weapon.dps;
+  }
+  return sum;
+}
+
+/** Основной DPS по компактному оружию: отмеченные mainDps, иначе все подходящие. */
+export function filteredMainWeaponDpsSummary(
+  weapons: readonly WeaponSummaryLike[] | undefined,
+  tags: readonly string[],
+  mode: TagMatchMode,
+): number {
+  if (!weapons?.length) return 0;
+  const matching =
+    tags.length > 0 ? weapons.filter((weapon) => weaponMatchesTags(weapon, tags, mode)) : weapons;
+  const primary = matching.filter((weapon) => weapon.mainDps);
+  let sum = 0;
+  for (const weapon of primary.length > 0 ? primary : matching) sum += weapon.dps;
+  return sum;
 }
 
 /** Доступные для фильтра теги оружия и секторов: сначала оружие, затем секторы. */

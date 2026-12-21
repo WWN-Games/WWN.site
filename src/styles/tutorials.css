@@ -1,5 +1,6 @@
 /* ============================================================================
    WWN — страница туториалов: сетка карточек с превью.
+   Базовая карточка — общий .catalog-card, здесь только сетка и детали.
    ============================================================================ */
 
 .tutorials-page {
@@ -7,28 +8,6 @@
   margin-inline: auto;
   padding: calc(var(--header-h) + var(--safe-top) + 38px) max(0px, var(--safe-right)) 100px
     max(0px, var(--safe-left));
-}
-
-.tutorials-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 18px 28px;
-  margin-bottom: 26px;
-}
-
-.tutorials-head__text h1 {
-  font-size: clamp(28px, 4vw, 38px);
-  line-height: 1.1;
-  color: #fff;
-}
-
-.tutorials-head__text p {
-  margin-top: 8px;
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--muted);
 }
 
 .tutorials-search {
@@ -43,7 +22,7 @@
   text-align: left;
   border: 1px solid var(--line);
   border-radius: var(--radius-3);
-  background: rgba(9, 19, 34, 0.72);
+  background: var(--surface-input);
   cursor: pointer;
   transition:
     border-color 0.2s,
@@ -53,7 +32,7 @@
 .tutorials-search:hover {
   color: var(--text-soft);
   border-color: var(--line-strong);
-  background: rgba(18, 40, 68, 0.6);
+  background: rgba(99, 102, 241, 0.16);
 }
 
 .tutorials-search svg {
@@ -80,78 +59,43 @@
   color: var(--muted-2);
   border: 1px solid var(--line);
   border-radius: 6px;
-  background: rgba(5, 11, 21, 0.85);
+  background: rgba(7, 9, 24, 0.85);
 }
 
 .tutorials-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: var(--grid-gap);
 }
 
 .tutorial-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 16px;
-  color: inherit;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: rgba(8, 17, 31, 0.82);
-  transition:
-    border-color 0.18s,
-    background 0.18s,
-    transform 0.18s;
+  padding: var(--card-pad);
+}
+.tutorial-card .catalog-card__media {
+  aspect-ratio: 16 / 10;
 }
 
-.tutorial-card:hover {
-  border-color: var(--line-strong);
-  background: rgba(14, 30, 52, 0.85);
-  transform: translateY(-2px);
+.tutorial-card .catalog-card__title {
+  transition: color 0.18s;
+}
+
+.tutorial-card:hover .catalog-card__title {
+  color: var(--cyan-hi);
+}
+
+.tutorial-card__footer {
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-1);
 }
 
 .tutorial-card__date {
-  font-size: 11.5px;
-  line-height: 1.3;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
   color: var(--muted-2);
-}
-
-.tutorial-card h2 {
-  font-size: 18px;
-  line-height: 1.3;
-  color: #fff;
-}
-
-.tutorial-card__media {
-  aspect-ratio: 16 / 10;
-  margin-top: 4px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  background: rgba(5, 11, 21, 0.8);
-}
-
-.tutorial-card__media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  transition: transform 0.25s var(--ease-out);
-}
-
-.tutorial-card:hover .tutorial-card__media img {
-  transform: scale(1.03);
-}
-
-.tutorial-card__tags {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 7px;
-  margin-top: 4px;
 }
 
 .tutorial-card__arrow {
@@ -169,8 +113,9 @@
 .tutorials-empty {
   padding: 22px;
   color: var(--muted);
-  border: 1px dashed var(--line-strong);
+  border: 1px solid var(--line);
   border-radius: var(--radius-sm);
+  background: rgba(10, 13, 36, 0.46);
 }
 
 @media (max-width: 1040px) {

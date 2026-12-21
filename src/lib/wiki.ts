@@ -6,10 +6,10 @@
 import { type CollectionEntry, getCollection } from "astro:content";
 
 import { type Lang, localeHref } from "./site";
-import { collectStats } from "./stats";
 
 export type WikiEntry = CollectionEntry<"wiki">;
 type PublishedWikiEntry = WikiEntry & { data: { draft: false } };
+export type WikiNav = Awaited<ReturnType<typeof getNav>>;
 
 /** Черновики видны только в dev; в продакшене они не собираются вовсе. */
 const includeDrafts = import.meta.env.DEV;
@@ -161,9 +161,4 @@ export async function getPager(
   const index = published.findIndex((entry) => entrySlug(entry) === slug);
   if (index === -1) return { prev: undefined, next: undefined };
   return { prev: published[index - 1], next: published[index + 1] };
-}
-
-/** Живые цифры: юниты, строения, фракции и теги считаются по данным. */
-export function getStats() {
-  return collectStats();
 }

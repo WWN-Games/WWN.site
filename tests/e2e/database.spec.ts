@@ -229,6 +229,62 @@ test.describe("База данных", () => {
     await expect(page.locator(".compare-dialog__close")).toBeVisible();
   });
 
+  test("смена вкладок не пересобирает статическую сетку", async ({ page }) => {
+    await page.goto("database/#units");
+    await page.waitForFunction(() => document.documentElement.dataset.dbEnhanced === "true");
+    await expect(page.locator("#databaseGrid-units [data-card-id]").first()).toBeVisible();
+
+    const mutations = await page.evaluate(async () => {
+      const grid = document.querySelector("#databaseGrid-units");
+      if (!grid) return ["no-grid"];
+      const records: string[] = [];
+      const observer = new MutationObserver((list) => {
+        for (const mutation of list) {
+          if (mutation.target !== grid) records.push(mutation.type);
+        }
+      });
+      observer.observe(grid, { subtree: true, childList: true, attributes: true });
+      const nextFrame = () =>
+        new Promise<void>((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+        );
+      (document.querySelector('#databaseTabs [data-tab="buildings"]') as HTMLButtonElement).click();
+      await nextFrame();
+      (document.querySelector('#databaseTabs [data-tab="units"]') as HTMLButtonElement).click();
+      await nextFrame();
+      observer.disconnect();
+      return records;
+    });
+    expect(mutations).toEqual([]);
+  });
+
+  test("фильтр пересчитывает полосы видимой выборки и восстанавливает их", async ({ page }) => {
+    await page.goto("database/#units");
+    const cards = page.locator("#databaseGrid-units [data-card-id]");
+    await expect(cards.first()).toBeVisible();
+    const readBars = () =>
+      page
+        .locator('#databaseGrid-units [data-card-id="akula"] .statbar')
+        .evaluateAll((bars) =>
+          bars.map((bar) => [
+            bar.getAttribute("data-stat"),
+            (bar as HTMLElement).style.getPropertyValue("--w"),
+          ]),
+        );
+    const before = await readBars();
+    await page.getByRole("searchbox").fill("акула");
+    await expect(page.locator("#databaseGrid-units [data-card-id]:not([hidden])")).toHaveCount(1);
+    const filtered = await readBars();
+    expect(filtered.some(([, width]) => width === "100%")).toBe(true);
+    expect(filtered).not.toEqual(before);
+
+    await page.getByRole("button", { name: "Очистить поиск" }).click();
+    await expect(page.locator("#databaseGrid-units [data-card-id]:not([hidden])")).toHaveCount(
+      unitsCount,
+    );
+    await expect.poll(readBars).toEqual(before);
+  });
+
   test("смена языка сохраняет выбранное сравнение", async ({ page }) => {
     await page.goto("database/#units");
     await page.locator('[data-compare-id="ahaosa"]').click();

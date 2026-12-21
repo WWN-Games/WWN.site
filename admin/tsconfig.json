@@ -4,6 +4,7 @@
     "lib": ["ES2023", "DOM"],
     "types": ["node"],
     "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
     "resolveJsonModule": true,
     "noEmit": true,
     "skipLibCheck": true

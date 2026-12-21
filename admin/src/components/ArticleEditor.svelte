@@ -335,7 +335,7 @@
       />
     </div>
     <div class="editor-head__actions">
-      <span class="badge" class:badge--warn={isDirty} class:badge--ok={!isDirty}>
+      <span class={["badge", isDirty ? "badge--warn" : "badge--ok"]}>
         {isDirty ? "не сохранено" : "сохранено"}
       </span>
       <button class="btn btn--cyan btn--xs" type="button" disabled={saving} onclick={save}>
@@ -453,15 +453,15 @@
 
       <div class="editor-tabs">
         <div class="tabs">
-          <button class="tab" class:is-active={activeLang === "ru"} type="button" onclick={() => (activeLang = "ru")}>
+          <button class={["tab", { "is-active": activeLang === "ru" }]} type="button" onclick={() => (activeLang = "ru")}>
             RU
-            <span class="badge" class:badge--ok={ru.exists} class:badge--bad={!ru.exists}>
+            <span class={["badge", ru.exists ? "badge--ok" : "badge--bad"]}>
               {ru.exists ? "есть" : "нет"}
             </span>
           </button>
-          <button class="tab" class:is-active={activeLang === "en"} type="button" onclick={() => (activeLang = "en")}>
+          <button class={["tab", { "is-active": activeLang === "en" }]} type="button" onclick={() => (activeLang = "en")}>
             EN
-            <span class="badge" class:badge--ok={en.exists} class:badge--bad={!en.exists}>
+            <span class={["badge", en.exists ? "badge--ok" : "badge--bad"]}>
               {en.exists ? "есть" : "нет"}
             </span>
           </button>

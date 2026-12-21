@@ -16,11 +16,11 @@ import { iconSvg } from "@/components/ui/icon";
 import {
   barPercent,
   computeStatScale,
-  filteredMainWeaponDps,
-  filteredWeaponDps,
+  filteredMainWeaponDpsSummary,
+  filteredWeaponDpsSummary,
   formatStat,
-  STAT_KEYS,
   type StatKey,
+  type StatScale,
 } from "@/lib/card-stats";
 import {
   MAX_COMPARE,
@@ -32,6 +32,7 @@ import {
 import type {
   ExplorerFaction,
   ExplorerItem,
+  ExplorerItemSummary,
   ExplorerLabels,
   ExplorerTag,
 } from "@/lib/database";
@@ -50,13 +51,14 @@ import { collator, debounce, formatTemplate, nextFocusIndex } from "@/lib/utils"
 
 interface Props {
   lang: Lang;
-  items: ExplorerItem[];
+  items: ExplorerItemSummary[];
+  detailsUrl: string;
   factions: ExplorerFaction[];
   tags: ExplorerTag[];
   labels: ExplorerLabels;
 }
 
-const { lang, items, factions, tags, labels }: Props = $props();
+const { lang, items, detailsUrl, factions, tags, labels }: Props = $props();
 
 const TAB_IDS: TabId[] = [...TABS];
 const TAG_GROUP_ORDER: Record<ExplorerTag["group"], number> = {
@@ -97,14 +99,18 @@ let selectedByTab = $state<Record<CardTab, string[]>>({ units: [], buildings: []
 let compareOpen = $state(false);
 let compareNotice = $state("");
 let noticeTimer: ReturnType<typeof setTimeout> | undefined;
-let detailItem = $state<ExplorerItem | null>(null);
-let detailOpen = $state(false);
+let addAnotherFrame: number | undefined;
+/** Полные карточки подгружаются отдельным JSON только при открытии модалки. */
+let detailsById = $state.raw<Record<string, ExplorerItem>>({});
+let detailsRequest: Promise<void> | null = null;
+let detailTarget = $state<{ id: string; tab: CardTab } | null>(null);
+const detailItem = $derived(detailTarget ? (detailsById[detailTarget.id] ?? null) : null);
+const detailOpen = $derived(detailTarget !== null && detailItem !== null);
+let compareRequest = 0;
+let disposed = false;
 let restored = false;
 /** Токен повторной синхронизации статического DOM после стриминга/переходов. */
 let domSync = $state(0);
-
-/** Сетка, которой уже проиграли анимацию полос. */
-let animatedTab: TabId | null = null;
 
 const weaponTagIds = $derived(
   new Set(tags.filter((tag) => tag.group === "weapon" || tag.group === "sector").map((tag) => tag.id)),
@@ -113,7 +119,7 @@ const weaponFilterActive = $derived(weaponTags.length > 0);
 
 /* Поисковый текст живёт в data-search статических карточек, а не в props
    острова: так гидратация не парсит десятки килобайт JSON. */
-let searchIndex = $state<Record<string, string>>({});
+let searchIndex: Record<string, string> = $state.raw({});
 $effect(() => {
   const index: Record<string, string> = {};
   for (const card of document.querySelectorAll<HTMLElement>("[data-card-id]")) {
@@ -127,10 +133,10 @@ const searchableItems = $derived(
   items.map((item) => ({
     ...item,
     dps: weaponFilterActive
-      ? filteredWeaponDps(item.weapons, weaponTags, weaponTagMode)
+      ? filteredWeaponDpsSummary(item.weapons, weaponTags, weaponTagMode)
       : item.dps,
     mainDps: weaponFilterActive
-      ? filteredMainWeaponDps(item.weapons, weaponTags, weaponTagMode)
+      ? filteredMainWeaponDpsSummary(item.weapons, weaponTags, weaponTagMode)
       : item.mainDps,
     searchText: searchIndex[item.id] ?? "",
   })),
@@ -140,12 +146,22 @@ const availableTagIds = $derived(new Set(tabItems.flatMap((item) => item.tags)))
 const currentCardTab = $derived(tab === "factions" ? null : tab);
 
 const selectedForTab = $derived(currentCardTab ? selectedByTab[currentCardTab] : []);
-const selectedItems = $derived(
-  selectedForTab.flatMap((id) => {
+const selectedSummaries = $derived.by(() => {
+  const list: ExplorerItemSummary[] = [];
+  for (const id of selectedForTab) {
     const item = itemById.get(id);
-    return item ? [item] : [];
-  }),
-);
+    if (item) list.push(item);
+  }
+  return list;
+});
+const selectedDetails = $derived.by(() => {
+  const list: ExplorerItem[] = [];
+  for (const id of selectedForTab) {
+    const item = detailsById[id];
+    if (item) list.push(item);
+  }
+  return list;
+});
 
 const tagCounts = $derived.by(() => {
   const counts = new Map<string, number>();
@@ -243,9 +259,9 @@ const visibleFactionIds = $derived.by(() => {
     .map((item) => item.id);
 });
 
-const visibleItems = $derived.by(() => {
+const filteredItems = $derived.by(() => {
   if (tab === "factions") return [];
-  const filtered = filterItems(tabItems, {
+  return filterItems(tabItems, {
     query: searchQuery,
     faction,
     tags: appliedTags,
@@ -253,15 +269,23 @@ const visibleItems = $derived.by(() => {
     weaponTags,
     weaponTagMode,
   });
-  return sortItems(filtered, sort, direction, lang);
 });
+
+const visibleItems = $derived(
+  tab === "factions" ? [] : sortItems(filteredItems, sort, direction, lang),
+);
 
 const visibleIds = $derived(
   tab === "factions" ? visibleFactionIds : visibleItems.map((item) => item.id),
 );
 
-/** Максимумы полос считаются по текущей выборке: отфильтрованной и без скрытых. */
-const visibleScale = $derived(computeStatScale(visibleItems));
+/** Активны ли фильтры, меняющие выборку и шкалу полос. Сортировка на шкалу не влияет. */
+const cardFiltersActive = $derived(
+  searchQuery.trim() !== "" ||
+    faction !== "all" ||
+    appliedTags.length > 0 ||
+    weaponTags.length > 0,
+);
 
 const total = $derived(tab === "factions" ? factions.length : tabItems.length);
 const countText = $derived(
@@ -375,81 +399,109 @@ const tagModeLabels = $derived({
   apply: labels.tagApply,
 });
 
-const statLabels = $derived<Record<StatKey, string>>({
-  hp: labels.detail.hp,
-  shield: labels.detail.shield,
-  armor: labels.detail.armor,
-  vision: labels.detail.vision,
-  dps: labels.dps,
-  speed: labels.detail.speed,
-  range: labels.detail.range,
-});
+type BarItem = {
+  hp: number;
+  shield: number;
+  armor: number;
+  vision: number;
+  dps: number;
+  mainDps: number;
+  speed: number;
+  range: number;
+};
 
-/* Пересчёт всех полос на статических карточках по видимой выборке. */
+/** Грязные вкладки: полосы менялись под активный фильтр и требуют возврата к базовой шкале. */
+const statsDirty = new Set<TabId>();
+
+function updateCardBars(card: HTMLElement, item: BarItem, scale: StatScale): void {
+  for (const bar of card.querySelectorAll<HTMLElement>("[data-stat]")) {
+    const key = bar.dataset.stat as StatKey | undefined;
+    if (!key) continue;
+
+    const value = key === "dps" ? item.mainDps : item[key];
+    const entry = scale[key];
+    bar.style.setProperty("--median", `${entry ? barPercent(entry.median, entry.max) : 0}%`);
+
+    const display =
+      key === "dps" && item.dps !== item.mainDps
+        ? `${formatStat(item.mainDps)} – ${formatStat(item.dps)}`
+        : formatStat(value);
+    const valueNode = bar.querySelector<HTMLElement>("[data-stat-value]");
+    if (valueNode && valueNode.textContent !== display) valueNode.textContent = display;
+
+    bar.style.setProperty("--w", `${barPercent(value, entry?.max)}%`);
+  }
+}
+
+/* Полосы пересчитываются только при активных фильтрах и только у видимых карточек;
+   при пустых фильтрах остаётся сборная разметка. */
 $effect(() => {
   const activeTab = tab;
-  const scale = visibleScale;
+  const filtersActive = cardFiltersActive;
+  const filtered = filteredItems;
+  const sourceItems = items;
   void domSync;
   if (activeTab === "factions") return;
 
   const grid = document.querySelector<HTMLElement>(`[data-grid="${activeTab}"]`);
   if (!grid) return;
 
-  const byId = new Map(tabItems.map((item) => [item.id, item]));
+  if (!filtersActive) {
+    if (!statsDirty.has(activeTab)) return;
+    const raw = sourceItems.filter((item) => item.tab === activeTab);
+    const byId = new Map(raw.map((item) => [item.id, item]));
+    const scale = computeStatScale(raw);
+    for (const card of grid.querySelectorAll<HTMLElement>("[data-card-id]")) {
+      const id = card.dataset.cardId;
+      const item = id ? byId.get(id) : undefined;
+      if (item) updateCardBars(card, item, scale);
+    }
+    statsDirty.delete(activeTab);
+    return;
+  }
+
+  statsDirty.add(activeTab);
+  const byId = new Map(filtered.map((item) => [item.id, item]));
+  const scale = computeStatScale(filtered);
   for (const card of grid.querySelectorAll<HTMLElement>("[data-card-id]")) {
+    if (card.hidden) continue;
     const id = card.dataset.cardId;
     const item = id ? byId.get(id) : undefined;
-    if (!item) continue;
-
-    for (const key of STAT_KEYS) {
-      const bar = card.querySelector<HTMLElement>(`[data-stat="${key}"]`);
-      if (!bar) continue;
-
-      const value = key === "dps" ? item.mainDps : item[key];
-      const display =
-        key === "dps" && item.dps !== item.mainDps
-          ? `${formatStat(item.mainDps)} – ${formatStat(item.dps)}`
-          : formatStat(value);
-      const entry = scale[key];
-
-      bar.dataset.value = String(value);
-      bar.title = `${statLabels[key]}: ${display}`;
-      bar.style.setProperty("--median", `${entry ? barPercent(entry.median, entry.max) : 0}%`);
-
-      const valueNode = bar.querySelector<HTMLElement>("[data-stat-value]");
-      if (valueNode) valueNode.textContent = display;
-      const fill = bar.querySelector<HTMLElement>("[data-stat-fill]");
-      if (fill) fill.style.setProperty("--w", `${barPercent(value, entry?.max)}%`);
-    }
+    if (item) updateCardBars(card, item, scale);
   }
 });
 
-/* Показ/скрытие и перестановка статического DOM; полосы перезапускаются
-   одной анимацией при смене вкладки. */
+/* Показ/скрытие и при необходимости перестановка карточек активной вкладки. */
 $effect(() => {
   const activeTab = tab;
   const ids = visibleIds;
   void domSync;
 
-  for (const current of TAB_IDS) {
-    document
-      .querySelector<HTMLElement>(`[data-grid="${current}"]`)
-      ?.toggleAttribute("hidden", current !== activeTab);
-  }
-
   const grid = document.querySelector<HTMLElement>(`[data-grid="${activeTab}"]`);
   if (!grid) return;
 
+  const wanted = new Set(ids);
   const byId = new Map<string, HTMLElement>();
+  let orderMatches = true;
+  let index = 0;
   for (const card of grid.querySelectorAll<HTMLElement>("[data-card-id]")) {
     const id = card.dataset.cardId;
-    if (id) byId.set(id, card);
+    if (!id) continue;
+    byId.set(id, card);
+    const hide = !wanted.has(id);
+    if (card.hidden !== hide) card.toggleAttribute("hidden", hide);
+    if (!hide) {
+      if (ids[index] !== id) orderMatches = false;
+      index += 1;
+    }
   }
 
-  const wanted = new Set(ids);
-  for (const [id, card] of byId) card.toggleAttribute("hidden", !wanted.has(id));
+  if (orderMatches && index === ids.length) {
+    grid.querySelector<HTMLElement>("[data-empty]")?.toggleAttribute("hidden", ids.length > 0);
+    return;
+  }
 
-  /* Один append фрагмента вместо append() в цикле: меньше reflow. */
+  /* Переставляем только когда порядок действительно изменился. */
   const fragment = document.createDocumentFragment();
   for (const id of ids) {
     const card = byId.get(id);
@@ -457,17 +509,16 @@ $effect(() => {
   }
   grid.append(fragment);
   grid.querySelector<HTMLElement>("[data-empty]")?.toggleAttribute("hidden", ids.length > 0);
-
-  if (animatedTab !== activeTab && activeTab !== "factions") {
-    grid.classList.remove("is-shown");
-    requestAnimationFrame(() => grid.classList.add("is-shown"));
-  }
-  animatedTab = activeTab;
 });
 
-/* Синхронизация статических табов с состоянием (aria + roving tabindex). */
+/* Синхронизация сеток и статических табов с состоянием (aria + roving tabindex). */
 $effect(() => {
   const activeTab = tab;
+  for (const current of TAB_IDS) {
+    document
+      .querySelector<HTMLElement>(`[data-grid="${current}"]`)
+      ?.toggleAttribute("hidden", current !== activeTab);
+  }
   for (const button of document.querySelectorAll<HTMLButtonElement>("#databaseTabs .tab")) {
     const isActive = button.dataset.tab === activeTab;
     button.classList.toggle("is-active", isActive);
@@ -532,7 +583,7 @@ $effect(() => {
 });
 
 $effect(() => {
-  if (selectedItems.length) document.body.classList.add("has-compare-tray");
+  if (selectedSummaries.length) document.body.classList.add("has-compare-tray");
   else document.body.classList.remove("has-compare-tray");
 });
 
@@ -568,7 +619,7 @@ onMount(() => {
     if (!parsed) return false;
     activate(parsed.tab);
     selectedByTab = { ...selectedByTab, [parsed.tab]: parsed.ids };
-    compareOpen = parsed.ids.length >= 2;
+    requestCompareOpen();
     return true;
   };
   const applyCardFromUrl = (): boolean => {
@@ -577,12 +628,12 @@ onMount(() => {
     const item = itemById.get(parsed.id);
     if (!item) return false;
     activate(parsed.tab);
-    detailItem = item;
-    detailOpen = true;
+    openDetail(item);
     return true;
   };
 
   let domSyncFrame: number | undefined;
+  let pageLoadFrame: number | undefined;
   const kickDomSync = (): void => {
     if (domSyncFrame !== undefined) cancelAnimationFrame(domSyncFrame);
     domSyncFrame = requestAnimationFrame(() => {
@@ -594,7 +645,9 @@ onMount(() => {
   const onPageLoad = () => {
     /* ClientRouter обновляет URL после подмены разметки: читаем query
        в следующем кадре, иначе после смены языка можно увидеть старый URL. */
-    requestAnimationFrame(() => {
+    if (pageLoadFrame !== undefined) cancelAnimationFrame(pageLoadFrame);
+    pageLoadFrame = requestAnimationFrame(() => {
+      pageLoadFrame = undefined;
       const compared = applyCompareFromUrl();
       const detailed = applyCardFromUrl();
       if (compared || detailed) {
@@ -650,11 +703,22 @@ onMount(() => {
     }
   };
 
+  /* Тёплый старт ленивого JSON при наведении/фокусе на кнопках модалок. */
+  const warmDetails = (event: Event): void => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    if (!target.closest("[data-detail-id], [data-compare-id]")) return;
+    if (detailsRequest) return;
+    void ensureDetailsLoaded().catch(() => {});
+  };
+
   tablist?.addEventListener("click", onClick);
   tablist?.addEventListener("keydown", onKeydown);
   window.addEventListener("hashchange", onHashChange);
   document.addEventListener("astro:page-load", onPageLoad);
   document.addEventListener("click", onDocumentClick, true);
+  document.addEventListener("pointerover", warmDetails);
+  document.addEventListener("focusin", warmDetails);
 
   /* Прогрессивное улучшение: без JS карточки остаются статическими. */
   for (const element of document.querySelectorAll<HTMLElement>(
@@ -668,7 +732,7 @@ onMount(() => {
   if (parsed) {
     activate(parsed.tab);
     selectedByTab = { ...readStoredSelection(), [parsed.tab]: parsed.ids };
-    compareOpen = parsed.ids.length >= 2;
+    requestCompareOpen();
   } else {
     selectedByTab = readStoredSelection();
     const initial = location.hash.replace("#", "");
@@ -679,8 +743,7 @@ onMount(() => {
     const item = itemById.get(parsedCard.id);
     if (item) {
       activate(parsedCard.tab);
-      detailItem = item;
-      detailOpen = true;
+      openDetail(item);
     }
   }
 
@@ -706,14 +769,19 @@ onMount(() => {
       }, 80);
 
   return () => {
+    disposed = true;
     if (urlTimer) clearTimeout(urlTimer);
     if (domSyncFrame !== undefined) cancelAnimationFrame(domSyncFrame);
+    if (pageLoadFrame !== undefined) cancelAnimationFrame(pageLoadFrame);
+    if (addAnotherFrame !== undefined) cancelAnimationFrame(addAnotherFrame);
     cancelAnimationFrame(enhancedFrame);
     tablist?.removeEventListener("click", onClick);
     tablist?.removeEventListener("keydown", onKeydown);
     window.removeEventListener("hashchange", onHashChange);
     document.removeEventListener("astro:page-load", onPageLoad);
     document.removeEventListener("click", onDocumentClick, true);
+    document.removeEventListener("pointerover", warmDetails);
+    document.removeEventListener("focusin", warmDetails);
     document.body.classList.remove("has-compare-tray");
     delete document.documentElement.dataset.dbEnhanced;
     runSearch.cancel();
@@ -733,10 +801,8 @@ function activate(next: TabId, focus = false): void {
   if (next !== tab) {
     tab = next;
     compareOpen = false;
-    if (detailItem && detailItem.tab !== next) {
-      detailItem = null;
-      detailOpen = false;
-    }
+    compareRequest += 1;
+    if (detailTarget && detailTarget.tab !== next) detailTarget = null;
     const tabEntries = items.filter((item) => item.tab === next);
     const available = new Set(tabEntries.flatMap((item) => item.tags));
     const availableWeaponTags = new Set(
@@ -946,8 +1012,8 @@ function syncUrl(): void {
     } else {
       url.searchParams.delete("compare");
     }
-    if (detailOpen && detailItem) {
-      url.searchParams.set("card", serializeCardParam(detailItem.tab, detailItem.id));
+    if (detailTarget) {
+      url.searchParams.set("card", serializeCardParam(detailTarget.tab, detailTarget.id));
     } else {
       url.searchParams.delete("card");
     }
@@ -957,10 +1023,51 @@ function syncUrl(): void {
   }
 }
 
-function openDetail(item: ExplorerItem): void {
-  detailItem = item;
-  detailOpen = true;
+function ensureDetailsLoaded(): Promise<void> {
+  if (detailsRequest) return detailsRequest;
+  detailsRequest = fetch(detailsUrl)
+    .then((response) => {
+      if (!response.ok) throw new Error(`database details: ${response.status}`);
+      return response.json() as Promise<{ items: ExplorerItem[] }>;
+    })
+    .then((payload) => {
+      if (disposed) return;
+      const next: Record<string, ExplorerItem> = {};
+      for (const item of payload.items) next[item.id] = item;
+      detailsById = next;
+    })
+    .catch((error: unknown) => {
+      detailsRequest = null;
+      throw error;
+    });
+  return detailsRequest;
+}
+
+function loadDetails(onReady: () => void, onError?: () => void): void {
+  void ensureDetailsLoaded()
+    .then(() => {
+      if (!disposed) onReady();
+    })
+    .catch(() => {
+      if (!disposed) onError?.();
+    });
+}
+
+function openDetail(item: { id: string; tab: CardTab }): void {
+  detailTarget = { id: item.id, tab: item.tab };
   syncUrl();
+  if (detailsById[item.id]) return;
+  loadDetails(
+    () => {
+      /* detailItem/detailOpen обновятся сами после загрузки detailsById. */
+    },
+    () => {
+      if (detailTarget?.id === item.id) {
+        detailTarget = null;
+        syncUrl();
+      }
+    },
+  );
 }
 
 function openDetailById(id: string): void {
@@ -969,7 +1076,7 @@ function openDetailById(id: string): void {
 }
 
 function closeDetail(): void {
-  detailOpen = false;
+  detailTarget = null;
   syncUrl();
 }
 
@@ -986,7 +1093,7 @@ function showNotice(message: string): void {
   }, 2600);
 }
 
-function toggleCompare(item: ExplorerItem): void {
+function toggleCompare(item: { id: string; tab: CardTab }): void {
   const list = selectedByTab[item.tab];
   let next = list;
   if (list.includes(item.id)) {
@@ -998,7 +1105,10 @@ function toggleCompare(item: ExplorerItem): void {
     next = [...list, item.id];
   }
   selectedByTab = { ...selectedByTab, [item.tab]: next };
-  if (next.length < 2) compareOpen = false;
+  if (next.length < 2) {
+    compareOpen = false;
+    compareRequest += 1;
+  }
   persistSelection();
   syncUrl();
 }
@@ -1008,7 +1118,10 @@ function removeCompare(id: string): void {
   if (!item) return;
   const list = selectedByTab[item.tab].filter((itemId) => itemId !== id);
   selectedByTab = { ...selectedByTab, [item.tab]: list };
-  if (list.length < 2) compareOpen = false;
+  if (list.length < 2) {
+    compareOpen = false;
+    compareRequest += 1;
+  }
   persistSelection();
   syncUrl();
 }
@@ -1017,21 +1130,43 @@ function clearCompare(): void {
   if (!currentCardTab) return;
   selectedByTab = { ...selectedByTab, [currentCardTab]: [] };
   compareOpen = false;
+  compareRequest += 1;
   persistSelection();
   syncUrl();
 }
 
+function requestCompareOpen(): void {
+  if (selectedForTab.length < 2) {
+    compareOpen = false;
+    return;
+  }
+  const request = ++compareRequest;
+  loadDetails(
+    () => {
+      if (request !== compareRequest) return;
+      compareOpen =
+        selectedForTab.length >= 2 && selectedDetails.length === selectedForTab.length;
+    },
+    () => {
+      if (request === compareRequest) compareOpen = false;
+    },
+  );
+}
+
 function openCompare(): void {
-  if (selectedItems.length >= 2) compareOpen = true;
+  requestCompareOpen();
 }
 
 function closeCompare(): void {
+  compareRequest += 1;
   compareOpen = false;
 }
 
 function addAnother(): void {
   compareOpen = false;
-  requestAnimationFrame(() => {
+  if (addAnotherFrame !== undefined) cancelAnimationFrame(addAnotherFrame);
+  addAnotherFrame = requestAnimationFrame(() => {
+    addAnotherFrame = undefined;
     document
       .querySelector<HTMLButtonElement>(
         `#databaseGrid-${tab} .unit-card:not(.is-compared) [data-compare-id]`,
@@ -1063,7 +1198,7 @@ function addAnother(): void {
     {/if}
   </div>
 
-  {#if tab !== "factions"}
+  <div class="database-toolbar__filters" hidden={tab === "factions"}>
     <span class="select-field">
       <select bind:value={faction} aria-label={labels.faction}>
         <option value="all">{labels.all}</option>
@@ -1141,7 +1276,7 @@ function addAnother(): void {
     >
       {@html iconSvg(direction === "asc" ? ArrowUp : ArrowDown)}
     </button>
-  {/if}
+  </div>
 
   <output class="database-count database-explorer__count" aria-live="polite">{countText}</output>
 
@@ -1186,9 +1321,9 @@ function addAnother(): void {
     {compareNotice}
   </p>
 
-  {#if selectedItems.length > 0}
+  {#if selectedSummaries.length > 0}
     <CompareTray
-      items={selectedItems}
+      items={selectedSummaries}
       labels={labels.compare}
       max={MAX_COMPARE}
       onopen={openCompare}
@@ -1199,7 +1334,7 @@ function addAnother(): void {
 
   <CompareDialog
     open={compareOpen}
-    items={selectedItems}
+    items={selectedDetails}
     {tags}
     {lang}
     labels={labels.compare}

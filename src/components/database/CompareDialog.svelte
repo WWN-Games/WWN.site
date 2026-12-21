@@ -419,8 +419,7 @@
                           <legend class="visually-hidden">{labels.weaponFilter}</legend>
                           <button
                             type="button"
-                            class="tag-mode__btn"
-                            class:is-active={weaponTagMode === "all"}
+                            class={["tag-mode__btn", { "is-active": weaponTagMode === "all" }]}
                             aria-pressed={weaponTagMode === "all"}
                             onclick={() => (weaponTagMode = "all")}
                           >
@@ -428,8 +427,7 @@
                           </button>
                           <button
                             type="button"
-                            class="tag-mode__btn"
-                            class:is-active={weaponTagMode === "any"}
+                            class={["tag-mode__btn", { "is-active": weaponTagMode === "any" }]}
                             aria-pressed={weaponTagMode === "any"}
                             onclick={() => (weaponTagMode = "any")}
                           >
@@ -485,7 +483,7 @@
                   <th scope="row">{row.label}</th>
                   {#each row.cells as cell, index (items[index]?.id ?? index)}
                     <td
-                      class:is-best={cell.best}
+                      class={{ "is-best": cell.best }}
                       style={`--faction-color:${items[index]?.factionColor ?? "var(--cyan)"}`}
                     >
                       {cell.display}

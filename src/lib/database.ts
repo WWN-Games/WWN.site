@@ -5,8 +5,6 @@
    ============================================================================ */
 
 import { getCollection } from "astro:content";
-import { existsSync } from "node:fs";
-import path from "node:path";
 
 import { type DictKey, t } from "../i18n";
 import {
@@ -22,6 +20,7 @@ import { isBadgeNew, withDerivedCard } from "./cards";
 import type { CompareGroup, CompareMetric } from "./compare";
 import type { CardTab, SortKey } from "./database-constants";
 import { FTL_JUMP_TAGS, FTL_TYPE_LABEL } from "./ftl";
+import { publicAssetExists } from "./public-assets";
 import type {
   Atmosphere,
   Builder,
@@ -42,7 +41,7 @@ import type {
   Weapon,
 } from "./schemas";
 import { href, type Lang, localeHref } from "./site";
-import { foldSearch } from "./utils";
+import { collator, foldSearch } from "./utils";
 import { entrySlug, getPublished } from "./wiki";
 
 export type { UnloadOption } from "./content-constants";
@@ -236,6 +235,37 @@ export interface ExplorerItem {
   image: string | null;
   miniIcon: string | null;
   initials: string;
+}
+
+/** Компактное оружие для клиентского острова: без полной таблицы характеристик. */
+export interface ExplorerWeaponSummary {
+  tags: string[];
+  dps: number;
+  mainDps: boolean;
+  ignoreMaxDps: boolean;
+}
+
+/** Компактная карточка для фильтрации, сортировки, полос и панели сравнения. */
+export interface ExplorerItemSummary {
+  id: string;
+  tab: CardTab;
+  faction: string;
+  tags: string[];
+  name: string;
+  factionColor: string;
+  image: string | null;
+  initials: string;
+  fullCost: number;
+  buildTime: number;
+  hp: number;
+  shield: number;
+  armor: number;
+  dps: number;
+  mainDps: number;
+  speed: number;
+  range: number;
+  vision: number;
+  weapons: ExplorerWeaponSummary[];
 }
 
 export interface ExplorerFaction {
@@ -442,7 +472,7 @@ export interface ExplorerLabels {
 }
 
 interface ExplorerData {
-  items: ExplorerItem[];
+  items: ExplorerItemSummary[];
   factions: ExplorerFaction[];
   tags: ExplorerTag[];
   labels: ExplorerLabels;
@@ -455,6 +485,8 @@ interface DatabaseData {
   scales: Record<CardTab, StatScale>;
   factionMap: Map<string, Faction>;
   tagMap: Map<string, Tag>;
+  /** Полные карточки для отложенных модалок; в разметку острова не попадают. */
+  details: ExplorerItem[];
   explorer: ExplorerData;
 }
 
@@ -489,12 +521,16 @@ export function initialsOf(name: string): string {
   return name.slice(0, 2).toUpperCase();
 }
 
+/** Явный путь из данных, иначе стандартный файл в public/; "" скрывает ассет. */
+function resolvePublicAsset(override: string | undefined, fallback: string): string | null {
+  if (override === "") return null;
+  if (override) return href(override.replace(/^assets\//, ""));
+  return publicAssetExists(fallback) ? href(fallback) : null;
+}
+
 /** Путь картинки: id по умолчанию, item.image переопределяет, "" скрывает. */
 export function resolveImage(image: string | undefined, id: string): string | null {
-  if (image === "") return null;
-  if (image) return href(image.replace(/^assets\//, ""));
-  const fallback = `img/database/${id}.avif`;
-  return existsSync(path.join("public", fallback)) ? href(fallback) : null;
+  return resolvePublicAsset(image, `img/database/${id}.avif`);
 }
 
 /**
@@ -502,10 +538,7 @@ export function resolveImage(image: string | undefined, id: string): string | nu
  * если файл уже лежит в public. Пустая строка скрывает иконку.
  */
 function resolveMiniIcon(image: string | undefined, id: string): string | null {
-  if (image === "") return null;
-  if (image) return href(image.replace(/^assets\//, ""));
-  const fallback = `img/database/mini/${id}.avif`;
-  return existsSync(path.join("public", fallback)) ? href(fallback) : null;
+  return resolvePublicAsset(image, `img/database/mini/${id}.avif`);
 }
 
 function safeColor(color: string | undefined): string {
@@ -790,6 +823,14 @@ export async function loadDatabase(lang: Lang): Promise<DatabaseData> {
 
   const cardsByTab: Record<CardTab, DatabaseCard[]> = { units: [], buildings: [], misc: [] };
   for (const card of cards) cardsByTab[card.tab].push(card);
+  const collate = collator(lang);
+  for (const tab of ["units", "buildings", "misc"] as const) {
+    cardsByTab[tab].sort(
+      (a, b) =>
+        collate.compare(a.name[lang], b.name[lang]) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
+    );
+  }
+  const orderedCards = [...cardsByTab.units, ...cardsByTab.buildings, ...cardsByTab.misc];
   const scales: Record<CardTab, StatScale> = {
     units: computeStatScale(cardsByTab.units),
     buildings: computeStatScale(cardsByTab.buildings),
@@ -824,8 +865,8 @@ export async function loadDatabase(lang: Lang): Promise<DatabaseData> {
     };
   });
 
-  const cardsById = new Map(cards.map((card) => [card.id, card]));
-  const items: ExplorerItem[] = cards.map((card) => {
+  const cardsById = new Map(orderedCards.map((card) => [card.id, card]));
+  const details: ExplorerItem[] = orderedCards.map((card) => {
     const name = card.name[lang];
     return {
       id: card.id,
@@ -931,6 +972,33 @@ export async function loadDatabase(lang: Lang): Promise<DatabaseData> {
     };
   });
 
+  const summaryItems: ExplorerItemSummary[] = details.map((item) => ({
+    id: item.id,
+    tab: item.tab,
+    faction: item.faction,
+    tags: item.tags,
+    name: item.name,
+    factionColor: item.factionColor,
+    image: item.image,
+    initials: item.initials,
+    fullCost: item.fullCost,
+    buildTime: item.buildTime,
+    hp: item.hp,
+    shield: item.shield,
+    armor: item.armor,
+    dps: item.dps,
+    mainDps: item.mainDps,
+    speed: item.speed,
+    range: item.range,
+    vision: item.vision,
+    weapons: item.weapons.map((weapon) => ({
+      tags: weapon.tags,
+      dps: weapon.dps,
+      mainDps: weapon.mainDps,
+      ignoreMaxDps: weapon.ignoreMaxDps,
+    })),
+  }));
+
   const explorerFactions: ExplorerFaction[] = factions.map((faction) => ({
     id: faction.id,
     name: faction.name,
@@ -940,13 +1008,14 @@ export async function loadDatabase(lang: Lang): Promise<DatabaseData> {
   }));
 
   return {
-    cards,
+    cards: orderedCards,
     factions,
     scales,
     factionMap,
     tagMap,
+    details,
     explorer: {
-      items,
+      items: summaryItems,
       factions: explorerFactions,
       tags: tagEntries.map((entry) => ({
         id: entry.id,
@@ -956,4 +1025,10 @@ export async function loadDatabase(lang: Lang): Promise<DatabaseData> {
       labels: explorerLabels(lang),
     },
   };
+}
+
+/** Полные карточки для ленивой загрузки модалок базы (отдельный JSON-эндпоинт). */
+export async function loadDatabaseDetails(lang: Lang): Promise<ExplorerItem[]> {
+  const database = await loadDatabase(lang);
+  return database.details;
 }

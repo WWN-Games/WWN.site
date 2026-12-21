@@ -199,8 +199,8 @@
 ## Карты, галерея, видео, подвиги
 
 - `maps.json` — `id`, `name`, `desc`, `image` (по умолчанию `img/maps/<id>.avif`), `players`, `size`, `mode`, `author`, `download`, `order`, `new`, `newUntil`.
-- `gallery.json` — `id`, `order`, `image` (путь относительно `src/`, например `assets/img/gallery/screenshot-1.avif`), `caption`, `wide`.
-- `videos.json` — `id`, `order`, `youtubeId`, `lang` (`ru` / `en`), `title`, `desc`, `date`. В админке `youtubeId` можно вставить ссылкой, название и дата публикации подтягиваются из YouTube автоматически.
+- `gallery.json` — `id`, `order`, `image` (путь относительно `src/`, например `assets/img/gallery/screenshot-1.avif`), необязательная `caption` (может быть пустой — тогда подпись на сайте не выводится), `wide`. В админке скриншот можно загрузить без заранее заданного `id` и подписи: `id` создастся из имени файла, а в списке галереи показываются миниатюры.
+- `videos.json` — `id`, `order`, `youtubeId`, `lang` (`ru` / `en`), `title`, `desc`, `date`. На странице видео автоматически показываются только ролики языка сайта (`lang`); в админке `youtubeId` можно вставить ссылкой, название и дата публикации подтягиваются из YouTube автоматически.
 - `feats.json` — `id`, `order`, `name`, `desc`, `image` (по умолчанию `img/feats/<id>.avif`), `date`, `new`, `newUntil`, `type` (`unit` / `battle`), `commanderId` (id из `ratings.json`), `unitIds` (юниты из `units.json`), `cost` (ручная цена), `destroyedCost`, `destroyedCount`, `combatNumber`, а для битв — `heroLossCost`, `enemyLossCost`, `heroLossCount`, `enemyLossCount`. Если `cost` не задана, цена считается как сумма полной стоимости `unitIds`; окупаемость — `destroyedCost / cost`.
 - `news.json` — `id`, `date`, `tag` (`update` / `news`), `link` (строка или `{ ru, en }`), `title`, `text`, `featured`, `draft`, `order`. На главной закреплённые идут первыми, затем последние по дате; на `/news/` — все опубликованные.
 - `ratings.json` — `id`, `nickname`, `rating`, `wins`, `losses`, `games`, `winRate`, `lossesTotalCost`, `lossesTotalUnits`, `place`. Генерируется скриптом `scripts/sync-rating.ts` из Google Sheets. Workflow `.github/workflows/sync-rating.yml` по расписанию обновляет файл, коммитит изменения в `main` и запускает сборку; сама сборка использует только закоммиченные данные. Если таблица недоступна или данные не прошли проверки, прежний файл не меняется. Страница `/rating/` сортирует записи по `place`, затем по `rating`.
@@ -209,7 +209,7 @@
 
 ## Цифры
 
-Все цифры считаются на сборке по коллекциям: `units`, `buildings`, `misc`, `cards` (= units + buildings + misc), `factions`, `tags`, `maps` — `collectStats()` в `src/lib/stats.ts`, `getStats()` в `src/lib/wiki.ts` и эндпоинт `stats.json`. Количество карт берётся только из `maps.json`: если каталог пуст, счётчик равен 0. Резервного `stats.json` больше нет.
+Все цифры считаются на сборке по коллекциям: `units`, `buildings`, `misc`, `cards` (= units + buildings + misc), `factions`, `tags`, `maps` — `collectStats()` в `src/lib/stats.ts` и эндпоинт `stats.json`. Количество карт берётся только из `maps.json`: если каталог пуст, счётчик равен 0. Резервного `stats.json` больше нет.
 
 ## Публичный API
 

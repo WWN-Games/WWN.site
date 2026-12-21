@@ -5,6 +5,7 @@ import sharp from "sharp";
 import { isSlug, slugify } from "../shared/slug.ts";
 import type { UploadResult } from "../shared/types.ts";
 import { SITE_ROOT } from "./config.ts";
+import { readItems } from "./data.ts";
 import { atomicWrite, fileExists, HttpError, isInside } from "./http.ts";
 
 const PUBLIC_ROOT = path.join(SITE_ROOT, "public");
@@ -70,6 +71,22 @@ function assertSafeSvg(text: string): void {
   }
 }
 
+async function uniqueGalleryId(base: string): Promise<string> {
+  const gallery = await readItems<{ id: string }>("gallery");
+  const taken = new Set(gallery.map((entry) => entry.id));
+  const stem = (base || "screenshot").replace(/-+$/, "") || "screenshot";
+  let candidate = stem;
+  let counter = 2;
+  while (
+    taken.has(candidate) ||
+    (await fileExists(path.join(ASSETS_ROOT, "img/gallery", `${candidate}.avif`)))
+  ) {
+    candidate = `${stem}-${counter}`;
+    counter += 1;
+  }
+  return candidate;
+}
+
 async function saveRaster(
   buffer: Buffer,
   target: string,
@@ -81,7 +98,9 @@ async function saveRaster(
     await sharp(buffer, { failOn: "none", limitInputPixels: 50_000_000 })
       .rotate()
       .resize({ width, withoutEnlargement: true })
-      .avif({ quality: 80, effort: 4 })
+      /* effort 4 у AVIF — десятки секунд на больших скриншотах; effort 1
+         кодирует в разы быстрее при близком размере файла. */
+      .avif({ quality: 80, effort: 1 })
       .toFile(tmp);
     await fs.rename(tmp, target);
     const [meta, stat] = await Promise.all([sharp(target).metadata(), fs.stat(target)]);
@@ -189,8 +208,11 @@ export async function saveUpload(input: UploadInput): Promise<UploadResult> {
   }
 
   if (input.kind === "gallery") {
-    const id = (input.id ?? "").trim();
-    if (!isSlug(id)) throw new HttpError(400, "Сначала задайте корректный id скриншота");
+    const requestedId = (input.id ?? "").trim();
+    if (requestedId && !isSlug(requestedId)) {
+      throw new HttpError(400, "id скриншота: только латиница, цифры и дефис");
+    }
+    const id = requestedId || (await uniqueGalleryId(base));
     const target = path.join(ASSETS_ROOT, "img/gallery", `${id}.avif`);
     if (!isInside(path.join(ASSETS_ROOT, "img/gallery"), target)) {
       throw new HttpError(400, "Некорректный путь изображения");
@@ -199,6 +221,7 @@ export async function saveUpload(input: UploadInput): Promise<UploadResult> {
     return {
       path: `assets/img/gallery/${id}.avif`,
       url: `/media/assets/img/gallery/${id}.avif`,
+      id,
       ...meta,
     };
   }

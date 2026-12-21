@@ -215,7 +215,7 @@
         onrefresh={refresh}
       />
 
-      <main class="page" class:page--narrow={route.view === "validation" || route.view === "git"}>
+      <main class={["page", { "page--narrow": route.view === "validation" || route.view === "git" }]}>
         {#key routeKey(route)}
           {#if route.view === "dashboard"}
             <Dashboard {bootstrap} {navigate} />
@@ -290,9 +290,7 @@
           Отмена
         </button>
         <button
-          class="btn btn--xs"
-          class:btn--red={confirmState.danger}
-          class:btn--cyan={!confirmState.danger}
+          class={["btn btn--xs", confirmState.danger ? "btn--red" : "btn--cyan"]}
           type="button"
           onclick={() => resolveConfirm(true)}
         >

@@ -14,7 +14,7 @@ const galleryImages = import.meta.glob<{ default: ImageMetadata }>(
   { eager: true },
 );
 
-interface ResolvedGalleryItem {
+export interface ResolvedGalleryItem {
   id: string;
   image: ImageMetadata;
   caption: string;

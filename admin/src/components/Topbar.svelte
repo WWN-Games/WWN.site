@@ -59,7 +59,7 @@
   </nav>
 
   <div class="topbar__actions">
-    <span class="topbar__status" class:is-ok={bootstrap.validation.ok} class:is-bad={!bootstrap.validation.ok}>
+    <span class={["topbar__status", { "is-ok": bootstrap.validation.ok, "is-bad": !bootstrap.validation.ok }]}>
       <span class="dot"></span>
       {bootstrap.validation.ok ? "контент валиден" : `${bootstrap.validation.errors.length} ошибок`}
     </span>

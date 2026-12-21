@@ -10,24 +10,6 @@ export function prefersReducedMotion(): boolean {
   );
 }
 
-/** Устройство с курсором (мышь) — для дорогих hover-эффектов и параллакса. */
-export function hasFinePointer(): boolean {
-  return (
-    typeof matchMedia !== "undefined" && matchMedia("(hover: hover) and (pointer: fine)").matches
-  );
-}
-
-/** Слабый/мобильный профиль: тач, мало ядер/памяти или узкий экран. */
-export function isLiteMode(): boolean {
-  if (typeof window === "undefined") return true;
-  return (
-    !hasFinePointer() ||
-    (navigator.hardwareConcurrency ?? 8) <= 2 ||
-    ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) <= 2 ||
-    document.documentElement.clientWidth < 900
-  );
-}
-
 const dateFormatters = new Map<string, Intl.DateTimeFormat>();
 
 export function formatDate(iso: string, lang: Lang): string {
@@ -120,6 +102,12 @@ export function escapeHtml(value: string): string {
         "'": "&#39;",
       })[char] ?? char,
   );
+}
+
+/** Оценка времени чтения Markdown-тела: 180 слов/мин, минимум 1 минута. */
+export function readingTimeMinutes(body: string): number {
+  const words = body.split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 180));
 }
 
 const collators = new Map<string, Intl.Collator>();

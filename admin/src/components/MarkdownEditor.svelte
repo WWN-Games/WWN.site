@@ -1,6 +1,4 @@
 <script lang="ts">
-  import { onDestroy } from "svelte";
-
   import type { ArticleKind, Lang, PreviewResult, ToastFn, UploadResult } from "../../shared/types";
   import { api, errorMessage } from "../lib/api";
   import Icon from "./Icon.svelte";
@@ -27,7 +25,6 @@
 
   let textarea = $state<HTMLTextAreaElement | null>(null);
   let fileInput = $state<HTMLInputElement | null>(null);
-  let iframe = $state<HTMLIFrameElement | null>(null);
   let showPreview = $state(true);
   let uploading = $state(false);
   let previewHtml = $state("");
@@ -59,9 +56,11 @@
     const currentKind = kind;
     const currentSection = section;
     const currentSlug = slug;
-    if (!showPreview) return;
+    if (!showPreview) {
+      previewLoading = false;
+      return;
+    }
 
-    clearTimeout(timer);
     const currentSeq = ++seq;
     previewLoading = true;
     timer = setTimeout(() => {
@@ -89,16 +88,9 @@
 
     return () => {
       clearTimeout(timer);
+      /* Инвалидируем ответ, если запрос ещё в полёте при смене данных или скрытии превью. */
+      seq += 1;
     };
-  });
-
-  $effect(() => {
-    if (iframe) iframe.srcdoc = previewDoc;
-  });
-
-  onDestroy(() => {
-    clearTimeout(timer);
-    seq += 1;
   });
 
   function focusRange(start: number, end: number): void {
@@ -257,8 +249,7 @@
     <span class="spacer"></span>
     <button
       type="button"
-      class="toggle"
-      class:is-on={showPreview}
+      class={["toggle", { "is-on": showPreview }]}
       title="Показать/скрыть предпросмотр"
       onclick={() => (showPreview = !showPreview)}
     >
@@ -266,7 +257,7 @@
     </button>
   </div>
 
-  <div class="markdown-body" class:has-preview={showPreview}>
+  <div class={["markdown-body", { "has-preview": showPreview }]}>
     <textarea
       bind:this={textarea}
       bind:value
@@ -298,7 +289,7 @@
             <div class="error-box">{previewError}</div>
           </div>
         {:else}
-          <iframe bind:this={iframe} title="Предпросмотр Markdown" sandbox="allow-same-origin"></iframe>
+          <iframe srcdoc={previewDoc} title="Предпросмотр Markdown" sandbox="allow-same-origin"></iframe>
         {/if}
       </div>
     {/if}

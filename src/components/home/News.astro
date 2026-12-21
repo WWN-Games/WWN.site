@@ -1,9 +1,7 @@
 ---
-import { getCollection } from "astro:content";
-
 import NewsCard from "@/components/news/NewsCard.astro";
 import { t } from "@/i18n";
-import { sortNews } from "@/lib/news";
+import { getPublishedNews } from "@/lib/news-content";
 import { type Lang, localeHref } from "@/lib/site";
 
 interface Props {
@@ -11,18 +9,19 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const items = (await getCollection("news"))
-  .filter((entry) => !entry.data.draft)
-  .map((entry) => entry.data)
-  .toSorted(sortNews)
-  .slice(0, 3);
+const items = (await getPublishedNews()).slice(0, 3);
 ---
 
 <section class="section" id="news">
   <div class="wrap">
-    <div class="section__head" data-reveal>
-      <span class="kicker">{t(lang, "news.title")}</span>
-      <h2 class="section__title">{t(lang, "news.subtitle")}</h2>
+    <div class="section__head section__head--split" data-reveal>
+      <div class="section__head-main">
+        <span class="kicker">{t(lang, "news.title")}</span>
+        <h2 class="section__title">{t(lang, "news.subtitle")}</h2>
+      </div>
+      <a class="btn btn--ghost btn--sm section__link" href={localeHref(lang, "news/")}>
+        {t(lang, "news.all")}
+      </a>
     </div>
     {
       items.length > 0 ? (
@@ -35,8 +34,5 @@ const items = (await getCollection("news"))
         <p class="empty-block">{t(lang, "news.empty")}</p>
       )
     }
-    <div class="section__actions">
-      <a class="btn btn--ghost" href={localeHref(lang, "news/")}>{t(lang, "news.all")}</a>
-    </div>
   </div>
 </section>
