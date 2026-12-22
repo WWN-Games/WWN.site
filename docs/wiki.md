@@ -44,10 +44,27 @@
 ## Локально
 
 ```bash
-pnpm dev      # dev-сервер Astro, base /WWN.site (порт по умолчанию 4321)
-pnpm build    # dist/ + индекс Pagefind
-pnpm preview  # предпросмотр собранного сайта
+pnpm dev          # dev-сервер Astro, base /WWN.site (порт по умолчанию 4321)
+pnpm build        # dist/ + индекс Pagefind
+pnpm build:timings # сборка с отчётом, где потрачено время
+pnpm preview      # предпросмотр собранного сайта
 ```
+
+Под управлением агента / в неинтерактивном режиме Astro сам переводит серверы в фон. Управлять ими можно явно:
+
+```bash
+pnpm exec astro dev --background
+pnpm exec astro dev status
+pnpm exec astro dev logs
+pnpm exec astro dev stop
+
+pnpm exec astro preview --background
+pnpm exec astro preview status
+pnpm exec astro preview logs
+pnpm exec astro preview stop
+```
+
+Для Playwright используется foreground-режим `astro preview --ignore-lock`.
 
 - Статьи — `docs/content.md`, данные базы — `docs/data.md`, ассеты — `docs/assets.md`.
 - В каждой статье есть ссылки «Редактировать» и «Сообщить» на GitHub: файл статьи — `src/content/wiki/<язык>/<slug>.md`, файл туториала — `src/content/tutorials/<язык>/<slug>.md`.

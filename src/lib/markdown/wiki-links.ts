@@ -1,22 +1,22 @@
 /* ============================================================================
-   remark-плагин: внутренние .md-ссылки → реальные URL вики и туториалов.
+   WWN — mdast-плагин: внутренние .md-ссылки → реальные URL вики и туториалов.
    «../lore/history.md» → /WWN.site/wiki/lore/history/
    «stun.md» (из туториала) → /WWN.site/tutorials/stun/
    «../tutorials/bug.md» (из вики) → /WWN.site/tutorials/bug/
    EN-контент ведёт на /en/wiki/... или /en/tutorials/....
    ============================================================================ */
 
-import type { Root } from "mdast";
-import { visit } from "unist-util-visit";
-import type { VFile } from "vfile";
+import { defineMdastPlugin } from "satteri";
 
 import { href } from "../site";
+import { filePathOf } from "./file-context";
 
 const MD_LINK = /^(.+?)\.md(#.*)?$/i;
 
-export function remarkWikiLinks() {
-  return (tree: Root, file: VFile) => {
-    const filePath = (file.path ?? "").split("\\").join("/");
+export const wikiLinksPlugin = defineMdastPlugin({
+  name: "wiki-links",
+  link(node, ctx) {
+    const filePath = filePathOf(ctx.fileURL);
     let relative: string | undefined;
     let isTutorial = false;
     if (filePath.includes("/content/wiki/")) {
@@ -35,20 +35,18 @@ export function remarkWikiLinks() {
       ? ["tutorials", ...rest.slice(0, -1)].join("/")
       : rest.slice(0, -1).join("/");
 
-    visit(tree, "link", (node) => {
-      if (
-        /^[a-z][a-z0-9+.-]*:/i.test(node.url) ||
-        node.url.startsWith("#") ||
-        node.url.startsWith("/")
-      ) {
-        return;
-      }
-      const match = node.url.match(MD_LINK);
-      if (!match) return;
-      const target = new URL(match[1] ?? "", `https://wwn.local/content/${lang}/${dir}/article.md`);
-      const slug = target.pathname.replace(`/content/${lang}/`, "");
-      const route = slug.startsWith("tutorials/") ? slug : `wiki/${slug}`;
-      node.url = href(`${lang === "en" ? "en/" : ""}${route}/${match[2] ?? ""}`);
-    });
-  };
-}
+    if (
+      /^[a-z][a-z0-9+.-]*:/i.test(node.url) ||
+      node.url.startsWith("#") ||
+      node.url.startsWith("/")
+    ) {
+      return;
+    }
+    const match = node.url.match(MD_LINK);
+    if (!match) return;
+    const target = new URL(match[1] ?? "", `https://wwn.local/content/${lang}/${dir}/article.md`);
+    const slug = target.pathname.replace(`/content/${lang}/`, "");
+    const route = slug.startsWith("tutorials/") ? slug : `wiki/${slug}`;
+    ctx.setField(node, "url", href(`${lang === "en" ? "en/" : ""}${route}/${match[2] ?? ""}`));
+  },
+});

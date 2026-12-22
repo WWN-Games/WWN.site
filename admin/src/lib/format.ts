@@ -20,7 +20,7 @@ export function assetUrl(path: string | undefined): string {
   return `/media/public/${clean}`;
 }
 
-export function cardImageUrl(item: { id: string; image?: string }): string {
+export function cardImageUrl(item: { id: string; image?: string | undefined }): string {
   if (item.image === "") return "";
   if (item.image) return assetUrl(item.image);
   return `/media/public/img/database/${item.id}.avif`;

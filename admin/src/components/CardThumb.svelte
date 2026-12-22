@@ -3,7 +3,7 @@
 
   interface Props {
     id: string;
-    image?: string;
+    image?: string | undefined;
     name: string;
   }
 

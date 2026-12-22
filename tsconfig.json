@@ -12,7 +12,12 @@
   "contentMappers": [
     {
       "package": "@astrojs/ts-content-mapper",
-      "extensions": [".astro"]
+      "extensions": [".astro"],
+      "include": ["src/**/*"]
+    },
+    {
+      "package": "@sveltejs/ts-content-mapper",
+      "include": ["src/**/*"]
     }
   ]
 }

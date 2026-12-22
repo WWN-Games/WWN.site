@@ -20,8 +20,8 @@
 
   interface Props {
     kind: ArticleKind;
-    slug?: string;
-    newSection?: string;
+    slug?: string | undefined;
+    newSection?: string | undefined;
     bootstrap: Bootstrap;
     navigate: (path: string) => void;
     refresh: () => void;

@@ -5,3 +5,13 @@ packages:
 allowBuilds:
   esbuild: true
   sharp: true
+
+minimumReleaseAgeExclude:
+  - "@astrojs/internal-helpers@0.14.1"
+  - "@astrojs/markdown-satteri@0.5.1"
+  - "@astrojs/runtime@0.1.5"
+  - "@astrojs/vite-plugin-astro@0.1.8"
+  - "@sveltejs/ts-content-mapper@0.2.2"
+  - astro@7.5.3
+  - svelte-check@4.8.2
+  - svelte2tsx@0.7.68

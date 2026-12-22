@@ -7,22 +7,15 @@
     "start": "tsx server/index.ts",
     "dev": "tsx watch server/index.ts",
     "build": "vite build",
-    "check": "node ../node_modules/typescript/bin/tsc --noEmit -p tsconfig.json"
+    "check": "node ../node_modules/typescript/bin/tsc --noEmit --runExternalCode -p tsconfig.json"
   },
   "dependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
-    "astro": "^7.5.2",
-    "rehype-raw": "^7.0.0",
-    "rehype-stringify": "^10.0.1",
-    "remark-gfm": "^4.0.1",
-    "remark-parse": "^11.0.0",
-    "remark-rehype": "^11.1.2",
+    "astro": "^7.5.3",
     "sharp": "^0.35.6",
     "svelte": "^5.63.0",
     "tsx": "^4.23.16",
-    "unified": "^11.0.5",
-    "vfile": "^6.0.3",
-    "vite": "^8.4.4"
+    "vite": "^8.4.5"
   },
   "devDependencies": {
     "@types/node": "^26.6.12"

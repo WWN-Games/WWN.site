@@ -1,30 +1,11 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
-import rehypeRaw from "rehype-raw";
-import rehypeStringify from "rehype-stringify";
-import remarkGfm from "remark-gfm";
-import remarkParse from "remark-parse";
-import remarkRehype from "remark-rehype";
-import { unified } from "unified";
-import { VFile } from "vfile";
-
-import { REHYPE_PLUGINS, REMARK_PLUGINS } from "../../src/lib/markdown/pipeline.ts";
+import { renderWikiMarkdownPreview } from "../../src/lib/markdown/pipeline.ts";
 import type { Lang, PreviewResult } from "../shared/types.ts";
 import { SITE_BASE, SITE_DEV_URL, SITE_ROOT } from "./config.ts";
 import { HttpError } from "./http.ts";
-
-const processor = unified().use(remarkParse).use(remarkGfm);
-for (const plugin of REMARK_PLUGINS) {
-  if (Array.isArray(plugin)) processor.use(plugin[0] as never, plugin[1] as never);
-  else processor.use(plugin as never);
-}
-processor.use(remarkRehype, { allowDangerousHtml: true }).use(rehypeRaw);
-for (const plugin of REHYPE_PLUGINS) {
-  if (Array.isArray(plugin)) processor.use(plugin[0] as never, plugin[1] as never);
-  else processor.use(plugin as never);
-}
-processor.use(rehypeStringify, { allowDangerousHtml: true });
 
 async function previewCss(): Promise<string> {
   const [tokens, ui, baseRaw, wiki] = await Promise.all([
@@ -101,9 +82,7 @@ export async function renderPreview(input: {
 
   let html: string;
   try {
-    const file = new VFile({ value: input.body, path: filePath });
-    const result = await processor.process(file);
-    html = rewriteHtml(String(result));
+    html = rewriteHtml(await renderWikiMarkdownPreview(input.body, pathToFileURL(filePath)));
   } catch (error) {
     throw new HttpError(400, "Не удалось отрендерить Markdown", [
       error instanceof Error ? error.message : String(error),

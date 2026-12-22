@@ -41,7 +41,7 @@
       <select
         id="section-icon"
         value={item.icon}
-        onchange={(event) => (item.icon = event.currentTarget.value)}
+        onchange={(event) => (item.icon = event.currentTarget.value as Section["icon"])}
       >
         {#each icons as icon}
           <option value={icon.value}>{icon.label} · {icon.value}</option>

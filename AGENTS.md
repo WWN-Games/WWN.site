@@ -61,3 +61,13 @@
 - После импорта проверять diff: теги не должны меняться, английские названия
   оружия должны соответствовать русским, а служебные значения `10000` не должны
   попадать в данные.
+
+## Проверки и локальные серверы
+
+- `pnpm check` запускает `astro sync`, `svelte-check` (корень и `admin`) и
+  `scripts/typecheck.ts` (tsc с content mapper для `.astro`).
+- `pnpm validate`, `pnpm lint`, `pnpm test` — контент, форматирование и
+  юнит-тесты; `pnpm build:timings` показывает, где сборка тратит время.
+- Управляемые dev/preview-серверы: `pnpm exec astro dev --background` и
+  `pnpm exec astro preview --background`, затем `status` / `logs` / `stop`.
+  В Playwright preview запускается в foreground через `--ignore-lock`.

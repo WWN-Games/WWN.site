@@ -73,6 +73,18 @@
     }
   }
 
+  function setVersion(value: string): void {
+    if (home) home.version = value;
+  }
+
+  function setStatus(value: HomeData["status"]): void {
+    if (home) home.status = value;
+  }
+
+  function setLink(key: keyof HomeData["links"], value: string): void {
+    if (home) home.links[key] = value;
+  }
+
   onMount(() => {
     void load();
   });
@@ -134,7 +146,7 @@
             id="home-version"
             value={home.version}
             placeholder="1.1.6"
-            oninput={(event) => (home.version = event.currentTarget.value)}
+            oninput={(event) => setVersion(event.currentTarget.value)}
           />
           <span class="field__hint">Показывается в бейдже над заголовком главной.</span>
         </div>
@@ -143,7 +155,7 @@
           <select
             id="home-status"
             value={home.status}
-            onchange={(event) => (home.status = event.currentTarget.value as HomeData["status"])}
+            onchange={(event) => setStatus(event.currentTarget.value as HomeData["status"])}
           >
             <option value="none">Без плашки</option>
             <option value="soon">Скоро (Soon)</option>
@@ -175,7 +187,7 @@
           id="home-steam"
           type="url"
           value={home.links.steam}
-          oninput={(event) => (home.links.steam = event.currentTarget.value)}
+          oninput={(event) => setLink("steam", event.currentTarget.value)}
         />
       </div>
       <div class="field">
@@ -184,7 +196,7 @@
           id="home-drive"
           type="url"
           value={home.links.drive}
-          oninput={(event) => (home.links.drive = event.currentTarget.value)}
+          oninput={(event) => setLink("drive", event.currentTarget.value)}
         />
       </div>
       <div class="field">
@@ -193,7 +205,7 @@
           id="home-discord"
           type="url"
           value={home.links.discord}
-          oninput={(event) => (home.links.discord = event.currentTarget.value)}
+          oninput={(event) => setLink("discord", event.currentTarget.value)}
         />
       </div>
       <div class="field">
@@ -202,7 +214,7 @@
           id="home-telegram"
           type="url"
           value={home.links.telegram}
-          oninput={(event) => (home.links.telegram = event.currentTarget.value)}
+          oninput={(event) => setLink("telegram", event.currentTarget.value)}
         />
       </div>
       <div class="field">
@@ -211,7 +223,7 @@
           id="home-youtube-ru"
           type="url"
           value={home.links.youtubeRu}
-          oninput={(event) => (home.links.youtubeRu = event.currentTarget.value)}
+          oninput={(event) => setLink("youtubeRu", event.currentTarget.value)}
         />
       </div>
       <div class="field">
@@ -220,7 +232,7 @@
           id="home-youtube-en"
           type="url"
           value={home.links.youtubeEn}
-          oninput={(event) => (home.links.youtubeEn = event.currentTarget.value)}
+          oninput={(event) => setLink("youtubeEn", event.currentTarget.value)}
         />
       </div>
     </div>

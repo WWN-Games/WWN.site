@@ -3,14 +3,13 @@
    Статическая сборка для GitHub Pages (base: /WWN.site).
    ============================================================================ */
 
-import { unified } from "@astrojs/markdown-remark";
 import sitemap from "@astrojs/sitemap";
 import svelte from "@astrojs/svelte";
 import { defineConfig, fontProviders } from "astro/config";
 import icon from "astro-icon";
 import pagefind from "astro-pagefind";
 
-import { REHYPE_PLUGINS, REMARK_PLUGINS } from "./src/lib/markdown/pipeline";
+import { wikiMarkdownProcessor } from "./src/lib/markdown/pipeline";
 import { BASE, SITE } from "./src/lib/site";
 
 // Те же unicode-range, что были в fonts.css: latin/cyrillic-сабсеты.
@@ -57,10 +56,7 @@ export default defineConfig({
   prefetch: { prefetchAll: true },
 
   markdown: {
-    processor: unified({
-      remarkPlugins: [...REMARK_PLUGINS],
-      rehypePlugins: [...REHYPE_PLUGINS],
-    }),
+    processor: wikiMarkdownProcessor(),
     shikiConfig: { theme: "github-dark" },
   },
 

@@ -75,7 +75,7 @@ pnpm dev        # локальный просмотр; черновики вид
 <div class="audio-card"><span class="audio-card__label">Гимн Фенземской Республики</span><audio controls preload="metadata" src="../assets/audio/fenearth-anthem.mp3"></audio></div>
 ```
 
-- Путь всегда начинается с `../assets/` (как будто статья лежит в `/wiki/`): rehype-плагин `rehypeAssetUrls` переписывает его в `/WWN.site/audio/...`.
+- Путь всегда начинается с `../assets/` (как будто статья лежит в `/wiki/`): hast-плагин Sätteri `assetUrlsPlugin` (`src/lib/markdown/asset-urls.ts`) переписывает его в `/WWN.site/audio/...`.
 - Файлы — в `public/audio/`; `pnpm validate` проверяет, что файл существует.
 
 ## Видео
@@ -88,14 +88,15 @@ pnpm dev        # локальный просмотр; черновики вид
 ```
 
 - Файлы — в `public/video/` в формате AV1 (MP4); путь, как и у аудио, начинается с `../assets/`.
-- `pnpm validate` проверяет, что файл существует; `rehypeAssetUrls` переписывает `src` в `/WWN.site/video/...`.
+- `pnpm validate` проверяет, что файл существует; `assetUrlsPlugin` переписывает `src` в `/WWN.site/video/...`.
 
 ## Ссылки
 
-- `[текст](history.md)` и `[текст](../factions/proton.md)` — remark-плагин `remarkWikiLinks` сам превращает их в `/WWN.site/wiki/<slug>/` (EN — `/en/wiki/...`), якорь `#...` сохраняется.
+- `[текст](history.md)` и `[текст](../factions/proton.md)` — mdast-плагин Sätteri `wikiLinksPlugin` (`src/lib/markdown/wiki-links.ts`) сам превращает их в `/WWN.site/wiki/<slug>/` (EN — `/en/wiki/...`), якорь `#...` сохраняется.
 - Ссылки с протоколом (`https://…`), `#якорь` и абсолютные (`/…`) плагин не трогает.
 - `.md`-ссылка на несуществующую статью валит `pnpm validate`.
-- Заголовки `##`/`###` получают id автоматически (rehype-slug), на них можно ссылаться как `[текст](#имя-заголовка)`. В оглавление статьи попадают `h2`/`h3`, если их не меньше трёх: на широких экранах это блок «На этой странице» справа, на узких — выпадающее оглавление сверху.
+- Заголовки `##`/`###` получают id автоматически (`satteriHeadingIdsPlugin`), якорная ссылка добавляется `headingAnchorsPlugin`; на заголовки можно ссылаться как `[текст](#имя-заголовка)`. В оглавление статьи попадают `h2`/`h3`, если их не меньше трёх: на широких экранах это блок «На этой странице» справа, на узких — выпадающее оглавление сверху.
+- Пайплайн целиком — Sätteri (`src/lib/markdown/pipeline.ts`); его же использует preview в админке.
 
 ## Оформление
 

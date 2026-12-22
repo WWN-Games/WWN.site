@@ -70,17 +70,17 @@
 
   function weaponsFor(item: ExplorerItem) {
     const list = filterWeapons(item.weapons, selectedWeaponTags, weaponTagMode);
-    if (weaponSort === "order") return list;
+    const sort = weaponSort;
+    if (sort === "order") return list;
     const collate = collator(lang);
     const sign = weaponSortDirection === "asc" ? 1 : -1;
     return list.toSorted((a, b) => {
       const diff =
-        weaponSort === "name" || weaponSort === "tags"
-          ? collate.compare(
-              weaponSort === "name" ? a.name : a.tags.map(tagName).join(", "),
-              weaponSort === "name" ? b.name : b.tags.map(tagName).join(", "),
-            )
-          : a[weaponSort] - b[weaponSort];
+        sort === "name"
+          ? collate.compare(a.name, b.name)
+          : sort === "tags"
+            ? collate.compare(a.tags.map(tagName).join(", "), b.tags.map(tagName).join(", "))
+            : a[sort] - b[sort];
       return diff ? sign * diff : collate.compare(a.name, b.name);
     });
   }
@@ -123,7 +123,7 @@
     return names.length ? names.join(", ") : "—";
   }
 
-  const identityRows = $derived.by(() => {
+  const identityRows = $derived.by((): Row[] => {
     if (items.length < 2) return [];
     const rows = [
       { key: "faction", label: labels.faction, values: items.map((item) => item.factionName) },
@@ -160,7 +160,7 @@
       }));
   });
 
-  const metricRows = $derived.by(() => {
+  const metricRows = $derived.by((): Row[] => {
     if (items.length < 2) return [];
     return COMPARE_METRICS.flatMap((metric) => {
       if (metric.key === "dps" && !weaponFilterActive) return [];
@@ -197,7 +197,7 @@
     });
   });
 
-  const weaponRows = $derived.by(() => {
+  const weaponRows = $derived.by((): Row[] => {
     if (items.length < 2) return [];
     const maxCount = Math.max(...items.map((item) => weaponsFor(item).length));
     if (maxCount === 0) {
@@ -211,8 +211,8 @@
         },
       ];
     }
-    return Array.from({ length: maxCount }, (_, index) => {
-      const cells = items.map((item) => {
+    return Array.from({ length: maxCount }, (_, index): Row | null => {
+      const cells = items.map((item): Cell => {
         const weapon = weaponsFor(item)[index];
         if (!weapon) return { display: "—", best: false };
         const count = weapon.count > 1 ? ` ×${weapon.count}` : "";
@@ -241,10 +241,10 @@
       }
       return {
         key: `weapon-${index}`,
-        group: "weapons" as const,
+        group: "weapons",
         label: formatTemplate(labels.weaponSlot, { n: index + 1 }),
         cells,
-      } satisfies Row;
+      };
     }).filter((row): row is Row => row !== null);
   });
 

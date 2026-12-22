@@ -1,26 +1,42 @@
 /* ============================================================================
-   WWN — единый markdown-пайплайн для Astro и preview в админке.
-   Порядок плагинов и опции якорей живут в одном месте.
+   WWN — единый markdown-пайплайн на Sätteri для Astro и preview в админке.
+   Порядок плагинов и опции живут в одном месте.
    ============================================================================ */
 
-import type { RehypePlugins, RemarkPlugins } from "@astrojs/markdown-remark";
-import rehypeAutolinkHeadings from "rehype-autolink-headings";
-import rehypeSlug from "rehype-slug";
+import { satteri, satteriHeadingIdsPlugin } from "@astrojs/markdown-satteri";
+import { markdownToHtml } from "satteri";
 
-import { rehypeArticleFeatures } from "./rehype-article";
-import { rehypeAssetUrls } from "./rehype-asset-urls";
-import { remarkWikiLinks } from "./remark-wiki-links";
+import { articleFeaturesPlugin } from "./article-features";
+import { assetUrlsPlugin } from "./asset-urls";
+import { headingAnchorsPlugin } from "./heading-anchors";
+import { wikiLinksPlugin } from "./wiki-links";
 
-const AUTOLINK_HEADINGS_OPTIONS = {
-  behavior: "append" as const,
-  properties: { className: ["article__anchor"], tabIndex: 0 },
-};
+/* Как и в прежнем unified-пайплайне Astro, включена «умная» типографика. */
+const FEATURES = { smartPunctuation: true } as const;
 
-export const REMARK_PLUGINS: RemarkPlugins = [remarkWikiLinks];
+function mdastPlugins() {
+  return [wikiLinksPlugin];
+}
 
-export const REHYPE_PLUGINS: RehypePlugins = [
-  rehypeSlug,
-  [rehypeAutolinkHeadings, AUTOLINK_HEADINGS_OPTIONS],
-  rehypeAssetUrls,
-  rehypeArticleFeatures,
-];
+function hastPlugins() {
+  return [satteriHeadingIdsPlugin(), headingAnchorsPlugin, assetUrlsPlugin, articleFeaturesPlugin];
+}
+
+export function wikiMarkdownProcessor() {
+  return satteri({
+    mdastPlugins: mdastPlugins(),
+    hastPlugins: hastPlugins(),
+    features: { ...FEATURES },
+  });
+}
+
+/** Preview в админке: HTML без Astro-обработки картинок и подсветки Shiki. */
+export async function renderWikiMarkdownPreview(markdown: string, fileURL: URL): Promise<string> {
+  const { html } = await markdownToHtml(markdown, {
+    mdastPlugins: mdastPlugins(),
+    hastPlugins: hastPlugins(),
+    features: { ...FEATURES },
+    fileURL,
+  });
+  return html;
+}

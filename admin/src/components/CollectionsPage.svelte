@@ -53,11 +53,12 @@
   const canReorder = $derived(supportsDragOrder(name) && !query && !isReadOnly);
 
   function labelOf(item: CollectionItem): string {
-    if ("name" in item) return item.name.ru || item.name.en || item.id;
-    if ("title" in item) return item.title.ru || item.title.en || item.id;
-    if ("caption" in item) return item.caption?.ru || item.caption?.en || item.id;
-    if ("nickname" in item) return item.nickname || item.id;
-    return item.id;
+    const id = item.id;
+    if ("name" in item) return item.name.ru || item.name.en || id;
+    if ("title" in item) return item.title.ru || item.title.en || id;
+    if ("caption" in item) return item.caption?.ru || item.caption?.en || id;
+    if ("nickname" in item) return item.nickname || id;
+    return id;
   }
 
   function galleryImage(item: CollectionItem): string {
@@ -120,9 +121,11 @@
     return list.toSorted((a, b) => {
       if (isFaction(a) && isFaction(b)) return a.order - b.order;
       if (isSection(a) && isSection(b)) return a.order - b.order;
-      if (name === "news" && "date" in a && "date" in b) {
+      const dateA = "date" in a ? a.date : undefined;
+      const dateB = "date" in b ? b.date : undefined;
+      if (name === "news" && dateA && dateB) {
         return (
-          b.date.localeCompare(a.date) ||
+          dateB.localeCompare(dateA) ||
           (("order" in a ? a.order : 0) - ("order" in b ? b.order : 0)) ||
           labelOf(a).localeCompare(labelOf(b), "ru")
         );

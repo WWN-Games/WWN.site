@@ -5,10 +5,19 @@
   import type {
     AskConfirm,
     Bootstrap,
+    Card,
     CollectionItem,
+    Faction,
+    FeatItem,
     GalleryItemData,
+    MapItem,
+    NewsItem,
+    RatingEntry,
+    Section,
+    Tag,
     ToastFn,
     ValidationState,
+    VideoItem,
   } from "../../shared/types";
   import { ApiError, api, errorMessage } from "../lib/api";
   import { dirty as dirtyStore } from "../lib/dirty.svelte";
@@ -26,7 +35,7 @@
 
   interface Props {
     name: string;
-    id?: string;
+    id?: string | undefined;
     bootstrap: Bootstrap;
     navigate: (path: string) => void;
     refresh: () => void;
@@ -318,25 +327,25 @@
   <div class="editor-layout">
     <section class="panel" style="min-width: 0">
       {#if isCards}
-        <CardForm name={name as "units" | "buildings" | "misc"} bind:item={item} {bootstrap} {toast} />
+        <CardForm name={name as "units" | "buildings" | "misc"} bind:item={item as Card} {bootstrap} {toast} />
       {:else if name === "factions"}
-        <FactionForm bind:item={item} {bootstrap} {toast} />
+        <FactionForm bind:item={item as Faction} {bootstrap} {toast} />
       {:else if name === "tags"}
-        <TagForm bind:item={item} />
+        <TagForm bind:item={item as Tag} />
       {:else if name === "maps"}
-        <MapForm bind:item={item} {toast} />
+        <MapForm bind:item={item as MapItem} {toast} />
       {:else if name === "gallery"}
-        <GalleryForm bind:item={item} {toast} />
+        <GalleryForm bind:item={item as GalleryItemData} {toast} />
       {:else if name === "videos"}
-        <VideoForm bind:item={item} />
+        <VideoForm bind:item={item as VideoItem} />
       {:else if name === "feats"}
-        <FeatForm bind:item={item} {toast} />
+        <FeatForm bind:item={item as FeatItem} {toast} />
       {:else if name === "news"}
-        <NewsForm bind:item={item} />
+        <NewsForm bind:item={item as NewsItem} />
       {:else if name === "ratings"}
-        <RatingForm bind:item={item} />
+        <RatingForm bind:item={item as RatingEntry} />
       {:else}
-        <SectionForm bind:item={item} />
+        <SectionForm bind:item={item as Section} />
       {/if}
     </section>
 

@@ -111,7 +111,7 @@
     if (event.dataTransfer) event.dataTransfer.dropEffect = "copy";
   }
 
-  function onDragLeave(event: DragEvent): void {
+  function onDragLeave(): void {
     dragDepth = Math.max(0, dragDepth - 1);
     if (dragDepth === 0) dragging = false;
   }

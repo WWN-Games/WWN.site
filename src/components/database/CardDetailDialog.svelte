@@ -166,8 +166,23 @@
         case "projectileDelay":
           diff = (a.projectileDelay ?? 0) - (b.projectileDelay ?? 0);
           break;
+        case "count":
+          diff = a.count - b.count;
+          break;
+        case "damage":
+          diff = a.damage - b.damage;
+          break;
+        case "fireDelay":
+          diff = a.fireDelay - b.fireDelay;
+          break;
+        case "range":
+          diff = (a.range ?? 0) - (b.range ?? 0);
+          break;
+        case "dps":
+          diff = a.dps - b.dps;
+          break;
         default:
-          diff = a[sortKey] - b[sortKey];
+          diff = 0;
       }
       return diff ? sign * diff : collate.compare(a.name, b.name);
     };

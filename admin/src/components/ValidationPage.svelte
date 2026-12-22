@@ -12,11 +12,11 @@
 
   const { navigate, toast, initial, refresh }: Props = $props();
 
-  let state = $state<ValidationState>({ ok: true, errors: [], checkedAt: "" });
+  let validation = $state<ValidationState>({ ok: true, errors: [], checkedAt: "" });
   let running = $state(false);
 
   $effect(() => {
-    state = initial;
+    validation = initial;
   });
 
   function routeFor(error: string): string | null {
@@ -36,8 +36,8 @@
   async function run(): Promise<void> {
     running = true;
     try {
-      state = await api.post<ValidationState>("/api/validate", {});
-      toast(state.ok ? "Валидация пройдена" : `Найдено ошибок: ${state.errors.length}`, state.ok ? "ok" : "warn");
+      validation = await api.post<ValidationState>("/api/validate", {});
+      toast(validation.ok ? "Валидация пройдена" : `Найдено ошибок: ${validation.errors.length}`, validation.ok ? "ok" : "warn");
       refresh();
     } catch (cause) {
       toast(errorMessage(cause), "error");
@@ -47,7 +47,7 @@
   }
 
   const checked = $derived(
-    state.checkedAt ? new Date(state.checkedAt).toLocaleString("ru-RU") : "—",
+    validation.checkedAt ? new Date(validation.checkedAt).toLocaleString("ru-RU") : "—",
   );
 
 </script>
@@ -58,8 +58,8 @@
     <h1>Проверка контента</h1>
   </div>
   <div class="page-head__actions">
-    <span class={["badge", state.ok ? "badge--ok" : "badge--bad"]}>
-      {state.ok ? "всё чисто" : `${state.errors.length} ошибок`}
+    <span class={["badge", validation.ok ? "badge--ok" : "badge--bad"]}>
+      {validation.ok ? "всё чисто" : `${validation.errors.length} ошибок`}
     </span>
     <button class="btn btn--cyan btn--xs" type="button" disabled={running} onclick={run}>
       <Icon name="refresh" size={15} />
@@ -71,8 +71,8 @@
 <div class="stats-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
   <div class="stat">
     <div class="stat__label">Статус</div>
-    <div class="stat__value">{state.ok ? "OK" : state.errors.length}</div>
-    <div class="stat__hint">{state.ok ? "можно коммитить" : "ошибок в контенте"}</div>
+    <div class="stat__value">{validation.ok ? "OK" : validation.errors.length}</div>
+    <div class="stat__hint">{validation.ok ? "можно коммитить" : "ошибок в контенте"}</div>
   </div>
   <div class="stat">
     <div class="stat__label">Последняя проверка</div>
@@ -90,14 +90,14 @@
 
 <section class="panel">
   <div class="panel__head">
-    <h2>{state.ok ? "Ошибок нет" : "Ошибки"}</h2>
-    <span>{state.errors.length}</span>
+    <h2>{validation.ok ? "Ошибок нет" : "Ошибки"}</h2>
+    <span>{validation.errors.length}</span>
   </div>
   <div class="panel__body" style="display: grid; gap: 8px">
-    {#if state.ok}
+    {#if validation.ok}
       <div class="success-box">Ошибок нет.</div>
     {:else}
-      {#each state.errors as error, index}
+      {#each validation.errors as error, index}
         {const route = $derived(routeFor(error))}
         <div class="warning warning--error" style="align-items: flex-start; font-family: var(--font-mono); font-size: 11.5px">
           <span style="opacity: .55; min-width: 24px">{index + 1}.</span>

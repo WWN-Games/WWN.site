@@ -1,4 +1,4 @@
-/* Единая карта MIME-типов для локального preview и админки. */
+/* Карта MIME-типов для статики локальной админки. */
 
 export const MIME_TYPES: Record<string, string> = {
   ".avif": "image/avif",

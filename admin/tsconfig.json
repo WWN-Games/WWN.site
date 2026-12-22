@@ -9,5 +9,11 @@
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["server/**/*.ts", "shared/**/*.ts", "src/lib/**/*.ts", "src/**/*.d.ts"]
+  "include": ["server/**/*.ts", "shared/**/*.ts", "src/**/*.ts", "src/**/*.svelte"],
+  "contentMappers": [
+    {
+      "package": "@sveltejs/ts-content-mapper",
+      "include": ["src/**/*"]
+    }
+  ]
 }
